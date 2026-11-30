@@ -102,6 +102,13 @@ const LoginPage = () => {
       setLoading(false);
     }
   };
+  const handleEmailBlur = () => {
+    if (emailHp.trim()) setEmailHpInvalid(false);
+  };
+
+  const handlePasswordBlur = () => {
+    if (password.trim()) setPasswordInvalid(false);
+  };
 
   return (
     <div className="pbs-login-v2">
@@ -112,7 +119,7 @@ const LoginPage = () => {
               <Link to="/" className="d-flex align-items-center gap-3 text-decoration-none">
                 <img
                   src="/assets/icons/PUSlogo.png"
-                  alt="PUS Logo"
+                  alt="Paguyuban Usaha Sukses logo"
                   className="pbs-brand-logo"
                   style={{ height: "40px" }}
                 />
@@ -144,7 +151,7 @@ const LoginPage = () => {
           <Row className="g-5 align-items-stretch justify-content-center">
             <Col lg={6} className="d-none d-lg-block">
               <section className="pbs-login-left-v2 h-100">
-                <div className="mosque-overlay" />
+                <div className="mosque-overlay" aria-hidden="true" />
                 <div className="pbs-login-info-wrap">
                   <div className="mb-4">
                     <span className="badge rounded-pill bg-success bg-opacity-25 text-success px-3 py-2 mb-3 pbs-login-badge">
@@ -165,22 +172,22 @@ const LoginPage = () => {
                   <div className="d-flex flex-column gap-4">
                     {[
                       {
-                        icon: <FaShieldAlt size={22} />,
+                        icon: <FaShieldAlt size={22} aria-hidden="true" />,
                         title: "Manajemen Aman",
                         desc: "Sistem administrasi terpusat dan aman.",
                       },
                       {
-                        icon: <FaUsers size={22} />,
+                        icon: <FaUsers size={22} aria-hidden="true" />,
                         title: "Kelola Anggota",
                         desc: "Pantau dan verifikasi data anggota dengan mudah.",
                       },
                       {
-                        icon: <FaChartLine size={22} />,
+                        icon: <FaChartLine size={22} aria-hidden="true" />,
                         title: "Laporan Real-time",
                         desc: "Akses laporan keuangan dan pertumbuhan secara instan.",
                       },
-                    ].map((item, idx) => (
-                      <div key={idx} className="d-flex align-items-start gap-3">
+                    ].map((item) => (
+                      <div key={item.title} className="d-flex align-items-start gap-3">
                         <div className="d-flex align-items-center justify-content-center rounded-3 pbs-benefit-icon-container">
                           {item.icon}
                         </div>
@@ -191,10 +198,7 @@ const LoginPage = () => {
                       </div>
                     ))}
                   </div>
-                  <div
-                    className="d-flex align-items-center gap-3 p-4 rounded-4 border border-white border-opacity-10 mt-5"
-                    style={{ backgroundColor: "rgba(255,255,255,0.05)" }}
-                  >
+                  <div className="pbs-support-card d-flex align-items-center gap-3 p-4 rounded-4 border border-white border-opacity-10 mt-5">
                     <div className="bg-success bg-opacity-20 p-2 rounded-circle d-flex align-items-center justify-content-center pbs-support-icon-container">
                       <FaHeadset className="pbs-support-icon text-success" />
                     </div>
@@ -220,7 +224,7 @@ const LoginPage = () => {
                 <Card className="pbs-login-card-v2 w-100 border-0 shadow-sm">
                   <div className="pbs-login-card-body p-4 p-md-5">
                     <div className="text-center mb-4">
-                      <div className="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle pbs-card-icon-container bg-primary bg-opacity-10 text-primary" style={{ width: "64px", height: "64px" }}>
+                      <div className="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle pbs-card-icon-container bg-primary bg-opacity-10 text-primary">
                         <FaSignInAlt size={30} />
                       </div>
                       <h3 className="fw-bold text-dark mb-1">Masuk</h3>
@@ -231,12 +235,15 @@ const LoginPage = () => {
 
                     {error && (
                       <motion.div
+                        id="login-error-alert"
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         className="alert alert-danger mb-4 p-3 d-flex align-items-center gap-3 border-0 rounded-4 pbs-login-error-alert"
+                        role="alert"
+                        aria-live="assertive"
                       >
                         <div className="bg-danger bg-opacity-10 p-2 rounded-circle d-flex align-items-center justify-content-center pbs-login-error-icon-wrap">
-                          <span className="fw-bold">!</span>
+                          <span className="fw-bold" aria-hidden="true">!</span>
                         </div>
                         <span className="small fw-semibold">{error}</span>
                       </motion.div>
@@ -248,12 +255,16 @@ const LoginPage = () => {
                           <Form.Label htmlFor="emailHp">Username atau Email</Form.Label>
                           <InputGroup>
                             <InputGroup.Text>
-                              <FaUser />
+                              <FaUser aria-hidden="true" />
                             </InputGroup.Text>
-                            <Form.Control aria-label="Email atau Nomor HP"
+                            <Form.Control
+                              aria-label="Email atau Nomor HP"
+                              aria-describedby={error ? "login-error-alert" : undefined}
+                              autoComplete="email"
                               id="emailHp"
                               value={emailHp}
                               onChange={(e) => setEmailHp(e.target.value)}
+                              onBlur={handleEmailBlur}
                               isInvalid={emailHpInvalid}
                               placeholder="pengguna@koperasi.com"
                             />
@@ -269,18 +280,23 @@ const LoginPage = () => {
                           </div>
                           <InputGroup>
                             <InputGroup.Text>
-                              <FaLock />
+                              <FaLock aria-hidden="true" />
                             </InputGroup.Text>
-                            <Form.Control aria-label="Password"
+                            <Form.Control
+                              aria-label="Password"
+                              aria-describedby={error ? "login-error-alert" : undefined}
+                              autoComplete="current-password"
                               id="password"
-                               value={password}
+                              value={password}
                               onChange={(e) => setPassword(e.target.value)}
+                              onBlur={handlePasswordBlur}
                               isInvalid={passwordInvalid}
                               type={showPassword ? "text" : "password"}
                               placeholder="••••••••"
                             />
                             <Button
                               aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
+                              aria-pressed={showPassword}
                               variant="light"
                               className="border border-start-0 text-muted pbs-password-eye-btn"
                               onClick={() => setShowPassword(!showPassword)}
@@ -293,7 +309,7 @@ const LoginPage = () => {
                                 justifyContent: "center",
                               }}
                             >
-                              {showPassword ? <FaEyeSlash size={20} /> : <FaEye size={20} />}
+                              {showPassword ? <FaEyeSlash size={20} aria-hidden="true" /> : <FaEye size={20} aria-hidden="true" />}
                             </Button>
                             <Form.Control.Feedback type="invalid">
                               Password wajib diisi
@@ -305,6 +321,7 @@ const LoginPage = () => {
                           <Button
                             type="submit"
                             disabled={loading}
+                            aria-busy={loading}
                             className="pbs-submit-v2 w-100 btn-primary py-2 rounded-3"
                           >
                             {loading ? (
@@ -314,12 +331,12 @@ const LoginPage = () => {
                                   role="status"
                                   aria-hidden="true"
                                 />
-                                Memproses...
+                                <span aria-live="polite">Memproses...</span>
                               </>
                             ) : (
                               <>
                                 Masuk ke Dashboard{" "}
-                                <FaArrowRight size={14} className="ms-1" />
+                                <FaArrowRight size={14} className="ms-1" aria-hidden="true" />
                               </>
                             )}
                           </Button>

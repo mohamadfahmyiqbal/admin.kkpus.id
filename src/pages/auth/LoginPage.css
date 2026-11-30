@@ -54,16 +54,21 @@
   margin-bottom: 8px;
 }
 
-.pbs-login-v2 .form-control {
-  font-size: 15px;
-  color: #1e293b;
-  background-color: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
-  min-height: 48px;
-  padding: 12px 16px;
-  transition: all 0.2s;
-}
+ .pbs-login-v2 .form-control::placeholder {
+   color: #64748b;
+   opacity: 1;
+ }
+
+ .pbs-login-v2 .form-control {
+   font-size: 15px;
+   color: #1e293b;
+   background-color: #f8fafc;
+   border: 1.5px solid #e2e8f0;
+   border-radius: 12px;
+   min-height: 48px;
+   padding: 12px 16px;
+   transition: all 0.2s;
+ }
 
 .pbs-login-v2 .form-control:focus {
   background-color: #fff;
@@ -206,4 +211,8 @@
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+}
+
+.pbs-support-card {
+  background-color: rgba(255, 255, 255, 0.05);
 }
