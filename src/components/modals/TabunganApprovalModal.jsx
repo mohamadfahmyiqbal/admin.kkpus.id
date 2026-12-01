@@ -60,8 +60,9 @@ const TabunganApprovalModal = ({
     !viewOnly &&
     (() => {
       if (isApproved || isRejected) return false;
-      if (!currentRoleName) return true;
-      if (!currentUser) return true;
+      // Fail-closed: jika role/user tidak diketahui, tolak (bukan izinkan).
+      if (!currentRoleName) return false;
+      if (!currentUser) return false;
 
       const target = currentRoleName.toLowerCase();
       const userRole =
@@ -72,14 +73,10 @@ const TabunganApprovalModal = ({
       const userRoleAssignments = Array.isArray(currentUser.roleAssignments)
         ? currentUser.roleAssignments.map((r) => (r.role?.role_name || r.role_name || "").toLowerCase())
         : [];
-      const userFullName =
-        typeof currentUser.full_name === "string"
-          ? currentUser.full_name.toLowerCase()
-          : "";
 
-      const allRoles = [userRole, ...userRoles, ...userRoleAssignments, userFullName].filter(Boolean);
-
-      return allRoles.some((r) => r.includes(target) || target.includes(r));
+      // Pencocokan eksak (bukan contains) untuk mencegah false-positive role.
+      const allRoles = [userRole, ...userRoles, ...userRoleAssignments].filter(Boolean);
+      return allRoles.some((r) => r === target);
     })();
 
   if (!transaction) return null;

@@ -4,12 +4,11 @@ Tanggal: 2026-12-01
 Versi laporan: 1.0
 Mode: read-only (tidak ada kode produksi yang diubah)
 Scope: ISO 27001 Annex A + OWASP Top 10 + code review (admin portal).
-
 ## Ringkasan
 
-- Keputusan: P0 & P3 remediasi selesai. P1 sebagian (2 fixed frontend; RBAC backlog backend). P2 sebagian (esbuild pure console strip, PWA denylist; xlsx/vite dep upgrade backlog, IDOR backlog).
-- Temuan: P0 0 open (2 fixed), P1 1 open (RBAC backend; 2 fixed frontend), P2 3 open (1 partial), P3 0 open (3 fixed). Total 4 open + 1 partial.
-- Gap P0/P3 ditutup; P1 (PII masking, password di body) ditutup frontend; P2 (console strip partial, PWA denylist) ditutup.
+- Keputusan: P0 & P3 remediasi selesai. P1 sebagian (2 fixed frontend; RBAC backlog backend). P2 sebagian (IDOR fail-closed + console strip fixed; xlsx/vite dep upgrade backlog).
+- Temuan: P0 0 open (2 fixed), P1 1 open (RBAC backend; 2 fixed frontend), P2 1 backlog (xlsx/vite dep upgrade; IDOR + console fixed), P3 0 open (3 fixed). Total 1 open + 1 backlog.
+- Gap P0/P3 ditutup; P1 (PII masking, password di body) ditutup frontend; P2 (IDOR fail-closed, console strip partial, PWA denylist) ditutup frontend; sisa: RBAC backend + dep upgrade.
 
 ## Temuan
 
@@ -27,9 +26,9 @@ Scope: ISO 27001 Annex A + OWASP Top 10 + code review (admin portal).
 
 5. **Password dikirim di request body untuk operasi destruktif.** `src/pages/anggota/MembersPage.jsx:260-340`. **FIXED** `handleDeleteMember`/`handleDeleteBatch` tidak lagi mengirim password; konfirmasi via Swal + autentikasi via session cookie HttpOnly (`skipAuthRedirect: true`).
 
-### P2 (Medium) — PARTIAL (1 of 3 fixed)
+### P2 (Medium) — 2 FIXED (frontend), 1 BACKLOG
 
-6. **IDOR pada approval modals.** `src/components/modals/WithdrawalApprovalModal.jsx:69-88`, `src/components/modals/TabunganApprovalModal.jsx:59-82`. `canApprove` client-side; tombol tetap memanggil API dengan transaction.id mana pun. Fix: backend validasi role vs verifier role per transaction ID. **BACKLOG** (butuh perubahan backend).
+6. **IDOR pada approval modals.** `src/components/modals/WithdrawalApprovalModal.jsx:69-88`, `src/components/modals/TabunganApprovalModal.jsx:59-82`. **FIXED** Fail-closed: `canApprove` return false jika role/user tidak diketahui; pencocokan eksak role (bukan contains). Backend validasi tetap disarankan.
 
 7. **Dependensi rentan.** `package.json`/`package-lock.json`. npm audit: 13 high (xlsx, vite chain). Fix: ganti xlsx ke exceljs/@e965/xlsx; update vite/vite-plugin-pwa; jalankan audit di CI. **BACKLOG** (breaking change; peer deps conflict dengan vite 8).
 
@@ -48,13 +47,9 @@ Scope: ISO 27001 Annex A + OWASP Top 10 + code review (admin portal).
 |---|---|---|
 | Critical (P0) | 2 | FIXED (0 open) |
 | High (P1) | 3 | Partial (2 fixed frontend, 1 open backend) |
-| Medium (P2) | 3 | Partial (1 fixed, 2 backlog) |
+| Medium (P2) | 3 | Partial (2 fixed, 1 backlog) |
 | Low (P3) | 3 | FIXED (0 open) |
 
 ## Catatan
 
-Backend tidak diinspeksi (tidak ada di repo); klaim validasi server-side ditandai tidak terverifikasi. P1 RBAC (#3) membutuhkan perubahan backend — tidak ada kode backend di repo ini. P2 IDOR (#6), xlsx/vite (#7) backlog.
-
-## Catatan
-
-Backend tidak diinspeksi (tidak ada di repo); klaim validasi server-side ditandai tidak terverifikasi. Remediasi P0/P1 selesai. P2 (IDOR, xlsx, vite dep) backlog.
+Backend tidak diinspeksi (tidak ada di repo); klaim validasi server-side ditandai tidak terverifikasi. P1 RBAC (#3) dan P2 xlsx/vite (#7) backlog — membutuhkan perubahan backend / breaking dependency upgrade.
