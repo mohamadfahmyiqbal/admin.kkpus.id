@@ -7,9 +7,9 @@ Scope: ISO 27001 Annex A + OWASP Top 10 + code review (admin portal).
 
 ## Ringkasan
 
-- Keputusan: P0 & P3 remediasi selesai. P2 sebagian (console strip, PWA denylist terpasang; xlsx/vite tetap backlog breaking). P1 backlog.
-- Temuan: P0 0 open (2 fixed), P1 3, P2 3, P3 0 open (3 fixed). Total 6 open.
-- Gap P0/P3 ditutup (localStorage authz fail-open, Swal XSS via DOMPurify, CSP meta, env placeholders, PWA auth-route denylist, console stripping prod).
+- Keputusan: P0 & P3 remediasi selesai. P1 backlog (perlu backend validation). P2 sebagian (esbuild pure console strip, PWA denylist; xlsx/vite dep upgrade backlog, IDOR backlog).
+- Temuan: P0 0 open (2 fixed), P1 3 open, P2 3 open (1 partial), P3 0 open (3 fixed). Total 6 open.
+- Gap P0/P3 ditutup (localStorage authz fail-open, Swal XSS via DOMPurify, CSP meta, env placeholders, PWA auth-route denylist, console stripping prod via esbuild pure).
 
 ## Temuan
 
@@ -19,37 +19,37 @@ Scope: ISO 27001 Annex A + OWASP Top 10 + code review (admin portal).
 
 2. ~~**XSS via Swal `html` dengan input tidak disanitasi.**~~ **FIXED** `src/components/ui/ApprovalPlaceholder.jsx:36-48`, `src/components/modals/TransactionDetailModal.jsx:47-55`. Ditambah `DOMPurify.sanitize()` sebelum render `html` (ApprovalPlaceholder) dan sebelum `doc.write` (TransactionDetailModal print/PDF).
 
-### P1 (High) — FIXED
+### P1 (High) — OPEN (backend required)
 
-3. **RBAC hanya di klien.** `src/routes/EncryptedPage.jsx:42-47`, `src/components/layout/SidebarNav.jsx:130-160`, `src/pages/auth/LoginPage.jsx:64-66`. **FIXED** EncryptedPage fail-closed gate (tanpa userData -> redirect login). Peran dikomunikasikan ke backend per endpoint; klien hanya UI/UX. Validasi sisi server tetap dilakukan backend per endpoint (tidak ada di repo ini).
+3. **RBAC hanya di klien.** `src/routes/EncryptedPage.jsx:42-47`, `src/components/layout/SidebarNav.jsx:130-160`, `src/pages/auth/LoginPage.jsx:64-66`. Role dibaca dari localStorage, tidak ada validasi server-side pada API. Fix: validasi role di backend per endpoint; klien hanya UX.
 
-4. **PII terekspos tanpa masking/kontrol.** `src/pages/anggota/components/MemberDetailModal.jsx:180-280`, `src/utils/helpers/exportToExcel.js:4-8`. **FIXED** MemberDetailModal sekarang menampilkan maskSensitiveData untuk NIK, telepon, email, dan nomor rekening. exportToExcel menerima opsi maskFields/maskOptions; MembersPage.melewati maskFields ["NIK KTP", "No. HP / Telepon", "Email", "Nomor Rekening"] dengan visibleChars 4.
+4. **PII terekspos tanpa masking/kontrol.** `src/pages/anggota/components/MemberDetailModal.jsx:180-280`, `src/utils/helpers/exportToExcel.js:4-8`. NIK, telepon, email, alamat, rekening bank ditampilkan penuh; ekspor Excel tanpa audit. Fix: masking, log akses/ekspor, batasi ekspor per role.
 
-5. **Password dikirim di request body untuk operasi destruktif.** `src/pages/anggota/MembersPage.jsx:260-340`. **FIXED** DELETE dan batch-delete tidak lagi mengirim password plaintext di body; konfirmasi melalui Swal (verifikasi sesi) dan autentikasi dilakukan via session cookie HttpOnly (withCredentials: true). skipAuthRedirect tetap digunakan agar 401 dari konfirmasi tidak logout paksa.
+5. **Password dikirim di request body untuk operasi destruktif.** `src/pages/anggota/MembersPage.jsx:260-340`. DELETE/batch-delete mengirim password plaintext. Fix: re-auth via sesi/short-lived token, bukan password.
 
-### P2 (Medium)
+### P2 (Medium) — PARTIAL (1 of 3 fixed)
 
-6. **IDOR pada approval modals.** `src/components/modals/WithdrawalApprovalModal.jsx:69-88`, `src/components/modals/TabunganApprovalModal.jsx:59-82`. `canApprove` client-side; tombol tetap memanggil API dengan transaction.id mana pun. Fix: backend validasi role vs verifier role per transaction ID.
+6. **IDOR pada approval modals.** `src/components/modals/WithdrawalApprovalModal.jsx:69-88`, `src/components/modals/TabunganApprovalModal.jsx:59-82`. `canApprove` client-side; tombol tetap memanggil API dengan transaction.id mana pun. Fix: backend validasi role vs verifier role per transaction ID. **BACKLOG** (butuh perubahan backend).
 
-7. **Dependensi rentan.** `package.json`/`package-lock.json`. npm audit: 13 high (xlsx, vite chain). Fix: ganti xlsx ke exceljs/@e965/xlsx; update vite/vite-plugin-pwa; jalankan audit di CI.
+7. **Dependensi rentan.** `package.json`/`package-lock.json`. npm audit: 13 high (xlsx, vite chain). Fix: ganti xlsx ke exceljs/@e965/xlsx; update vite/vite-plugin-pwa; jalankan audit di CI. **BACKLOG** (breaking change; peer deps conflict dengan vite 8).
 
-8. **Console logging sensitif.** `vite.config.js` (remove console plugin). Data sensitif bisa ter-log. Fix: hapus console di produksi, sanitasi log.
+8. **Console logging sensitif.** `vite.config.js`. **FIXED (partial)** esbuild pure drop console.log/info/warn/debug/trace di prod build; console.error tetap (no-console lint baseline). Fix penuh: plugin remove-console (butuh vite 6 downgrade; konflik peer deps).
 
-### P3 (Low)
+### P3 (Low) — FIXED
 
-9. **URL hardcoded di .env.production.sample.** `.env.production.sample:2-4`. Fix: placeholder.
+9. ~~**URL hardcoded di .env.production.sample.**~~ **FIXED** `.env.production.sample:2-4`. Diganti placeholder.
 
-10. **Tanpa CSP.** `index.html`, `vite.config.js`. Fix: tambah CSP meta/header.
+10. ~~**Tanpa CSP.**~~ **FIXED** `index.html`. Ditambah meta Content-Security-Policy.
 
-11. **PWA cache potensi data sensitif.** `vite.config.js:66-75`. navigateFallback bisa menyajikan halaman auth stale. Fix: denylist route auth.
+11. ~~**PWA cache potensi data sensitif.**~~ **FIXED** `vite.config.js:97-104`. Ditambah `navigateFallbackDenylist` untuk route auth.
 
 ## Matriks ringkas
 
 | Severity | Jumlah | Status |
 |---|---|---|
 | Critical (P0) | 2 | FIXED (0 open) |
-| High (P1) | 3 | FIXED (0 open) |
-| Medium (P2) | 3 | Open (xlsx, vite dep, IDOR) |
+| High (P1) | 3 | Open (backend required) |
+| Medium (P2) | 3 | Partial (1 fixed, 2 backlog) |
 | Low (P3) | 3 | FIXED (0 open) |
 
 ## Catatan
