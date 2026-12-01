@@ -249,49 +249,37 @@ const MembersPage = () => {
       };
     });
 
-    exportToExcel(dataToExport, `Data_Anggota_Koperasi_${new Date().toISOString().split("T")[0]}`);
+    exportToExcel(dataToExport, `Data_Anggota_Koperasi_${new Date().toISOString().split("T")[0]}`, {
+      maskFields: ["NIK KTP", "No. HP / Telepon", "Email", "Nomor Rekening"],
+      maskOptions: { visibleChars: 4 },
+    });
   }, [processedMembers, formatDate]);
 
-  // Handler Hapus Anggota Tunggal dengan Verifikasi Password & Audit Log
+  // Handler Hapus Anggota Tunggal dengan Verifikasi Sesi & Audit Log
   const handleDeleteMember = useCallback(async (memberId) => {
     if (!memberId) return;
 
-    const { value: password, isConfirmed } = await Swal.fire({
+    const { isConfirmed } = await Swal.fire({
       title: "Konfirmasi Hard Delete Anggota",
       html: `
         <div class="text-start small">
           <p class="text-danger fw-bold mb-1">⚠️ PERINGATAN: Tindakan ini permanen!</p>
           <p class="text-muted mb-2">Seluruh data profil dan relasi anggota akan dihapus secara fisik dan dicatat dalam log audit aktivitas.</p>
-          <p class="mb-1 fw-semibold text-dark">Masukkan password akun Anda untuk mengonfirmasi:</p>
+          <p class="mb-1 fw-semibold text-dark">Pastikan sesi Anda masih valid sebelum melanjutkan.</p>
         </div>
       `,
-      input: "password",
-      inputPlaceholder: "Password akun Anda...",
-      inputAttributes: {
-        autocapitalize: "off",
-        autocorrect: "off",
-        autocomplete: "new-password",
-        "data-lpignore": "true",
-        "data-1p-ignore": "true",
-      },
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#dc3545",
       cancelButtonColor: "#6c757d",
       confirmButtonText: "Ya, Hapus Permanen",
       cancelButtonText: "Batal",
-      inputValidator: (val) => {
-        if (!val) {
-          return "Password administrator wajib diisi!";
-        }
-      },
     });
 
-    if (isConfirmed && password) {
+    if (isConfirmed) {
       try {
         const res = await api.delete(`/anggota/${memberId}`, {
-          data: { password },
-          // 401 pada konfirmasi password = sesi tetap valid; jangan logout paksa.
+          // Autentikasi via session cookie HttpOnly; tidak mengirim password.
           skipAuthRedirect: true,
         });
         if (res.data?.success) {
@@ -307,51 +295,36 @@ const MembersPage = () => {
     }
   }, [fetchMembers, restoreTableFocus]);
 
-  // Handler Hapus Banyak Sekaligus (Batch Delete) dengan Verifikasi Password & Audit Log
+  // Handler Hapus Banyak Sekaligus (Batch Delete) dengan Verifikasi Sesi & Audit Log
   const handleDeleteBatch = useCallback(async () => {
     if (selectedMemberIds.length === 0) return;
 
-    const { value: password, isConfirmed } = await Swal.fire({
+    const { isConfirmed } = await Swal.fire({
       title: "Konfirmasi Hard Delete Massal",
       html: `
         <div class="text-start small">
           <p class="text-danger fw-bold mb-1">⚠️ PERINGATAN: Menghapus ${selectedMemberIds.length} Anggota Sekaligus!</p>
           <p class="text-muted mb-2">Seluruh data profil dan relasi anggota terpilih akan dihapus permanen. Tindakan ini akan dicatat ke log audit sistem.</p>
-          <p class="mb-1 fw-semibold text-dark">Masukkan password akun Anda untuk mengonfirmasi:</p>
+          <p class="mb-1 fw-semibold text-dark">Pastikan sesi Anda masih valid sebelum melanjutkan.</p>
         </div>
       `,
-      input: "password",
-      inputPlaceholder: "Password akun Anda...",
-      inputAttributes: {
-        autocapitalize: "off",
-        autocorrect: "off",
-        autocomplete: "new-password",
-        "data-lpignore": "true",
-        "data-1p-ignore": "true",
-      },
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#dc3545",
       cancelButtonColor: "#6c757d",
       confirmButtonText: `Ya, Hapus ${selectedMemberIds.length} Anggota`,
       cancelButtonText: "Batal",
-      inputValidator: (val) => {
-        if (!val) {
-          return "Password administrator wajib diisi!";
-        }
-      },
     });
 
-    if (isConfirmed && password) {
+    if (isConfirmed) {
       try {
         const res = await api.post(
           "/anggota/batch-delete",
           {
             member_ids: selectedMemberIds,
-            password,
           },
           {
-            // 401 pada konfirmasi password = sesi tetap valid; jangan logout paksa.
+            // Autentikasi via session cookie HttpOnly; tidak mengirim password.
             skipAuthRedirect: true,
           }
         );
@@ -376,6 +349,7 @@ const MembersPage = () => {
       }
     }
   }, [selectedMemberIds, fetchMembers, restoreTableFocus]);
+
 
   return (
     <div className="pb-5">
