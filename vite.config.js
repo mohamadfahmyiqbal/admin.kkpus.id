@@ -94,6 +94,13 @@ export default defineConfig(({ mode }) => {
           globPatterns: ['**/*.{js,css,html,svg,woff2}'],
           globIgnores: ['**/masjid*.*'],
           cleanupOutdatedCaches: true,
+          // Denylist auth routes from navigation fallback to avoid stale auth pages
+          navigateFallbackDenylist: [
+            /\/auth/,
+            /\/login/,
+            /\/register/,
+            /\/splash/,
+          ],
           navigateFallback: '/index.html',
           runtimeCaching: [
             // 1. Backend API (Cross-Origin & Same-Origin): NetworkOnly (never cache sensitive data)
