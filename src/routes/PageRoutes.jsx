@@ -61,6 +61,18 @@ const PAGE_COMPONENTS = {
     component: lazy(() => import("../pages/konfigurasi/ArticleManagementPage")),
     isProtected: true,
   },
+  globalConfigPage: {
+    component: lazy(() => import("../pages/konfigurasi/GlobalConfigPage")),
+    isProtected: true,
+  },
+  loanProductConfigPage: {
+    component: lazy(() => import("../pages/konfigurasi/LoanProductConfigPage")),
+    isProtected: true,
+  },
+  jualBeliMarginConfigPage: {
+    component: lazy(() => import("../pages/konfigurasi/JualBeliMarginConfigPage")),
+    isProtected: true,
+  },
   pinjamanList: {
     component: lazy(() => import("../pages/program/pinjaman/PinjamanList")),
     isProtected: true,

@@ -57,9 +57,19 @@ const SimpananConfigPage = () => {
       )
     );
   };
+  const handleMinimalChange = (billTypeId, rawVal) => {
+    const numeric = rawVal.replace(/[^0-9]/g, "");
+    setConfigs((prev) =>
+      prev.map((item) =>
+        item.bill_type_id === billTypeId
+          ? { ...item, minimal_amount: numeric }
+          : item
+      )
+    );
+  };
 
-  const handleSave = async (billTypeId, amount, effectiveDate = "") => {
-    if (!amount || amount < 0) {
+  const handleSave = async (billTypeId, defaultAmount, minimalAmount) => {
+    if (!defaultAmount || defaultAmount < 0) {
       Swal.fire({
         icon: "warning",
         title: "Peringatan",
@@ -75,8 +85,8 @@ const SimpananConfigPage = () => {
         bill_type_id: billTypeId,
         type_name: existing ? existing.type_name : "Tidak diketahui",
         type_code: existing ? existing.type_code : "",
-        default_amount: amount,
-        effective_date: effectiveDate ? new Date(effectiveDate).toISOString().split('T')[0] : undefined,
+        default_amount: defaultAmount,
+        minimal_amount: minimalAmount || null,
       };
       const newConfigs = [...configs, newItem];
       const res = await api.put("/simpanan/config", {
@@ -86,7 +96,7 @@ const SimpananConfigPage = () => {
         Swal.fire({
           icon: "success",
           title: "Berhasil",
-          text: "Konfigurasi nominal berhasil disimpan",
+          text: "Konfigurasi simpanan berhasil disimpan",
         });
         fetchConfigs();
       } else {
@@ -111,25 +121,24 @@ const SimpananConfigPage = () => {
         <h5 className="mb-4 fw-bold">Konfigurasi Nominal Simpanan</h5>
         <div className="table-responsive text-start">
           <table className="table table-hover align-middle">
-            <thead className="table-light">
               <tr>
                 <th>No</th>
                 <th>Tipe Simpanan</th>
                 <th>Kode</th>
-                <th>Nominal (Rp)</th>
+                <th>Nominal Default (Rp)</th>
+                <th>Minimal (Rp)</th>
                 <th>Aksi</th>
               </tr>
-            </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="5" className="text-center py-4">
+                  <td colSpan="6" className="text-center py-4">
                     Memuat data...
                   </td>
                 </tr>
               ) : configs.length === 0 ? (
                 <tr>
-                  <td colSpan="5" className="text-center py-4">
+                  <td colSpan="6" className="text-center py-4">
                     Tidak ada data konfigurasi
                   </td>
                 </tr>
@@ -153,10 +162,21 @@ const SimpananConfigPage = () => {
                       />
                     </td>
                     <td>
+                      <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        value={formatInputRupiah(item.minimal_amount || 0)}
+                        onChange={(e) =>
+                          handleMinimalChange(item.bill_type_id, e.target.value)
+                        }
+                        style={{ maxWidth: "200px" }}
+                      />
+                    </td>
+                    <td>
                       <button
                         className="btn btn-sm btn-primary"
                         onClick={() =>
-                          handleSave(item.bill_type_id, item.default_amount)
+                          handleSave(item.bill_type_id, item.default_amount, item.minimal_amount)
                         }
                       >
                         Simpan
