@@ -163,7 +163,7 @@ const SimpananDashboard = () => {
         setSummary(data);
       }
     } catch (err) {
-      /* console.error: "Gagal mengambil summary simpanan:", err */
+      Swal.fire("Error", "Gagal mengambil ringkasan simpanan.", "error");
     }
   };
 
@@ -184,7 +184,7 @@ const SimpananDashboard = () => {
         setPagination(res.data.data.pagination);
       }
     } catch (err) {
-      /* console.error: "Gagal mengambil transaksi simpanan:", err */
+      Swal.fire("Error", "Gagal mengambil transaksi simpanan.", "error");
     } finally {
       setLoading(false);
     }
@@ -277,8 +277,7 @@ const SimpananDashboard = () => {
       const params = {
         type: activeType,
         tx_category: activeType === "SUKARELA" ? activeSukarelaCategory : "SETORAN",
-        page: 1,
-        limit: 10000,
+        limit: 5000,
         search: debouncedSearch || "",
         status: statusFilter || undefined,
       };
@@ -292,6 +291,9 @@ const SimpananDashboard = () => {
       if (!dataToProcess || dataToProcess.length === 0) {
         Swal.fire("Info", "Tidak ada data transaksi simpanan untuk diexport.", "info");
         return;
+      }
+      if (dataToProcess.length >= 5000) {
+        Swal.fire("Info", "Data transaksi melebihi 5000 baris. Export dibatasi maksimal 5000 baris pertama.", "info");
       }
 
       const formattedData = dataToProcess.map((tx, idx) => {
@@ -331,7 +333,6 @@ const SimpananDashboard = () => {
       const today = new Date().toISOString().split("T")[0];
       exportToExcel(formattedData, `Transaksi_Simpanan_${typeLabel}_${today}`);
     } catch (err) {
-      /* console.error: "Gagal export transaksi simpanan:", err */
       Swal.fire("Error", "Terjadi kesalahan saat mengekspor data simpanan.", "error");
     } finally {
       setExporting(false);
@@ -363,8 +364,6 @@ const SimpananDashboard = () => {
       setShowApprovalModal(true);
     }
   };
-
-  const _unused = Boolean(searchTerm || statusFilter); // eslint-disable-line no-unused-vars
 
   return (
     <div className="pb-5">
@@ -490,11 +489,11 @@ const SimpananDashboard = () => {
               <div className="d-flex flex-wrap align-items-center justify-content-between justify-content-lg-end gap-2 gap-md-3 flex-shrink-0">
                 {activeType === "SUKARELA" && (
                   <div className="d-flex align-items-center gap-2">
-                    <span className="text-muted extra-small fw-bold text-uppercase">Kategori:</span>
+                    <span className="text-muted fw-bold text-uppercase">Kategori:</span>
                     <div className="d-flex align-items-center gap-1 p-1 bg-light rounded-pill border">
                       <button
                         type="button"
-                        className={`btn btn-sm py-1 px-3 rounded-pill border-0 shadow-none d-flex align-items-center gap-1 extra-small fw-bold ${
+                        className={`btn btn-sm py-1 px-3 rounded-pill border-0 shadow-none d-flex align-items-center gap-1 fw-bold ${
                           activeSukarelaCategory === "SETORAN"
                             ? "bg-white text-primary shadow-sm"
                             : "text-muted"
@@ -512,7 +511,7 @@ const SimpananDashboard = () => {
                       </button>
                       <button
                         type="button"
-                        className={`btn btn-sm py-1 px-3 rounded-pill border-0 shadow-none d-flex align-items-center gap-1 extra-small fw-bold ${
+                        className={`btn btn-sm py-1 px-3 rounded-pill border-0 shadow-none d-flex align-items-center gap-1 fw-bold ${
                           activeSukarelaCategory === "PENCAIRAN"
                             ? "bg-white text-primary shadow-sm"
                             : "text-muted"

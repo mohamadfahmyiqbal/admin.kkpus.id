@@ -347,7 +347,7 @@ export const TransactionTable = ({
                 </td>
               </tr>
             ) : (
-              transactions.map((tx) => {
+              transactions.map((tx, rowIdx) => {
                 const { day, time } = formatDateTime(tx.date || tx.created_at);
                 const isDeposit =
                   tx.type === "Setoran" || tx.type === "Deposit" || !tx.type?.includes("Pencairan");
@@ -366,7 +366,7 @@ export const TransactionTable = ({
                   (tx.type === "Pencairan" || tx.type === "Pencairan Tabungan") && !isCompleted;
 
                 return (
-                  <tr key={tx.id || tx.transaction_id || Math.random()}>
+                  <tr key={tx.id || tx.transaction_id || rowIdx}>
                     {/* 1. Waktu */}
                     <td className="py-3 px-4">
                       <div className="d-flex flex-column">
@@ -446,7 +446,7 @@ export const TransactionTable = ({
                           <OverlayTrigger
                             placement="top"
                             overlay={
-                              <Tooltip id={`tt-manual-${tx.id || tx.transaction_id || Math.random()}`}>
+                              <Tooltip id={`tt-manual-${tx.id || tx.transaction_id || rowIdx}`}>
                                 Verifikasi Pembayaran Manual
                               </Tooltip>
                             }
@@ -464,7 +464,7 @@ export const TransactionTable = ({
                           <OverlayTrigger
                             placement="top"
                             overlay={
-                              <Tooltip id={`tt-withdraw-${tx.id || tx.transaction_id || Math.random()}`}>
+                              <Tooltip id={`tt-withdraw-${tx.id || tx.transaction_id || rowIdx}`}>
                                 Proses Persetujuan Pencairan
                               </Tooltip>
                             }
@@ -484,7 +484,7 @@ export const TransactionTable = ({
                         <OverlayTrigger
                           placement="top"
                           overlay={
-                            <Tooltip id={`tt-view-${tx.id || tx.transaction_id || Math.random()}`}>
+                              <Tooltip id={`tt-view-${tx.id || tx.transaction_id || rowIdx}`}>
                               Lihat Detail Transaksi
                             </Tooltip>
                           }
