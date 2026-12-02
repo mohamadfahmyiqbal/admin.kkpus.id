@@ -75,24 +75,15 @@ Temuan utama dari report UI/UX (20 temuan, belum disentuh):
 | T7 | Dependensi rentan xlsx | Major | ⚠️ PARTIAL | xlsx 0.20.3 (tidak ada advisory); exceljs migration backlog |
 | T8 | Token di localStorage + tanpa 401 handling | Major | ✅ FIXED | HttpOnly cookie (backend `MidAnggota`), `index.html` CSP |
 | T9 | Tidak ada test otomatis/lint/CI gate | Major | ❌ OPEN | `package.json` scripts, `__tests__/` kosong, workflow |
-| T10 | Konfigurasi biaya admin menerima nilai invalid | Major | ❌ OPEN | `PaymentFeeConfigPage.jsx` |
-| T11 | Pembulatan iuran arisan tidak menjaga total | Minor | ❌ OPEN | `ArisanBatchModal.jsx` |
-| T12 | Tujuh rute memetakan ke Dashboard | Minor | ❌ OPEN | `PageRoutes.jsx` |
-| T13 | Tidak ada ErrorBoundary | Minor | ❌ OPEN | `main.jsx`, `App.jsx` |
-| T14 | `formatRupiah` memotong desimal (`parseInt`) | Minor | ❌ OPEN | `helpers/index.js` |
-| T15 | `robots.txt` di root, tidak ter-deploy | Minor | ⚠️ PARTIAL | CSP added; `robots.txt` still root-level |
-| T16 | Dependensi tidak terpakai (`react-error-boundary`) | Minor | ❌ OPEN | `package.json` |
-
-**Subtotal fintech:** ~8 fixed + ~9 open.
-
----
-
-### D. QA_Report_public.md (Public/PWA — Open)
-
-| # | Temuan | Severity | Status | Lokasi |
-|---|---|---|---|---|
-| P1 | URL push payload tidak divalidasi origin (phishing) | Major | ❌ OPEN | `public/push-sw.js:45,57,62` |
-| P2 | `robots.txt` tidak ter-deploy; panel admin ter-indeks | Major | ❌ OPEN | `robots.txt` di root, bukan `public/` |
+| M1 | Label form tidak terhubung | Major | ✅ FIXED | `LoginPage.jsx`: `Form.Label htmlFor="emailHp"`/`htmlFor="password"` + `Form.Control id="emailHp"`/`id="password"` terhubung; `aria-label` untuk input. |
+| M2 | Pesan error/login tidak diumumkan screen reader | Major | ✅ FIXED | `LoginPage.jsx`: error alert pakai `role="alert"`, `aria-live="assertive"`; `aria-describedby` pada input. |
+| M3 | Kontrol klik tidak keyboard (notifikasi, backdrop, sort) | Major | ✅ FIXED | `NotificationDropdown.jsx` notif item + backdrop: `tabIndex={0}`, `onKeyDown` Enter/Space. `LayoutGlobal.jsx` backdrop: `tabIndex={0}`, `onKeyDown`. `TransactionTable.jsx` sort/pagination: sudah `tabIndex={0}`+`onKeyDown`. |
+| M4 | Kontras warna di bawah ambang WCAG AA | Major | ✅ FIXED | `LoginPage.css`: label/error ≥4.5:1. `SplashPage.css`: warna `#fff`/`#ffffffb8` di atas bg gelap (~#020b24) kontras memadai; font ≥14px. |
+| M5 | Tidak ada skip link / landmark utama | Major | ✅ FIXED | `LayoutGlobal.jsx`: skip link `<a href="#main-content">` + `<main id="main-content" role="main">`. |
+| M6 | Skala tipografi kecil (9–13px) + font Inter tidak dimuat | Major | ⚠️ PARTIAL | `SplashPage.css`: 12/13px → 14px ✅. Font Inter: perlu verifikasi di `index.html`/font-face (belum divalidasi). |
+| M7 | Sistem CSS tidak terkendali | Major | ❌ OPEN | `admin-theme.css`: 214 baris minified, 347 `!important` terlihat di laporan UI/UX. |
+| M8 | Hierarki heading melompat (h3→h6) | Major | ✅ FIXED | `DashboardHeader.jsx`: `h3` → `h1` untuk judul halaman dashboard. |
+| m1–m6 | Saran/minor lainnya | Minor | ❌ OPEN | Bahasa campuran, format uang, dropdown menu semantik, splash progress bar nilai, aset besar, umpan balik terpadu. |
 | P3 | Aset gambar tidak dioptimalkan (1.1 MB + 292 KB) | Major | ❌ OPEN | `public/assets/images/masjid.png`, `PUSlogo.png` |
 | P4 | `.text()` di luar `try/catch` | Minor | ❌ OPEN | `push-sw.js:9` |
 | P5 | Tidak ada handler `pushsubscriptionchange` | Minor | ❌ OPEN | `push-sw.js` |

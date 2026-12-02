@@ -485,6 +485,12 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
                     key={item.id}
                     className={`notif-item ${isUnread ? "is-unread" : ""}`}
                     onClick={() => handleItemClick(item)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleItemClick(item);
+                      }
+                    }}
                     role="button"
                     tabIndex={0}
                   >

@@ -136,14 +136,14 @@
 }
 
 .splashx-loading-text {
-  color: #fff9;
-  font-size: 13px;
+  color: #fff;
+  font-size: 14px;
   margin: 0;
 }
 
 .splashx-skip-btn {
-  color: #fff9;
-  font-size: 13px;
+  color: #fff;
+  font-size: 14px;
   background: #ffffff0f;
   border: 1px solid #ffffff26;
   border-radius: 20px;
@@ -157,9 +157,9 @@
 }
 
 .splashx-copyright {
-  color: #ffffff59;
+  color: #ffffffb8;
   margin-top: 3.5rem;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 /* Control buttons (Pause/Play + Skip) */
@@ -168,8 +168,8 @@
 }
 
 .splashx-control-btn {
-  color: #fff9;
-  font-size: 13px;
+  color: #fff;
+  font-size: 14px;
   background: #ffffff0f;
   border: 1px solid #ffffff26;
   border-radius: 20px;
@@ -193,31 +193,6 @@
   outline-offset: 2px;
 }
 
-.splashx-skip-btn {
-  color: #fff9;
-  font-size: 13px;
-  background: #ffffff0f;
-  border: 1px solid #ffffff26;
-  border-radius: 20px;
-  padding: 8px 20px;
-  transition: all 0.3s;
-  cursor: pointer;
-  min-width: 44px;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.splashx-skip-btn:hover {
-  color: #fff;
-  background: #ffffff26;
-}
-
-.splashx-skip-btn:focus-visible {
-  outline: 2px solid var(--color-brand-primary);
-  outline-offset: 2px;
-}
 
 /* WCAG 2.3.3: Animation on Reduced Motion */
 @media (prefers-reduced-motion: reduce) {

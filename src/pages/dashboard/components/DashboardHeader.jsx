@@ -5,7 +5,7 @@ import { ListDashes } from "phosphor-react";
 const DashboardHeader = ({ onOpenLogs }) => (
   <div className="mb-4 d-flex justify-content-between align-items-center">
     <div>
-      <h3 className="fw-bold mb-1">Panel Ringkasan Admin</h3>
+      <h1 className="fw-bold mb-1">Panel Ringkasan Admin</h1>
       <p className="text-muted mb-0">
         Selamat datang kembali, berikut status operasional hari ini.
       </p>
