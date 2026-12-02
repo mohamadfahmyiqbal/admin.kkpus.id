@@ -35,7 +35,9 @@ const initialDashboardState = {
 export const useDashboardData = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [dashboardData, setDashboardData] = useState(initialDashboardState);
+  const [stats, setStats] = useState(initialDashboardState.stats);
+  const [pendingCategorized, setPendingCategorized] = useState(initialDashboardState.pendingCategorized);
+  const [notifications, setNotifications] = useState([]);
   const [pendingRegistrations, setPendingRegistrations] = useState([]);
   const fetchDebounceRef = useRef(null);
   const fetchData = useCallback(async () => {
@@ -48,7 +50,9 @@ export const useDashboardData = () => {
       ]);
 
       if (dashRes.data?.success) {
-        setDashboardData(dashRes.data.data);
+        setStats(dashRes.data.data.stats || initialDashboardState.stats);
+        setPendingCategorized(dashRes.data.data.pendingCategorized || initialDashboardState.pendingCategorized);
+        setNotifications(dashRes.data.data.notifications || []);
       }
       if (regRes.data?.success) {
         setPendingRegistrations(regRes.data.data);
@@ -122,16 +126,16 @@ export const useDashboardData = () => {
       Bank: <Bank size={28} weight="bold" aria-hidden="true" />,
       TrendUp: <TrendUp size={28} weight="bold" aria-hidden="true" />,
     };
-    return (dashboardData.stats || []).map((s) => ({
+    return (stats || []).map((s) => ({
       ...s,
       icon: iconMap[s.icon] || s.icon || <Wallet size={28} aria-hidden="true" />,
     }));
-  }, [dashboardData.stats]);
+  }, [stats]);
 
   const categorizedData = useMemo(() => {
-    const manualFromSimpanan = (dashboardData.pendingCategorized?.simpanan || [])
+    const manualFromSimpanan = (pendingCategorized?.simpanan || [])
       .filter((s) => s.is_manual_payment);
-    const manualFromRegistration = (dashboardData.pendingCategorized?.registration || [])
+    const manualFromRegistration = (pendingCategorized?.registration || [])
       .filter((s) => s.is_manual_payment);
 
     const allManualRegMap = new Map();
@@ -159,13 +163,13 @@ export const useDashboardData = () => {
         })),
         ...registrationPayments,
       ],
-      simpanan: dashboardData.pendingCategorized?.simpanan || [],
-      jualBeli: dashboardData.pendingCategorized?.jualBeli || [],
-      program: dashboardData.pendingCategorized?.program || [],
-      tabungan: dashboardData.pendingCategorized?.tabungan || [],
-      investasi: dashboardData.pendingCategorized?.investasi || [],
+      simpanan: pendingCategorized?.simpanan || [],
+      jualBeli: pendingCategorized?.jualBeli || [],
+      program: pendingCategorized?.program || [],
+      tabungan: pendingCategorized?.tabungan || [],
+      investasi: pendingCategorized?.investasi || [],
     };
-  }, [pendingRegistrations, dashboardData.pendingCategorized]);
+  }, [pendingRegistrations, pendingCategorized]);
 
   const totalPending = useMemo(() => {
     return Object.values(categorizedData).reduce(
@@ -180,7 +184,7 @@ export const useDashboardData = () => {
     statsList,
     categorizedData,
     totalPending,
-    notifications: dashboardData.notifications || [],
+    notifications,
     fetchData,
   };
 };

@@ -30,42 +30,72 @@ const DashboardApprovalQueue = ({
             <Nav variant="pills" className="global-tabs tabs-sm flex-nowrap" role="tablist" aria-label="Kategori antrian persetujuan">
               {categorizedData.registration.length > 0 && (
                 <Nav.Item role="presentation">
-                  <Nav.Link eventKey="registration" role="tab" aria-controls="pane-registration">
+                  <Nav.Link
+                    eventKey="registration"
+                    role="tab"
+                    id="tab-registration"
+                    aria-controls="pane-registration"
+                  >
                     Keanggotaan ({categorizedData.registration.length})
                   </Nav.Link>
                 </Nav.Item>
               )}
               {categorizedData.simpanan.length > 0 && (
                 <Nav.Item role="presentation">
-                  <Nav.Link eventKey="simpanan" role="tab" aria-controls="pane-simpanan">
+                  <Nav.Link
+                    eventKey="simpanan"
+                    role="tab"
+                    id="tab-simpanan"
+                    aria-controls="pane-simpanan"
+                  >
                     Simpanan ({categorizedData.simpanan.length})
                   </Nav.Link>
                 </Nav.Item>
               )}
               {categorizedData.jualBeli.length > 0 && (
                 <Nav.Item role="presentation">
-                  <Nav.Link eventKey="jualBeli" role="tab" aria-controls="pane-jualBeli">
+                  <Nav.Link
+                    eventKey="jualBeli"
+                    role="tab"
+                    id="tab-jualBeli"
+                    aria-controls="pane-jualBeli"
+                  >
                   Jual Beli ({categorizedData.jualBeli.length})
                   </Nav.Link>
                 </Nav.Item>
               )}
               {categorizedData.program.length > 0 && (
                 <Nav.Item role="presentation">
-                  <Nav.Link eventKey="program" role="tab" aria-controls="pane-program">
+                  <Nav.Link
+                    eventKey="program"
+                    role="tab"
+                    id="tab-program"
+                    aria-controls="pane-program"
+                  >
                     Program ({categorizedData.program.length})
                   </Nav.Link>
                 </Nav.Item>
               )}
               {categorizedData.tabungan.length > 0 && (
                 <Nav.Item role="presentation">
-                  <Nav.Link eventKey="tabungan" role="tab" aria-controls="pane-tabungan">
+                  <Nav.Link
+                    eventKey="tabungan"
+                    role="tab"
+                    id="tab-tabungan"
+                    aria-controls="pane-tabungan"
+                  >
                     Tabungan ({categorizedData.tabungan.length})
                   </Nav.Link>
                 </Nav.Item>
               )}
               {categorizedData.investasi.length > 0 && (
                 <Nav.Item role="presentation">
-                  <Nav.Link eventKey="investasi" role="tab" aria-controls="pane-investasi">
+                  <Nav.Link
+                    eventKey="investasi"
+                    role="tab"
+                    id="tab-investasi"
+                    aria-controls="pane-investasi"
+                  >
                     Investasi ({categorizedData.investasi.length})
                   </Nav.Link>
                 </Nav.Item>
@@ -74,7 +104,7 @@ const DashboardApprovalQueue = ({
           </div>
           <Tab.Content role="tabpanel">
             {categorizedData.registration.length > 0 && (
-              <Tab.Pane eventKey="registration" id="pane-registration" role="tabpanel" aria-label="Antrian keanggotaan">
+              <Tab.Pane eventKey="registration" id="pane-registration" role="tabpanel" aria-labelledby="tab-registration">
                 <ApprovalTable
                   data={categorizedData.registration}
                   titleField="full_name"
@@ -88,7 +118,7 @@ const DashboardApprovalQueue = ({
               </Tab.Pane>
             )}
             {categorizedData.simpanan.length > 0 && (
-              <Tab.Pane eventKey="simpanan" id="pane-simpanan" role="tabpanel" aria-label="Antrian simpanan">
+              <Tab.Pane eventKey="simpanan" id="pane-simpanan" role="tabpanel" aria-labelledby="tab-simpanan">
                 <ApprovalTable
                   data={categorizedData.simpanan}
                   loading={loading}
@@ -100,7 +130,7 @@ const DashboardApprovalQueue = ({
               </Tab.Pane>
             )}
             {categorizedData.jualBeli.length > 0 && (
-              <Tab.Pane eventKey="jualBeli" id="pane-jualBeli" role="tabpanel" aria-label="Antrian jual beli">
+              <Tab.Pane eventKey="jualBeli" id="pane-jualBeli" role="tabpanel" aria-labelledby="tab-jualBeli">
                 <ApprovalTable
                   data={categorizedData.jualBeli}
                   titleField="name"
@@ -114,7 +144,7 @@ const DashboardApprovalQueue = ({
               </Tab.Pane>
             )}
             {categorizedData.program.length > 0 && (
-              <Tab.Pane eventKey="program" id="pane-program" role="tabpanel" aria-label="Antrian program">
+              <Tab.Pane eventKey="program" id="pane-program" role="tabpanel" aria-labelledby="tab-program">
                 <ApprovalTable
                   data={categorizedData.program}
                   titleField="name"
@@ -128,7 +158,7 @@ const DashboardApprovalQueue = ({
               </Tab.Pane>
             )}
             {categorizedData.tabungan.length > 0 && (
-              <Tab.Pane eventKey="tabungan" id="pane-tabungan" role="tabpanel" aria-label="Antrian tabungan">
+              <Tab.Pane eventKey="tabungan" id="pane-tabungan" role="tabpanel" aria-labelledby="tab-tabungan">
                 <ApprovalTable
                   data={categorizedData.tabungan}
                   titleField="name"
@@ -142,7 +172,7 @@ const DashboardApprovalQueue = ({
               </Tab.Pane>
             )}
             {categorizedData.investasi.length > 0 && (
-              <Tab.Pane eventKey="investasi" id="pane-investasi" role="tabpanel" aria-label="Antrian investasi">
+              <Tab.Pane eventKey="investasi" id="pane-investasi" role="tabpanel" aria-labelledby="tab-investasi">
                 <ApprovalTable
                   data={categorizedData.investasi}
                   titleField="name"
