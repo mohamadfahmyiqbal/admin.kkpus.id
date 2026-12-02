@@ -111,6 +111,7 @@ const MembersTable = ({
                 scope="col"
                 role="columnheader"
                 aria-sort={sortConfig?.key === "member_no" ? (sortConfig.direction === "asc" ? "ascending" : "descending") : "none"}
+                aria-current={sortConfig?.key === "member_no" ? "true" : undefined}
                 className="user-select-none text-nowrap"
                 style={{ width: "18%" }}
                 onClick={() => onSort?.("member_no")}
@@ -123,6 +124,7 @@ const MembersTable = ({
                 scope="col"
                 role="columnheader"
                 aria-sort={sortConfig?.key === "full_name" ? (sortConfig.direction === "asc" ? "ascending" : "descending") : "none"}
+                aria-current={sortConfig?.key === "full_name" ? "true" : undefined}
                 className="user-select-none text-nowrap"
                 style={{ width: "22%" }}
                 onClick={() => onSort?.("full_name")}
@@ -135,6 +137,7 @@ const MembersTable = ({
                 scope="col"
                 role="columnheader"
                 aria-sort={sortConfig?.key === "member_type" ? (sortConfig.direction === "asc" ? "ascending" : "descending") : "none"}
+                aria-current={sortConfig?.key === "member_type" ? "true" : undefined}
                 className="user-select-none text-nowrap"
                 style={{ width: "14%" }}
                 onClick={() => onSort?.("member_type")}
@@ -150,6 +153,7 @@ const MembersTable = ({
                 scope="col"
                 role="columnheader"
                 aria-sort={sortConfig?.key === "join_date" ? (sortConfig.direction === "asc" ? "ascending" : "descending") : "none"}
+                aria-current={sortConfig?.key === "join_date" ? "true" : undefined}
                 className="user-select-none text-nowrap"
                 style={{ width: "12%" }}
                 onClick={() => onSort?.("join_date")}
@@ -162,6 +166,7 @@ const MembersTable = ({
                 scope="col"
                 role="columnheader"
                 aria-sort={sortConfig?.key === "status" ? (sortConfig.direction === "asc" ? "ascending" : "descending") : "none"}
+                aria-current={sortConfig?.key === "status" ? "true" : undefined}
                 className="user-select-none text-nowrap"
                 style={{ width: "11%" }}
                 onClick={() => onSort?.("status")}

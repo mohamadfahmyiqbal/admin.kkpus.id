@@ -58,7 +58,6 @@ const MembersPage = () => {
         setMembers(res.data.data.members || []);
       }
     } catch (err) {
-      /* console.error: "Error fetching members:", err */
       Swal.fire("Error", "Gagal mengambil data anggota", "error");
     } finally {
       setLoading(false);
@@ -340,7 +339,6 @@ const MembersPage = () => {
           restoreTableFocus();
         }
       } catch (err) {
-        /* console.error: "Batch delete error:", err */
         Swal.fire(
           "Gagal",
           err.response?.data?.message || "Gagal menghapus anggota terpilih",

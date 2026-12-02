@@ -22,7 +22,7 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
             setRoles(res.data.data || []);
           }
         } catch (err) {
-          /* console.error: "Gagal mengambil roles:", err */
+          void err;
         } finally {
           setLoadingRoles(false);
         }
