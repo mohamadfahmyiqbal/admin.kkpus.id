@@ -474,13 +474,13 @@ const SimpananDashboard = () => {
                   }}
                 >
                   <Nav.Item role="presentation">
-                    <Nav.Link eventKey="POKOK" role="tab" aria-controls="pane-simpanan-pokok">Simpanan Pokok</Nav.Link>
+                    <Nav.Link eventKey="POKOK" role="tab" aria-controls="pane-simpanan-pokok" aria-current={activeType === "POKOK" ? "true" : undefined}>Simpanan Pokok</Nav.Link>
                   </Nav.Item>
                   <Nav.Item role="presentation">
-                    <Nav.Link eventKey="WAJIB" role="tab" aria-controls="pane-simpanan-wajib">Simpanan Wajib</Nav.Link>
+                    <Nav.Link eventKey="WAJIB" role="tab" aria-controls="pane-simpanan-wajib" aria-current={activeType === "WAJIB" ? "true" : undefined}>Simpanan Wajib</Nav.Link>
                   </Nav.Item>
                   <Nav.Item role="presentation">
-                    <Nav.Link eventKey="SUKARELA" role="tab" aria-controls="pane-simpanan-sukarela">Simpanan Sukarela</Nav.Link>
+                    <Nav.Link eventKey="SUKARELA" role="tab" aria-controls="pane-simpanan-sukarela" aria-current={activeType === "SUKARELA" ? "true" : undefined}>Simpanan Sukarela</Nav.Link>
                   </Nav.Item>
                 </Nav>
               </div>
@@ -564,7 +564,7 @@ const SimpananDashboard = () => {
       </Card>
 
       {/* Lazy Loaded Modals with React.Suspense */}
-      <React.Suspense fallback={null}>
+      <React.Suspense fallback={<div className="text-center py-4"><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Memuat...</span></div></div>}>
         {showDetailModal && (
           <TransactionDetailModal
             show={showDetailModal}

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { Card, Tab, Nav, Breadcrumb } from "react-bootstrap";
+import { Card, Tab, Nav, Breadcrumb, Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import savingsService from "../../utils/api/USavings";
 import { exportToExcel } from "../../utils/helpers/exportToExcel";
@@ -163,13 +163,15 @@ const SimpananReportPage = () => {
           </p>
         </div>
         <div>
-          <button
-            className="btn btn-success d-flex align-items-center gap-2"
+          <Button
+            variant="success"
+            className="d-flex align-items-center gap-2"
             onClick={handleExport}
             disabled={loading || reportList.length === 0}
+            aria-label="Export laporan simpanan ke Excel"
           >
             <i className="bi bi-file-earmark-excel me-1" /> Export Excel
-          </button>
+          </Button>
         </div>
       </div>
 
