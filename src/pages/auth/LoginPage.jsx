@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Container, Row, Col, Card, Form, InputGroup, Button } from "react-bootstrap";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -28,7 +28,13 @@ const LoginPage = () => {
   const [emailHpInvalid, setEmailHpInvalid] = useState(false);
   const [passwordInvalid, setPasswordInvalid] = useState(false);
   const navigate = useNavigate();
+  const errorAlertRef = useRef(null);
 
+  useEffect(() => {
+    if (error && errorAlertRef.current) {
+      errorAlertRef.current.focus();
+    }
+  }, [error]);
   const handleLogin = async (e) => {
     e.preventDefault();
     setError(null);
@@ -134,9 +140,11 @@ const LoginPage = () => {
               <Link
                 to="/"
                 className="btn btn-outline-light btn-sm d-flex align-items-center gap-2 pbs-back-btn"
-                aria-label="Kembali ke halaman utama"
               >
-                ← Kembali
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                  <path fillRule="evenodd" d="M15 8a1 1 0 0 0-1-1H4.707l2.147-2.146a.5.5 0 1 0-.708-.708l-3 3a.5.5 0 0 0 0 .708l3 3a.5.5 0 0 0 .708-.708L4.707 8H14a1 1 0 0 0 1-1z"/>
+                </svg>
+                Kembali
               </Link>
               <span className="d-none d-sm-inline text-white-50 small">
                 Backoffice System
@@ -235,8 +243,9 @@ const LoginPage = () => {
 
                     {error && (
                       <motion.div
-                        id="login-error-alert"
-                        initial={{ opacity: 0, x: -20 }}
+                        ref={errorAlertRef}
+                        tabIndex={-1}
+                        initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         className="alert alert-danger mb-4 p-3 d-flex align-items-center gap-3 border-0 rounded-4 pbs-login-error-alert"
                         role="alert"
@@ -288,7 +297,6 @@ const LoginPage = () => {
                               onBlur={handlePasswordBlur}
                               isInvalid={passwordInvalid}
                               type={showPassword ? "text" : "password"}
-                              placeholder="••••••••"
                             />
                             <Button
                               aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
