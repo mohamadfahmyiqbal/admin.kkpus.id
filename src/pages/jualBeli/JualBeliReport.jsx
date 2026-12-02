@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import jualBeliService from "../../utils/api/UJualBeli";
 import { exportToExcel } from "../../utils/helpers/exportToExcel";
 import { jwtEncode } from "../../utils/helpers";
+import Swal from "sweetalert2";
 
 import JualBeliReportHeader from "./report/JualBeliReportHeader";
 import JualBeliReportListTable from "./report/JualBeliReportListTable";
@@ -23,7 +24,7 @@ const JualBeliReport = () => {
         setReportData(res.data.data || []);
       }
     } catch (err) {
-      /* console.error: "Failed to fetch data", err */
+      Swal.error("Gagal memuat laporan", err.message);
     } finally {
       setLoading(false);
     }
@@ -129,7 +130,7 @@ const JualBeliReport = () => {
     <div className="simpanan-dashboard px-md-4">
       {/* Breadcrumb */}
       <div className="mb-2 animate-fade-in">
-        <Breadcrumb className="mb-0" style={{ fontSize: "12px" }}>
+        <Breadcrumb className="mb-0">
           <Breadcrumb.Item
             onClick={() => navigate(`/${jwtEncode({ page: "dashboard" })}`)}
             style={{ cursor: "pointer" }}

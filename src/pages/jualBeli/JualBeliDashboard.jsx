@@ -37,9 +37,7 @@ const JualBeliDashboard = () => {
         setTransactions(res.data.data.transactions || res.data.data || []);
       }
     } catch (err) {
-      /* console.error: "Failed to fetch transactions", err */
-    } finally {
-      setLoading(false);
+      Swal.error("Gagal memuat data transaksi", err.message);
     }
   };
 
@@ -79,7 +77,7 @@ const JualBeliDashboard = () => {
       XLSX.utils.book_append_sheet(wb, ws, "Data Jual Beli");
       XLSX.writeFile(wb, "Laporan_Jual_Beli.xlsx");
     } catch (err) {
-      /* console.error: "Failed to export data", err */
+      Swal.error("Gagal export data", err.message);
     }
   };
 
@@ -215,7 +213,7 @@ const JualBeliDashboard = () => {
     <div className="simpanan-dashboard py-4 px-3 px-md-4">
       {/* Breadcrumb */}
       <div className="mb-2 animate-fade-in">
-        <Breadcrumb className="mb-0" style={{ fontSize: "12px" }}>
+        <Breadcrumb className="mb-0">
           <Breadcrumb.Item
             onClick={() => navigate(`/${jwtEncode({ page: "dashboard" })}`)}
             style={{ cursor: "pointer" }}
@@ -266,12 +264,14 @@ const JualBeliDashboard = () => {
                     <Nav
                       variant="pills"
                       className="global-tabs border-0 flex-nowrap"
+                      role="tablist"
+                      aria-label="Kategori Transaksi Jual Beli"
                     >
-                      <Nav.Item>
-                        <Nav.Link eventKey="transaksi" className="text-nowrap">Daftar Transaksi</Nav.Link>
+                      <Nav.Item role="presentation">
+                        <Nav.Link eventKey="transaksi" className="text-nowrap" role="tab" aria-controls="pane-transaksi">Daftar Transaksi</Nav.Link>
                       </Nav.Item>
-                      <Nav.Item>
-                        <Nav.Link eventKey="approval" className="text-nowrap">
+                      <Nav.Item role="presentation">
+                        <Nav.Link eventKey="approval" className="text-nowrap" role="tab" aria-controls="pane-approval">
                           Approval Pengajuan
                         </Nav.Link>
                       </Nav.Item>

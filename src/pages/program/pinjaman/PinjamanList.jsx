@@ -70,7 +70,7 @@ const PinjamanList = () => {
         setPendingApprovals(programPending);
       }
     } catch (err) {
-      /* console.error: "Gagal mengambil data pinjaman:", err */
+      Swal.error("Gagal memuat data pinjaman", err.message);
     } finally {
       setLoading(false);
     }
@@ -274,7 +274,7 @@ const PinjamanList = () => {
           <Breadcrumb.Item onClick={() => navigate(`/${jwtEncode("dashboard")}`)}>
             Dashboard
           </Breadcrumb.Item>
-          <Breadcrumb.Item active>Pinjaman Lunak</Breadcrumb.Item>
+          <Breadcrumb.Item>Pinjaman Lunak</Breadcrumb.Item>
           <Breadcrumb.Item active>List</Breadcrumb.Item>
         </Breadcrumb>
       </div>
@@ -292,9 +292,21 @@ const PinjamanList = () => {
         <Card.Body className="p-0">
           <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
             <div className="global-tabs-wrapper mb-3 px-4 pt-3">
-              <Nav variant="pills" className="global-tabs border-0 flex-nowrap">
+              <Nav
+                variant="pills"
+                className="global-tabs border-0 flex-nowrap"
+                activeKey={activeTab}
+                role="tablist"
+                aria-label="Tab Pinjaman"
+              >
                 <Nav.Item>
-                  <Nav.Link eventKey="list" className="fw-medium">
+                  <Nav.Link
+                    eventKey="list"
+                    className="fw-medium"
+                    role="tab"
+                    aria-selected={activeTab === "list"}
+                    aria-controls="pane-pinjaman-list"
+                  >
                     Daftar Pinjaman
                   </Nav.Link>
                 </Nav.Item>
@@ -302,6 +314,9 @@ const PinjamanList = () => {
                   <Nav.Link
                     eventKey="approval"
                     className="fw-medium d-flex align-items-center gap-2"
+                    role="tab"
+                    aria-selected={activeTab === "approval"}
+                    aria-controls="pane-pinjaman-approval"
                   >
                     <span>Approval</span>
                     {pendingApprovals.length > 0 && (

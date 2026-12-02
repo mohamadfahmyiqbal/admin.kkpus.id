@@ -211,13 +211,12 @@ const ArisanBatchPage = () => {
 
   return (
     <div className="page-content py-4 px-3 px-md-4">
-      {/* Breadcrumb Header */}
       <div className="mb-3">
-        <Breadcrumb className="small mb-1">
-          <Breadcrumb.Item onClick={() => navigate(`/${jwtEncode("dashboard")}`)}>
+        <Breadcrumb className="small mb-1" aria-label="Navigasi utama">
+          <Breadcrumb.Item onClick={() => navigate(`/${jwtEncode("dashboard")}`)} style={{ cursor: "pointer" }}>
             Dashboard
           </Breadcrumb.Item>
-          <Breadcrumb.Item active>Program</Breadcrumb.Item>
+          <Breadcrumb.Item>Program</Breadcrumb.Item>
           <Breadcrumb.Item active>Arisan Batch</Breadcrumb.Item>
         </Breadcrumb>
       </div>

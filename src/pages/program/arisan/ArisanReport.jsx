@@ -183,20 +183,20 @@ const ArisanReport = () => {
                 >
                   {hasArisanData && (
                     <Nav.Item role="presentation">
-                      <Nav.Link eventKey="arisan" role="tab" className="fw-medium">
+                      <Nav.Link eventKey="arisan" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "arisan"}>
                         Arisan
                       </Nav.Link>
                     </Nav.Item>
                   )}
                   {hasDanaData && (
                     <Nav.Item role="presentation">
-                      <Nav.Link eventKey="penggunaan_dana" role="tab" className="fw-medium">
+                      <Nav.Link eventKey="penggunaan_dana" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "penggunaan_dana"}>
                         Penggunaan Dana
                       </Nav.Link>
                     </Nav.Item>
                   )}
                   <Nav.Item role="presentation">
-                    <Nav.Link eventKey="jurnal" role="tab" className="fw-medium">
+                    <Nav.Link eventKey="jurnal" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "jurnal"}>
                       Jurnal
                     </Nav.Link>
                   </Nav.Item>

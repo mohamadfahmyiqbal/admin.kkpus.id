@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { Card, Tab, Nav, Breadcrumb } from "react-bootstrap";
+import { Card, Tab, Nav, Breadcrumb, Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import jualBeliService from "../../../utils/api/UJualBeli";
 import exportToExcel from "../../../utils/helpers/exportToExcel";
 import { jwtEncode } from "../../../utils/helpers";
+import Swal from "sweetalert2";
 import {
   ModalTab,
   ListReportTab,
@@ -49,7 +50,7 @@ const PinjamanReport = () => {
         if (d.aktivaTetapData) setAktivaTetapData(d.aktivaTetapData);
       }
     } catch (err) {
-      /* console.error: "Failed to fetch report data", err */
+      Swal.error("Gagal memuat laporan pinjaman", err.message);
     } finally {
       setLoading(false);
     }
@@ -142,13 +143,15 @@ const PinjamanReport = () => {
           </p>
         </div>
         <div>
-          <button
-            className="btn btn-success d-flex align-items-center"
+          <Button
+            variant="success"
+            className="d-flex align-items-center"
             onClick={handleExportExcel}
             disabled={loading || listData.length === 0}
+            aria-label="Export laporan pinjaman ke Excel"
           >
             <i className="bi bi-file-earmark-excel me-2" /> Export Excel
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -168,39 +171,39 @@ const PinjamanReport = () => {
                 >
                   {hasModalData && (
                     <Nav.Item role="presentation">
-                      <Nav.Link eventKey="modal" role="tab" className="fw-medium">
+                      <Nav.Link eventKey="modal" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "modal"}>
                         Modal
                       </Nav.Link>
                     </Nav.Item>
                   )}
                   {hasHutangData && (
                     <Nav.Item role="presentation">
-                      <Nav.Link eventKey="hutang" role="tab" className="fw-medium">
+                      <Nav.Link eventKey="hutang" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "hutang"}>
                         Hutang Kas
                       </Nav.Link>
                     </Nav.Item>
                   )}
                   {hasAktivaData && (
                     <Nav.Item role="presentation">
-                      <Nav.Link eventKey="aktiva" role="tab" className="fw-medium">
+                      <Nav.Link eventKey="aktiva" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "aktiva"}>
                         Aktiva Tetap
                       </Nav.Link>
                     </Nav.Item>
                   )}
                   {hasListData && (
                     <Nav.Item role="presentation">
-                      <Nav.Link eventKey="list" role="tab" className="fw-medium">
+                      <Nav.Link eventKey="list" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "list"}>
                         List Report
                       </Nav.Link>
                     </Nav.Item>
                   )}
                   <Nav.Item role="presentation">
-                    <Nav.Link eventKey="jurnal" role="tab" className="fw-medium">
+                    <Nav.Link eventKey="jurnal" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "jurnal"}>
                       Jurnal
                     </Nav.Link>
                   </Nav.Item>
                   <Nav.Item role="presentation">
-                    <Nav.Link eventKey="neraca" role="tab" className="fw-medium">
+                    <Nav.Link eventKey="neraca" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "neraca"}>
                       Neraca
                     </Nav.Link>
                   </Nav.Item>
