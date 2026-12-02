@@ -54,7 +54,7 @@ const SimpananReportPage = () => {
         );
       }
     } catch (err) {
-      /* console.error: "Failed to fetch report data:", err */
+      void err;
     } finally {
       setLoading(false);
     }
@@ -199,15 +199,15 @@ const SimpananReportPage = () => {
                   }}
                 >
                   <Nav.Item role="presentation">
-                    <Nav.Link eventKey="list" role="tab">List Report</Nav.Link>
+                    <Nav.Link eventKey="list" role="tab" aria-selected={activeTab === "list"} aria-controls="pane-report-list">List Report</Nav.Link>
                   </Nav.Item>
                   <Nav.Item role="presentation">
-                    <Nav.Link eventKey="jurnal" role="tab">Jurnal Report</Nav.Link>
+                    <Nav.Link eventKey="jurnal" role="tab" aria-selected={activeTab === "jurnal"} aria-controls="pane-report-jurnal">Jurnal Report</Nav.Link>
                   </Nav.Item>
                 </Nav>
 
                 <Tab.Content>
-                  <Tab.Pane eventKey="list">
+                  <Tab.Pane eventKey="list" id="pane-report-list">
                     <div className="p-2 p-md-3">
                       <SimpananListReportTable
                         loading={loading}
@@ -221,7 +221,7 @@ const SimpananReportPage = () => {
                     </div>
                   </Tab.Pane>
 
-                  <Tab.Pane eventKey="jurnal">
+                  <Tab.Pane eventKey="jurnal" id="pane-report-jurnal">
                     <div className="p-2 p-md-3">
                       <SimpananJurnalReportTable
                         loading={loading}
