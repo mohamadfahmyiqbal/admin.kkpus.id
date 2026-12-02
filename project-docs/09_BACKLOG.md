@@ -63,14 +63,7 @@
 | SEC-002 | api `firebase-admin@13.10.0` unused direct dep + 18 transitive moderate vulns | DONE | P1 | Development Team | TASK-017 | `9679255`: hapus firebase-admin (0 reference di source, hapus 8 vuln); `npm audit fix` (non-force) rimraf/js-beautify/sequelize-cli → aman. Sisa 8 accepted-risk (uuid@8.3.2 `uuidv4()` tanpa buffer tak exploitable; exceljs/sequelize-cli fix butuh breaking downgrade; devDeps nodemon/glob/minimatch tak deployed). Tests 126/126, CI run `44999571982` ✅ | 2026-11-22 |
 | TASK-017 | Follow-up keamanan: TEST-030 sisa + DEF-019 + react-router CVE + firebase-admin removal + vuln triage | DONE | P2 | Development Team | TASK-016 | Semua follow-up keamanan tuntas; detail `10_DEV_LOG.md` & `HANDOFF.md` | 2026-11-22 |
 | SEC-003 | Purge history git kkpusid (VAPID_PRIVATE_KEY + dev cert) dari branch `rollback/2026-11-02` | DONE | P2 | Development Team | TASK-017 | `git filter-repo --refs rollback/2026-11-02 --invert-paths` hapus `.env` + `*.key`/`*.pem`/`*.crt` + scrub literal VAPID key; branch di-rewrite (`c10712c`→`94ec5ca`), force-push. Verifikasi remote: `.env`=0, VAPID literal=0, cert=0. Backup lokal `backup-rollback-pre-purge`. Branch lain (main/feat/cicd-setup) tak di-purge (per instruksi) | 2026-11-22 |
-| SEC-004 | Rotasi/pengganti akun DB produksi (`admin` → akun baru) via SSH VPS | DONE | P2 | Development Team | TASK-017 | Akun baru `koperasi_app` (`ALL PRIVILEGES ON koperasi.*`, localhost+`%`) dibuat via SSH; `.env` `/var/www/api.kkpus.id/.env` di-switch `admin`→`koperasi_app` + pm2 restart; `/health/deep`=`db:connected`, `/api/landing/stats`=200 (110 anggota). Akun lama `admin` dibiarkan utuh (password lama) untuk verifikasi user. Backup `.env.bak-20261122-155121` di server | 2026-11-22 |
-| QA-001 | QA/UI-UX review & fix: anggota, simpanan, jualBeli, pinjaman, arisan (@admin) | DONE | P2 | Development Team | None | Commits `b1cfa94`→`0aaa9a9` (admin.kkpus.id, rollback/2026-11-02); eslint 0 error; build ✅; CI run `46924307723` success + deploy VPS ✅; E2E spec `e2e/modules/simpanan-anggota/simpanan-anggota.spec.mjs` (15 cases) | 2026-12-02 |
-
-## Task details
-
-### TASK-000 — Project documentation initialization
-
-- **Status / priority:** DONE / P0
+| QA-002 | Implementasi konfigurasi bisnis via admin UI (simpanan minimal, pendanaan min omset/target, produk pinjaman quick nominal/tenor, margin jualbeli, training passing grade/total module, landing hero) + konsumsi di public site | DONE | P1 | Development Team | QA-001 | 3 migration dijalankan di produksi; 3 repo committed & pushed rollback/2026-11-02; eslint 0 error; build ✅ (api N/A, admin 928ms, public 1.36s); commit api `ed886c4`, admin `0f69080`, kkpusid `6bc6325` | 2026-12-03 |
 - **Goal:** Establish project-docs/ baseline from templates
 - **Scope:** Copy 21 template markdown files, replace global placeholders (project name, version, owner, dates, stack)
 - **Exclusions:** Content-specific specifications (PRD content, FSD modules, API endpoints, ERD entities)
@@ -95,7 +88,25 @@
   - [x] PRD contains problem statement, target users, 5 core journeys, 26 requirements with acceptance criteria
 - **Verification evidence:** PRD review and approval
 - **Blocker:** None
-- **Completion date:** 2026-11-21
+
+### QA-002 — Implementasi konfigurasi bisnis via admin UI
+
+- **Status / priority:** DONE / P1
+- **Goal:** Semua hardcoded business value menjadi konfigurasi yang dapat diubah lewat admin UI, dan public site mengonsumsi konfigurasi tersebut secara dinamis.
+- **Scope:** 6 area konfigurasi di 3 repo (`api.kkpus.id`, `admin.kkpus.id`, `kkpusid`), branch `rollback/2026-11-02`.
+- **Requirements:** PRD-013/015/016, API-036..039, UC-07.02, ISO 27001 A.8.15
+- **Dependencies:** QA-001 (audit QA/UI-UX anggota, simpanan, jualBeli, pinjaman, arisan)
+- **Acceptance criteria:**
+  - [x] `bill_type.minimal_amount` + migration `20261202-add-minimal-amount-to-bill-type.js` — admin `SimpananConfigPage` + public `SukarelaScreen`/`PencairanSimpananScreen` konsumsi `/api/simpanan/config`
+  - [x] Tabel `global_configs` + migration `20261203-create-global-configs.js` — seed `pendanaan.min_omset_tahunan`/`min_target_dana`, `training.passing_grade`/`total_modules` — admin `GlobalConfigPage` + public `FormPendanaanSyariah`/`Evaluasi`/`Ranking`
+  - [x] `loan_products.quick_nominals`/`quick_tenors` + migration `20261203-add-quick-nominal-tenor-to-loan-products.js` — admin `LoanProductConfigPage` + public `NominalTenorSection` per-produk
+  - [x] `FinancingTerm.persentase_anggota`/`persentase_reguler` — admin `JualBeliMarginConfigPage` + public `FormPengajuanJualBeli` konsumsi dari `/api/financial/options`
+  - [x] Landing hero `/landing/content` — `HeroSection` prop-driven + `LandingPage` fetch (about sudah via `/landing/about`)
+  - [x] 3 migration dijalankan di produksi (`koperasi`); 3 repo committed & pushed `rollback/2026-11-02`
+  - [x] eslint 0 error pada semua file yang diubah; build public 1.36s / admin 928ms ✅
+- **Verification evidence:** commit api `ed886c4` (19 file), admin `0f69080` (6 file), kkpusid `6bc6325` (12 file); migration verified `bill_type.minimal_amount`/`loan_products.quick_nominals`/`loan_products.quick_tenors`/`global_configs` EXISTS di produksi
+- **Blocker:** None
+- **Completion date:** 2026-12-03
 
 ### TASK-002 — Define functional requirements (FSD)
 

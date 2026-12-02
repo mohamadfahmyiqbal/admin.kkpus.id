@@ -9,9 +9,46 @@
 - Log the actual files, decisions, database/API/UI impact, and verification evidence.
 - Record `None` where a category does not apply.
 
+## [2026-12-03] — Implementasi konfigurasi bisnis via admin UI (QA-002)
+
+### Outcome
+Semua hardcoded business value menjadi konfigurasi yang dapat diubah lewat admin UI, dan public site mengonsumsi konfigurasi tersebut secara dinamis. 6 area konfigurasi di 3 repo, branch `rollback/2026-11-02`. 3 migration dijalankan di produksi database `koperasi`. Semua repo committed & pushed.
+
+### Requirements and decisions
+- **Requirement:** Ganti semua hardcode business value dengan konfigurasi admin yang dapat diubah (simpanan minimal, pendanaan min omset/target, produk pinjaman quick nominal/tenor, margin jualbeli, training passing grade/total module, landing hero).
+- **Decisions / tradeoffs:**
+  - `GET /api/simpanan/config` dibuka untuk semua member (`MidAnggota`) karena public site perlu baca minimal_amount; `PUT` tetap officer-only (`Ketua`, `Bendahara`, `Pengawas`).
+  - `quick_nominals`/`quick_tenors` per-produk (JSON TEXT) — public `NominalTenorSection` pakai data dari produk terpilih, fallback default saat null.
+  - Global config key-value disimpan dalam satu field `config` JSON di tabel `global_configs`; controller punya seed defaults (min omset 10M, min target 5M, passing grade 70, total modules 30).
+  - Fallback nilai hardcode (50000, 10000000, 5000000, 70, 30) hanya sebagai initial state — akan ditimpa saat API berhasil dimuat.
+
+### Implementation impact
+**- Files (api.kkpus.id):**
+  - Baru: `controllers/core/globalConfigController.js`, `controllers/financing/updateFinancingTerm.js`, `controllers/loan/updateLoanProduct.js`, `models/core/global_configs.js`, `routes/globalConfigRoute.js`
+  - Migration baru: `migrations/20261202-add-minimal-amount-to-bill-type.js`, `migrations/20261203-create-global-configs.js`, `migrations/20261203-add-quick-nominal-tenor-to-loan-products.js`
+  - Diubah: `models/billing/bill_type.js`, `models/loan/loan_products.js`, `controllers/savings/config.js`, `controllers/loan/getLoanProducts.js`, `controllers/financing/getFinancingOptions.js`, `routes/routes.js`, `routes/programRoute.js`, `routes/financialRoute.js`, `routes/simpananRoute.js`
+  - DB: `bill_type.minimal_amount`, `loan_products.quick_nominals`, `loan_products.quick_tenors`, tabel `global_configs` (SequelizeMeta tercatat)
+**- Files (admin.kkpus.id):**
+  - Baru: `src/pages/konfigurasi/GlobalConfigPage.jsx`, `src/pages/konfigurasi/LoanProductConfigPage.jsx`, `src/pages/konfigurasi/JualBeliMarginConfigPage.jsx`
+  - Diubah: `src/pages/konfigurasi/SimpananConfigPage.jsx`, `src/routes/PageRoutes.jsx`, `src/components/layout/SidebarNav.jsx`
+**- Files (kkpusid):**
+  - Baru: `src/utils/api/USimpanan.jsx` (getConfig)
+  - Diubah: `src/pages/simpanan/SukarelaScreen.jsx`, `src/pages/simpanan/PencairanSimpananScreen.jsx`, `src/pages/investasi/FormPendanaanSyariah/FormPendanaanSyariah.jsx`, `src/pages/training/Evaluasi/Evaluasi.jsx`, `src/pages/training/Ranking/Ranking.jsx`, `src/pages/global/LandingPage/LandingPage.jsx`, `src/pages/global/LandingPage/component/HeroSection.jsx`, `src/pages/program/pinjaman/FormPengajuanPinjaman.jsx`, `src/pages/program/pinjaman/components/NominalTenorSection.jsx`
+- **Database:** 3 migration diterapkan produksi (`koperasi`), verified via `SHOW COLUMNS` + `SHOW TABLES`
+- **API:** `GET/PUT /api/config/config`, `PUT /api/program/pinjaman/produk/:id`, `PUT /api/financial/terms/:id`, `GET /api/simpanan/config` (member-read)
+
+### Verification
+- ESLint: 0 error pada semua file yang diubah (api + admin + public)
+- `npm run build`: public 1.36s ✅, admin 928ms ✅
+- Migration: `bill_type.minimal_amount`, `loan_products.quick_nominals`, `loan_products.quick_tenors`, `global_configs` — EXISTS di produksi
+- Commit & push: api `ed886c4`, admin `0f69080` (rebase + push), kkpusid `6bc6325` — branch `rollback/2026-11-02`
+
+### Risks and follow-up
+**- Known issues:** Public site `SukarelaScreen`/`PencairanSimpananScreen` awalnya belum dikonsumsi minimal amount — sudah diperbaiki di QA-002.
+**- Next recommended task:** (1) Verifikasi manual admin UI melalui browser (Konfigurasi → Global Config / Produk Pinjaman / Margin Jual Beli), (2) Verifikasi public site (Evaluasi passing grade, Ranking total modules, Sukarela minimal setoran, HeroSection konten admin).
+
 ---
 
-## [2026-12-02] — QA/UI-UX audit & fix: anggota, simpanan, jualBeli, pinjaman, arisan (@admin)
 
 ### Outcome
 

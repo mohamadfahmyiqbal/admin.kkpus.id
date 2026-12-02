@@ -27,7 +27,18 @@ All notable released changes are documented here. Format follows [Keep a Changel
 - ESLint: 0 error / 0 warning on all modified files
 - `npm run build`: success (vite v8, 2081 modules)
 - CI/CD run `46924307723` (commit `0aaa9a9`) — lint/gitleaks/audit ✅ + Deploy VPS ✅
-- Branch: `rollback/2026-11-02`, pushed to `origin`
+
+### Added
+- **Configurasi bisnis via admin UI (semua repo):**
+  - Simpanan minimal setoran/pencairan (`bill_type.minimal_amount`) — admin `SimpananConfigPage` + public `SukarelaScreen`/`PencairanSimpananScreen`
+  - Global configs tabel (`global_configs`) — seed `pendanaan.min_omset_tahunan`/`min_target_dana`, `training.passing_grade`/`total_modules` — admin `GlobalConfigPage` + public `FormPendanaanSyariah`/`Evaluasi`/`Ranking`
+  - Produk pinjaman quick nominal/tenor (`loan_products.quick_nominals`/`quick_tenors`) — admin `LoanProductConfigPage` + public `NominalTenorSection` per-produk
+  - Margin Jual Beli per anggota/kategori (`FinancingTerm.persentase_anggota`/`persentase_reguler`) — admin `JualBeliMarginConfigPage`
+  - Landing hero `/landing/content` — `HeroSection` prop-driven + `LandingPage` fetch
+- 4 halaman konfigurasi baru di admin + menu SidebarNav + routes
+- Migration `20261202-add-minimal-amount-to-bill-type.js`, `20261203-create-global-configs.js`, `20261203-add-quick-nominal-tenor-to-loan-products.js` dijalankan produksi
+
+- Commit: api `ed886c4` (19 file), admin `0f69080` (6 file), kkpusid `6bc6325` (12 file) — branch `rollback/2026-11-02`
 
 
 
