@@ -18,7 +18,8 @@ import {
   Receipt,
   FileImage,
 } from "phosphor-react";
-import { ProtectedImage } from "../../../components/ui/ProtectedImage";
+import ProtectedImage from "../../../components/ui/ProtectedImage";
+import { maskSensitiveData } from "../../../utils/helpers";
 
 const InfoCard = ({ icon: Icon, label, value, subValue, colProps = { md: 6 } }) => (
   <Col {...colProps}>
@@ -212,17 +213,17 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                     <InfoCard
                       icon={IdentificationCard}
                       label="Nomor Induk Kependudukan (NIK)"
-                      value={member.nik_ktp || reg?.nik_ktp}
+                      value={maskSensitiveData(member.nik_ktp || reg?.nik_ktp, { visibleChars: 4 })}
                     />
                     <InfoCard
                       icon={Phone}
                       label="Nomor Telepon / WhatsApp"
-                      value={member.phone_number || reg?.phone_number}
+                      value={maskSensitiveData(member.phone_number || reg?.phone_number, { visibleChars: 4 })}
                     />
                     <InfoCard
                       icon={EnvelopeSimple}
                       label="Alamat Email"
-                      value={member.email || reg?.email}
+                      value={maskSensitiveData(member.email || reg?.email, { visibleChars: 4 })}
                     />
                     <InfoCard
                       icon={GenderIntersex}
@@ -239,10 +240,10 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                       icon={Calendar}
                       label="Tanggal Lahir"
                       value={
-                        member.date_of_brith
+                        (member.date_of_birth || member.date_of_brith)
                           ? formatDate
-                            ? formatDate(member.date_of_brith)
-                            : member.date_of_brith
+                            ? formatDate(member.date_of_birth || member.date_of_brith)
+                            : (member.date_of_birth || member.date_of_brith)
                           : "-"
                       }
                     />
@@ -294,7 +295,7 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                     <InfoCard
                       icon={CreditCard}
                       label="Rekening Bank Penarikan / Setoran"
-                      value={bank ? `${bank.bank_name || "-"} - ${bank.bank_account_no || "-"}` : "-"}
+                      value={bank ? `${bank.bank_name || "-"} - ${maskSensitiveData(bank.bank_account_no || "-", { visibleChars: 4 })}` : "-"}
                       subValue={bank?.account_holder ? `a.n ${bank.account_holder}` : null}
                     />
                     <InfoCard
@@ -303,7 +304,7 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                       value={ec?.contact_name}
                       subValue={
                         ec
-                          ? `${ec.relation || "Hubungan keluarga"} • ${ec.phone_number || "-"}`
+                          ? `${ec.relation || "Hubungan keluarga"} • ${maskSensitiveData(ec.phone_number || "-", { visibleChars: 4 })}`
                           : null
                       }
                       colProps={{ md: 12 }}

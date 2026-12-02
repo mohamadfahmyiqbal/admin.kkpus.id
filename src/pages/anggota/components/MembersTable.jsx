@@ -36,7 +36,7 @@ const MembersTable = ({
     paginatedMembers.some((m) => selectedMemberIds.includes(m.member_id)) &&
     !isCurrentPageAllSelected;
 
-  const renderSortIcon = useCallback((key, columnName) => {
+  const renderSortIcon = useCallback((key) => {
     const isSorted = sortConfig && sortConfig.key === key;
     const direction = isSorted ? sortConfig.direction : "unsorted";
     
@@ -117,7 +117,7 @@ const MembersTable = ({
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSort?.("member_no"); }}
               >
-                No. Anggota / NIK {renderSortIcon("member_no", "No. Anggota")}
+                No. Anggota / NIK {renderSortIcon("member_no")}
               </th>
               <th
                 scope="col"
@@ -129,7 +129,7 @@ const MembersTable = ({
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSort?.("full_name"); }}
               >
-                Nama & Kontak {renderSortIcon("full_name", "Nama")}
+                Nama & Kontak {renderSortIcon("full_name")}
               </th>
               <th
                 scope="col"
@@ -141,7 +141,7 @@ const MembersTable = ({
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSort?.("member_type"); }}
               >
-                Jenis Anggota {renderSortIcon("member_type", "Jenis Anggota")}
+                Jenis Anggota {renderSortIcon("member_type")}
               </th>
               <th scope="col" role="columnheader" style={{ width: "13%" }} className="text-nowrap">
                 Peran / Role
@@ -156,7 +156,7 @@ const MembersTable = ({
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSort?.("join_date"); }}
               >
-                Bergabung {renderSortIcon("join_date", "Tanggal Bergabung")}
+                Bergabung {renderSortIcon("join_date")}
               </th>
               <th
                 scope="col"
@@ -168,7 +168,7 @@ const MembersTable = ({
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSort?.("status"); }}
               >
-                Status {renderSortIcon("status", "Status")}
+                Status {renderSortIcon("status")}
               </th>
             </tr>
 

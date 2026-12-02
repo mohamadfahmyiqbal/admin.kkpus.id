@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Modal, Button, Form, Alert, Spinner } from "react-bootstrap";
 import { UploadSimple, DownloadSimple } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../../utils/api/common";
 import { showImportFailureSwal } from "../../../utils/helpers/importSwal";
+import { validateImportFile } from "../../../utils/helpers";
 
 const ImportAnggotaModal = ({ show, onHide, onSuccess }) => {
   const [file, setFile] = useState(null);
@@ -24,7 +25,8 @@ const ImportAnggotaModal = ({ show, onHide, onSuccess }) => {
       link.parentNode.removeChild(link);
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      console.error("Gagal mendownload template:", err);
+      const msg = err?.response?.data?.message || "Gagal mendownload template";
+      Swal.fire("Gagal", msg, "error");
       // Fallback direct URL if blob request fails
       const apiOrigin =
         import.meta.env.VITE_API_ORIGIN ||
@@ -35,8 +37,9 @@ const ImportAnggotaModal = ({ show, onHide, onSuccess }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!file) {
-      setErrorMsg("Pilih file Excel terlebih dahulu.");
+    const validationError = validateImportFile(file);
+    if (validationError) {
+      setErrorMsg(validationError);
       return;
     }
     setUploading(true);
@@ -92,22 +95,15 @@ const ImportAnggotaModal = ({ show, onHide, onSuccess }) => {
   const handleFileChange = (e) => {
     setErrorMsg("");
     const selected = e.target.files[0];
-    if (selected) {
-      if (
-        ![
-          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          "application/vnd.ms-excel",
-        ].includes(selected.type) &&
-        !selected.name.endsWith(".xlsx") &&
-        !selected.name.endsWith(".xls")
-      ) {
-        setErrorMsg("Harap pilih file Excel yang valid (.xlsx atau .xls)");
-        setFile(null);
-        e.target.value = null;
-        return;
-      }
-      setFile(selected);
+    if (!selected) return;
+    const validationError = validateImportFile(selected);
+    if (validationError) {
+      setErrorMsg(validationError);
+      setFile(null);
+      e.target.value = null;
+      return;
     }
+    setFile(selected);
   };
 
   return (

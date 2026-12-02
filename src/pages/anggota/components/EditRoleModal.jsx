@@ -66,6 +66,15 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
       return;
     }
 
+    // Validasi role yang dipilih tidak boleh kosong
+    if (!Array.isArray(selectedRoleIds) || selectedRoleIds.length === 0) {
+      Swal.fire(
+        "Peringatan",
+        "Pilih paling sedikit satu role untuk anggota.",
+        "warning"
+      );
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await api.put(`/anggota/${member.member_id}/role`, {
@@ -84,7 +93,6 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
         onSuccess?.();
       }
     } catch (err) {
-      /* console.error: "Update role error:", err */
       Swal.fire(
         "Gagal",
         err.response?.data?.message || "Terjadi kesalahan saat merubah role.",
