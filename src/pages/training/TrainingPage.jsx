@@ -47,7 +47,7 @@ const CurriculumTab = ({ onEdit }) => {
         setData(res.data.data);
       }
     } catch (err) {
-      /* console.error: "Failed to load curriculums", err */
+      Swal.error("Gagal memuat kurikulum", err.message);
     } finally {
       setLoading(false);
     }
@@ -179,7 +179,7 @@ const MaterialTab = ({ onEdit }) => {
         setData(res.data.data);
       }
     } catch (err) {
-      /* console.error: "Failed to load materials", err */
+      Swal.error("Gagal memuat materi", err.message);
     } finally {
       setLoading(false);
     }
@@ -293,7 +293,7 @@ const EvaluationTab = ({ onEdit }) => {
         setData(res.data.data);
       }
     } catch (err) {
-      /* console.error: "Failed to load evaluations", err */
+      Swal.error("Gagal memuat evaluasi", err.message);
     } finally {
       setLoading(false);
     }
@@ -407,7 +407,7 @@ const RankingTab = () => {
         setData(res.data.data);
       }
     } catch (err) {
-      /* console.error: "Failed to load rankings", err */
+      Swal.error("Gagal memuat ranking", err.message);
     } finally {
       setLoading(false);
     }
@@ -554,7 +554,7 @@ const CurriculumModal = ({ show, onHide, curriculum, onSuccess }) => {
             <Form.Label className="fw-medium text-dark small">
               Nama Kurikulum <span className="text-danger">*</span>
             </Form.Label>
-            <Form.Control aria-label="Filter Masukkan nama kurikulum"
+            <Form.Control aria-label="Nama Kurikulum"
               type="text"
               name="curriculum_name"
               value={form.curriculum_name}
@@ -581,7 +581,7 @@ const CurriculumModal = ({ show, onHide, curriculum, onSuccess }) => {
             <Form.Label className="fw-medium text-dark small">
               Deskripsi
             </Form.Label>
-            <Form.Control aria-label="Filter Masukkan deskripsi kurikulum"
+            <Form.Control aria-label="Deskripsi Kurikulum"
               as="textarea"
               rows={3}
               name="description"
@@ -724,7 +724,7 @@ const MaterialModal = ({ show, onHide, material, onSuccess }) => {
                 <Form.Label className="fw-medium text-dark small">
                   Judul Materi <span className="text-danger">*</span>
                 </Form.Label>
-                <Form.Control aria-label="Filter Judul Materi"
+                <Form.Control aria-label="Judul Materi"
                   type="text"
                   name="material_name"
                   value={form.material_name}
@@ -770,7 +770,7 @@ const MaterialModal = ({ show, onHide, material, onSuccess }) => {
             <Form.Label className="fw-medium text-dark small">
               URL Media (Video/Doc)
             </Form.Label>
-            <Form.Control aria-label="Filter https://youtube.com/"
+            <Form.Control aria-label="URL Media"
               type="text"
               name="media_url"
               value={form.media_url}
@@ -782,7 +782,7 @@ const MaterialModal = ({ show, onHide, material, onSuccess }) => {
             <Form.Label className="fw-medium text-dark small">
               Konten Materi
             </Form.Label>
-            <Form.Control aria-label="Filter Teks atau format HTML"
+            <Form.Control aria-label="Konten Materi"
               as="textarea"
               rows={5}
               name="content"
@@ -1055,12 +1055,17 @@ const TrainingPage = () => {
         <Nav
           variant="pills"
           className="global-tabs tabs-md flex-nowrap mb-4 bg-white p-1 rounded-4 shadow-sm"
+          role="tablist"
+          aria-label="Tab Training"
           style={{ width: "fit-content", overflowX: "auto" }}
         >
           <Nav.Item>
             <Nav.Link
               eventKey="kurikulum"
               className="px-4 py-2 rounded-pill fw-medium transition-all"
+              role="tab"
+              aria-selected={activeTab === "kurikulum"}
+              aria-controls="pane-kurikulum"
             >
               Kurikulum
             </Nav.Link>
@@ -1069,6 +1074,9 @@ const TrainingPage = () => {
             <Nav.Link
               eventKey="materi"
               className="px-4 py-2 rounded-pill fw-medium transition-all"
+              role="tab"
+              aria-selected={activeTab === "materi"}
+              aria-controls="pane-materi"
             >
               Materi
             </Nav.Link>
@@ -1077,6 +1085,9 @@ const TrainingPage = () => {
             <Nav.Link
               eventKey="evaluasi"
               className="px-4 py-2 rounded-pill fw-medium transition-all"
+              role="tab"
+              aria-selected={activeTab === "evaluasi"}
+              aria-controls="pane-evaluasi"
             >
               Evaluasi & Kuis
             </Nav.Link>
@@ -1085,6 +1096,9 @@ const TrainingPage = () => {
             <Nav.Link
               eventKey="laporan"
               className="px-4 py-2 rounded-pill fw-medium transition-all"
+              role="tab"
+              aria-selected={activeTab === "laporan"}
+              aria-controls="pane-laporan"
             >
               Laporan & Ranking
             </Nav.Link>
@@ -1092,7 +1106,7 @@ const TrainingPage = () => {
         </Nav>
 
         <Tab.Content>
-          <Tab.Pane eventKey="kurikulum">
+          <Tab.Pane eventKey="kurikulum" id="pane-kurikulum" role="tabpanel">
             <CurriculumTab
               key={`curr-${refreshTrigger}`}
               onEdit={(item) => {
@@ -1101,7 +1115,7 @@ const TrainingPage = () => {
               }}
             />
           </Tab.Pane>
-          <Tab.Pane eventKey="materi">
+          <Tab.Pane eventKey="materi" id="pane-materi" role="tabpanel">
             <MaterialTab
               key={`mat-${refreshTrigger}`}
               onEdit={(item) => {
@@ -1110,7 +1124,7 @@ const TrainingPage = () => {
               }}
             />
           </Tab.Pane>
-          <Tab.Pane eventKey="evaluasi">
+          <Tab.Pane eventKey="evaluasi" id="pane-evaluasi" role="tabpanel">
             <EvaluationTab
               key={`eval-${refreshTrigger}`}
               onEdit={(item) => {
@@ -1119,10 +1133,11 @@ const TrainingPage = () => {
               }}
             />
           </Tab.Pane>
-          <Tab.Pane eventKey="laporan">
+          <Tab.Pane eventKey="laporan" id="pane-laporan" role="tabpanel">
             <RankingTab key={`rank-${refreshTrigger}`} />
           </Tab.Pane>
         </Tab.Content>
+
       </Tab.Container>
 
       <CurriculumModal

@@ -30,7 +30,7 @@ const PendanaanSyariahListPage = () => {
         setTransactions(res.data.data.transactions || res.data.data || []);
       }
     } catch (err) {
-      /* console.error: "Failed to fetch transactions", err */
+      Swal.error("Gagal memuat data pendanaan", err.message);
     } finally {
       setLoading(false);
     }

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Card, Table, Button, Badge, Tab, Nav, Row, Col, Spinner } from "react-bootstrap";
 import { ArrowClockwise, FilePdf, FileXls } from "phosphor-react";
 import investasiService from "../../../utils/api/UInvestasi";
-import exportToExcel from "../../../utils/helpers/exportToExcel";
+import Swal from "sweetalert2";
 
 const formatCurrency = (val) =>
   new Intl.NumberFormat("id-ID", {
@@ -23,7 +23,7 @@ const PendanaanSyariahReportPage = () => {
         setReportData(res.data.data);
       }
     } catch (err) {
-      /* console.error: "Failed to fetch pendanaan report", err */
+      Swal.error("Gagal memuat laporan pendanaan", err.message);
     } finally {
       setLoading(false);
     }
@@ -92,6 +92,7 @@ const PendanaanSyariahReportPage = () => {
           <Button
             variant="danger"
             className="shadow-sm d-flex align-items-center gap-2 fw-medium"
+            aria-label="Export PDF"
           >
             <FilePdf size={18} aria-hidden="true" /> Export PDF
           </Button>

@@ -204,7 +204,7 @@ const TabunganPage = () => {
           <Breadcrumb.Item onClick={() => navigate(`/${jwtEncode("dashboard")}`)}>
             Dashboard
           </Breadcrumb.Item>
-          <Breadcrumb.Item active>Tabungan</Breadcrumb.Item>
+          <Breadcrumb.Item>Tabungan</Breadcrumb.Item>
           <Breadcrumb.Item active>List</Breadcrumb.Item>
         </Breadcrumb>
       </div>
