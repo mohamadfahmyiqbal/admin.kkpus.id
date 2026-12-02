@@ -42,8 +42,8 @@ const PROTECTED_PAGES = [
 ];
 
 export default defineConfig({
-  testDir: "./e2e/modules/admin-workflow",
-  testMatch: "**/*.spec.mjs",
+  testDir: "./e2e/modules",
+  testMatch: ["admin-workflow/**/*.spec.mjs", "simpanan-anggota/**/*.spec.mjs"],
   timeout: 120000,
   expect: {
     timeout: 7000,
