@@ -3,22 +3,24 @@ import io from "socket.io-client";
 const SOCKET_URL =
   import.meta.env.VITE_SOCKET_URL ||
   (import.meta.env.PROD ? "https://api.kkpus.id" : "https://localhost:3445");
+
 let socket = null;
 
-export const initSocket = (token) => {
+/**
+ * Initialize socket connection using HttpOnly cookie only
+ * No localStorage fallback to prevent XSS token theft
+ */
+export const initSocket = () => {
   if (socket && socket.connected) {
     return socket;
   }
 
-  // Token dari HttpOnly cookie (browser otomatis kirim dengan credentials: true)
-  // Fallback ke localStorage untuk backward compatibility
-  const effectiveToken = token || localStorage.getItem("token");
-
+  // Token via HttpOnly cookie — browser otomatis kirim via withCredentials
+  // Tidak ada fallback localStorage (XSS risk)
   socket = io(SOCKET_URL, {
-    auth: { token: effectiveToken },
     transports: ["websocket", "polling"],
     timeout: 20000,
-    withCredentials: true, // Cookie otomatis dikirim
+    withCredentials: true,
   });
 
   socket.on("connect", () => {
@@ -52,13 +54,7 @@ export const initSocket = (token) => {
 export const getSocket = () => {
   if (!socket || !socket.connected) {
     // Token di HttpOnly cookie (browser otomatis kirim)
-    // Fallback ke localStorage untuk backward compatibility
-    const token = localStorage.getItem("token");
-    if (token) {
-      return initSocket(token);
-    }
-    // Jika tidak ada token di localStorage, init tanpa token
-    // (cookie akan otomatis dikirim)
+    // Tidak ada fallback localStorage
     return initSocket();
   }
   return socket;

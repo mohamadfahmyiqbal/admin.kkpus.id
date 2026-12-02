@@ -118,7 +118,6 @@ const GenericImportModal = ({
       link.parentNode.removeChild(link);
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      console.error("Gagal mendownload template:", err);
       // Fallback: buka langsung via browser (membantu saat CORS/blob bermasalah)
       const apiOrigin =
         import.meta.env.VITE_API_ORIGIN ||
@@ -221,13 +220,18 @@ const GenericImportModal = ({
       } else {
         setErrorMsg(res.data?.message || "Gagal mengimpor file Excel.");
       }
-    } catch (err) {
-      console.error("Import error:", err);
-      setErrorMsg(
-        err.response?.data?.message ||
-          err.message ||
-          "Terjadi kesalahan saat mengunggah file."
-      );
+    } catch {
+      const rawMsg = "Terjadi kesalahan saat mengunggah file.";
+      setErrorMsg(String(rawMsg).replace(/[&<>"']/g, (c) => {
+        switch (c) {
+          case "&": return "&amp;";
+          case "<": return "&lt;";
+          case ">": return "&gt;";
+          case '"': return "&quot;";
+          case "'": return "&#39;";
+          default: return c;
+        }
+      }));
     } finally {
       setUploading(false);
     }

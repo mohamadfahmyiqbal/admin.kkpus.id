@@ -155,12 +155,23 @@ const ArisanBatchModal = ({
                       onChange={(e) => {
                         const t = e.target.value;
                         const r = formData.target_amount;
-                        const a = t && r ? Math.round(r / t) : "";
-                        setFormData({
-                          ...formData,
-                          term_months: t,
-                          monthly_installment: a,
-                        });
+                        if (t && r) {
+                          const base = Math.floor(r / t);
+                          const remainder = r % t;
+                          setFormData({
+                            ...formData,
+                            term_months: t,
+                            monthly_installment: base,
+                            installment_last: remainder > 0 ? base + remainder : base,
+                          });
+                        } else {
+                          setFormData({
+                            ...formData,
+                            term_months: t,
+                            monthly_installment: "",
+                            installment_last: "",
+                          });
+                        }
                       }}
                       className="p-2"
                     />
@@ -187,12 +198,23 @@ const ArisanBatchModal = ({
                     onValueChange={(vals) => {
                       const t = vals.value;
                       const r = formData.term_months;
-                      const a = r && t ? Math.round(t / r) : "";
-                      setFormData({
-                        ...formData,
-                        target_amount: t,
-                        monthly_installment: a,
-                      });
+                      if (r && t) {
+                        const base = Math.floor(t / r);
+                        const remainder = t % r;
+                        setFormData({
+                          ...formData,
+                          target_amount: t,
+                          monthly_installment: base,
+                          installment_last: remainder > 0 ? base + remainder : base,
+                        });
+                      } else {
+                        setFormData({
+                          ...formData,
+                          target_amount: t,
+                          monthly_installment: "",
+                          installment_last: "",
+                        });
+                      }
                     }}
                     placeholder="Rp 0"
                   />
@@ -217,7 +239,12 @@ const ArisanBatchModal = ({
                     disabled
                   />
                   <Form.Text className="text-muted">
-                    Dihitung otomatis (Biaya / Durasi).
+                    Dihitung otomatis (Biaya / Durasi).{" "}
+                    {formData.installment_last && formData.installment_last !== formData.monthly_installment && (
+                      <span className="text-warning">
+                        Setoran terakhir: Rp {Number(formData.installment_last).toLocaleString("id-ID")}
+                      </span>
+                    )}
                   </Form.Text>
                 </Form.Group>
               </div>
