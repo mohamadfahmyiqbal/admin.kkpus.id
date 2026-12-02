@@ -1,0 +1,72 @@
+# Changelog
+
+All notable released changes are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/) and [Semantic Versioning](https://semver.org/).
+
+## [2026.12.02] - 2026-12-02
+
+### Fixed
+- **Admin — Anggota (simpanan/anggota) P1/P2/P3:** Swal.error on all silent catch blocks (fetch + export + template download); stable row key `tx.id \|\| tx.transaction_id \|\| rowIdx` replacing `Math.random()`; deterministic Tooltip ids; export limit 5000 + Swal warning; removed dead `console.error` / `void err` / commented code; `selectedRoleIds` non-empty validation; PII masking client-side (NIK, phone, email, bank account, emergency contact) via `maskSensitiveData` + `date_of_birth` typo fallback
+- **Admin — Anggota UI/UX:** `useReducedMotion` on modals + `reduceMotion` passthrough; `aria-label` on row checkboxes; `aria-labelledby` + stable `key={c.title}` on stat cards; `aria-hidden` on warning emoji; Suspense fallback spinner on lazy modals; missing `ProtectedImage` import restored
+- **Admin — Simpanan P1/P2/P3:** Swal.error on 3 catch blocks in `SimpananDashboard`; stable row key + deterministic Tooltip ids; removed extra-small font classes; export limit 5000 + Swal warning; removed dead code + `void err`; report tabs `aria-selected`/`aria-controls`/`id`
+- **Admin — Simpanan UI/UX:** Suspense fallback spinner; Bootstrap `Button` with `aria-label` on export; `aria-current` on active tab pills; inline `fontSize: 0.82rem` removed from filter inputs; Jurnal total debet/kredit computed from `filteredRows` (was identical `summary.total_all`); breadcrumb `fontSize: 12px` removed; `SummaryCard` `key={idx}` → `key={c.title}`; reset filter button `extra-small` removed + `aria-label="Reset semua filter pencarian"`
+- **Admin — JualBeli:** Swal.error on `fetchTransactions` + `handleExport` silent catch; breadcrumb 12px removed; tabs `role="tablist/tab"` + `aria-controls`
+- **Admin — JualBeli Report:** Swal.error on `fetchReport` silent catch; breadcrumb 12px removed
+- **Admin — Pinjaman:** Swal.error on `fetchData` silent catch; breadcrumb double-active fixed (only last item active); tabs `role="tablist/tab"` + `aria-selected`/`aria-controls`
+- **Admin — Pinjaman Report:** Swal.error on `fetchData` silent catch; native `<button>` export → `<Button variant="success" aria-label="Export laporan pinjaman ke Excel">`; all tabs `aria-selected`
+- **Admin — Arisan:** breadcrumb standardized (`aria-label`, single active, `cursor:pointer`); all tabs `aria-selected`
+
+### Added
+- E2E Playwright spec: `admin.kkpus.id/e2e/modules/simpanan-anggota/simpanan-anggota.spec.mjs` — 15 test cases covering anggota page (table, stats, filters, sort, empty state), simpanan dashboard (tabs, sub-tabs, export download, import modal), simpanan report (List/Jurnal tabs, filters, export), regression (touch targets ≥44px, PII masking)
+- `playwright.config.mjs` — `testMatch` extended to `admin-workflow/**` + `simpanan-anggota/**`
+- QA reports: `QA_Report_anggota.md`, `QA_Report_simpanan.md`, `QA_Report_jualbelpinjamanarisan.md` (ISO 27001 + OWASP + code review, severity table per repo)
+
+### Security
+- No secrets introduced; gitleaks passed on all commits
+
+### Verification
+- ESLint: 0 error / 0 warning on all modified files
+- `npm run build`: success (vite v8, 2081 modules)
+- CI/CD run `46924307723` (commit `0aaa9a9`) — lint/gitleaks/audit ✅ + Deploy VPS ✅
+- Branch: `rollback/2026-11-02`, pushed to `origin`
+
+
+
+
+### Fixed
+- **SEC-012** - Input validation: prevent non-numeric characters in phone number fields across all registration pages
+  - RegisterScreen, Step2Account, Step6EmergencyContact now use strict regex `/^\d{10,15}$/`
+  - Event handlers: onKeyPress, onPaste, onContextMenu implemented
+  - Auto-correct: paste with special chars (#, *) automatically cleaned
+  - Max length: 15 digits for phone, 50 chars for email
+  - Clear error messages in Indonesian
+  - Accessibility: aria-describedby for screen readers enabled
+
+### Added
+- Comprehensive input validation for phone number fields
+- Multi-layer protection (client-side + server-side)
+- User feedback with helpful placeholder text
+- Auto-cleanup of clipboard paste
+
+### Changed
+- RegisterScreen.jsx — Added onKeys handlers, maxLength, improved validation
+- Step2Account.jsx — Added event handlers, maxLength=15, clearer example
+- Step6EmergencyContact.jsx — Same validation consistency
+- registrationFormHelpers.js — Stricter regex with `/\D/` pattern
+
+### Security
+- No data corruption from special character input
+- Backend-safe: only numeric strings allowed in phone fields
+
+## [1.0.0] - 2026-11-21
+
+### Added
+- Product Requirements Document (PRD) — 26 requirements, 5 journeys
+- Engineering handoff and dev log established
+- Functional Specification Document (FSD) — 19 modules, 28 use cases  
+- Technical Specification Document (TSD) — architecture, modules, NFRs
+- Database Schema / ERD — 53 entities, 5 domains
+- QA review & documentation
+
+### Documentation
+- Project documentation baseline
+- Initial configuration and coding standards
