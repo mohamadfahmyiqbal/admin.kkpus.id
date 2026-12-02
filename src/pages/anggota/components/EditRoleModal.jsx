@@ -139,7 +139,7 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
 
           {!isReguler && (
             <Alert variant="warning" className="small py-2 border-0 mb-3">
-              ⚠️ Anggota berstatus <b>{member?.member_type || "Luar Biasa"}</b> tidak dapat diberikan role khusus kepengurusan. Ubah tipe menjadi <b>Reguler</b> jika ingin memberikan hak akses/role.
+              <span aria-hidden="true">⚠️</span> Anggota berstatus <b>{member?.member_type || "Luar Biasa"}</b> tidak dapat diberikan role khusus kepengurusan. Ubah tipe menjadi <b>Reguler</b> jika ingin memberikan hak akses/role.
             </Alert>
           )}
 

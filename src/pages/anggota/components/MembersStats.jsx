@@ -45,11 +45,10 @@ const MembersStats = ({ members = [], loading = false }) => {
       bgLight: "bg-warning bg-opacity-10 text-warning",
     },
   ];
-
   return (
     <Row className="g-3 mb-4" role="region" aria-label="Statistik anggota koperasi">
       {stats.map((item, idx) => (
-        <Col key={idx} xs={6} lg={3}>
+        <Col key={item.title} xs={6} lg={3}>
           <Card className="border-0 shadow-sm rounded-4 h-100">
             <Card.Body className="p-3 d-flex align-items-center gap-3">
               <div
@@ -59,8 +58,8 @@ const MembersStats = ({ members = [], loading = false }) => {
               >
                 {item.icon}
               </div>
-              <div className="overflow-hidden">
-                <p className="text-muted small mb-0 text-truncate">{item.title}</p>
+              <div className="overflow-hidden" aria-labelledby={`stat-${idx}`}>
+                <p className="text-muted small mb-0 text-truncate" id={`stat-${idx}`}>{item.title}</p>
                 <h4 className="fw-bold mb-0 text-dark">{item.value}</h4>
               </div>
             </Card.Body>

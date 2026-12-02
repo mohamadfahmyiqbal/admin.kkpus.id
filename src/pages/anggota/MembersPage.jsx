@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useCallback, useDeferredValue, Suspense, lazy, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import { Card } from "react-bootstrap";
 import Swal from "sweetalert2";
 import api from "../../utils/api/common";
@@ -23,6 +24,7 @@ const MembersPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedMemberIds, setSelectedMemberIds] = useState([]);
   const pageSize = 10;
+  const reduceMotion = useReducedMotion();
 
   // Fokus kembali ke area tabel setelah Swal/reload agar tidak jatuh ke filter.
   const tableHeadingRef = useRef(null);
@@ -391,7 +393,7 @@ const MembersPage = () => {
         </Card.Body>
       </Card>
 
-      <Suspense fallback={null}>
+      <Suspense fallback={<div className="text-center py-4"><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Memuat...</span></div></div>}>
         {showDetailModal && (
           <MemberDetailModal
             show={showDetailModal}
@@ -399,6 +401,7 @@ const MembersPage = () => {
             member={selectedMember}
             onDelete={handleDeleteMember}
             formatDate={formatDate}
+            reduceMotion={reduceMotion}
             onEditRole={(member) => {
               setMemberToEditRole(member);
               setShowRoleModal(true);

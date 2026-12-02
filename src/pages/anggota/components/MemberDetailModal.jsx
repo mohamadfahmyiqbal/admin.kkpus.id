@@ -38,7 +38,7 @@ const InfoCard = ({ icon: Icon, label, value, subValue, colProps = { md: 6 } }) 
   </Col>
 );
 
-const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditRole }) => {
+const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditRole, reduceMotion = false }) => {
   const [activeTab, setActiveTab] = useState("semua");
 
   if (!member) return null;
@@ -89,7 +89,7 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
   const fullAddress = addressParts.length > 0 ? addressParts.join(", ") : "-";
 
   return (
-    <Modal show={show} onHide={onHide} centered size="lg" className="member-detail-modal">
+    <Modal show={show} onHide={onHide} centered size="lg" className="member-detail-modal" animation={reduceMotion ? false : undefined}>
       <Modal.Header closeButton className="border-0 px-4 pt-4 pb-2">
         <Modal.Title className="fw-bold fs-5 d-flex align-items-center gap-2">
           <span>Detail Profil Lengkap Anggota</span>

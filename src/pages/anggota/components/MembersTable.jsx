@@ -350,6 +350,7 @@ const MembersTable = ({
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => onToggleSelectMember?.(m.member_id)}
+                        aria-label={`Pilih ${m.full_name || "anggota"}`}
                       />
                     </td>
                     <td className="text-center">
