@@ -119,6 +119,20 @@ export const useDashboardModals = (fetchData) => {
 
   // Process Registration / Termination
   const handleProcessRegistration = useCallback(async (id, stepId, notes, type = "REGISTRATION", proof = null) => {
+    // Input validation
+    if (typeof id !== "number" || id <= 0) {
+      Swal.fire("Error", "ID tidak valid", "error");
+      return;
+    }
+    if (typeof stepId !== "number" || stepId <= 0) {
+      Swal.fire("Error", "Step ID tidak valid", "error");
+      return;
+    }
+    if (notes && (typeof notes !== "string" || notes.length > 500)) {
+      Swal.fire("Error", "Catatan maksimal 500 karakter", "error");
+      return;
+    }
+
     setProcessingReg(true);
     try {
       Swal.fire({
@@ -153,6 +167,20 @@ export const useDashboardModals = (fetchData) => {
   }, [fetchData]);
 
   const handleRejectRegistration = useCallback(async (id, stepId, notes, type = "REGISTRATION") => {
+    // Input validation
+    if (typeof id !== "number" || id <= 0) {
+      Swal.fire("Error", "ID tidak valid", "error");
+      return;
+    }
+    if (typeof stepId !== "number" || stepId <= 0) {
+      Swal.fire("Error", "Step ID tidak valid", "error");
+      return;
+    }
+    if (notes && (typeof notes !== "string" || notes.length > 500)) {
+      Swal.fire("Error", "Catatan maksimal 500 karakter", "error");
+      return;
+    }
+
     setProcessingReg(true);
     try {
       Swal.fire({

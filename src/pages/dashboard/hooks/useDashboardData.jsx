@@ -1,5 +1,4 @@
-// PATH: src/pages/dashboard/hooks/useDashboardData.jsx
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import {
   Users,
   Wallet,
@@ -9,6 +8,7 @@ import {
   TrendUp,
 } from "phosphor-react";
 import { toast } from "react-toastify";
+import DOMPurify from "dompurify";
 import approvalService from "../../../utils/api/UApproval";
 import dashboardService from "../../../utils/api/UDashboard";
 import { getSocket } from "../../../utils/api/socket";
@@ -34,11 +34,13 @@ const initialDashboardState = {
 
 export const useDashboardData = () => {
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [dashboardData, setDashboardData] = useState(initialDashboardState);
   const [pendingRegistrations, setPendingRegistrations] = useState([]);
-
+  const fetchDebounceRef = useRef(null);
   const fetchData = useCallback(async () => {
     setLoading(true);
+    setError(null);
     try {
       const [dashRes, regRes] = await Promise.all([
         dashboardService.getAdminDashboardData(),
@@ -52,26 +54,38 @@ export const useDashboardData = () => {
         setPendingRegistrations(regRes.data.data);
       }
     } catch (err) {
-      /* console.error: "Gagal memuat data dashboard admin:", err */
+      const msg = err?.response?.data?.message || "Gagal memuat data dashboard";
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
+    // Initial fetch
     fetchData();
+
     const socket = getSocket();
     if (socket) {
       let lastToastTime = 0;
       const refreshHandler = (payload) => {
-        /* console.log: "🔔 [Dashboard] Socket event received:", payload */
-        fetchData();
+        // Debounce fetchData: 300ms
+        if (fetchDebounceRef.current) {
+          clearTimeout(fetchDebounceRef.current);
+        }
+        fetchDebounceRef.current = setTimeout(() => {
+          fetchData();
+        }, 300);
 
         const now = Date.now();
         if (now - lastToastTime > 1500) {
           lastToastTime = now;
-          const title = payload?.title || "Antrian Persetujuan";
-          const message = payload?.message || "Terdapat pembaruan data di antrian persetujuan.";
+          // Sanitize payload for XSS protection
+          const rawTitle = payload?.title || "Antrian Persetujuan";
+          const rawMessage = payload?.message || "Terdapat pembaruan data di antrian persetujuan.";
+          const title = DOMPurify.sanitize(rawTitle);
+          const message = DOMPurify.sanitize(rawMessage);
           toast.info(
             <div>
               <div className="fw-bold">{title}</div>
@@ -88,6 +102,9 @@ export const useDashboardData = () => {
       socket.on("TRANSACTION_UPDATED", refreshHandler);
 
       return () => {
+        if (fetchDebounceRef.current) {
+          clearTimeout(fetchDebounceRef.current);
+        }
         socket.off("APPROVAL_UPDATE", refreshHandler);
         socket.off("notifications:update", refreshHandler);
         socket.off("REGISTRATION_UPDATED", refreshHandler);
@@ -159,6 +176,7 @@ export const useDashboardData = () => {
 
   return {
     loading,
+    error,
     statsList,
     categorizedData,
     totalPending,
