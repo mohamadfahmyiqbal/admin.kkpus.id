@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Container, Row, Col, Card, Form, InputGroup, Button } from "react-bootstrap";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   FaUser,
   FaLock,
@@ -19,6 +19,7 @@ import api, { markLoginTime } from "../../utils/api/common";
 import "./LoginPage.css";
 
 const LoginPage = () => {
+  const shouldReduceMotion = useReducedMotion();
   const [emailHp, setEmailHp] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -121,7 +122,6 @@ const LoginPage = () => {
                   src="/assets/icons/PUSlogo.png"
                   alt="Paguyuban Usaha Sukses logo"
                   className="pbs-brand-logo"
-                  style={{ height: "40px" }}
                 />
                 <div>
                   <strong className="text-white d-block fs-5 mb-0 pbs-brand-title">
@@ -215,7 +215,7 @@ const LoginPage = () => {
 
             <Col lg={6} md={10} xs={12} className="d-flex flex-column justify-content-center">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
                 className="w-100"
@@ -258,8 +258,6 @@ const LoginPage = () => {
                               <FaUser aria-hidden="true" />
                             </InputGroup.Text>
                             <Form.Control
-                              aria-label="Email atau Nomor HP"
-                              aria-describedby={error ? "login-error-alert" : undefined}
                               autoComplete="email"
                               id="emailHp"
                               value={emailHp}
@@ -283,8 +281,6 @@ const LoginPage = () => {
                               <FaLock aria-hidden="true" />
                             </InputGroup.Text>
                             <Form.Control
-                              aria-label="Password"
-                              aria-describedby={error ? "login-error-alert" : undefined}
                               autoComplete="current-password"
                               id="password"
                               value={password}
