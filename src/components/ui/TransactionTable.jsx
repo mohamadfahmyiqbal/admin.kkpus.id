@@ -247,8 +247,6 @@ export const TransactionTable = ({
                     placeholder="Cari waktu..."
                     size="sm"
                     className="bg-white border-1 rounded-3 shadow-none"
-                    style={{ fontSize: "0.82rem" }}
-                    value={searchFilters.date || ""}
                     onChange={(e) => onSearchChange?.("date", e.target.value)}
                     aria-label="Filter waktu transaksi"
                   />
@@ -259,8 +257,6 @@ export const TransactionTable = ({
                     placeholder="Cari nama / no..."
                     size="sm"
                     className="bg-white border-1 rounded-3 shadow-none"
-                    style={{ fontSize: "0.82rem" }}
-                    value={searchFilters.member || ""}
                     onChange={(e) => onSearchChange?.("member", e.target.value)}
                     aria-label="Filter nama atau nomor anggota"
                   />
@@ -271,7 +267,6 @@ export const TransactionTable = ({
                     placeholder="Cari jenis simpanan..."
                     size="sm"
                     className="bg-white border-1 rounded-3 shadow-none"
-                    style={{ fontSize: "0.82rem" }}
                     value={searchFilters.type || ""}
                     onChange={(e) => onSearchChange?.("type", e.target.value)}
                     aria-label="Filter jenis simpanan"
@@ -284,7 +279,6 @@ export const TransactionTable = ({
                     placeholder="Cari nominal..."
                     size="sm"
                     className="bg-white border-1 rounded-3 shadow-none text-end"
-                    style={{ fontSize: "0.82rem" }}
                     value={searchFilters.amount || ""}
                     onChange={(e) => onSearchChange?.("amount", e.target.value)}
                   />
@@ -294,7 +288,6 @@ export const TransactionTable = ({
                     size="sm"
                     aria-label="Filter status transaksi"
                     className="bg-white border-1 rounded-3 shadow-none text-center"
-                    style={{ fontSize: "0.82rem" }}
                     value={searchFilters.status || ""}
                     onChange={(e) => onSearchChange?.("status", e.target.value)}
                   >
@@ -310,9 +303,10 @@ export const TransactionTable = ({
                     <Button
                       variant="outline-danger"
                       size="sm"
-                      className="btn-reset-table-filter border-0 extra-small fw-semibold"
+                      className="btn-reset-table-filter border-0 fw-semibold"
                       onClick={onResetFilter}
                       title="Reset Semua Pencarian Kolom"
+                      aria-label="Reset semua filter pencarian"
                     >
                       <X size={13} weight="bold" aria-hidden="true" />
                       <span>Reset</span>

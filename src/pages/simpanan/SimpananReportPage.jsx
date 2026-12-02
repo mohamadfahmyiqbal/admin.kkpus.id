@@ -138,7 +138,7 @@ const SimpananReportPage = () => {
   return (
     <div className="simpanan-dashboard px-md-4">
       <div className="mb-2 animate-fade-in">
-        <Breadcrumb className="mb-0" style={{ fontSize: "12px" }}>
+        <Breadcrumb className="mb-0">
           <Breadcrumb.Item
             onClick={() => navigate(`/${jwtEncode({ page: "dashboard" })}`)}
             style={{ cursor: "pointer" }}

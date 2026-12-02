@@ -27,6 +27,9 @@ const SimpananJurnalReportTable = ({ loading, summary }) => {
     });
   }, [rows, searchAkun, searchDeskripsi, searchDebet, searchKredit]);
 
+  const totalDebet = filteredRows.reduce((sum, r) => sum + (Number(r.debet) || 0), 0);
+  const totalKredit = filteredRows.reduce((sum, r) => sum + (Number(r.kredit) || 0), 0);
+
   return (
     <div className="table-responsive border rounded-3">
       <Table className="table table-striped table-hover table-bordered align-middle mb-0 text-nowrap compact-table">
@@ -109,8 +112,8 @@ const SimpananJurnalReportTable = ({ loading, summary }) => {
                 <td colSpan="2" className="text-center">
                   Total
                 </td>
-                <td className="num-cell">{formatRupiah(summary.total_all)}</td>
-                <td className="num-cell">{formatRupiah(summary.total_all)}</td>
+                <td className="num-cell">{formatRupiah(totalDebet)}</td>
+                <td className="num-cell">{formatRupiah(totalKredit)}</td>
               </tr>
             </>
           )}
