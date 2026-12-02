@@ -20,7 +20,7 @@ const DashboardApprovalQueue = ({
     <Card className="border-0 shadow-sm h-100">
       <Card.Header className="bg-white py-3 border-0 d-flex justify-content-between align-items-center">
         <h5 className="mb-0 fw-bold">Antrian Persetujuan</h5>
-        <Badge bg="danger" pill className="px-3 py-2">
+        <Badge bg="warning" pill className="px-3 py-2">
           {totalPending} Menunggu
         </Badge>
       </Card.Header>

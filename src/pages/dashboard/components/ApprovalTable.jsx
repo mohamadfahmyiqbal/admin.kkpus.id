@@ -71,9 +71,8 @@ const ApprovalTable = ({
                     variant="light"
                     size="sm"
                     className="rounded-pill px-3 py-2 shadow-sm border text-primary"
-                    style={{ fontWeight: 600, minHeight: "36px" }}
+                    style={{ fontWeight: 600 }}
                     onClick={() => onAction(item)}
-                    aria-label={`Review ${item[titleField] || item.full_name || item.item || item.name || "transaksi"}`}
                   >
                     {item.is_manual_payment ? "Proses" : item.registration_id ? "Review" : "Proses"}
                   </Button>

@@ -1,23 +1,25 @@
-
 import { Row, Col, Card } from "react-bootstrap";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-export const MotionCard = ({ children, className = "", ...props }) => (
-  <motion.div
-    whileHover={{ y: -5, boxShadow: "0 10px 25px rgba(0,0,0,0.08)" }}
-    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-    className={`h-100 ${className}`}
-  >
-    <Card className="border-0 shadow-sm h-100" {...props}>
-      {children}
-    </Card>
-  </motion.div>
-);
+export const MotionCard = ({ children, className = "", ...props }) => {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.div
+      whileHover={reduceMotion ? undefined : { y: -5, boxShadow: "0 10px 25px rgba(0,0,0,0.08)" }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className={`h-100 ${className}`}
+    >
+      <Card className="border-0 shadow-sm h-100" {...props}>
+        {children}
+      </Card>
+    </motion.div>
+  );
+};
 
 const DashboardStats = ({ stats = [] }) => (
   <Row className="mb-4 g-3">
-    {stats.map((s, idx) => (
-      <Col md={4} lg={4} className="mb-3" key={idx}>
+    {stats.map((s) => (
+      <Col md={4} lg={4} className="mb-3" key={s.title}>
         <MotionCard>
           <div className="card-body d-flex align-items-center p-3" role="article" aria-label={`Statistik ${s.title}: ${s.value}`}>
             <div
@@ -28,7 +30,7 @@ const DashboardStats = ({ stats = [] }) => (
             </div>
             <div className="overflow-hidden">
               <h6
-                className="text-muted mb-0 extra-small fw-semibold text-uppercase text-truncate"
+                className="text-muted mb-0 fw-semibold text-uppercase text-truncate"
                 style={{ letterSpacing: "0.5px" }}
               >
                 {s.title}
