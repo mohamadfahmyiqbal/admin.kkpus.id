@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Modal, Button, Form, Alert, Spinner, Nav, Tab } from "react-bootstrap";
-import { UploadSimple, DownloadSimple, Money, Receipt, Coins, TrendUp } from "phosphor-react";
+import { UploadSimple, DownloadSimple, Money, Receipt, Coins } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../utils/api/common";
 import { showImportFailureSwal } from "../../utils/helpers/importSwal";
@@ -51,20 +51,6 @@ export const SIMPANAN_IMPORT_TABS = [
     notes: [
       "Cocok untuk memasukkan riwayat setoran sukarela anggota secara historis.",
       "Pastikan nominal sesuai dengan bukti setoran anggota.",
-    ],
-  },
-  {
-    tabKey: "BERJANGKA",
-    type: "BERJANGKA",
-    label: "Simpanan Berjangka",
-    shortLabel: "Berjangka",
-    icon: TrendUp,
-    variant: "success",
-    description:
-      "Simpanan berjangka adalah simpanan dengan target dan jangka waktu tertentu sesuai program yang diikuti anggota.",
-    notes: [
-      "Isi nominal sesuai dengan jumlah setoran pada periode tersebut.",
-      "Gunakan kolom Keterangan untuk mencatat nama program berjangka.",
     ],
   },
 ];
