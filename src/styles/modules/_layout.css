@@ -178,7 +178,23 @@
   margin-left: 4px;
 }
 
-/* Sidebar — Vertical */
+/* Sidebar — Vertical (mobile off-canvas) */
+.app-sidebar.sidebar-vertical {
+  z-index: 1100;
+  background-color: var(--color-bg-surface, #ffffff);
+  flex-direction: column;
+  width: 240px;
+  transition: left 0.3s;
+  display: flex;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: -240px;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+}
+.app-sidebar.sidebar-vertical.open {
+  left: 0;
+}
 .sidebar-vertical .sidebar-nav {
   overflow: hidden auto;
 }
@@ -349,4 +365,33 @@
 }
 .sidebar-vertical .sidebar-submenu .sidebar-link-btn:hover {
   padding-left: 20px;
+}
+
+/* ============================================
+   Dashboard Shell, Page Wrapper & Mobile Backdrop
+   (dipulihkan dari admin-theme.css yang tidak lagi di-import)
+   ============================================ */
+.dashboard-layout-shell {
+  min-height: 100vh;
+  position: relative;
+  background: var(--color-bg-body, #f8fafc);
+}
+.dashboard-page-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 64px);
+}
+.dashboard-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+  background: rgba(15, 23, 42, 0.45);
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.dashboard-sidebar-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
 }
