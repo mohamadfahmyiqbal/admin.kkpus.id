@@ -1,0 +1,412 @@
+/* ============================================
+   KKPUS Admin — UI Components
+   Buttons, Cards, Dropdowns, Skeletons, Badges
+   ============================================ */
+
+/* Utility Classes from Tokens */
+.layout-font-family {
+  font-family: var(--layout-font-family);
+}
+.bg-background {
+  background-color: rgb(var(--color-background));
+}
+.bg-foreground {
+  background-color: rgb(var(--color-foreground));
+}
+.bg-primary {
+  background-color: rgb(var(--color-primary));
+}
+.bg-secondary {
+  background-color: rgb(var(--color-secondary));
+}
+.bg-muted {
+  background-color: rgb(var(--color-muted));
+}
+.bg-destructive {
+  background-color: rgb(var(--color-destructive));
+}
+.bg-success {
+  background-color: rgb(var(--color-success));
+}
+.bg-warning {
+  background-color: rgb(var(--color-warning));
+}
+.bg-info {
+  background-color: rgb(var(--color-info));
+}
+.text-foreground {
+  color: rgb(var(--color-foreground));
+}
+.text-primary {
+  color: rgb(var(--color-primary));
+}
+.text-secondary {
+  color: rgb(var(--color-secondary));
+}
+.text-muted-foreground {
+  color: rgb(var(--color-muted-foreground));
+}
+.text-destructive {
+  color: rgb(var(--color-destructive));
+}
+.text-success {
+  color: rgb(var(--color-success));
+}
+.text-warning {
+  color: rgb(var(--color-warning));
+}
+.text-info {
+  color: rgb(var(--color-info));
+}
+.border-border {
+  border-color: rgb(var(--color-border));
+}
+.border-input {
+  border-color: rgb(var(--color-input));
+}
+.shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+.shadow-base {
+  box-shadow: var(--shadow-base);
+}
+.shadow-md {
+  box-shadow: var(--shadow-md);
+}
+.shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+.shadow-xl {
+  box-shadow: var(--shadow-xl);
+}
+.transition-fast {
+  transition-duration: var(--duration-fast);
+}
+.transition-normal {
+  transition-duration: var(--duration-normal);
+}
+.transition-slow {
+  transition-duration: var(--duration-slow);
+}
+.transition-spring {
+  transition-timing-function: var(--easing-spring);
+}
+.transition-bounce {
+  transition-timing-function: var(--easing-bounce);
+}
+.rounded-sm {
+  border-radius: var(--radius-sm);
+}
+.rounded-base {
+  border-radius: var(--radius-base);
+}
+.rounded-md {
+  border-radius: var(--radius-md);
+}
+.rounded-lg {
+  border-radius: var(--radius-lg);
+}
+.rounded-xl {
+  border-radius: var(--radius-xl);
+}
+.rounded-2xl {
+  border-radius: var(--radius-2xl);
+}
+.rounded-full {
+  border-radius: var(--radius-full);
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+@keyframes slideInFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideInFromBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes pulse {
+  0%,
+  to {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+@keyframes spin {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+@keyframes shake {
+  0%,
+  to {
+    transform: translate(0);
+  }
+  25% {
+    transform: translate(-5px);
+  }
+  75% {
+    transform: translate(5px);
+  }
+}
+.animate-shimmer {
+  animation: 1.5s infinite shimmer;
+}
+.animate-slide-in-top {
+  animation: slideInFromTop var(--duration-normal) var(--easing-spring);
+}
+.animate-slide-in-bottom {
+  animation: slideInFromBottom var(--duration-normal) var(--easing-spring);
+}
+.animate-slide-in-left {
+  animation: slideInFromLeft var(--duration-normal) var(--easing-spring);
+}
+.animate-slide-in-right {
+  animation: slideInFromRight var(--duration-normal) var(--easing-spring);
+}
+.animate-scale-in {
+  animation: scaleIn var(--duration-normal) var(--easing-spring);
+}
+.animate-bounce-in {
+  animation: bounceIn var(--duration-slow) var(--easing-bounce);
+}
+.animate-spin {
+  animation: 1s linear infinite spin;
+}
+.animate-shake {
+  animation: 0.5s ease-in-out shake;
+}
+
+/* Hover Effects */
+.hover-lift:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+.hover-rotate:hover {
+  transform: rotate(5deg);
+}
+
+/* Focus Ring */
+.focus-ring:focus,
+.focus-ring:focus-visible {
+  outline: 2px solid rgb(var(--color-ring));
+  outline-offset: 2px;
+}
+
+/* Active States */
+.active-scale:active {
+  transform: scale(0.98);
+}
+.active-bounce:active {
+  transform: scale(0.95);
+}
+
+/* Skeleton Loaders */
+.skeleton-loader {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-muted)) 25%,
+    rgb(var(--color-border)) 50%,
+    rgb(var(--color-muted)) 75%
+  );
+  border-radius: var(--radius-full);
+  background-size: 200% 100%;
+  animation: 1.5s infinite shimmer;
+}
+.skeleton-loader-small {
+  width: 24px;
+  height: 24px;
+}
+.skeleton-loader-medium {
+  width: 32px;
+  height: 32px;
+}
+.skeleton-loader-large {
+  width: 40px;
+  height: 40px;
+}
+
+/* Notification Badges */
+.notification-badge {
+  font-size: var(--font-size-badge, 0.6rem);
+}
+.notification-body {
+  font-size: var(--font-size-extra-small, 0.75rem);
+  line-height: 1.3;
+}
+.notification-date {
+  font-size: var(--font-size-tiny, 0.75rem);
+}
+.notification-header {
+  font-size: var(--font-size-small, 0.75rem);
+}
+
+/* Fluid Typography */
+.text-fluid-xs {
+  font-size: clamp(0.625rem, 1.5vw, 0.75rem);
+}
+.text-fluid-sm {
+  font-size: clamp(0.75rem, 2vw, 0.875rem);
+}
+.text-fluid-base {
+  font-size: clamp(0.875rem, 2.5vw, 1rem);
+}
+.text-fluid-lg {
+  font-size: clamp(1rem, 3vw, 1.125rem);
+}
+.text-fluid-xl {
+  font-size: clamp(1.125rem, 3.5vw, 1.25rem);
+}
+.text-fluid-2xl {
+  font-size: clamp(1.25rem, 4vw, 1.5rem);
+}
+.text-fluid-3xl {
+  font-size: clamp(1.5rem, 5vw, 1.875rem);
+}
+
+/* GPU Acceleration */
+.gpu-accelerated {
+  backface-visibility: hidden;
+  perspective: 1000px;
+  transform: translateZ(0);
+}
+
+/* Contain Layout */
+.contain-layout {
+  contain: layout;
+}
+.contain-paint {
+  contain: paint;
+}
+.will-change-transform {
+  will-change: transform;
+}
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Dark Mode Dashboard Layout */
+[data-theme="dark"] .dashboard-layout-shell {
+  background: linear-gradient(#0f172a 0%, #1e293b 60%, #334155 100%);
+}
+[data-theme="dark"] .topbar .navbar {
+  background: linear-gradient(110deg, #1e293b 0%, #334155 45%, #475569 100%);
+}
+[data-theme="dark"] .left-sidebar {
+  border-right: 1px solid rgb(var(--color-border));
+  background: #1e293b;
+}
+[data-theme="dark"] .page-wrapper {
+  background: rgb(var(--color-background));
+}
+[data-theme="dark"] .card {
+  background: rgb(var(--color-muted));
+  border-color: rgb(var(--color-border));
+}
+
+/* Skip Link */
+.skip-link {
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-primary-foreground));
+  z-index: 100;
+  border-radius: var(--radius-base);
+  padding: 8px;
+  text-decoration: none;
+  position: absolute;
+  top: -40px;
+  left: 6px;
+}
+.skip-link:focus {
+  top: 6px;
+}
+
+/* High Contrast Button/Card Overrides */
+@media (prefers-contrast: high) {
+  .btn {
+    border: 2px solid;
+  }
+  .card {
+    border: 2px solid rgb(var(--color-border));
+  }
+}

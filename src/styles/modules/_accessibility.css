@@ -1,0 +1,202 @@
+/* ============================================
+   KKPUS Admin — Accessibility (WCAG 2.2 AA)
+   ============================================ */
+
+/* WCAG 2.4.1: Skip Link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  z-index: 9999;
+  padding: 8px 16px;
+  background-color: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 4px 0;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* WCAG 2.4.7: Focus visible for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* WCAG 2.3.3: Animation on Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* WCAG 2.5.5: Touch targets minimum 44x44 px */
+button,
+.btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+a,
+input,
+textarea,
+select {
+  min-height: 44px;
+}
+
+/* WCAG 1.4.3: Contrast ratio for text */
+.text-muted {
+  color: #64748b !important; /* Ensure ≥ 4.5:1 on white */
+}
+
+/* WCAG 1.4.3: Pagination disabled text contrast (was #94a3b8 @ 2.56:1) */
+.page-item.disabled .page-link {
+  color: #64748b !important; /* 4.76:1 on white */
+}
+
+/* WCAG 1.4.3: Scrollbar contrast (decorative, improved for accessibility) */
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b !important; /* Better than #94a3b8 */
+}
+
+/* WCAG 1.4.3: Bootstrap text-secondary override for better contrast */
+.text-secondary {
+  color: #6c757d !important; /* 4.69:1 on white */
+}
+
+/* Ensure interactive elements have visible focus */
+.dashboard-layout-shell a:focus-visible,
+.dashboard-layout-shell button:focus-visible,
+.dashboard-layout-shell [tabindex]:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Improve touch target for table action buttons */
+.table .btn-sm,
+.table .btn-xs {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 16px;
+}
+
+/* Extra specificity for dashboard buttons */
+.dashboard-content .btn-sm,
+.card .btn-sm {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Ensure focus states for all interactive elements */
+button:focus-visible,
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+}
+
+/* ================================================================
+   FilterField — komponen filter reusable/templateable
+   Konsisten di semua halaman (WCAG 2.2 AA: label terprogram,
+   aria-label, touch target 44×44px, fokus-visible).
+   Ditambahkan: 21 November 2026
+   ================================================================ */
+
+/* Label terprogram */
+.filter-field-label {
+  display: block;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Input filter — styling konsisten, touch target ≥ 44×44 px */
+.filter-field-input,
+.filter-field-select {
+  min-height: 44px;
+  font-size: 0.875rem;
+  background-color: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  color: #1e293b;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.filter-field-input:focus,
+.filter-field-select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* Invalid state */
+.filter-field-input.is-invalid,
+.filter-field-select.is-invalid {
+  border-color: #dc2626;
+}
+.filter-field-input:focus.is-invalid,
+.filter-field-select:focus.is-invalid {
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15);
+}
+
+/* Tombol clear filter — touch target ≥ 44×44 px */
+.filter-field-clear {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+}
+.filter-field-clear:hover {
+  color: #dc2626;
+  background-color: rgba(220, 38, 38, 0.1);
+  border-radius: 6px;
+}
+
+/* Ukuran kecil untuk baris filter di dalam tabel */
+.filter-field-input.size-sm,
+.filter-field-select.size-sm,
+.filter-field input[size="sm"],
+.filter-field select[size="sm"] {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.6rem;
+}
+
+/* Wrapper filter baris tabel agar rata dan konsisten */
+.filter-field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-end;
+}
+
+/* Saat latar gelap (dark mode) */
+[data-theme="dark"] .filter-field-label {
+  color: #f1f5f9;
+}
+[data-theme="dark"] .filter-field-input,
+[data-theme="dark"] .filter-field-select {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+[data-theme="dark"] .filter-field-input:focus,
+[data-theme="dark"] .filter-field-select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.15);
+}
+[data-theme="dark"] .filter-field-input.is-invalid,
+[data-theme="dark"] .filter-field-select.is-invalid {
+  border-color: #f87171;
+}

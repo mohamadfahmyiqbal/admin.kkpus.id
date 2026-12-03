@@ -45,7 +45,7 @@
 }
 
 .notif-role-badge {
-  font-size: 0.65rem;
+  font-size: 0.75rem; /* WCAG: minimum 12px (was 0.65rem = 10.4px) */
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -75,7 +75,7 @@
 }
 
 .notif-btn-markall {
-  font-size: 0.725rem;
+  font-size: 0.75rem; /* WCAG: minimum 12px (was 0.725rem = 11.6px) */
   font-weight: 600;
   color: #2563eb;
   padding: 4px 8px;
@@ -132,7 +132,7 @@
 }
 
 .notif-tab-count {
-  font-size: 0.65rem;
+  font-size: 0.75rem; /* WCAG: minimum 12px (was 0.65rem = 10.4px) */
   font-weight: 700;
   background: #e2e8f0;
   color: #475569;
@@ -234,7 +234,7 @@
 }
 
 .notif-item-time {
-  font-size: 0.675rem;
+  font-size: 0.75rem; /* WCAG: minimum 12px (was 0.675rem = 10.8px) */
   color: #64748b; /* WCAG 2.2 AA: 4.76:1 on white (was #94a3b8 @ 2.56:1) */
   display: inline-flex;
   align-items: center;
@@ -243,7 +243,7 @@
 }
 
 .notif-action-link {
-  font-size: 0.7rem;
+  font-size: 0.75rem; /* WCAG: minimum 12px (was 0.7rem = 11.2px) */
   font-weight: 600;
   color: #2563eb;
   display: inline-flex;
@@ -259,7 +259,7 @@
 }
 
 .notif-btn-mark {
-  font-size: 0.675rem;
+  font-size: 0.75rem; /* WCAG: minimum 12px (was 0.675rem = 10.8px) */
   text-decoration: none;
   display: inline-flex;
   align-items: center;

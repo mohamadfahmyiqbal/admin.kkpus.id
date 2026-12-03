@@ -1,0 +1,123 @@
+/* ============================================
+   KKPUS Admin — Design Tokens
+   WCAG 2.2 AA compliant
+   ============================================ */
+
+:root {
+  /* Layout Font Scale */
+  --layout-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  --layout-font-size-xs: 0.75rem;   /* 12px — WCAG minimum */
+  --layout-font-size-sm: 0.8125rem; /* 13px */
+  --layout-font-size-base: 0.875rem;/* 14px */
+  --layout-font-size-md: 0.9375rem; /* 15px */
+  --layout-font-size-lg: 1rem;      /* 16px */
+  --layout-font-size-xl: 1.125rem;  /* 18px */
+  --layout-font-size-2xl: 1.375rem; /* 22px */
+  --layout-font-size-3xl: 1.75rem;  /* 28px */
+
+  /* Layout Font Weights */
+  --layout-font-weight-regular: 400;
+  --layout-font-weight-medium: 500;
+  --layout-font-weight-semibold: 600;
+  --layout-font-weight-bold: 700;
+  --layout-font-weight-extrabold: 800;
+  --layout-font-weight-black: 900;
+
+  /* Color Tokens (RGB for opacity control) */
+  --color-primary: 37 99 235;
+  --color-primary-foreground: 255 255 255;
+  --color-secondary: 20 184 166;
+  --color-secondary-foreground: 255 255 255;
+  --color-background: 248 250 252;
+  --color-foreground: 15 23 42;
+  --color-muted: 241 245 249;
+  --color-muted-foreground: 100 116 139;
+  --color-border: 226 232 240;
+  --color-input: 255 255 255;
+  --color-ring: 37 99 235;
+  --color-destructive: 220 38 38;
+  --color-destructive-foreground: 255 255 255;
+  --color-warning: 217 119 6;
+  --color-warning-foreground: 255 255 255;
+  --color-success: 5 150 105;
+  --color-success-foreground: 255 255 255;
+  --color-info: 37 99 235;
+  --color-info-foreground: 255 255 255;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+
+  /* Transitions */
+  --duration-fast: 0.15s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.5s;
+  --easing-spring: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --easing-bounce: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+
+  /* Border Radius */
+  --radius-sm: 0.125rem;
+  --radius-base: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+}
+
+/* Dark Mode Tokens */
+[data-theme="dark"] {
+  --color-primary: 96 165 250;
+  --color-primary-foreground: 15 23 42;
+  --color-secondary: 45 212 191;
+  --color-secondary-foreground: 15 23 42;
+  --color-background: 15 23 42;
+  --color-foreground: 248 250 252;
+  --color-muted: 30 41 59;
+  --color-muted-foreground: 203 213 225;
+  --color-border: 51 65 85;
+  --color-input: 30 41 59;
+  --color-ring: 96 165 250;
+  --color-destructive: 248 113 113;
+  --color-destructive-foreground: 15 23 42;
+  --color-warning: 251 191 36;
+  --color-warning-foreground: 15 23 42;
+  --color-success: 52 211 153;
+  --color-success-foreground: 15 23 42;
+  --color-info: 96 165 250;
+  --color-info-foreground: 15 23 42;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border: 0 0 0;
+    --color-muted-foreground: 0 0 0;
+  }
+  [data-theme="dark"] {
+    --color-border: 255 255 255;
+    --color-muted-foreground: 255 255 255;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
