@@ -1,15 +1,83 @@
 import { useState, useEffect } from "react";
-import { Button, Alert, Card, Spinner, Form, Accordion, Table } from "react-bootstrap";
+import { Button, Alert, Card, Spinner, Form, Accordion, Table, Row, Col } from "react-bootstrap";
 import { FaSave, FaSyncAlt, FaPlus, FaTrash, FaEdit } from "react-icons/fa";
 import Swal from "sweetalert2";
 import landingService from "../../utils/api/ULanding";
 
+const ServiceRow = ({ svc, index, onUpdate, onDelete }) => {
+  const [editing, setEditing] = useState(false);
+  const [form, setForm] = useState(svc);
+
+  const handleSave = () => onUpdate(index, { ...svc, ...form });
+
+  if (editing) {
+    return (
+      <tr>
+        <td>{svc.id || index + 1}</td>
+        <td>
+          <Form.Control
+            size="sm"
+            value={form.title}
+            onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
+            placeholder="Judul"
+          />
+        </td>
+        <td>
+          <Form.Control
+            size="sm"
+            as="textarea"
+            rows={2}
+            value={form.description}
+            onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
+            placeholder="Deskripsi"
+          />
+        </td>
+        <td>
+          <Form.Control
+            size="sm"
+            value={form.icon}
+            onChange={(e) => setForm((f) => ({ ...f, icon: e.target.value }))}
+            placeholder="bi-briefcase"
+          />
+        </td>
+        <td>
+          <Button variant="success" size="sm" onClick={handleSave}>
+            <FaSave className="me-1" />
+          </Button>
+          <Button variant="secondary" size="sm" onClick={() => setEditing(false)}>
+            Batal
+          </Button>
+        </td>
+      </tr>
+    );
+  }
+
+  return (
+    <tr>
+      <td>{svc.id || index + 1}</td>
+      <td>{svc.title || "-"}</td>
+      <td>{svc.description || "-"}</td>
+      <td>{svc.icon || "-"}</td>
+      <td>
+        <Button variant="outline-primary" size="sm" onClick={() => setEditing(true)}>
+          <FaEdit />
+        </Button>
+        <Button variant="outline-danger" size="sm" ms={1} onClick={() => onDelete(svc.id)}>
+          <FaTrash />
+        </Button>
+      </td>
+    </tr>
+  );
+};
+
 const LandingDataPage = () => {
   const [data, setData] = useState({
-    services: [],
     stats: { active_members: 0, financed_businesses: 0, satisfaction_rate: 0, cities: 0 },
     about: { title: "", description: "", vision: "", mission: "" },
     contact: { phone: "", email: "", address: "" },
+    servicesTitle: "",
+    servicesSubtitle: "",
+    services: [],
   });
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -19,17 +87,8 @@ const LandingDataPage = () => {
     setLoading(true);
     setError(null);
     try {
-      const [servicesRes, statsRes, aboutRes, contactRes] = await Promise.all([
-        landingService.getServices(),
-        landingService.getStats(),
-        landingService.getAbout(),
-        landingService.getContact(),
-      ]);
-
-      if (servicesRes.data?.success) setData((d) => ({ ...d, services: servicesRes.data.data || [] }));
-      if (statsRes.data?.success) setData((d) => ({ ...d, stats: statsRes.data.data || d.stats }));
-      if (aboutRes.data?.success) setData((d) => ({ ...d, about: aboutRes.data.data || d.about }));
-      if (contactRes.data?.success) setData((d) => ({ ...d, contact: contactRes.data.data || d.contact }));
+      const res = await landingService.getContent();
+      if (res.data) setData(res.data);
     } catch (err) {
       setError("Gagal mengambil data. Pastikan server berjalan.");
     } finally {
@@ -44,154 +103,78 @@ const LandingDataPage = () => {
   const handleSave = async (section, payload) => {
     setSaving(true);
     try {
-      let res;
-      if (section === "services") res = await landingService.updateService(payload.id, payload);
-      else if (section === "stats") res = await landingService.updateStats(payload);
-      else if (section === "about") res = await landingService.updateAbout(payload);
-      else if (section === "contact") res = await landingService.updateContact(payload);
-
-      if (res?.data?.success) {
-        Swal.fire("Tersimpan", `${section} berhasil diperbarui`, "success");
-        fetchAll();
-      } else {
-        throw new Error(res?.data?.message || "Gagal menyimpan");
-      }
+      await landingService.saveSection(section, payload);
+      Swal.fire("Berhasil", `${section} tersimpan`, "success");
+      fetchAll();
     } catch (err) {
-      Swal.fire("Gagal", err.message || "Terjadi kesalahan", "error");
+      Swal.fire("Gagal", err?.response?.data?.message || "Terjadi kesalahan", "error");
     } finally {
       setSaving(false);
     }
   };
 
-  const handleCreateService = async (data) => {
+  const handleCreateService = async (svc) => {
     setSaving(true);
     try {
-      const res = await landingService.createService(data);
-      if (res.data?.success) {
-        Swal.fire("Berhasil", "Layanan baru ditambahkan", "success");
-        fetchAll();
-      } else {
-        throw new Error(res.data?.message || "Gagal menambah");
-      }
+      await landingService.createService(svc);
+      Swal.fire("Berhasil", "Layanan ditambahkan", "success");
+      fetchAll();
     } catch (err) {
-      Swal.fire("Gagal", err.message || "Terjadi kesalahan", "error");
+      Swal.fire("Gagal", err?.response?.data?.message || "Terjadi kesalahan", "error");
     } finally {
       setSaving(false);
     }
   };
 
   const handleDeleteService = async (id) => {
+    const { isConfirmed } = await Swal.fire({
+      title: "Hapus Layanan?",
+      text: "Tindakan ini tidak bisa dibatalkan",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Ya, Hapus",
+    });
+    if (!isConfirmed) return;
     setSaving(true);
     try {
-      const res = await landingService.deleteService(id);
-      if (res.data?.success) {
-        Swal.fire("Terhapus", "Layanan berhasil dihapus", "success");
-        fetchAll();
-      } else {
-        throw new Error(res.data?.message || "Gagal menghapus");
-      }
+      await landingService.deleteService(id);
+      Swal.fire("Berhasil", "Layanan dihapus", "success");
+      fetchAll();
     } catch (err) {
-      Swal.fire("Gagal", err.message || "Terjadi kesalahan", "error");
+      Swal.fire("Gagal", err?.response?.data?.message || "Terjadi kesalahan", "error");
     } finally {
       setSaving(false);
     }
   };
 
+  const handleUpdateService = (index, updated) => {
+    setData((d) => {
+      const services = [...d.services];
+      services[index] = updated;
+      return { ...d, services };
+    });
+  };
+
   if (loading) {
-    return (
-      <div className="d-flex justify-content-center py-5">
-        <Spinner animation="border" role="status">
-          <span className="visually-hidden">Memuat...</span>
-        </Spinner>
-      </div>
-    );
+    return <div className="text-center py-5"><Spinner animation="border" role="status" /></div>;
   }
 
   return (
     <div className="container-fluid py-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h2 className="mb-0">Data Landing Page</h2>
-        <Button variant="outline-secondary" onClick={fetchAll} disabled={loading}>
-          <FaSyncAlt className="me-1" /> Refresh
-        </Button>
-      </div>
+      <Row className="mb-4 align-items-center">
+        <Col>
+          <h2 className="mb-0 fw-bold text-dark">Data Landing Page</h2>
+        </Col>
+        <Col className="text-end">
+          <Button variant="outline-secondary" onClick={fetchAll} disabled={loading}>
+            <FaSyncAlt className={loading ? "fa-spin" : ""} /> Refresh
+          </Button>
+        </Col>
+      </Row>
+      {error && <Alert variant="danger" className="mb-3">{error}</Alert>}
 
-      {error && (
-        <Alert variant="danger" className="mb-3" onClose={() => setError(null)} dismissible>
-          {error}
-        </Alert>
-      )}
-
-      <Accordion defaultActiveKey="0">
+      <Accordion>
         <Accordion.Item eventKey="0">
-          <Accordion.Header>
-            <FaEdit className="me-2" /> Layanan (Services)
-          </Accordion.Header>
-          <Accordion.Body>
-            <div className="table-responsive">
-              <Table className="table table-hover align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th style={{ width: "50px" }}>ID</th>
-                    <th>Judul</th>
-                    <th>Deskripsi</th>
-                    <th>Ikon</th>
-                    <th>Warna</th>
-                    <th style={{ width: "100px" }}>Aksi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.services.map((svc) => (
-                    <ServiceRow
-                      key={svc.id}
-                      svc={svc}
-                      onUpdate={(payload) => handleSave("services", payload)}
-                      onDelete={() => {
-                        Swal.fire({
-                          title: "Hapus layanan?",
-                          text: `${svc.title} akan dihapus permanen.`,
-                          icon: "warning",
-                          showCancelButton: true,
-                          confirmButtonText: "Ya, hapus",
-                        }).then((r) => {
-                          if (r.isConfirmed) handleDeleteService(svc.id);
-                        });
-                      }}
-                    />
-                  ))}
-                  <tr>
-                    <td>Auto</td>
-                    <td>
-                      <Form.Control
-                        size="sm"
-                        placeholder="Judul baru"
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") handleCreateService({ title: e.target.value, description: "", icon: "FaHandHoldingUsd", color: "#2F80ED" });
-                        }}
-                      />
-                    </td>
-                    <td>
-                      <Form.Control size="sm" placeholder="Deskripsi" />
-                    </td>
-                    <td>
-                      <Form.Control size="sm" placeholder="FaHandHoldingUsd" />
-                    </td>
-                    <td>
-                      <Form.Control size="sm" type="color" defaultValue="#2F80ED" />
-                    </td>
-                    <td>
-                      <Button size="sm" variant="success" onClick={() => handleCreateService({})}>
-                        <FaPlus />
-                      </Button>
-                    </td>
-                  </tr>
-                </tbody>
-              </Table>
-            </div>
-          </Accordion.Body>
-        </Accordion.Item>
-
-        <Accordion.Item eventKey="1">
           <Accordion.Header>
             <FaEdit className="me-2" /> Statistik (Stats)
           </Accordion.Header>
@@ -199,8 +182,8 @@ const LandingDataPage = () => {
             <Form>
               <div className="row g-3">
                 <div className="col-md-6">
-                  <Form.Group>
-                    <Form.Label>Anggota Aktif</Form.Label>
+                  <Form.Group controlId="stats-active-members">
+                    <Form.Label htmlFor="stats-active-members">Anggota Aktif</Form.Label>
                     <Form.Control
                       type="number"
                       value={data.stats.active_members}
@@ -209,8 +192,8 @@ const LandingDataPage = () => {
                   </Form.Group>
                 </div>
                 <div className="col-md-6">
-                  <Form.Group>
-                    <Form.Label>Usaha Dibiayai</Form.Label>
+                  <Form.Group controlId="stats-financed-businesses">
+                    <Form.Label htmlFor="stats-financed-businesses">Usaha Dibiayai</Form.Label>
                     <Form.Control
                       type="number"
                       value={data.stats.financed_businesses}
@@ -219,8 +202,8 @@ const LandingDataPage = () => {
                   </Form.Group>
                 </div>
                 <div className="col-md-6">
-                  <Form.Group>
-                    <Form.Label>Tingkat Kepuasan (%)</Form.Label>
+                  <Form.Group controlId="stats-satisfaction-rate">
+                    <Form.Label htmlFor="stats-satisfaction-rate">Tingkat Kepuasan (%)</Form.Label>
                     <Form.Control
                       type="number"
                       min="0"
@@ -231,8 +214,8 @@ const LandingDataPage = () => {
                   </Form.Group>
                 </div>
                 <div className="col-md-6">
-                  <Form.Group>
-                    <Form.Label>Kota</Form.Label>
+                  <Form.Group controlId="stats-cities">
+                    <Form.Label htmlFor="stats-cities">Kota</Form.Label>
                     <Form.Control
                       type="number"
                       value={data.stats.cities}
@@ -248,22 +231,22 @@ const LandingDataPage = () => {
           </Accordion.Body>
         </Accordion.Item>
 
-        <Accordion.Item eventKey="2">
+        <Accordion.Item eventKey="1">
           <Accordion.Header>
             <FaEdit className="me-2" /> Tentang Kami (About)
           </Accordion.Header>
           <Accordion.Body>
             <Form>
-              <Form.Group className="mb-3">
-                <Form.Label>Judul</Form.Label>
+              <Form.Group className="mb-3" controlId="about-title">
+                <Form.Label htmlFor="about-title">Judul</Form.Label>
                 <Form.Control
                   value={data.about.title}
                   onChange={(e) => setData((d) => ({ ...d, about: { ...d.about, title: e.target.value } }))}
                   placeholder="Membangun Ekonomi Umat"
                 />
               </Form.Group>
-              <Form.Group className="mb-3">
-                <Form.Label>Deskripsi</Form.Label>
+              <Form.Group className="mb-3" controlId="about-description">
+                <Form.Label htmlFor="about-description">Deskripsi</Form.Label>
                 <Form.Control
                   as="textarea"
                   rows={3}
@@ -272,8 +255,8 @@ const LandingDataPage = () => {
                   placeholder="Paguyuban Usaha Sukses hadir sebagai wadah koperasi modern..."
                 />
               </Form.Group>
-              <Form.Group className="mb-3">
-                <Form.Label>Visi</Form.Label>
+              <Form.Group className="mb-3" controlId="about-vision">
+                <Form.Label htmlFor="about-vision">Visi</Form.Label>
                 <Form.Control
                   as="textarea"
                   rows={2}
@@ -282,8 +265,8 @@ const LandingDataPage = () => {
                   placeholder="Menjadi koperasi syariah terpercaya..."
                 />
               </Form.Group>
-              <Form.Group className="mb-3">
-                <Form.Label>Misi</Form.Label>
+              <Form.Group className="mb-3" controlId="about-mission">
+                <Form.Label htmlFor="about-mission">Misi</Form.Label>
                 <Form.Control
                   as="textarea"
                   rows={2}
@@ -299,7 +282,7 @@ const LandingDataPage = () => {
           </Accordion.Body>
         </Accordion.Item>
 
-        <Accordion.Item eventKey="3">
+        <Accordion.Item eventKey="2">
           <Accordion.Header>
             <FaEdit className="me-2" /> Kontak (Contact)
           </Accordion.Header>
@@ -307,8 +290,8 @@ const LandingDataPage = () => {
             <Form>
               <div className="row g-3">
                 <div className="col-md-6">
-                  <Form.Group>
-                    <Form.Label>Telepon</Form.Label>
+                  <Form.Group controlId="contact-phone">
+                    <Form.Label htmlFor="contact-phone">Telepon</Form.Label>
                     <Form.Control
                       value={data.contact.phone}
                       onChange={(e) => setData((d) => ({ ...d, contact: { ...d.contact, phone: e.target.value } }))}
@@ -317,8 +300,8 @@ const LandingDataPage = () => {
                   </Form.Group>
                 </div>
                 <div className="col-md-6">
-                  <Form.Group>
-                    <Form.Label>Email</Form.Label>
+                  <Form.Group controlId="contact-email">
+                    <Form.Label htmlFor="contact-email">Email</Form.Label>
                     <Form.Control
                       type="email"
                       value={data.contact.email}
@@ -328,12 +311,14 @@ const LandingDataPage = () => {
                   </Form.Group>
                 </div>
                 <div className="col-md-12">
-                  <Form.Group>
-                    <Form.Label>Alamat</Form.Label>
+                  <Form.Group controlId="contact-address">
+                    <Form.Label htmlFor="contact-address">Alamat</Form.Label>
                     <Form.Control
+                      as="textarea"
+                      rows={2}
                       value={data.contact.address}
                       onChange={(e) => setData((d) => ({ ...d, contact: { ...d.contact, address: e.target.value } }))}
-                      placeholder="Jakarta"
+                      placeholder="Jl. Contoh No. 123, Kota"
                     />
                   </Form.Group>
                 </div>
@@ -344,63 +329,53 @@ const LandingDataPage = () => {
             </Form>
           </Accordion.Body>
         </Accordion.Item>
+
+        <Accordion.Item eventKey="3">
+          <Accordion.Header>
+            <FaEdit className="me-2" /> Layanan (Services)
+          </Accordion.Header>
+          <Accordion.Body>
+            <Form>
+              <Form.Group className="mb-3" controlId="services-title">
+                <Form.Label htmlFor="services-title">Judul Layanan</Form.Label>
+                <Form.Control
+                  value={data.servicesTitle || ""}
+                  onChange={(e) => setData((d) => ({ ...d, servicesTitle: e.target.value }))}
+                  placeholder="Layanan Kami"
+                />
+              </Form.Group>
+              <Form.Group className="mb-3" controlId="services-subtitle">
+                <Form.Label htmlFor="services-subtitle">Subjudul Layanan</Form.Label>
+                <Form.Control
+                  value={data.servicesSubtitle || ""}
+                  onChange={(e) => setData((d) => ({ ...d, servicesSubtitle: e.target.value }))}
+                  placeholder="Solusi pembiayaan syariah terpercaya"
+                />
+              </Form.Group>
+              <Button variant="outline-primary" size="sm" onClick={() => setData((d) => ({ ...d, services: [...d.services, { title: "", description: "", icon: "" }] }))}>
+                <FaPlus className="me-1" /> Tambah Layanan
+              </Button>
+            </Form>
+            <Table striped bordered hover size="sm" className="mt-3">
+              <thead className="table-light">
+                <tr>
+                  <th style={{ width: "5%" }}>#</th>
+                  <th style={{ width: "25%" }}>Judul</th>
+                  <th style={{ width: "50%" }}>Deskripsi</th>
+                  <th style={{ width: "15%" }}>Ikon</th>
+                  <th style={{ width: "5%" }}>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.services.map((svc, i) => (
+                  <ServiceRow key={svc.id || i} svc={svc} index={i} onUpdate={handleUpdateService} onDelete={handleDeleteService} />
+                ))}
+              </tbody>
+            </Table>
+          </Accordion.Body>
+        </Accordion.Item>
       </Accordion>
     </div>
-  );
-};
-
-const ServiceRow = ({ svc, onUpdate, onDelete }) => {
-  const [editing, setEditing] = useState(false);
-  const [form, setForm] = useState(svc);
-
-  const handleSave = () => onUpdate({ ...svc, ...form });
-
-  if (editing) {
-    return (
-      <tr>
-        <td>{svc.id}</td>
-        <td>
-          <Form.Control size="sm" value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} />
-        </td>
-        <td>
-          <Form.Control size="sm" as="textarea" rows={2} value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} />
-        </td>
-        <td>
-          <Form.Control size="sm" value={form.icon} onChange={(e) => setForm((f) => ({ ...f, icon: e.target.value }))} />
-        </td>
-        <td>
-          <Form.Control size="sm" type="color" value={form.color} onChange={(e) => setForm((f) => ({ ...f, color: e.target.value }))} />
-        </td>
-        <td>
-          <Button size="sm" variant="success" onClick={handleSave}>
-            <FaSave />
-          </Button>
-          <Button size="sm" variant="secondary" onClick={() => setEditing(false)}>
-            Batal
-          </Button>
-        </td>
-      </tr>
-    );
-  }
-
-  return (
-    <tr>
-      <td>{svc.id}</td>
-      <td>{svc.title}</td>
-      <td>{svc.description}</td>
-      <td>{svc.icon}</td>
-      <td>
-        <input type="color" value={svc.color} disabled style={{ width: "30px", height: "30px", border: "none" }} />
-      </td>
-      <td>
-        <Button size="sm" variant="outline-primary" onClick={() => setEditing(true)}>
-          <FaEdit />
-        </Button>
-        <Button size="sm" variant="outline-danger" onClick={onDelete}>
-          <FaTrash />
-        </Button>
-      </td>
-    </tr>
   );
 };
 
