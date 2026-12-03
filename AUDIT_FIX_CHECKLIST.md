@@ -85,9 +85,7 @@
 
 *Urutan prioritas: skor terendah dulu (Tabungan Report → Pinjaman Report)*
 
-| ✓ | No | Halaman | File Audit | Skor | Status | Estimasi |
-|---|----|---------|------------|------|--------|----------|
-| ☐ | 1 | **Tabungan Report** | `18-tabungan-report-page-audit.md` | **15/80** | 🟡 Perbaikan Besar | 1 hari |
+| ✓ | 1 | **Tabungan Report** | `18-tabungan-report-page-audit.md` | **15/80** | 🟡 Perbaikan Besar | 1 hari |
 | ☐ | 2 | **Pinjaman Report** | `13-pinjaman-report-page-audit.md` | **23/80** | 🔴 **TIDAK LULUS** | 1 hari |
 | ☐ | 3 | **Arisan Batch** | `15-arisan-batch-page-audit.md` | **23/80** | 🟡 Perbaikan Besar | 1 hari |
 | ☐ | 4 | **Arisan Report** | `16-arisan-report-page-audit.md` | **24/80** | 🟡 Perbaikan Besar | 1 hari |
@@ -97,7 +95,15 @@
 | ☐ | 8 | **Investasi Halal List** | `19-investasi-halal-list-page-audit.md` | **28/80** | 🟡 Perbaikan Besar | 1 hari |
 | ☐ | 9 | **Simpanan Dashboard** | `05-simpanan-page-audit.md` | **27/80** | 🟡 Perbaikan Besar | 1 hari |
 | ☐ | 10 | **Jual Beli Dashboard** | `06-jual-beli-page-audit.md` | **27/80** | 🟡 Perbaikan Besar | 1 hari |
-| ☑ | 11 | **Members (Anggota)** | `04-members-page-audit.md` | **27/80** | ✅ Sudah Phase 2 | — |
+| ☐ | 11 | **Simpanan Report** | `06-simpanan-report-page-audit.md` | **29/80** | 🟡 Perbaikan Besar | 1 hari |
+| ☐ | 12 | **Pinjaman List** | `12-pinjaman-list-page-audit.md` | **29/80** | 🟡 Perbaikan Besar | 1 hari |
+| ☐ | 13 | **Jual Beli Report** | `08-jual-beli-report-page-audit.md` | **30/80** | 🟡 Perbaikan Besar | 1 hari |
+| ☐ | 14 | **Pendanaan Syariah List** | `21-pendanaan-syariah-list-page-audit.md` | **30/80** | 🟡 Perbaikan Besar | 1 hari |
+| ☐ | 15 | **Pendanaan Syariah Report** | `22-pendanaan-syariah-report-page-audit.md` | **30/80** | 🟡 Perbaikan Besar | 1 hari |
+| ☐ | 16 | **Investasi Halal Report** | `20-investasi-halal-report-page-audit.md` | **30/80** | 🟡 Perbaikan Besar | 1 hari |
+| ☐ | 17 | **Payment Fee Config** | `11-payment-fee-config-page-audit.md` | **31/80** | 🟡 Perbaikan Besar | 1 hari |
+| ☐ | 18 | **Pinjaman Input Modal** | `14-pinjaman-input-modal-audit.md` | **32/80** | 🟡 Perbaikan Besar | 1 hari |
+| ☐ | 19 | **Akad Config** | `09-akad-config-page-audit.md` | **33/80** | 🟡 Perbaikan Besar | 1 hari |
 | ☑ | 12 | **Dashboard** | `03-dashboard-page-audit.md` | **27/80** | ✅ Sudah Phase 2 | — |
 | ☐ | 13 | **Simpanan Report** | `06-simpanan-report-page-audit.md` | **29/80** | 🟡 Perbaikan Besar | 1 hari |
 | ☐ | 14 | **Pinjaman List** | `12-pinjaman-list-page-audit.md` | **29/80** | 🟡 Perbaikan Besar | 1 hari |
