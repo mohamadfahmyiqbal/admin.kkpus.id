@@ -346,13 +346,13 @@ const GenericImportModal = ({
 
         <Form onSubmit={handleSubmit} className="mt-2">
           <Form.Group>
-            <Form.Label className="fw-semibold small mb-2 text-dark d-flex align-items-center gap-2">
+            <Form.Label htmlFor="generic-import-file" className="fw-semibold small mb-2 text-dark d-flex align-items-center gap-2">
               <ActiveIcon size={15} weight="bold" aria-hidden="true" />
               Unggah File Excel — {activeConfig.label} (.xlsx / .xls)
             </Form.Label>
             <Form.Control
               ref={fileInputRef}
-              type="file"
+              id="generic-import-file"
               accept=".xlsx, .xls"
               onChange={handleFileChange}
               disabled={uploading}

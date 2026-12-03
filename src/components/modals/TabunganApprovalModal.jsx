@@ -364,7 +364,7 @@ const TabunganApprovalModal = ({
         {canApprove && (
           <div className="animate-fade-in border-top pt-4 mt-2">
             <Form.Group>
-              <Form.Label className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
+              <Form.Label htmlFor="tabungan-note" className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
                 Catatan (Opsional)
               </Form.Label>
               <Form.Control aria-label="Filter Tambahkan catatan persetujuan di sini"

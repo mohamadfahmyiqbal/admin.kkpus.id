@@ -195,12 +195,12 @@ const ImportExcelModal = ({ show, onHide, onSuccess }) => {
 
         <Form onSubmit={handleSubmit} className="mt-4">
           <Form.Group>
-            <Form.Label className="fw-semibold small mb-2 text-dark">
+            <Form.Label htmlFor="import-excel-file" className="fw-semibold small mb-2 text-dark">
               Unggah File Excel ({activeTab === "kontrak" ? "Kontrak Jual Beli" : "Riwayat Cicilan"})
             </Form.Label>
             <div className="position-relative">
               <Form.Control
-                type="file"
+                id="import-excel-file"
                 accept=".xlsx, .xls"
                 onChange={handleFileChange}
                 disabled={uploading}

@@ -239,7 +239,7 @@ export const WithdrawalApprovalModal = ({
         {canApprove && (
           <div className="border-top pt-3">
             <Form.Group>
-              <Form.Label className="small fw-bold text-muted">
+              <Form.Label htmlFor="withdrawal-note" className="small fw-bold text-muted">
                 Catatan Persetujuan / Penolakan (Opsional)
               </Form.Label>
               <Form.Control aria-label="Filter Tambahkan catatan persetujuan atau alasan"

@@ -136,12 +136,12 @@ const ImportInvestasiModal = ({ show, onHide, onSuccess }) => {
 
         <Form onSubmit={handleSubmit} className="mt-4">
           <Form.Group>
-            <Form.Label className="fw-semibold small mb-2 text-dark">
+            <Form.Label htmlFor="import-investasi-file" className="fw-semibold small mb-2 text-dark">
               Unggah File Excel
             </Form.Label>
             <div className="position-relative">
               <Form.Control
-                type="file"
+                id="import-investasi-file"
                 accept=".xlsx, .xls"
                 onChange={handleFileChange}
                 disabled={loading}

@@ -13,7 +13,7 @@ const PendanaanActionForm = ({
       {currentRole?.toLowerCase() === "bendahara" &&
         transaction?.metode_pencairan !== "Tunai" && (
           <Form.Group className="mb-3">
-            <Form.Label className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
+            <Form.Label htmlFor="pendanaan-transfer-proof" className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
               Bukti Transfer <span className="text-danger">*</span>
             </Form.Label>
             <Form.Control
@@ -28,7 +28,7 @@ const PendanaanActionForm = ({
           </Form.Group>
         )}
       <Form.Group>
-        <Form.Label className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
+        <Form.Label htmlFor="pendanaan-note" className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
           Catatan (Opsional)
         </Form.Label>
         <Form.Control aria-label="Filter Tambahkan catatan persetujuan di sini"

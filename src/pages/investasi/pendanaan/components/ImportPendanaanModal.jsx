@@ -135,11 +135,12 @@ const ImportPendanaanModal = ({ show, onHide, onSuccess }) => {
 
         <Form onSubmit={handleSubmit} className="mt-4">
           <Form.Group>
-            <Form.Label className="fw-semibold small mb-2 text-dark">
+            <Form.Label htmlFor="import-pendanaan-file" className="fw-semibold small mb-2 text-dark">
               Unggah File Excel
             </Form.Label>
             <div className="position-relative">
               <Form.Control
+                id="import-pendanaan-file"
                 type="file"
                 accept=".xlsx, .xls"
                 onChange={handleFileChange}

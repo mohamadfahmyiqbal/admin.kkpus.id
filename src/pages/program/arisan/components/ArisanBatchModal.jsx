@@ -37,7 +37,7 @@ const ArisanBatchModal = ({
             <div className="row g-3">
               <div className="col-md-12">
                 <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
+                  <Form.Label htmlFor="program-name" className="fw-medium text-dark small">
                     Nama Program
                   </Form.Label>
                   <Form.Control aria-label="Filter Contoh: Arisan Umrah Keluarga"
@@ -53,7 +53,7 @@ const ArisanBatchModal = ({
               </div>
               <div className="col-md-6">
                 <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
+                  <Form.Label htmlFor="category" className="fw-medium text-dark small">
                     Kategori
                   </Form.Label>
                   <Form.Control aria-label="Filter Contoh: Umrah"

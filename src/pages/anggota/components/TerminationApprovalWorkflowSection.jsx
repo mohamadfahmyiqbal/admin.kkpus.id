@@ -83,7 +83,7 @@ const TerminationApprovalWorkflowSection = ({
 
         <div className="mt-3">
           <Form.Group>
-            <Form.Label className="small fw-bold text-dark">Catatan / Pesan</Form.Label>
+            <Form.Label htmlFor="termination-note" className="small fw-bold text-dark">Catatan / Pesan</Form.Label>
             <Form.Control aria-label="Filter Tambahkan catatan persetujuan atau penolakan"
               as="textarea"
               rows={3}
@@ -94,7 +94,7 @@ const TerminationApprovalWorkflowSection = ({
           </Form.Group>
           {isBendaharaStep && (
             <Form.Group className="mt-3">
-              <Form.Label className="small fw-bold text-danger">Bukti Transfer (Wajib)</Form.Label>
+              <Form.Label htmlFor="termination-transfer-proof" className="small fw-bold text-danger">Bukti Transfer (Wajib)</Form.Label>
               <Form.Control
                 type="file"
                 accept="image/jpeg,image/png,image/jpg,application/pdf"

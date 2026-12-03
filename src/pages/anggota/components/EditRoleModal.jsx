@@ -144,9 +144,9 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
           )}
 
           <div className="mb-2">
-            <label className="fw-bold small text-dark mb-2">
+            <Form.Label htmlFor="role-select" className="fw-bold small text-dark mb-2">
               Pilih Peran / Hak Akses Pengguna:
-            </label>
+            </Form.Label>
             <p className="text-muted small mb-3">
               Pilih satu atau beberapa role yang akan diberikan kepada anggota ini. Jika semua tidak dicentang, anggota akan berstatus sebagai <b>Anggota Biasa</b>.
             </p>
