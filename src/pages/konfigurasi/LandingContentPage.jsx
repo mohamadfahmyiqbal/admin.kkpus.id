@@ -19,10 +19,8 @@ const LandingContentPage = () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await landingService.getLandingContent();
-      if (res.data?.success && res.data.data) {
-        setContent((prev) => ({ ...prev, ...res.data.data }));
-      }
+      const res = await landingService.getContent();
+      setContent(res.data || content);
     } catch (err) {
       setError("Gagal mengambil data. Pastikan server berjalan.");
     } finally {
@@ -35,103 +33,71 @@ const LandingContentPage = () => {
   }, []);
 
   const handleChange = (section, field, value) => {
-    setContent((prev) => ({
-      ...prev,
-      [section]: { ...prev[section], [field]: value },
-    }));
+    setContent((prev) => ({ ...prev, [section]: { ...prev[section], [field]: value } }));
   };
 
   const handleArrayChange = (section, arrayField, index, field, value) => {
     setContent((prev) => ({
       ...prev,
-      [section]: {
-        ...prev[section],
-        [arrayField]: prev[section][arrayField].map((item, i) =>
-          i === index ? { ...item, [field]: value } : item
-        ),
-      },
+      [section]: { ...prev[section], [arrayField]: prev[section][arrayField].map((item, i) => (i === index ? { ...item, [field]: value } : item)) },
     }));
   };
 
   const addArrayItem = (section, arrayField, newItem) => {
     setContent((prev) => ({
       ...prev,
-      [section]: {
-        ...prev[section],
-        [arrayField]: [...prev[section][arrayField], newItem],
-      },
+      [section]: { ...prev[section], [arrayField]: [...prev[section][arrayField], newItem] },
     }));
   };
 
   const removeArrayItem = (section, arrayField, index) => {
     setContent((prev) => ({
       ...prev,
-      [section]: {
-        ...prev[section],
-        [arrayField]: prev[section][arrayField].filter((_, i) => i !== index),
-      },
+      [section]: { ...prev[section], [arrayField]: prev[section][arrayField].filter((_, i) => i !== index) },
     }));
   };
 
   const handleSave = async () => {
     setSaving(true);
     try {
-      const res = await landingService.updateLandingContent(content);
-      if (res.data?.success) {
-        Swal.fire("Tersimpan", "Konten landing page berhasil diperbarui", "success");
-      } else {
-        throw new Error(res.data?.message || "Gagal menyimpan");
-      }
+      await landingService.saveContent(content);
+      Swal.fire("Berhasil", "Konten landing page tersimpan", "success");
     } catch (err) {
-      Swal.fire("Gagal", err.message || "Terjadi kesalahan saat menyimpan", "error");
+      Swal.fire("Gagal", err?.response?.data?.message || "Terjadi kesalahan", "error");
     } finally {
       setSaving(false);
     }
   };
 
   if (loading) {
-    return (
-      <div className="d-flex justify-content-center py-5">
-        <Spinner animation="border" role="status">
-          <span className="visually-hidden">Memuat...</span>
-        </Spinner>
-      </div>
-    );
+    return <div className="text-center py-5"><Spinner animation="border" role="status" /></div>;
   }
 
   return (
     <div className="container-fluid py-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h2 className="mb-0">Konten Landing Page</h2>
-        <Button variant="primary" onClick={handleSave} disabled={saving}>
-          <FaSave className="me-1" /> {saving ? "Menyimpan..." : "Simpan Semua"}
-        </Button>
-      </div>
+      <h2 className="mb-4 fw-bold text-dark">Konten Landing Page</h2>
+      {error && <Alert variant="danger" className="mb-3">{error}</Alert>}
+      <Button variant="primary" onClick={handleSave} disabled={saving}>
+        {saving ? "Menyimpan..." : <><FaSave className="me-2" /> Simpan Perubahan</>}
+      </Button>
 
-      {error && (
-        <Alert variant="danger" className="mb-3" onClose={() => setError(null)} dismissible>
-          {error}
-        </Alert>
-      )}
-
-      <Accordion defaultActiveKey="0">
-        {/* HERO */}
+      <Accordion className="mt-4">
         <Accordion.Item eventKey="0">
           <Accordion.Header>
             <FaEdit className="me-2" /> Hero Section
           </Accordion.Header>
           <Accordion.Body>
             <Form>
-              <Form.Group className="mb-3">
-                <Form.Label>Badge</Form.Label>
+              <Form.Group className="mb-3" controlId="hero-badge">
+                <Form.Label htmlFor="hero-badge">Badge</Form.Label>
                 <Form.Control
                   value={content.hero.badge}
                   onChange={(e) => handleChange("hero", "badge", e.target.value)}
                   placeholder="Koperasi & Layanan Pembiayaan Usaha Syariah"
                 />
               </Form.Group>
-              <Form.Group className="mb-3">
-                <Form.Label>Judul</Form.Label>
+              <Form.Group className="mb-3" controlId="hero-title">
+                <Form.Label htmlFor="hero-title">Judul</Form.Label>
                 <Form.Control
                   as="textarea"
                   rows={2}
@@ -140,8 +106,8 @@ const LandingContentPage = () => {
                   placeholder="Paguyuban Usaha Sukses<br />Kekal & Berkah"
                 />
               </Form.Group>
-              <Form.Group className="mb-3">
-                <Form.Label>Subtitle</Form.Label>
+              <Form.Group className="mb-3" controlId="hero-subtitle">
+                <Form.Label htmlFor="hero-subtitle">Subtitle</Form.Label>
                 <Form.Control
                   as="textarea"
                   rows={2}
@@ -161,101 +127,43 @@ const LandingContentPage = () => {
                       onChange={(e) => handleArrayChange("hero", "features", i, "label", e.target.value)}
                       placeholder={`Label fitur ${i + 1}`}
                     />
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={feat.icon || ""}
-                      onChange={(e) => handleArrayChange("hero", "features", i, "icon", e.target.value)}
-                      placeholder={`Ikon (FaCheckCircle, FaShieldAlt, ...)`}
-                    />
-                    <button
-                      type="button"
-                      className="btn btn-outline-danger"
-                      onClick={() => removeArrayItem("hero", "features", i)}
-                    >
+                    <Button variant="outline-danger" size="sm" onClick={() => removeArrayItem("hero", "features", i)} disabled={content.hero.features.length <= 1}>
                       Hapus
-                    </button>
+                    </Button>
                   </div>
                 ))}
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-secondary"
-                  onClick={() => addArrayItem("hero", "features", { label: "", icon: "" })}
-                >
-                  + Tambah Fitur
-                </button>
-              </div>
-              <div className="mb-3">
-                <label className="form-label">Tombol</label>
-                {content.hero.buttons.map((btn, i) => (
-                  <div key={i} className="input-group mb-2">
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={btn.text || ""}
-                      onChange={(e) => handleArrayChange("hero", "buttons", i, "text", e.target.value)}
-                      placeholder="Teks tombol"
-                    />
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={btn.target || ""}
-                      onChange={(e) => handleArrayChange("hero", "buttons", i, "target", e.target.value)}
-                      placeholder="Target section ID (layanan, tentang)"
-                    />
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={btn.variant || "primary"}
-                      onChange={(e) => handleArrayChange("hero", "buttons", i, "variant", e.target.value)}
-                      placeholder="primary/outline-light"
-                    />
-                    <button
-                      type="button"
-                      className="btn btn-outline-danger"
-                      onClick={() => removeArrayItem("hero", "buttons", i)}
-                    >
-                      Hapus
-                    </button>
-                  </div>
-                ))}
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-secondary"
-                  onClick={() => addArrayItem("hero", "buttons", { text: "", target: "", variant: "primary" })}
-                >
-                  + Tambah Tombol
-                </button>
+                <Button variant="outline-primary" size="sm" onClick={() => addArrayItem("hero", "features", { label: "" })}>
+                  Tambah Fitur
+                </Button>
               </div>
             </Form>
           </Accordion.Body>
         </Accordion.Item>
 
-        {/* HOW IT WORKS */}
         <Accordion.Item eventKey="1">
           <Accordion.Header>
             <FaEdit className="me-2" /> How It Works
           </Accordion.Header>
           <Accordion.Body>
             <Form>
-              <Form.Group className="mb-3">
-                <Form.Label>Badge</Form.Label>
+              <Form.Group className="mb-3" controlId="how-it-works-badge">
+                <Form.Label htmlFor="how-it-works-badge">Badge</Form.Label>
                 <Form.Control
                   value={content.howItWorks.badge}
                   onChange={(e) => handleChange("howItWorks", "badge", e.target.value)}
                   placeholder="Langkah Mudah"
                 />
               </Form.Group>
-              <Form.Group className="mb-3">
-                <Form.Label>Judul</Form.Label>
+              <Form.Group className="mb-3" controlId="how-it-works-title">
+                <Form.Label htmlFor="how-it-works-title">Judul</Form.Label>
                 <Form.Control
                   value={content.howItWorks.title}
                   onChange={(e) => handleChange("howItWorks", "title", e.target.value)}
                   placeholder="Cara Kerja Kami"
                 />
               </Form.Group>
-              <Form.Group className="mb-3">
-                <Form.Label>Subtitle</Form.Label>
+              <Form.Group className="mb-3" controlId="how-it-works-subtitle">
+                <Form.Label htmlFor="how-it-works-subtitle">Subtitle</Form.Label>
                 <Form.Control
                   as="textarea"
                   rows={2}
@@ -273,188 +181,108 @@ const LandingContentPage = () => {
                         <input
                           type="text"
                           className="form-control"
-                          value={step.title || ""}
-                          onChange={(e) => handleArrayChange("howItWorks", "steps", i, "title", e.target.value)}
-                          placeholder="Judul langkah"
+                          value={step.label || ""}
+                          onChange={(e) => handleArrayChange("howItWorks", "steps", i, "label", e.target.value)}
+                          placeholder={`Label langkah ${i + 1}`}
                         />
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={step.icon || ""}
-                          onChange={(e) => handleArrayChange("howItWorks", "steps", i, "icon", e.target.value)}
-                          placeholder="Ikon (FaUserPlus, FaClipboardList, ...)"
-                        />
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={step.color || "#1877f2"}
-                          onChange={(e) => handleArrayChange("howItWorks", "steps", i, "color", e.target.value)}
-                          placeholder="Warna hex"
-                        />
+                        <Button variant="outline-danger" size="sm" onClick={() => removeArrayItem("howItWorks", "steps", i)} disabled={content.howItWorks.steps.length <= 1}>
+                          Hapus
+                        </Button>
                       </div>
-                      <Form.Control
-                        as="textarea"
-                        rows={2}
-                        value={step.description || ""}
-                        onChange={(e) => handleArrayChange("howItWorks", "steps", i, "description", e.target.value)}
-                        placeholder="Deskripsi langkah"
-                      />
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-outline-danger mt-2"
-                        onClick={() => removeArrayItem("howItWorks", "steps", i)}
-                      >
-                        Hapus
-                      </button>
                     </Card.Body>
                   </div>
                 ))}
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-secondary"
-                  onClick={() =>
-                    addArrayItem("howItWorks", "steps", {
-                      title: "",
-                      description: "",
-                      icon: "",
-                      color: "#1877f2",
-                    })
-                  }
-                >
-                  + Tambah Langkah
-                </button>
+                <Button variant="outline-primary" size="sm" onClick={() => addArrayItem("howItWorks", "steps", { label: "" })}>
+                  Tambah Langkah
+                </Button>
               </div>
             </Form>
           </Accordion.Body>
         </Accordion.Item>
 
-        {/* CTA */}
         <Accordion.Item eventKey="2">
           <Accordion.Header>
             <FaEdit className="me-2" /> Call to Action
           </Accordion.Header>
           <Accordion.Body>
             <Form>
-              <Form.Group className="mb-3">
-                <Form.Label>Heading</Form.Label>
+              <Form.Group className="mb-3" controlId="cta-heading">
+                <Form.Label htmlFor="cta-heading">Heading</Form.Label>
                 <Form.Control
                   value={content.cta.heading}
                   onChange={(e) => handleChange("cta", "heading", e.target.value)}
-                  placeholder="Siap Mengembangkan Usaha Anda?"
+                  placeholder="Mulai Usaha Anda Sekarang"
                 />
               </Form.Group>
-              <Form.Group className="mb-3">
-                <Form.Label>Subheading</Form.Label>
+              <Form.Group className="mb-3" controlId="cta-subheading">
+                <Form.Label htmlFor="cta-subheading">Subheading</Form.Label>
                 <Form.Control
+                  as="textarea"
+                  rows={2}
                   value={content.cta.subheading}
                   onChange={(e) => handleChange("cta", "subheading", e.target.value)}
-                  placeholder="Bergabung sekarang dan rasakan manfaatnya."
+                  placeholder="Dapatkan solusi pembiayaan syariah terpercaya"
                 />
               </Form.Group>
               <div className="mb-3">
-                <label className="form-label">Tombol</label>
+                <label className="form-label">Tombol CTA</label>
                 {content.cta.buttons.map((btn, i) => (
-                  <div key={i} className="input-group mb-2">
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={btn.text || ""}
-                      onChange={(e) => handleArrayChange("cta", "buttons", i, "text", e.target.value)}
-                      placeholder="Teks tombol"
-                    />
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={btn.action || "register"}
-                      onChange={(e) => handleArrayChange("cta", "buttons", i, "action", e.target.value)}
-                      placeholder="register/contact"
-                    />
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={btn.variant || "primary"}
-                      onChange={(e) => handleArrayChange("cta", "buttons", i, "variant", e.target.value)}
-                      placeholder="primary/outline-light"
-                    />
-                    <button
-                      type="button"
-                      className="btn btn-outline-danger"
-                      onClick={() => removeArrayItem("cta", "buttons", i)}
-                    >
-                      Hapus
-                    </button>
+                  <div key={i} className="row g-2 mb-2">
+                    <div className="col-md-6">
+                      <input
+                        type="text"
+                        className="form-control"
+                        value={btn.label || ""}
+                        onChange={(e) => handleArrayChange("cta", "buttons", i, "label", e.target.value)}
+                        placeholder={`Label tombol ${i + 1}`}
+                      />
+                    </div>
+                    <div className="col-md-6">
+                      <input
+                        type="text"
+                        className="form-control"
+                        value={btn.url || ""}
+                        onChange={(e) => handleArrayChange("cta", "buttons", i, "url", e.target.value)}
+                        placeholder="https://..."
+                      />
+                    </div>
+                    <div className="col-12">
+                      <Button variant="outline-danger" size="sm" onClick={() => removeArrayItem("cta", "buttons", i)} disabled={content.cta.buttons.length <= 1}>
+                        Hapus
+                      </Button>
+                    </div>
                   </div>
                 ))}
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-secondary"
-                  onClick={() => addArrayItem("cta", "buttons", { text: "", action: "", variant: "primary" })}
-                >
-                  + Tambah Tombol
-                </button>
+                <Button variant="outline-primary" size="sm" onClick={() => addArrayItem("cta", "buttons", { label: "", url: "" })}>
+                  Tambah Tombol
+                </Button>
               </div>
             </Form>
           </Accordion.Body>
         </Accordion.Item>
 
-        {/* FOOTER */}
         <Accordion.Item eventKey="3">
           <Accordion.Header>
             <FaEdit className="me-2" /> Footer
           </Accordion.Header>
           <Accordion.Body>
             <Form>
-              <Form.Group className="mb-3">
-                <Form.Label>Deskripsi</Form.Label>
+              <Form.Group className="mb-3" controlId="footer-description">
+                <Form.Label htmlFor="footer-description">Deskripsi</Form.Label>
                 <Form.Control
                   as="textarea"
-                  rows={2}
+                  rows={3}
                   value={content.footer.description}
                   onChange={(e) => handleChange("footer", "description", e.target.value)}
-                  placeholder="Membangun ekonomi umat yang kuat, amanah, dan penuh keberkahan."
+                  placeholder="Tentang koperasi Anda..."
                 />
               </Form.Group>
-              <div className="mb-3">
-                <label className="form-label">Tautan Layanan</label>
-                {content.footer.links.map((link, i) => (
-                  <div key={i} className="input-group mb-2">
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={link.text || ""}
-                      onChange={(e) => handleArrayChange("footer", "links", i, "text", e.target.value)}
-                      placeholder="Teks tautan"
-                    />
-                    <input
-                      type="text"
-                      className="form-control"
-                      value={link.href || "#layanan"}
-                      onChange={(e) => handleArrayChange("footer", "links", i, "href", e.target.value)}
-                      placeholder="#layanan"
-                    />
-                    <button
-                      type="button"
-                      className="btn btn-outline-danger"
-                      onClick={() => removeArrayItem("footer", "links", i)}
-                    >
-                      Hapus
-                    </button>
-                  </div>
-                ))}
-                <button
-                  type="button"
-                  className="btn btn-sm btn-outline-secondary"
-                  onClick={() => addArrayItem("footer", "links", { text: "", href: "#layanan" })}
-                >
-                  + Tambah Tautan
-                </button>
-              </div>
-              <Form.Group className="mb-3">
-                <Form.Label>Copyright</Form.Label>
+              <Form.Group className="mb-3" controlId="footer-copyright">
+                <Form.Label htmlFor="footer-copyright">Copyright</Form.Label>
                 <Form.Control
                   value={content.footer.copyright}
                   onChange={(e) => handleChange("footer", "copyright", e.target.value)}
-                  placeholder="© 2025 Paguyuban Usaha Sukses"
+                  placeholder="© 2026 Koperasi Syariah"
                 />
               </Form.Group>
             </Form>
