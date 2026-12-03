@@ -145,8 +145,8 @@ const ImportAnggotaModal = ({ show, onHide, onSuccess }) => {
         </Alert>
 
         <Form onSubmit={handleSubmit} className="mt-4">
-          <Form.Group>
-            <Form.Label className="fw-semibold small mb-2 text-dark">
+          <Form.Group controlId="import-anggota-file">
+            <Form.Label htmlFor="import-anggota-file" className="fw-semibold small mb-2 text-dark">
               Unggah File Excel (.xlsx / .xls)
             </Form.Label>
             <div className="position-relative">

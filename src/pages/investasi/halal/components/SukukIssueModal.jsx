@@ -96,8 +96,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
         <Modal.Body>
           <Row className="g-3">
             <Col md={12}>
-              <Form.Group>
-                <Form.Label>Nama Produk</Form.Label>
+              <Form.Group controlId="sukuk-issue-name">
+                <Form.Label htmlFor="sukuk-issue-name">Nama Produk</Form.Label>
                 <Form.Control
                   type="text"
                   name="issue_name"
@@ -108,8 +108,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
-                <Form.Label>Penerbit</Form.Label>
+              <Form.Group controlId="sukuk-issuer">
+                <Form.Label htmlFor="sukuk-issuer">Penerbit</Form.Label>
                 <Form.Control
                   type="text"
                   name="issuer"
@@ -120,8 +120,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
-                <Form.Label>Kategori / Jenis</Form.Label>
+              <Form.Group controlId="sukuk-type">
+                <Form.Label htmlFor="sukuk-type">Kategori / Jenis</Form.Label>
                 <Form.Control
                   type="text"
                   name="type"
@@ -132,8 +132,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
-                <Form.Label>Target Pendanaan (Rp)</Form.Label>
+              <Form.Group controlId="sukuk-total-amount">
+                <Form.Label htmlFor="sukuk-total-amount">Target Pendanaan (Rp)</Form.Label>
                 <Form.Control
                   type="number"
                   name="total_amount"
@@ -144,8 +144,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
-                <Form.Label>Minimum Investasi (Rp)</Form.Label>
+              <Form.Group controlId="sukuk-min-investment">
+                <Form.Label htmlFor="sukuk-min-investment">Minimum Investasi (Rp)</Form.Label>
                 <Form.Control
                   type="number"
                   name="min_investment"
@@ -156,8 +156,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
-                <Form.Label>Proyeksi Imbal Hasil (Kupon)</Form.Label>
+              <Form.Group controlId="sukuk-coupon">
+                <Form.Label htmlFor="sukuk-coupon">Proyeksi Imbal Hasil (Kupon)</Form.Label>
                 <Form.Control aria-label="Filter Cth: 8.0% p.a."
                   type="text"
                   name="coupon"
@@ -169,8 +169,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
-                <Form.Label>Tenor</Form.Label>
+              <Form.Group controlId="sukuk-tenor">
+                <Form.Label htmlFor="sukuk-tenor">Tenor</Form.Label>
                 <Form.Control
                   type="text"
                   name="tenor"
@@ -181,8 +181,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
-                <Form.Label>Harga Sukuk per Lembar (Rp)</Form.Label>
+              <Form.Group controlId="sukuk-price">
+                <Form.Label htmlFor="sukuk-price">Harga Sukuk per Lembar (Rp)</Form.Label>
                 <Form.Control
                   type="number"
                   name="price"
@@ -193,8 +193,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
-                <Form.Label>Status</Form.Label>
+              <Form.Group controlId="sukuk-status">
+                <Form.Label htmlFor="sukuk-status">Status</Form.Label>
                 <Form.Select
                   name="status"
                   value={form.status}
@@ -208,8 +208,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
-                <Form.Label>Tanggal Mulai</Form.Label>
+              <Form.Group controlId="sukuk-start-date">
+                <Form.Label htmlFor="sukuk-start-date">Tanggal Mulai</Form.Label>
                 <Form.Control
                   type="date"
                   name="start_date"
@@ -220,8 +220,8 @@ const SukukIssueModal = ({ show, onHide, data, onSuccess }) => {
               </Form.Group>
             </Col>
             <Col md={6}>
-              <Form.Group>
-                <Form.Label>Tanggal Berakhir</Form.Label>
+              <Form.Group controlId="sukuk-end-date">
+                <Form.Label htmlFor="sukuk-end-date">Tanggal Berakhir</Form.Label>
                 <Form.Control
                   type="date"
                   name="end_date"
