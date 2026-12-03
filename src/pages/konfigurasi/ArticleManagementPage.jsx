@@ -230,16 +230,16 @@ const ArticleManagementPage = () => {
         </Modal.Header>
         <Modal.Body>
           <Form>
-            <Form.Group className="mb-3">
-              <Form.Label>Judul <span className="text-danger">*</span></Form.Label>
+            <Form.Group className="mb-3" controlId="article-title">
+              <Form.Label htmlFor="article-title">Judul <span className="text-danger">*</span></Form.Label>
               <Form.Control
                 value={formData.title}
                 onChange={(e) => setFormData((f) => ({ ...f, title: e.target.value }))}
                 placeholder="Judul artikel"
               />
             </Form.Group>
-            <Form.Group className="mb-3">
-              <Form.Label>Isi Artikel <span className="text-danger">*</span></Form.Label>
+            <Form.Group className="mb-3" controlId="article-text">
+              <Form.Label htmlFor="article-text">Isi Artikel <span className="text-danger">*</span></Form.Label>
               <Form.Control
                 as="textarea"
                 rows={6}
@@ -248,8 +248,8 @@ const ArticleManagementPage = () => {
                 placeholder="Konten artikel..."
               />
             </Form.Group>
-            <Form.Group className="mb-3">
-              <Form.Label>URL Gambar (opsional)</Form.Label>
+            <Form.Group className="mb-3" controlId="article-img">
+              <Form.Label htmlFor="article-img">URL Gambar (opsional)</Form.Label>
               <Form.Control
                 value={formData.img}
                 onChange={(e) => setFormData((f) => ({ ...f, img: e.target.value }))}
