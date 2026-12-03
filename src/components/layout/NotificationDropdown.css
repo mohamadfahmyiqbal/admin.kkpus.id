@@ -143,7 +143,7 @@
 
 .notif-tab-count.unread {
   background: #fee2e2;
-  color: #dc2626;
+  color: #b91c1c; /* WCAG 2.2 AA: 5.30:1 on #fee2e2 (was #dc2626 @ 3.95:1) */
 }
 
 .notif-tab-count.warning {
