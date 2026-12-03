@@ -35,7 +35,7 @@ const TabunganReportHeader = ({ onExportExcel, exportDisabled }) => {
             onClick={onExportExcel}
             disabled={exportDisabled}
           >
-            <i className="bi bi-file-earmark-excel me-2" /> Export Excel
+            <i className="bi bi-file-earmark-excel me-2" aria-hidden="true" /> Export Excel
           </button>
         </div>
       </div>

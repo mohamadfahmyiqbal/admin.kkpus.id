@@ -39,7 +39,8 @@ const TabunganListReportTab = ({
           hover
           bordered
           className="align-middle mb-0 text-nowrap compact-table"
-          style={{ minWidth: "1600px" }}
+          style={{ minWidth: "100%" }}
+          aria-label={tableCaption}
         >
           <caption className="visually-hidden">{tableCaption}</caption>
           <thead style={{ position: "sticky", top: 0, zIndex: 2 }}>
@@ -48,35 +49,37 @@ const TabunganListReportTab = ({
                 rowSpan="2"
                 className="align-middle position-sticky sticky-col-no thead-sticky"
                 style={{ borderRight: "1px solid #e2e8f0", width: "50px" }}
+                scope="col"
               >
                 No
               </th>
-              <th rowSpan="2" className="align-middle text-start">
+              <th rowSpan="2" className="align-middle text-start" scope="col">
                 No Transaksi
               </th>
-              <th rowSpan="2" className="align-middle text-start">
+              <th rowSpan="2" className="align-middle text-start" scope="col">
                 Bulan Pencairan
               </th>
               <th
                 rowSpan="2"
                 className="align-middle text-start position-sticky sticky-col-nama thead-sticky sticky-border"
                 style={{ minWidth: "200px" }}
+                scope="col"
               >
                 Nama Anggota
               </th>
-              <th rowSpan="2" className="align-middle text-center">
+              <th rowSpan="2" className="align-middle text-center" scope="col">
                 Termin
               </th>
-              <th rowSpan="2" className="align-middle text-end">
+              <th rowSpan="2" className="align-middle text-end" scope="col">
                 Value Per Bulan
               </th>
-              <th colSpan="1" className="align-middle text-center">
+              <th colSpan="1" className="align-middle text-center" scope="colgroup">
                 Komitmen
               </th>
-              <th colSpan="4" className="align-middle text-center">
+              <th colSpan="4" className="align-middle text-center" scope="colgroup">
                 Balance Termin
               </th>
-              <th colSpan="5" className="align-middle text-center">
+              <th colSpan="5" className="align-middle text-center" scope="colgroup">
                 Aktual Pembayaran
               </th>
             </tr>
@@ -105,7 +108,7 @@ const TabunganListReportTab = ({
                   {ph && (
                     <input
                       type="text"
-                      className="form-control form-control-sm shadow-none"
+                      className="form-control form-control-sm shadow-none filter-touch-target"
                       placeholder={ph}
                       aria-label={`Filter by column ${idx + 1}: ${ph}`}
                       value={searchFilters[idx] || ""}

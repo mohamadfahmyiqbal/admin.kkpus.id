@@ -200,3 +200,12 @@ textarea:focus-visible {
 [data-theme="dark"] .filter-field-select.is-invalid {
   border-color: #f87171;
 }
+
+
+/* WCAG 2.5.5: Filter input touch targets minimum 44×44 px on mobile */
+.filter-touch-target {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.875rem !important;
+}
