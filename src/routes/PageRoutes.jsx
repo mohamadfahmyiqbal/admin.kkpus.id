@@ -130,27 +130,27 @@ const PAGE_COMPONENTS = {
     isProtected: true,
   },
   reportsPage: {
-    component: lazy(() => import("../pages/dashboard/Dashboard")),
+    component: lazy(() => import("../pages/simpanan/SimpananReportPage")),
     isProtected: true,
   },
   settingsPage: {
-    component: lazy(() => import("../pages/dashboard/Dashboard")),
+    component: lazy(() => import("../pages/konfigurasi/GlobalConfigPage")),
     isProtected: true,
   },
   accountPage: {
-    component: lazy(() => import("../pages/dashboard/Dashboard")),
+    component: lazy(() => import("../pages/anggota/MembersPage")),
     isProtected: true,
   },
   registrationsPage: {
-    component: lazy(() => import("../pages/dashboard/Dashboard")),
+    component: lazy(() => import("../pages/anggota/MembersPage")),
     isProtected: true,
   },
   billingPage: {
-    component: lazy(() => import("../pages/dashboard/Dashboard")),
+    component: lazy(() => import("../pages/jualBeli/JualBeliDashboard")),
     isProtected: true,
   },
   transactionsPage: {
-    component: lazy(() => import("../pages/dashboard/Dashboard")),
+    component: lazy(() => import("../pages/tabungan/TabunganPage")),
     isProtected: true,
   },
 };

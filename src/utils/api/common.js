@@ -1,9 +1,29 @@
 import axios from "axios";
 import { jwtEncode } from "../helpers";
 
+// Validate API base URL is properly configured
+const validateApiBaseUrl = (url) => {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
   (import.meta.env.PROD ? "https://api.kkpus.id/api" : "https://localhost:3445/api");
+
+// Log warning if API base URL seems invalid in production
+if (import.meta.env.PROD && !validateApiBaseUrl(API_BASE_URL)) {
+  /* eslint-disable no-console */
+  console.warn(
+    "Invalid API base URL detected. Please set VITE_API_BASE_URL in your environment."
+  );
+  /* eslint-enable no-console */
+}
 
 const api = axios.create({
   baseURL: API_BASE_URL,
