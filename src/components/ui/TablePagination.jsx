@@ -26,8 +26,6 @@ export const TablePagination = ({
   entityLabel = "data",
   ariaLabel = "Pagination",
 }) => {
-  if (totalPages <= 1 && !onPageSizeChange) return null;
-
   // Pagination range logic: show max 7 pages with ellipsis
   const getPaginationRange = useMemo(() => {
     if (totalPages <= 7) {
@@ -41,6 +39,8 @@ export const TablePagination = ({
     }
     return [1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages];
   }, [currentPage, totalPages]);
+
+  if (totalPages <= 1 && !onPageSizeChange) return null;
 
   const startIndex = (currentPage - 1) * pageSize + 1;
   const endIndex = Math.min(currentPage * pageSize, totalItems);

@@ -1,6 +1,8 @@
 import { useState, useMemo } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
+import EmptyState from "../../../components/ui/EmptyState";
 import { Table, Badge, Form, Button, OverlayTrigger, Tooltip } from "react-bootstrap";
+import { ArrowsDownUp, CaretUp, CaretDown, X, Eye, Coins, CheckCircle, Trash } from "phosphor-react";
 
 const JualBeliTable = ({
   list = [],

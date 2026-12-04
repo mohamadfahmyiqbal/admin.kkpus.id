@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
-import { Table, Spinner, Button } from "react-bootstrap";
+import { Table, Spinner, Button, Form } from "react-bootstrap";
+import { ArrowsDownUp, CaretUp, CaretDown, X } from "phosphor-react";
 const JualBeliReportListTable = ({
   listData = [],
   listTotals,
