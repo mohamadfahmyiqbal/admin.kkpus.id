@@ -10,12 +10,12 @@
 
 ## 1. Ringkasan
 
-| Severity | Jumlah |
-|----------|:------:|
-| Critical | 0 |
-| High     | 2 |
-| Medium   | 4 |
-| Low      | 3 |
+| Severity | Jumlah | Status |
+|----------|:------:|:------:|
+| Critical | 0 | — |
+| High     | 2 | ✅ FIXED |
+| Medium   | 4 | ✅ FIXED |
+| Low      | 3 | ✅ FIXED |
 
 ---
 
@@ -23,69 +23,68 @@
 
 ### 🟠 HIGH
 
-#### H1. Skip link target tidak menerima focus (WCAG 2.4.1)
-**Lokasi:** `LayoutGlobal.jsx:52-58`, `main` `tabIndex={-1}` di `LayoutGlobal.jsx:105`
-**Bukti:** Skip link `href="#main-content"` mengarah ke `<main id="main-content" tabIndex={-1}>`. `tabIndex=-1` memungkinkan programmatic focus, namun link sendiri tidak memanggil `focus()` pada target. Banyak browser tidak auto-focus target; skip link menjadi no-op bagi screen reader.
+#### H1. Skip link target tidak menerima focus (WCAG 2.4.1) — ✅ FIXED
+**Lokasi:** `LayoutGlobal.jsx:52-61`
+**Bukti:** Skip link `href="#main-content"` mengarah ke `<main id="main-content" tabIndex={-1}>`. Sebelumnya tidak ada `onClick` untuk memindahkan focus ke target.
 **Impact:** Keyboard users tidak bisa skip ke main content.
-**Fix:** tambahkan `onClick={() => document.getElementById("main-content")?.focus()}` pada skip link, atau atur `tabIndex` dan focus management.
+**Fix:** `onClick` memanggil `document.getElementById("main-content")?.focus()`.
 
-#### H2. Mobile sidebar tanpa focus trap / inert (WCAG 2.4.3)
-**Lokasi:** `LayoutGlobal.jsx:76-90`, `SidebarNav.jsx:74-285`
-**Bukti:** Backdrop `role="button"` menutup sidebar, tetapi tidak ada `aria-modal`, focus trap, atau `inert` pada konten belakang. Fokus keyboard bisa keluar dari sidebar ke elemen di belakang backdrop.
-**Impact:** Keyboard/screen reader users kehilangan konteks dan bisa menginteraksikan elemen di belakang overlay.
-**Fix:** tambah `aria-modal="true"` pada aside, implement focus trap (focus first/last link), set `inert` pada `#main-wrapper` saat sidebar terbuka di mobile.
+#### H2. Mobile sidebar tanpa focus trap / inert (WCAG 2.4.3) — ✅ FIXED
+**Lokasi:** `LayoutGlobal.jsx:95-104`, `SidebarNav.jsx:79-87, 233-235`
+**Bukti:** Sebelumnya backdrop `role="button"` menutup sidebar, tetapi tidak ada `aria-modal`, focus management, atau `inert` pada konten belakang.
+**Impact:** Keyboard/screen reader users kehilangan konteks.
+**Fix:** `role="dialog"` + `aria-modal="true"` pada aside saat mobile terbuka; `inert` pada page-wrapper; auto-focus link pertama saat sidebar dibuka.
 
 ### 🟡 MEDIUM
 
-#### M1. Backdrop role="button" tanpa keyboard semantics yang lengkap
-**Lokasi:** `LayoutGlobal.jsx:76-90`
-**Bukti:** `onKeyDown` hanya menangani Enter/Space. Tidak ada `aria-hidden` saat sidebar tertutup (elemen tidak dirender, OK), tapi saat terbuka, backdrop tidak ditandai `aria-hidden` pada main content.
-**Impact:** Screen reader mengumumkan backdrop sebagai kontrol yang membingungkan.
-**Fix:** set `aria-hidden="true"` pada backdrop, dan `aria-hidden` pada konten utama saat sidebar mobile terbuka.
+#### M1. Backdrop role="button" tanpa keyboard semantics — ✅ FIXED
+**Lokasi:** `LayoutGlobal.jsx:79-85`
+**Bukti:** Backdrop sebelumnya `role="button"` dengan `tabIndex={0}` dan keydown handler yang membingungkan screen reader.
+**Fix:** Diubah menjadi `aria-hidden="true"` non-interactive; penutupan tetap via `onClick`.
 
-#### M2. Touch target toggle sidebar 36×36px (WCAG 2.5.5)
-**Lokasi:** `SidebarToggleButton.jsx:16-28`
-**Bukti:** `width: 36px; height: 36px; minHeight: 36px`. Di bawah 44×44 minimum. CSS `_accessibility.css:42-53` memaksa `min-height: 44px` pada `button`, tetapi inline style `minHeight: 36px !important`? Inline tidak !important, tapi min-height CSS `!important`? Cek: `.btn` min-height 44px tanpa !important. Inline `minHeight: 36px` menang karena specificity inline > class. Hasil: 36px.
-**Impact:** Target sentuh di bawah standar, sulit untuk motor impairment.
-**Fix:** ubah inline ke 44px atau hapus override dan biarkan CSS.
+#### M2. Touch target toggle sidebar 36×36px (WCAG 2.5.5) — ✅ FIXED
+**Lokasi:** `SidebarToggleButton.jsx:14-17`
+**Bukti:** Inline style `36px` override CSS `min-height: 44px`.
+**Fix:** Diubah menjadi `44px` (width/height/minWidth/minHeight).
 
-#### M3. `aria-expanded` pada parent menu item tidak disertai `aria-controls`
-**Lokasi:** `SidebarNav.jsx:44-58`
-**Bukti:** Button has `aria-expanded={isOpen}` tetapi tidak ada `aria-controls` pointing ke submenu `<ul>`. Submenu tidak punya `id`.
-**Impact:** Screen reader tidak tahu submenu mana yang dikontrol.
-**Fix:** beri `id` pada submenu dan `aria-controls` pada tombol.
+#### M3. `aria-expanded` pada parent menu item tanpa `aria-controls` — ✅ FIXED
+**Lokasi:** `SidebarNav.jsx:38, 44`
+**Bukti:** Tombol dropdown punya `aria-expanded` tapi tidak ada `aria-controls`; submenu tidak punya `id`.
+**Fix:** Ditambahkan `aria-controls={submenu-${key}}` pada tombol dan `id={submenu-${key}}` pada `<ul>` submenu.
 
-#### M4. Hardcoded padding-top 112px/64px tidak konsisten dengan design token
-**Lokasi:** `LayoutGlobal.jsx:95`
-**Bukti:** `paddingTop: isDesktop ? "112px" : "64px"`. Design token `--header-height: 64px`, `--header-height-mobile: 58px`. 112px = header 64 + ? (topbar second row?). Tidak terdokumentasi; raw value.
-**Impact:** Maintenance; drift jika header height berubah.
-**Fix:** gunakan CSS var `var(--header-height)` dan dokumentasikan offset.
+#### M4. Hardcoded padding-top 112px/64px tidak konsisten dengan design token — ✅ FIXED
+**Lokasi:** `LayoutGlobal.jsx:98`
+**Bukti:** Nilai raw `112px`/`64px`; token `--header-height` (64px) dan `--header-height-mobile` (58px) tidak dipakai.
+**Fix:** Menggunakan `var(--header-height, 64px)` dan `var(--header-height-mobile, 58px)`.
 
 ### 🟢 LOW
 
-#### L1. Logo `alt="Logo"` generik
-**Lokasi:** `SidebarNav.jsx:196`
-**Bukti:** `alt="Logo"` tidak deskriptif.
-**Fix:** `alt="Logo KKPUS"`.
+#### L1. Logo `alt="Logo"` generik — ✅ FIXED
+**Lokasi:** `SidebarNav.jsx:243`
+**Fix:** Diubah menjadi `alt="Logo KKPUS"`.
 
-#### L2. Redundant `aria-label` pada skip link
-**Lokasi:** `LayoutGlobal.jsx:54`
-**Bukti:** Link text sudah "Skip to main content"; `aria-label` sama. Tidak salah, hanya redundan.
-**Fix:** hapus `aria-label` (opsional).
+#### L2. Redundant `aria-label` pada skip link — ✅ FIXED
+**Lokasi:** `LayoutGlobal.jsx:51`
+**Fix:** `aria-label` dihapus; teks link sudah deskriptif.
 
-#### L3. Duplicate `.skip-link` definition di 3 file
-**Lokasi:** `_accessibility.css:6`, `_components.css:389`, `admin-theme.css:10`
-**Bukti:** Tiga definisi skip-link dengan nilai berbeda (z-index 9999 vs 100, bg hardcoded vs token). Cascade ambiguity.
-**Fix:** konsolidasi ke satu definisi di `_accessibility.css`, hapus duplikat.
+#### L3. Duplicate `.skip-link` definition di 3 file — ✅ FIXED
+**Lokasi:** `_accessibility.css`, `_components.css`, `admin-theme.css`
+**Fix:** Dihapus duplikat; definisi tunggal di `_accessibility.css` yang dipakai.
 
 ---
 
 ## 3. Ringkasan per repo
 
-| Repo | Critical | High | Medium | Low |
-|------|:--------:|:----:|:------:|:---:|
-| admin.kkpus.id | 0 | 2 | 4 | 3 |
-| kkpusid | — | — | — | — |
-| api.kkpus.id | — | — | — | — |
+| Repo | Critical | High | Medium | Low | Status |
+|------|:--------:|:----:|:------:|:---:|:------:|
+| admin.kkpus.id | 0 | 2 | 4 | 3 | ✅ ALL FIXED |
+| kkpusid | — | — | — | — | not in scope |
+| api.kkpus.id | — | — | — | — | not in scope |
 
-Scope review ini hanya layout admin; repo lain tidak disentuh.
+**Verifikasi:** `npm run build` (vite) berhasil setelah semua perbaikan.
+
+**Commit:**
+- `37a533b` — fix(uiux): H1, H2, M2, M4
+- `60c950d` — fix(uiux): M1, M3, L1
+
+Branch `rollback/2026-11-02`, belum di-push.
