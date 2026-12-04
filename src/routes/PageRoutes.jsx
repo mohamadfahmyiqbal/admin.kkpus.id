@@ -13,6 +13,10 @@ const PAGE_COMPONENTS = {
     component: lazy(() => import("../pages/dashboard/Dashboard")),
     isProtected: true,
   },
+  approvalCenter: {
+    component: lazy(() => import("../pages/dashboard/ApprovalCenter")),
+    isProtected: true,
+  },
   membersPage: {
     component: lazy(() => import("../pages/anggota/MembersPage")),
     isProtected: true,

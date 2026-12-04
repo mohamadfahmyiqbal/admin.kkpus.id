@@ -138,7 +138,7 @@ const DashboardApprovalQueue = ({
                   emptyMessage="Tidak ada antrian keanggotaan"
                   onAction={handleReviewClick}
                   onSeeAll={onSeeAll}
-                  seeAllPage="membersPage"
+                  seeAllPage="approvalCenter"
                 />
               </Tab.Pane>
             )}
@@ -150,7 +150,7 @@ const DashboardApprovalQueue = ({
                   emptyMessage="Tidak ada antrian simpanan"
                   onAction={handleWithdrawalReviewClick}
                   onSeeAll={onSeeAll}
-                  seeAllPage="simpananDashboard"
+                  seeAllPage="approvalCenter"
                 />
               </Tab.Pane>
             )}
@@ -164,7 +164,7 @@ const DashboardApprovalQueue = ({
                   emptyMessage="Tidak ada antrian jual beli"
                   onAction={handleJualBeliReviewClick}
                   onSeeAll={onSeeAll}
-                  seeAllPage="jualBeliDashboard"
+                  seeAllPage="approvalCenter"
                 />
               </Tab.Pane>
             )}
@@ -178,7 +178,7 @@ const DashboardApprovalQueue = ({
                   emptyMessage="Tidak ada antrian program"
                   onAction={handleProgramReviewClick}
                   onSeeAll={onSeeAll}
-                  seeAllPage="pinjamanList"
+                  seeAllPage="approvalCenter"
                 />
               </Tab.Pane>
             )}
@@ -192,7 +192,7 @@ const DashboardApprovalQueue = ({
                   emptyMessage="Tidak ada antrian tabungan"
                   onAction={handleTabunganReviewClick}
                   onSeeAll={onSeeAll}
-                  seeAllPage="tabunganList"
+                  seeAllPage="approvalCenter"
                 />
               </Tab.Pane>
             )}
@@ -206,7 +206,7 @@ const DashboardApprovalQueue = ({
                   emptyMessage="Tidak ada antrian investasi"
                   onAction={handleInvestasiReviewClick}
                   onSeeAll={onSeeAll}
-                  seeAllPage="investasiHalalList"
+                  seeAllPage="approvalCenter"
                 />
               </Tab.Pane>
             )}
