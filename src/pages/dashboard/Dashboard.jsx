@@ -1,4 +1,5 @@
 // PATH: src/pages/dashboard/Dashboard.jsx
+import { useState, useEffect } from "react";
 import { jwtEncode } from "../../utils/helpers";
 import { Row, Col, Alert } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
@@ -26,7 +27,6 @@ const Dashboard = () => {
     fetchData,
   } = useDashboardData();
 
-  // Auto-switch to first available tab if current tab is empty (WCAG: Reduce cognitive load)
   useEffect(() => {
     if (!categorizedData || loading) return;
     
@@ -37,6 +37,7 @@ const Dashboard = () => {
     if (availableTabs.length > 0 && !availableTabs.includes(activeTab)) {
       setActiveTab(availableTabs[0]);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [categorizedData, loading]);
 
   const modalState = useDashboardModals(fetchData);
