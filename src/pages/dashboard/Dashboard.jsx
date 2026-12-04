@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { Row, Col } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
-import { jwtEncode } from "../../utils/helpers";
 
 import DashboardHeader from "./components/DashboardHeader";
 import DashboardStats from "./components/DashboardStats";
@@ -42,11 +41,17 @@ const Dashboard = () => {
   const modalState = useDashboardModals(fetchData);
 
   const handleQuickNav = (pageName) => {
-    navigate(`/${jwtEncode({ page: pageName })}`);
+    const routeMap = {
+      reportsPage: "/reports",
+      notificationPage: "/notifications",
+      membersPage: "/anggota",
+      // add more mappings as needed
+    };
+    navigate(routeMap[pageName] || `/${pageName}`);
   };
 
   return (
-    <div className="pb-5">
+    <main className="pb-5" id="main-content">
       <DashboardHeader onOpenLogs={() => handleQuickNav("reportsPage")} />
 
       <DashboardStats stats={statsList} />
@@ -78,7 +83,7 @@ const Dashboard = () => {
       </Row>
 
       <DashboardApprovalModals modalState={modalState} fetchData={fetchData} />
-    </div>
+    </main>
   );
 };
 

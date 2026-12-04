@@ -131,7 +131,6 @@ export const useDashboardData = () => {
       icon: iconMap[s.icon] || s.icon || <Wallet size={28} aria-hidden="true" />,
     }));
   }, [stats]);
-
   const categorizedData = useMemo(() => {
     const manualFromSimpanan = (pendingCategorized?.simpanan || [])
       .filter((s) => s.is_manual_payment);
@@ -153,6 +152,11 @@ export const useDashboardData = () => {
     });
     const registrationPayments = Array.from(allManualRegMap.values());
 
+    const ensureId = (item) => ({
+      ...item,
+      id: item.id ?? `${item.full_name || item.item || item.name || "item"}-${item.date || ""}`,
+    });
+
     return {
       registration: [
         ...(pendingRegistrations || []).map((r) => ({
@@ -162,12 +166,12 @@ export const useDashboardData = () => {
           date: r.registered_at || r.submitted_at || "-",
         })),
         ...registrationPayments,
-      ],
-      simpanan: pendingCategorized?.simpanan || [],
-      jualBeli: pendingCategorized?.jualBeli || [],
-      program: pendingCategorized?.program || [],
-      tabungan: pendingCategorized?.tabungan || [],
-      investasi: pendingCategorized?.investasi || [],
+      ].map(ensureId),
+      simpanan: (pendingCategorized?.simpanan || []).map(ensureId),
+      jualBeli: (pendingCategorized?.jualBeli || []).map(ensureId),
+      program: (pendingCategorized?.program || []).map(ensureId),
+      tabungan: (pendingCategorized?.tabungan || []).map(ensureId),
+      investasi: (pendingCategorized?.investasi || []).map(ensureId),
     };
   }, [pendingRegistrations, pendingCategorized]);
 

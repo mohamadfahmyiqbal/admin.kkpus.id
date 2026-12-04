@@ -21,10 +21,10 @@ const ApprovalTable = ({
             className="text-muted text-uppercase"
             style={{ letterSpacing: "0.5px", fontSize: "0.8rem" }}
           >
-            <th className="px-3 py-2 border-0 bg-light rounded-start">Rincian</th>
-            <th className="px-3 py-2 border-0 bg-light">Nominal</th>
-            <th className="px-3 py-2 border-0 bg-light">Waktu</th>
-            <th className="px-3 py-2 text-end border-0 bg-light rounded-end">
+            <th scope="col" className="px-3 py-2 border-0 bg-light rounded-start">Rincian</th>
+            <th scope="col" className="px-3 py-2 border-0 bg-light">Nominal</th>
+            <th scope="col" className="px-3 py-2 border-0 bg-light">Waktu</th>
+            <th scope="col" className="px-3 py-2 text-end border-0 bg-light rounded-end">
               Aksi
             </th>
           </tr>
@@ -44,8 +44,8 @@ const ApprovalTable = ({
               </td>
             </tr>
           ) : (
-            data.map((item, idx) => (
-              <tr key={item.id || idx}>
+            data.map((item) => (
+              <tr key={item.id}>
                 <td className="px-3 py-3 border-bottom-0">
                   <div
                     className="fw-bold text-dark mb-1 text-truncate"

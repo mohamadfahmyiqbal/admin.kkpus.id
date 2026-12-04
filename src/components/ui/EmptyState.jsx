@@ -15,12 +15,10 @@ export const EmptyState = ({
     className="d-flex flex-column align-items-center justify-content-center py-5 text-center"
   >
     <div
-      className="mb-3 d-flex align-items-center justify-content-center rounded-circle"
+      className="mb-3 d-flex align-items-center justify-content-center rounded-circle bg-subtle text-muted-foreground"
       style={{
         width: "80px",
         height: "80px",
-        backgroundColor: "#f8f9fa",
-        color: "#475569", /* WCAG 2.2 AA: 5.17:1 on #f8f9fa (was #6c757d @ 4.45:1) */
       }}
     >
       <Icon size={40} weight="light" />

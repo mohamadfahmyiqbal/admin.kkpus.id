@@ -10,7 +10,7 @@ const DashboardHeader = ({ onOpenLogs }) => (
         Selamat datang kembali, berikut status operasional hari ini.
       </p>
     </div>
-    <Button
+    <Button type="button"
       variant="primary"
       className="rounded-pill px-4 shadow-sm d-flex align-items-center gap-2"
       onClick={onOpenLogs}

@@ -18,8 +18,8 @@ export const MotionCard = ({ children, className = "", ...props }) => {
 
 const DashboardStats = ({ stats = [] }) => (
   <Row className="mb-4 g-3">
-    {stats.map((s) => (
-      <Col md={4} lg={4} className="mb-3" key={s.title}>
+    {stats.map((s, idx) => (
+      <Col md={4} lg={4} className="mb-3" key={s.title || idx}>
         <MotionCard>
           <div className="card-body d-flex align-items-center p-3" role="article" aria-label={`Statistik ${s.title}: ${s.value}`}>
             <div
@@ -32,10 +32,13 @@ const DashboardStats = ({ stats = [] }) => (
               <h6
                 className="text-muted mb-0 fw-semibold text-uppercase text-truncate"
                 style={{ letterSpacing: "0.5px" }}
+                title={s.title}
               >
                 {s.title}
               </h6>
-              <h5 className="fw-bold mb-0 text-truncate">{s.value}</h5>
+              <h5 className="fw-bold mb-0 text-truncate" title={String(s.value)}>
+                {s.value}
+              </h5>
             </div>
           </div>
         </MotionCard>

@@ -21,6 +21,7 @@ const DashboardNotificationsCard = ({
             variant="flush"
             className="flex-grow-1 overflow-auto"
             style={{ maxHeight: "350px" }}
+            aria-label="Daftar notifikasi sistem"
           >
             {notifications.map((n) => (
               <ListGroup.Item

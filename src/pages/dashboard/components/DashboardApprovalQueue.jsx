@@ -27,7 +27,23 @@ const DashboardApprovalQueue = ({
       <Card.Body className="pt-0">
         <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
           <div className="global-tabs-wrapper mb-3">
-            <Nav variant="pills" className="global-tabs tabs-sm flex-nowrap" role="tablist" aria-label="Kategori antrian persetujuan">
+            <Nav
+              variant="pills"
+              className="global-tabs tabs-sm flex-nowrap"
+              role="tablist"
+              aria-label="Kategori antrian persetujuan"
+              onKeyDown={(e) => {
+                if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                  e.preventDefault();
+                  const tabs = Array.from(e.currentTarget.querySelectorAll('[role="tab"]'));
+                  const currentIndex = tabs.indexOf(document.activeElement);
+                  const nextIndex = e.key === "ArrowRight"
+                    ? (currentIndex + 1) % tabs.length
+                    : (currentIndex - 1 + tabs.length) % tabs.length;
+                  tabs[nextIndex]?.focus();
+                }
+              }}
+            >
               {categorizedData.registration.length > 0 && (
                 <Nav.Item role="presentation">
                   <Nav.Link
