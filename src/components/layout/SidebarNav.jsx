@@ -35,13 +35,13 @@ const MenuItem = memo(function MenuItem({ item, currentPage, openKeys, onDropdow
         <button
           className={`sidebar-link-btn has-arrow ${activeClass}`}
           aria-expanded={isOpen}
-          onClick={(e) => onDropdownToggle(key, e)}
+          aria-controls={`submenu-${key}`}
           type="button"
         >
           {item.icon && <item.icon className="sidebar-icon" size={16} />}
           <span className="sidebar-text">{item.label}</span>
         </button>
-        <ul className={`sidebar-submenu list-unstyled ${isOpen ? "show" : ""}`}>
+        <ul id={`submenu-${key}`} className={`sidebar-submenu list-unstyled ${isOpen ? "show" : ""}`}>
           {item.children.map((child, idx) => (
             <MenuItem
               key={child.key || `${key}-${idx}`}
@@ -240,7 +240,7 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
             <div className="d-flex align-items-center gap-3 sidebar-brand-logo-wrap">
               <img
                 src="/assets/icons/PUSlogo.png"
-                alt="Logo"
+                alt="Logo KKPUS"
                 className="sidebar-brand-logo"
               />
               <div className="d-flex flex-column sidebar-brand-text">

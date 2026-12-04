@@ -80,15 +80,7 @@ const LayoutGlobal = ({ children, pageName }) => {
         <div
           className="dashboard-sidebar-backdrop show"
           onClick={handleCloseSidebar}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              handleCloseSidebar();
-            }
-          }}
-          role="button"
-          tabIndex={0}
-          aria-label="Tutup sidebar"
+          aria-hidden="true"
         />
       )}
 
