@@ -171,6 +171,7 @@ const ImportFailureTable = ({
         style={{ maxHeight: 260, overflowY: "auto" }}
       >
         <Table hover size="sm" className="mb-0 align-middle custom-table-admin">
+          <caption className="visually-hidden">Tabel kegagalan impor meliputi baris, anggota, nama, dan penyebab kegagalan</caption>
           <thead className="sticky-top bg-light">
             <tr>
               <th style={{ width: 70 }} className="py-2">

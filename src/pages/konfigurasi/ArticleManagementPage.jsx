@@ -158,6 +158,7 @@ const ArticleManagementPage = () => {
         <Card.Body className="p-0">
           <div className="table-responsive">
             <Table className="table table-hover align-middle mb-0">
+              <caption className="visually-hidden">Tabel manajemen artikel — ID, judul, preview isi, gambar, dan aksi</caption>
               <thead className="table-light">
                 <tr>
                   <th style={{ width: "50px" }}>ID</th>

@@ -16,6 +16,7 @@ const SetoranInstallmentsTable = ({
   return (
     <div className="table-responsive mt-3 jb-table-wrapper border rounded-3">
       <Table className="custom-table-admin align-middle mb-0" borderless hover>
+        <caption className="visually-hidden">Daftar cicilan setoran jual beli — nomor, tanggal jatuh tempo, nominal, status, bukti, dan aksi</caption>
         <thead className="bg-light">
           <tr>
             <th className="py-3 px-3 text-muted fw-bold small">

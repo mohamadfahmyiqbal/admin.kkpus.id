@@ -357,6 +357,7 @@ const LandingDataPage = () => {
               </Button>
             </Form>
             <Table striped bordered hover size="sm" className="mt-3">
+              <caption className="visually-hidden">Tabel data layanan landing page — nomor, judul, deskripsi, ikon, dan aksi</caption>
               <thead className="table-light">
                 <tr>
                   <th style={{ width: "5%" }}>#</th>
