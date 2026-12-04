@@ -11,10 +11,10 @@ export const SidebarToggleButton = memo(function SidebarToggleButton({ sidebarSh
       onClick={onClick}
       aria-label="Toggle sidebar"
       style={{
-        width: "36px",
-        height: "36px",
-        minWidth: "36px",
-        minHeight: "36px",
+        width: "44px",
+        height: "44px",
+        minWidth: "44px",
+        minHeight: "44px",
         padding: "0 !important",
         display: "inline-flex",
         alignItems: "center",

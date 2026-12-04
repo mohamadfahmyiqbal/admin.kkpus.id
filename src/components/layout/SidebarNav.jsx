@@ -76,6 +76,16 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
   const [openKeys, setOpenKeys] = useState({});
   const asideRef = useRef(null);
 
+  // Fokus ke link pertama saat sidebar mobile dibuka (WCAG 2.4.3)
+  useEffect(() => {
+    if (!isDesktop && isSidebarOpen && asideRef.current) {
+      const first = asideRef.current.querySelector(
+        "button, a, [tabindex]:not([tabindex='-1'])",
+      );
+      if (first && "focus" in first) first.focus();
+    }
+  }, [isDesktop, isSidebarOpen]);
+
   // Otomatis tutup semua dropdown saat halaman aktif berubah
   useEffect(() => {
     setOpenKeys({});
@@ -220,6 +230,8 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
       className={`app-sidebar ${
         isDesktop ? "sidebar-horizontal" : `sidebar-vertical ${isSidebarOpen ? "open" : ""}`
       }`}
+      role={isDesktop ? undefined : "dialog"}
+      aria-modal={!isDesktop && isSidebarOpen ? "true" : undefined}
       aria-label="Main menu"
     >
       <div className="scroll-sidebar h-100 d-flex flex-column">

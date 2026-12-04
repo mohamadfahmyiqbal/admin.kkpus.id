@@ -52,7 +52,10 @@ const LayoutGlobal = ({ children, pageName }) => {
       <a
         href="#main-content"
         className="skip-link"
-        aria-label="Skip to main content"
+        onClick={() => {
+          const el = document.getElementById("main-content");
+          if (el) el.focus();
+        }}
       >
         Skip to main content
       </a>
@@ -92,11 +95,12 @@ const LayoutGlobal = ({ children, pageName }) => {
       <div
         className="page-wrapper dashboard-page-wrapper d-flex flex-column"
         style={{
-          paddingTop: isDesktop ? "112px" : "64px",
+          paddingTop: isDesktop ? "var(--header-height, 64px)" : "var(--header-height-mobile, 58px)",
           marginLeft: "0px",
           transition: "padding-top 0.3s ease, margin-left 0.3s ease",
           minHeight: "100vh",
         }}
+        inert={!isDesktop && isSidebarOpen ? "" : undefined}
       >
         <main
           id="main-content"
