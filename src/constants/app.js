@@ -24,7 +24,7 @@ export const APP = {
   MOBILE_WIDTH: 576,
 
   // Pagination
-  DEFAULT_PAGE_SIZE: 20,
+  DEFAULT_PAGE_SIZE: 10,
   MAX_PAGE_SIZE: 100,
 
   // Date

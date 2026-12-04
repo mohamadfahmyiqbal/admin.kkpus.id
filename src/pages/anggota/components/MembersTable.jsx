@@ -1,6 +1,6 @@
-import React from "react";
-import { useMemo, useCallback } from "react";
-import { Table, Spinner, Badge, Button, Pagination, Form } from "react-bootstrap";
+import React, { useMemo, useCallback } from "react";
+import TablePagination from "../../../components/ui/TablePagination";
+import { Table, Spinner, Badge, Button, Form } from "react-bootstrap";
 import { Eye, CaretUp, CaretDown, ArrowsDownUp, Phone, EnvelopeSimple, IdentificationCard, X, UserGear } from "phosphor-react";
 import { maskSensitiveData } from "../../../utils/helpers";
 
@@ -56,23 +56,6 @@ const MembersTable = ({
       <CaretDown size={16} className="text-primary ms-1" weight="bold" aria-hidden="true" />
     );
   }, [sortConfig]);
-
-  const paginationItems = useMemo(() => {
-    if (totalPages <= 1) return [];
-    const items = [];
-    for (let page = 1; page <= totalPages; page++) {
-      if (
-        page === 1 ||
-        page === totalPages ||
-        (page >= currentPage - 1 && page <= currentPage + 1)
-      ) {
-        items.push({ type: "page", page });
-      } else if (page === currentPage - 2 || page === currentPage + 2) {
-        items.push({ type: "ellipsis", page });
-      }
-    }
-    return items;
-  }, [totalPages, currentPage]);
 
   const hasAnyFilter = Object.values(filters).some((v) => Boolean(v));
 
@@ -460,49 +443,15 @@ const MembersTable = ({
       </div>
 
       {!loading && totalItems > 0 && (
-        <div className="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 pt-3 border-top px-1 gap-2">
-          <small className="text-muted">
-            Menampilkan <b>{startIndex + 1}</b> -{" "}
-            <b>{Math.min(startIndex + pageSize, totalItems)}</b> dari{" "}
-            <b>{totalItems}</b> anggota
-          </small>
-
-          {totalPages > 1 && (
-            <Pagination className="mb-0" size="sm">
-              <Pagination.First
-                onClick={() => onPageChange?.(1)}
-                disabled={currentPage === 1}
-              />
-              <Pagination.Prev
-                onClick={() => onPageChange?.(currentPage - 1)}
-                disabled={currentPage === 1}
-              />
-
-              {paginationItems.map((item) =>
-                item.type === "page" ? (
-                  <Pagination.Item
-                    key={item.page}
-                    active={item.page === currentPage}
-                    onClick={() => onPageChange?.(item.page)}
-                  >
-                    {item.page}
-                  </Pagination.Item>
-                ) : (
-                  <Pagination.Ellipsis key={item.page} disabled />
-                )
-              )}
-
-              <Pagination.Next
-                onClick={() => onPageChange?.(currentPage + 1)}
-                disabled={currentPage === totalPages}
-              />
-              <Pagination.Last
-                onClick={() => onPageChange?.(totalPages)}
-                disabled={currentPage === totalPages}
-              />
-            </Pagination>
-          )}
-        </div>
+        <TablePagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={onPageChange}
+          entityLabel="anggota"
+          ariaLabel="Pagination anggota"
+        />
       )}
     </>
   );

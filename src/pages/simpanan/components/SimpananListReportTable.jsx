@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
-import { Table, Spinner, Form, Pagination } from "react-bootstrap";
+import TablePagination from "../../../components/ui/TablePagination";
+import { Table, Spinner } from "react-bootstrap";
 import { formatRupiah, REPORT_SEARCH_PLACEHOLDERS } from "./reportConstants";
 
 const SimpananListReportTable = ({
@@ -192,73 +193,20 @@ const SimpananListReportTable = ({
         </Table>
       </div>
 
-      {/* Pagination Footer */}
       {!loading && totalItems > 0 && (
-        <div className="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 mt-3 px-1">
-          <div className="text-muted small">
-            Menampilkan <strong>{totalItems === 0 ? 0 : startIndex + 1}</strong> - <strong>{Math.min(startIndex + pageSize, totalItems)}</strong> dari <strong>{totalItems}</strong> data anggota
-          </div>
-          <div className="d-flex align-items-center gap-2">
-            <Form.Select aria-label="Jumlah baris per halaman"
-              size="sm"
-              value={pageSize}
-              onChange={(e) => {
-                setPageSize(Number(e.target.value));
-                setCurrentPage(1);
-              }}
-              style={{ width: "115px" }}
-              className="rounded-3 shadow-none border-secondary border-opacity-25"
-            >
-              <option value={10}>10 baris</option>
-              <option value={15}>15 baris</option>
-              <option value={25}>25 baris</option>
-              <option value={50}>50 baris</option>
-              <option value={100}>100 baris</option>
-            </Form.Select>
-            <Pagination className="mb-0" size="sm">
-              <Pagination.First
-                onClick={() => setCurrentPage(1)}
-                disabled={currentPage === 1}
-              />
-              <Pagination.Prev
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-              />
-              {[...Array(totalPages)].map((_, i) => {
-                const pageNum = i + 1;
-                if (
-                  pageNum === 1 ||
-                  pageNum === totalPages ||
-                  (pageNum >= currentPage - 1 && pageNum <= currentPage + 1)
-                ) {
-                  return (
-                    <Pagination.Item
-                      key={pageNum}
-                      active={pageNum === currentPage}
-                      onClick={() => setCurrentPage(pageNum)}
-                    >
-                      {pageNum}
-                    </Pagination.Item>
-                  );
-                } else if (
-                  pageNum === currentPage - 2 ||
-                  pageNum === currentPage + 2
-                ) {
-                  return <Pagination.Ellipsis key={pageNum} disabled />;
-                }
-                return null;
-              })}
-              <Pagination.Next
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                disabled={currentPage === totalPages}
-              />
-              <Pagination.Last
-                onClick={() => setCurrentPage(totalPages)}
-                disabled={currentPage === totalPages}
-              />
-            </Pagination>
-          </div>
-        </div>
+        <TablePagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          totalItems={totalItems}
+          pageSize={pageSize}
+          onPageChange={setCurrentPage}
+          onPageSizeChange={(size) => {
+            setPageSize(size);
+            setCurrentPage(1);
+          }}
+          entityLabel="data anggota"
+          ariaLabel="Pagination simpanan laporan"
+        />
       )}
     </div>
   );

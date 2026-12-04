@@ -552,32 +552,16 @@ export const TransactionTable = ({
           </div>
 
           {pagination.total_pages > 1 && (
-            <Pagination className="mb-0 custom-pagination" size="sm" style={{ gap: '4px' }} >
+            <Pagination className="mb-0 custom-pagination" style={{ gap: '4px' }}>
               <Pagination.First
                 disabled={pagination.current_page === 1}
                 onClick={() => onPageChange?.(1)}
-                role="button"
-                tabIndex={0}
-                aria-label="Pergi ke halaman pertama"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onPageChange?.(1);
-                  }
-                }}
+                aria-label="Halaman pertama"
               />
               <Pagination.Prev
                 disabled={pagination.current_page === 1}
                 onClick={() => onPageChange?.(pagination.current_page - 1)}
-                role="button"
-                tabIndex={0}
-                aria-label="Pergi ke halaman sebelumnya"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onPageChange?.(pagination.current_page - 1);
-                  }
-                }}
+                aria-label="Halaman sebelumnya"
               />
               {getPaginationRange(pagination.current_page, pagination.total_pages).map(
                 (p, idx) =>
@@ -588,15 +572,8 @@ export const TransactionTable = ({
                       key={p}
                       active={p === pagination.current_page}
                       onClick={() => onPageChange?.(p)}
-                      role="button"
-                      tabIndex={0}
                       aria-label={`Halaman ${p}`}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          onPageChange?.(p);
-                        }
-                      }}
+                      aria-current={p === pagination.current_page ? "page" : undefined}
                     >
                       {p}
                     </Pagination.Item>
@@ -605,28 +582,12 @@ export const TransactionTable = ({
               <Pagination.Next
                 disabled={pagination.current_page === pagination.total_pages}
                 onClick={() => onPageChange?.(pagination.current_page + 1)}
-                role="button"
-                tabIndex={0}
-                aria-label="Pergi ke halaman berikutnya"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onPageChange?.(pagination.current_page + 1);
-                  }
-                }}
+                aria-label="Halaman berikutnya"
               />
               <Pagination.Last
                 disabled={pagination.current_page === pagination.total_pages}
                 onClick={() => onPageChange?.(pagination.total_pages)}
-                role="button"
-                tabIndex={0}
-                aria-label="Pergi ke halaman terakhir"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onPageChange?.(pagination.total_pages);
-                  }
-                }}
+                aria-label="Halaman terakhir"
               />
             </Pagination>
           )}

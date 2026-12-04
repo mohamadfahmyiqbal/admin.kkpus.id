@@ -1,6 +1,6 @@
-
 import { Table, Badge } from "react-bootstrap";
 import { Eye, CheckCircle } from "phosphor-react";
+import TablePagination from "../../../../components/ui/TablePagination";
 
 export const MemberBillsTable = ({
   bills,
@@ -215,52 +215,14 @@ export const MemberBillsPagination = ({
   if (totalItems === 0) return null;
 
   return (
-    <div className="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3">
-      <span className="text-muted mb-3 mb-md-0">
-        Menampilkan {(page - 1) * 5 + 1} hingga{" "}
-        {Math.min(page * 5, totalItems)} dari {totalItems} entri
-      </span>
-      <nav>
-        <ul className="pagination pagination-sm mb-0">
-          <li className={`page-item ${page === 1 ? "disabled" : ""}`}>
-            <button
-              className="page-link shadow-none"
-              aria-label="Halaman sebelumnya"
-              onClick={() => onPageChange(Math.max(page - 1, 1))}
-            >
-              Previous
-            </button>
-          </li>
-          {[...Array(totalPages)].map((_, idx) => (
-            <li
-              key={idx + 1}
-              className={`page-item ${page === idx + 1 ? "active" : ""}`}
-            >
-              <button
-                className="page-link shadow-none"
-                aria-label={`Halaman ${idx + 1}`}
-                aria-current={page === idx + 1 ? "page" : undefined}
-                onClick={() => onPageChange(idx + 1)}
-              >
-                {idx + 1}
-              </button>
-            </li>
-          ))}
-          <li
-            className={`page-item ${
-              page === totalPages || totalPages === 0 ? "disabled" : ""
-            }`}
-          >
-            <button
-              className="page-link shadow-none"
-              aria-label="Halaman berikutnya"
-              onClick={() => onPageChange(Math.min(page + 1, totalPages))}
-            >
-              Next
-            </button>
-          </li>
-        </ul>
-      </nav>
-    </div>
+    <TablePagination
+      currentPage={page}
+      totalPages={totalPages}
+      totalItems={totalItems}
+      pageSize={5}
+      onPageChange={onPageChange}
+      entityLabel="entri"
+      ariaLabel="Pagination tagihan anggota"
+    />
   );
 };

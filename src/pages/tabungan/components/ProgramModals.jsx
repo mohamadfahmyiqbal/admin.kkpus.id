@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Modal, Table, Button, Badge, Pagination } from "react-bootstrap";
+import TablePagination from "../../../components/ui/TablePagination";
+import { Modal, Table, Button, Badge } from "react-bootstrap";
 import { Users, Info, Receipt } from "phosphor-react";
 import {
   MemberInfoModal,
@@ -318,42 +319,16 @@ export const ProgramMembersModal = ({
               </tbody>
             </Table>
           </div>
-
           {filteredMembers.length > 0 && (
-            <div className="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3">
-              <span className="text-muted mb-3 mb-md-0">
-                Menampilkan {(page - 1) * pageSize + 1} hingga{" "}
-                {Math.min(page * pageSize, filteredMembers.length)} dari{" "}
-                {filteredMembers.length} entri
-              </span>
-              <Pagination className="pagination-sm mb-0">
-                <Pagination.First
-                  onClick={() => setPage(1)}
-                  disabled={page === 1}
-                />
-                <Pagination.Prev
-                  onClick={() => setPage((p) => Math.max(p - 1, 1))}
-                  disabled={page === 1}
-                />
-                {[...Array(totalPages)].map((_, i) => (
-                  <Pagination.Item
-                    key={i + 1}
-                    active={i + 1 === page}
-                    onClick={() => setPage(i + 1)}
-                  >
-                    {i + 1}
-                  </Pagination.Item>
-                ))}
-                <Pagination.Next
-                  onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
-                  disabled={page === totalPages}
-                />
-                <Pagination.Last
-                  onClick={() => setPage(totalPages)}
-                  disabled={page === totalPages}
-                />
-              </Pagination>
-            </div>
+            <TablePagination
+              currentPage={page}
+              totalPages={totalPages}
+              totalItems={filteredMembers.length}
+              pageSize={pageSize}
+              onPageChange={setPage}
+              entityLabel="entri"
+              ariaLabel="Pagination anggota tabungan"
+            />
           )}
         </Modal.Body>
         <Modal.Footer className="border-0 pt-0">

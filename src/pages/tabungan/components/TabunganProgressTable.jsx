@@ -1,7 +1,6 @@
-import { useState } from "react";
-import { Pagination } from "react-bootstrap";
+import { useState, useMemo } from "react";
+import TablePagination from "../../../components/ui/TablePagination";
 import { Users, Info } from "phosphor-react";
-import EmptyState from "../../../components/ui/EmptyState";
 import {
   ProgramDetailModal,
   ProgramMembersModal,
@@ -196,40 +195,15 @@ const TabunganProgressTable = ({ currentPage, tableData = [] }) => {
       </div>
 
       {filtered.length > 0 && (
-        <div className="d-flex flex-column flex-md-row justify-content-between align-items-center mt-4">
-          <span className="text-muted mb-3 mb-md-0">
-            Menampilkan {(page - 1) * pageSize + 1} hingga{" "}
-            {Math.min(page * pageSize, filtered.length)} dari {filtered.length}{" "}
-            entri
-          </span>
-          <Pagination className="pagination-sm mb-0">
-            <Pagination.First
-              onClick={() => setPage(1)}
-              disabled={page === 1}
-            />
-            <Pagination.Prev
-              onClick={() => setPage((p) => Math.max(p - 1, 1))}
-              disabled={page === 1}
-            />
-            {[...Array(totalPages)].map((_, i) => (
-              <Pagination.Item
-                key={i + 1}
-                active={i + 1 === page}
-                onClick={() => setPage(i + 1)}
-              >
-                {i + 1}
-              </Pagination.Item>
-            ))}
-            <Pagination.Next
-              onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
-              disabled={page === totalPages}
-            />
-            <Pagination.Last
-              onClick={() => setPage(totalPages)}
-              disabled={page === totalPages}
-            />
-          </Pagination>
-        </div>
+        <TablePagination
+          currentPage={page}
+          totalPages={totalPages}
+          totalItems={filtered.length}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          entityLabel="entri"
+          ariaLabel="Pagination progress tabungan"
+        />
       )}
 
       {/* Modals */}
