@@ -1,10 +1,11 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import Topbar from "./Topbar";
 import SidebarNav from "./SidebarNav";
 import { jwtEncode } from "../../utils/helpers";
 
 const DESKTOP_WIDTH = 768;
+const CURRENT_YEAR = new Date().getFullYear();
 
 const LayoutGlobal = ({ children, pageName }) => {
   const navigate = useNavigate();
@@ -17,14 +18,23 @@ const LayoutGlobal = ({ children, pageName }) => {
   });
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= DESKTOP_WIDTH);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= DESKTOP_WIDTH : true,
+  );
 
   useEffect(() => {
+    let rafId = 0;
     const handleResize = () => {
-      setIsDesktop(window.innerWidth >= DESKTOP_WIDTH);
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        setIsDesktop(window.innerWidth >= DESKTOP_WIDTH);
+      });
     };
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleToggleSidebar = useCallback(() => {
@@ -41,13 +51,28 @@ const LayoutGlobal = ({ children, pageName }) => {
     navigate(`/${jwtEncode({ page: "authLogin" })}`);
   }, [navigate]);
 
-  return (
-    <div
-      id="main-wrapper"
-      className={`dashboard-layout-shell fix-header card-no-border layout-font-family ${
+  const wrapperClassName = useMemo(
+    () =>
+      `dashboard-layout-shell fix-header card-no-border layout-font-family ${
         isDesktop || isSidebarOpen ? "show-sidebar fix-sidebar" : ""
-      }`}
-    >
+      }`,
+    [isDesktop, isSidebarOpen],
+  );
+
+  const pageWrapperStyle = useMemo(
+    () => ({
+      paddingTop: isDesktop
+        ? "var(--header-height, 64px)"
+        : "var(--header-height-mobile, 58px)",
+      marginLeft: "0px",
+      transition: "padding-top 0.3s ease, margin-left 0.3s ease",
+      minHeight: "100vh",
+    }),
+    [isDesktop],
+  );
+
+  return (
+    <div id="main-wrapper" className={wrapperClassName}>
       {/* WCAG 2.4.1: Skip Link for keyboard navigation */}
       <a
         href="#main-content"
@@ -86,12 +111,7 @@ const LayoutGlobal = ({ children, pageName }) => {
 
       <div
         className="page-wrapper dashboard-page-wrapper d-flex flex-column"
-        style={{
-          paddingTop: isDesktop ? "var(--header-height, 64px)" : "var(--header-height-mobile, 58px)",
-          marginLeft: "0px",
-          transition: "padding-top 0.3s ease, margin-left 0.3s ease",
-          minHeight: "100vh",
-        }}
+        style={pageWrapperStyle}
         inert={!isDesktop && isSidebarOpen ? "" : undefined}
       >
         <main
@@ -105,7 +125,7 @@ const LayoutGlobal = ({ children, pageName }) => {
 
         <footer className="footer dashboard-footer text-center p-2 bg-white border-top">
           <div className="d-flex justify-content-between container-fluid">
-            <small>Paguyuban Usaha Sukses @{new Date().getFullYear()}</small>
+            <small>Paguyuban Usaha Sukses @{CURRENT_YEAR}</small>
             <small className="text-muted">Powered By Manova</small>
           </div>
         </footer>
