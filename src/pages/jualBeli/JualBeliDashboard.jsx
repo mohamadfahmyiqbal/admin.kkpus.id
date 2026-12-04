@@ -38,6 +38,8 @@ const JualBeliDashboard = () => {
       }
     } catch (err) {
       Swal.error("Gagal memuat data transaksi", err.message);
+    } finally {
+      setLoading(false);
     }
   };
 
