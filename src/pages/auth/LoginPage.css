@@ -220,3 +220,35 @@
 .pbs-support-card {
   background-color: rgba(255, 255, 255, 0.05);
 }
+
+/* Card entrance animation (replaces framer-motion) */
+.pbs-login-card-anim {
+  animation: pbs-card-fade-up 0.5s ease-out forwards;
+}
+
+@keyframes pbs-card-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Error alert animation */
+.pbs-error-anim {
+  animation: pbs-error-slide-in 0.3s ease-out forwards;
+}
+
+@keyframes pbs-error-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

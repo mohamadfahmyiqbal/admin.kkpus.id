@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from "react";
 import { Container, Row, Col, Card, Form, InputGroup, Button } from "react-bootstrap";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   FaUser,
   FaLock,
@@ -18,8 +17,25 @@ import { jwtEncode } from "../../utils/helpers";
 import api, { markLoginTime } from "../../utils/api/common";
 import "./LoginPage.css";
 
+const BENEFITS = [
+  {
+    icon: <FaShieldAlt size={22} aria-hidden="true" />,
+    title: "Manajemen Aman",
+    desc: "Sistem administrasi terpusat dan aman.",
+  },
+  {
+    icon: <FaUsers size={22} aria-hidden="true" />,
+    title: "Kelola Anggota",
+    desc: "Pantau dan verifikasi data anggota dengan mudah.",
+  },
+  {
+    icon: <FaChartLine size={22} aria-hidden="true" />,
+    title: "Laporan Real-time",
+    desc: "Akses laporan keuangan dan pertumbuhan secara instan.",
+  },
+];
+
 const LoginPage = () => {
-  const shouldReduceMotion = useReducedMotion();
   const [emailHp, setEmailHp] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -35,8 +51,10 @@ const LoginPage = () => {
       errorAlertRef.current.focus();
     }
   }, [error]);
+
   const handleLogin = async (e) => {
     e.preventDefault();
+    if (loading) return;
     setError(null);
     setEmailHpInvalid(false);
     setPasswordInvalid(false);
@@ -80,12 +98,10 @@ const LoginPage = () => {
           return;
         }
 
-
         localStorage.setItem("userData", JSON.stringify(data.data.user));
         markLoginTime();
         window.dispatchEvent(new Event("storage_sync"));
         navigate(`/${jwtEncode({ page: "dashboard" })}`);
-
       } else {
         setError(
           data.message ||
@@ -109,6 +125,7 @@ const LoginPage = () => {
       setLoading(false);
     }
   };
+
   const handleEmailBlur = () => {
     if (emailHp.trim()) setEmailHpInvalid(false);
   };
@@ -128,6 +145,8 @@ const LoginPage = () => {
                   src="/assets/icons/PUSlogo.png"
                   alt="Paguyuban Usaha Sukses logo"
                   className="pbs-brand-logo"
+                  width={42}
+                  height={42}
                 />
                 <div>
                   <strong className="text-white d-block fs-5 mb-0 pbs-brand-title">
@@ -178,23 +197,7 @@ const LoginPage = () => {
                   </div>
                   <div className="mb-5" />
                   <div className="d-flex flex-column gap-4">
-                    {[
-                      {
-                        icon: <FaShieldAlt size={22} aria-hidden="true" />,
-                        title: "Manajemen Aman",
-                        desc: "Sistem administrasi terpusat dan aman.",
-                      },
-                      {
-                        icon: <FaUsers size={22} aria-hidden="true" />,
-                        title: "Kelola Anggota",
-                        desc: "Pantau dan verifikasi data anggota dengan mudah.",
-                      },
-                      {
-                        icon: <FaChartLine size={22} aria-hidden="true" />,
-                        title: "Laporan Real-time",
-                        desc: "Akses laporan keuangan dan pertumbuhan secara instan.",
-                      },
-                    ].map((item) => (
+                    {BENEFITS.map((item) => (
                       <div key={item.title} className="d-flex align-items-start gap-3">
                         <div className="d-flex align-items-center justify-content-center rounded-3 pbs-benefit-icon-container">
                           {item.icon}
@@ -208,7 +211,7 @@ const LoginPage = () => {
                   </div>
                   <div className="pbs-support-card d-flex align-items-center gap-3 p-4 rounded-4 border border-white border-opacity-10 mt-5">
                     <div className="bg-success bg-opacity-20 p-2 rounded-circle d-flex align-items-center justify-content-center pbs-support-icon-container">
-                      <FaHeadset className="pbs-support-icon text-success" />
+                      <FaHeadset className="pbs-support-icon text-success" aria-hidden="true" />
                     </div>
                     <div>
                       <small className="d-block text-light">Dukungan Teknis?</small>
@@ -222,18 +225,12 @@ const LoginPage = () => {
             </Col>
 
             <Col lg={6} md={10} xs={12} className="d-flex flex-column justify-content-center">
-              <motion.div
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="w-100"
-              >
-                {/* WCAG 2.3.3: Motion is reduced via CSS @media (prefers-reduced-motion) */}
+              <div className="w-100 pbs-login-card-anim">
                 <Card className="pbs-login-card-v2 w-100 border-0 shadow-sm">
                   <div className="pbs-login-card-body p-4 p-md-5">
                     <div className="text-center mb-4">
                       <div className="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle pbs-card-icon-container bg-primary bg-opacity-10 text-primary">
-                        <FaSignInAlt size={30} />
+                        <FaSignInAlt size={30} aria-hidden="true" />
                       </div>
                       <h3 className="fw-bold text-dark mb-1">Masuk</h3>
                       <p className="text-muted small">
@@ -242,12 +239,10 @@ const LoginPage = () => {
                     </div>
 
                     {error && (
-                      <motion.div
+                      <div
                         ref={errorAlertRef}
                         tabIndex={-1}
-                        initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="alert alert-danger mb-4 p-3 d-flex align-items-center gap-3 border-0 rounded-4 pbs-login-error-alert"
+                        className="alert alert-danger mb-4 p-3 d-flex align-items-center gap-3 border-0 rounded-4 pbs-login-error-alert pbs-error-anim"
                         role="alert"
                         aria-live="assertive"
                       >
@@ -255,13 +250,13 @@ const LoginPage = () => {
                           <span className="fw-bold" aria-hidden="true">!</span>
                         </div>
                         <span className="small fw-semibold">{error}</span>
-                      </motion.div>
+                      </div>
                     )}
 
                     <Form onSubmit={handleLogin} noValidate>
                       <Row className="g-4">
                         <Col md={12}>
-                          <Form.Label htmlFor="emailHp">Username atau Email</Form.Label>
+                          <Form.Label htmlFor="emailHp">Email atau Nomor HP</Form.Label>
                           <InputGroup>
                             <InputGroup.Text>
                               <FaUser aria-hidden="true" />
@@ -304,14 +299,6 @@ const LoginPage = () => {
                               variant="light"
                               className="border border-start-0 text-muted pbs-password-eye-btn"
                               onClick={() => setShowPassword(!showPassword)}
-                              style={{
-                                minWidth: "44px",
-                                minHeight: "44px",
-                                padding: "8px 12px",
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                              }}
                             >
                               {showPassword ? <FaEyeSlash size={20} aria-hidden="true" /> : <FaEye size={20} aria-hidden="true" />}
                             </Button>
@@ -349,7 +336,7 @@ const LoginPage = () => {
                     </Form>
                   </div>
                 </Card>
-              </motion.div>
+              </div>
             </Col>
           </Row>
         </Container>
