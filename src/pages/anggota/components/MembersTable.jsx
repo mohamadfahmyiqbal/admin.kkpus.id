@@ -415,6 +415,7 @@ const MembersTable = ({
                             : "warning"
                         }
                         className="px-3 py-1 rounded-pill"
+                        style={{ minWidth: "110px", textAlign: "center" }}
                       >
                         {m.member_type || "Reguler"}
                       </Badge>
@@ -445,6 +446,7 @@ const MembersTable = ({
                             : "secondary"
                         }
                         className="px-3 py-1 rounded-pill"
+                        style={{ minWidth: "90px", textAlign: "center" }}
                       >
                         {m.status?.status_name || "Aktif"}
                       </Badge>
