@@ -15,20 +15,20 @@ const LandingContentPage = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
 
-  const fetchContent = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await landingService.getContent();
-      setContent(res.data || content);
-    } catch (err) {
-      setError("Gagal mengambil data. Pastikan server berjalan.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchContent = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const res = await landingService.getContent();
+        setContent(c => res.data || c);
+      } catch (err) {
+        setError("Gagal mengambil data. Pastikan server berjalan.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
     fetchContent();
   }, []);
 

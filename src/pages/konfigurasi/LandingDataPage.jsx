@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Button, Alert, Card, Spinner, Form, Accordion, Table, Row, Col } from "react-bootstrap";
+import { Button, Alert, Spinner, Form, Accordion, Table, Row, Col } from "react-bootstrap";
 import { FaSave, FaSyncAlt, FaPlus, FaTrash, FaEdit } from "react-icons/fa";
 import Swal from "sweetalert2";
 import landingService from "../../utils/api/ULanding";
@@ -105,19 +105,6 @@ const LandingDataPage = () => {
     try {
       await landingService.saveSection(section, payload);
       Swal.fire("Berhasil", `${section} tersimpan`, "success");
-      fetchAll();
-    } catch (err) {
-      Swal.fire("Gagal", err?.response?.data?.message || "Terjadi kesalahan", "error");
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleCreateService = async (svc) => {
-    setSaving(true);
-    try {
-      await landingService.createService(svc);
-      Swal.fire("Berhasil", "Layanan ditambahkan", "success");
       fetchAll();
     } catch (err) {
       Swal.fire("Gagal", err?.response?.data?.message || "Terjadi kesalahan", "error");

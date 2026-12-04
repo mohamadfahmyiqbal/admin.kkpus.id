@@ -3,6 +3,7 @@
 // trapping users on cached old bundles that lack the env var. Non-blocking lets the app
 // show a React-based error state with the PWA update prompt still accessible.
 if (import.meta.env.PROD && !import.meta.env.VITE_API_BASE_URL) {
+  // eslint-disable-next-line no-console
   console.warn(
     "[ENV WARN] VITE_API_BASE_URL is not set. " +
     "API calls will fail. Set it via .env.production or CI build env vars."

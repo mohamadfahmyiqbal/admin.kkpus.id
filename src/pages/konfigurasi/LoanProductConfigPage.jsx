@@ -87,14 +87,6 @@ const LoanProductConfigPage = () => {
     }
   };
 
-  const formatInputNumber = (val) => {
-    if (!val) return "";
-    return String(val).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  };
-
-  const parseNumber = (rawVal) => {
-    return rawVal.replace(/[^0-9]/g, "");
-  };
 
   return (
     <div className="container-fluid py-4">

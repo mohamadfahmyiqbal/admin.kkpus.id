@@ -5,7 +5,6 @@ import api from "../../utils/api/common";
 const SimpananConfigPage = () => {
   const [configs, setConfigs] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [originalConfigs, setOriginalConfigs] = useState([]);
 
   const fetchConfigs = async () => {
     try {
@@ -15,7 +14,7 @@ const SimpananConfigPage = () => {
         const data = res.data.data;
         setConfigs(data);
         // Simpan snapshot asli untuk deteksi perubahan
-        setOriginalConfigs(JSON.parse(JSON.stringify(data)));
+        // snapshot no longer used; keeping for reference if needed in future
       } else {
         Swal.fire({
           icon: "error",

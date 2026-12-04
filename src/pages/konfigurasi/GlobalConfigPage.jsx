@@ -3,9 +3,9 @@ import Swal from "sweetalert2";
 import api from "../../utils/api/common";
 
 const GlobalConfigPage = () => {
+  const [saving, setSaving] = useState(false);
   const [configs, setConfigs] = useState([]);
   const [loading, setLoading] = useState(true);
-
   const fetchConfigs = async () => {
     try {
       setLoading(true);
@@ -41,8 +41,14 @@ const GlobalConfigPage = () => {
   };
 
   const handleSaveAll = async () => {
+    setSaving(true);
     try {
-      const res = await api.put("/config/config", { configs });
+      const payload = configs.map((c) => ({
+        ...c,
+        config_value:
+          c.config_type === "number" ? parseNumber(c.config_value) : c.config_value,
+      }));
+      const res = await api.put("/config/config", { configs: payload });
       if (res.data?.success) {
         Swal.fire({
           icon: "success",
@@ -63,6 +69,8 @@ const GlobalConfigPage = () => {
         title: "Error",
         text: "Terjadi kesalahan saat menyimpan konfigurasi.",
       });
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -175,9 +183,9 @@ const GlobalConfigPage = () => {
             <button
               className="btn btn-primary px-4 rounded-pill"
               onClick={handleSaveAll}
-              disabled={loading || configs.length === 0}
+              disabled={loading || saving || configs.length === 0}
             >
-              Simpan Semua Perubahan
+              {saving ? "Menyimpan..." : "Simpan Semua Perubahan"}
             </button>
           </div>
         </div>

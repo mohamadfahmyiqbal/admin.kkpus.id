@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback } from "react";
+import { useCallback, memo } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
 import { Table, Spinner, Badge, Button, Form } from "react-bootstrap";
 import { Eye, CaretUp, CaretDown, ArrowsDownUp, Phone, EnvelopeSimple, IdentificationCard, X, UserGear } from "phosphor-react";
@@ -457,4 +457,4 @@ const MembersTable = ({
   );
 };
 
-export default React.memo(MembersTable);
+export default memo(MembersTable);
