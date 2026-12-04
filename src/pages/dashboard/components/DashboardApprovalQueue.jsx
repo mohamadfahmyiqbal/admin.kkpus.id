@@ -1,6 +1,7 @@
 
 import { Card, Badge, Tab, Nav } from "react-bootstrap";
 import ApprovalTable from "./ApprovalTable";
+import { EmptyState } from "../../../components/ui/EmptyState";
 
 const DashboardApprovalQueue = ({
   activeTab,
@@ -33,13 +34,21 @@ const DashboardApprovalQueue = ({
               role="tablist"
               aria-label="Kategori antrian persetujuan"
               onKeyDown={(e) => {
-                if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                const tabs = Array.from(e.currentTarget.querySelectorAll('[role="tab"]'));
+                if (tabs.length === 0) return;
+                const currentIndex = tabs.indexOf(document.activeElement);
+                let nextIndex = null;
+                if (e.key === "ArrowRight") {
+                  nextIndex = (currentIndex + 1) % tabs.length;
+                } else if (e.key === "ArrowLeft") {
+                  nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                } else if (e.key === "Home") {
+                  nextIndex = 0;
+                } else if (e.key === "End") {
+                  nextIndex = tabs.length - 1;
+                }
+                if (nextIndex !== null) {
                   e.preventDefault();
-                  const tabs = Array.from(e.currentTarget.querySelectorAll('[role="tab"]'));
-                  const currentIndex = tabs.indexOf(document.activeElement);
-                  const nextIndex = e.key === "ArrowRight"
-                    ? (currentIndex + 1) % tabs.length
-                    : (currentIndex - 1 + tabs.length) % tabs.length;
                   tabs[nextIndex]?.focus();
                 }
               }}
@@ -203,6 +212,9 @@ const DashboardApprovalQueue = ({
             )}
           </Tab.Content>
         </Tab.Container>
+        {totalPending === 0 && !loading && (
+          <EmptyState title="Tidak Ada Antrian" message="Semua pengajuan telah diproses." />
+        )}
       </Card.Body>
     </Card>
   );

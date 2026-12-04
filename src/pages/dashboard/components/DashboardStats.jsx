@@ -36,8 +36,8 @@ const DashboardStats = ({ stats = [] }) => (
               >
                 {s.title}
               </h6>
-              <h5 className="fw-bold mb-0 text-truncate" title={String(s.value)}>
-                {s.value}
+              <h5 className="fw-bold mb-0 text-truncate" title={s.value == null ? "—" : String(s.value)}>
+                {s.value == null ? "—" : s.value}
               </h5>
             </div>
           </div>

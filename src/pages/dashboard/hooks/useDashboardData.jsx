@@ -15,12 +15,12 @@ import { getSocket } from "../../../utils/api/socket";
 
 const initialDashboardState = {
   stats: [
-    { title: "Total Anggota", value: "...", icon: "Users", color: "primary" },
-    { title: "Total Simpanan", value: "...", icon: "Wallet", color: "success" },
-    { title: "Total Jual Beli", value: "...", icon: "ShoppingCart", color: "info" },
-    { title: "Total Program", value: "...", icon: "Heart", color: "danger" },
-    { title: "Total Tabungan", value: "...", icon: "Bank", color: "warning" },
-    { title: "Total Investasi", value: "...", icon: "TrendUp", color: "dark" },
+    { title: "Total Anggota", value: null, icon: "Users", color: "primary" },
+    { title: "Total Simpanan", value: null, icon: "Wallet", color: "success" },
+    { title: "Total Jual Beli", value: null, icon: "ShoppingCart", color: "info" },
+    { title: "Total Program", value: null, icon: "Heart", color: "danger" },
+    { title: "Total Tabungan", value: null, icon: "Bank", color: "warning" },
+    { title: "Total Investasi", value: null, icon: "TrendUp", color: "dark" },
   ],
   pendingCategorized: {
     simpanan: [],

@@ -1,6 +1,6 @@
 // PATH: src/pages/dashboard/Dashboard.jsx
-import { useState, useEffect } from "react";
-import { Row, Col } from "react-bootstrap";
+import { jwtEncode } from "../../utils/helpers";
+import { Row, Col, Alert } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 
 import DashboardHeader from "./components/DashboardHeader";
@@ -22,6 +22,7 @@ const Dashboard = () => {
     categorizedData,
     totalPending,
     notifications,
+    error,
     fetchData,
   } = useDashboardData();
 
@@ -36,18 +37,18 @@ const Dashboard = () => {
     if (availableTabs.length > 0 && !availableTabs.includes(activeTab)) {
       setActiveTab(availableTabs[0]);
     }
-  }, [categorizedData, loading, activeTab]);
+  }, [categorizedData, loading]);
 
   const modalState = useDashboardModals(fetchData);
 
   const handleQuickNav = (pageName) => {
     const routeMap = {
-      reportsPage: "/reports",
-      notificationPage: "/notifications",
-      membersPage: "/anggota",
-      // add more mappings as needed
+      reportsPage: "reportsPage",
+      notificationPage: "transactionsPage",
+      membersPage: "membersPage",
     };
-    navigate(routeMap[pageName] || `/${pageName}`);
+    const page = routeMap[pageName] || pageName;
+    if (page) navigate(`/${jwtEncode({ page })}`);
   };
 
   return (
@@ -55,6 +56,13 @@ const Dashboard = () => {
       <DashboardHeader onOpenLogs={() => handleQuickNav("reportsPage")} />
 
       <DashboardStats stats={statsList} />
+
+      {error && (
+        <Alert variant="danger" className="d-flex justify-content-between align-items-center">
+          <span>{error}</span>
+          <button className="btn btn-sm btn-outline-danger" onClick={() => fetchData()}>Coba Lagi</button>
+        </Alert>
+      )}
 
       <Row>
         <Col xl={8} lg={12} className="mb-4">

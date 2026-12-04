@@ -1,6 +1,9 @@
 
 import { Card, Button, ListGroup } from "react-bootstrap";
 import { Clock } from "phosphor-react";
+const validTypes = ["primary","success","warning","danger","info","dark"];
+const badgeType = (type) => validTypes.includes(type) ? type : "primary";
+
 
 const DashboardNotificationsCard = ({
   notifications = [],
@@ -28,9 +31,9 @@ const DashboardNotificationsCard = ({
                 key={n.id}
                 className="border-0 border-bottom px-3 py-2 bg-transparent"
               >
-                <div className="d-flex align-items-start gap-2">
+                <>
                   <div
-                    className={`p-1 rounded-circle bg-${n.type || "primary"} bg-opacity-10 text-${n.type || "primary"} flex-shrink-0`}
+                    className={`p-1 rounded-circle bg-${badgeType(n.type)} bg-opacity-10 text-${badgeType(n.type)} flex-shrink-0`}
                     aria-hidden="true"
                   >
                     <Clock size={16} weight="bold" aria-hidden="true" />
@@ -48,7 +51,7 @@ const DashboardNotificationsCard = ({
                       {n.body}
                     </p>
                   </div>
-                </div>
+                </>
               </ListGroup.Item>
             ))}
           </ListGroup>
