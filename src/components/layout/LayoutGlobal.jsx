@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Topbar from "./Topbar";
 import SidebarNav from "./SidebarNav";
@@ -9,6 +9,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 const LayoutGlobal = ({ children, pageName }) => {
   const navigate = useNavigate();
+  const triggerRef = useRef(null);
   const [userData] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("userData") || "{}");
@@ -43,7 +44,8 @@ const LayoutGlobal = ({ children, pageName }) => {
 
   const handleCloseSidebar = useCallback(() => {
     setIsSidebarOpen(false);
-  }, []);
+    triggerRef.current?.focus();
+  }, [triggerRef]);
 
   const handleLogout = useCallback(() => {
     localStorage.removeItem("token");
@@ -62,10 +64,10 @@ const LayoutGlobal = ({ children, pageName }) => {
   const pageWrapperStyle = useMemo(
     () => ({
       paddingTop: isDesktop
-        ? "var(--header-height, 64px)"
-        : "var(--header-height-mobile, 58px)",
+        ? "calc(var(--header-height) + 48px)"
+        : "var(--header-height-mobile)",
       marginLeft: "0px",
-      transition: "padding-top 0.3s ease, margin-left 0.3s ease",
+      transition: "padding-top var(--transition-normal), margin-left var(--transition-normal)",
       minHeight: "100vh",
     }),
     [isDesktop],
@@ -89,6 +91,7 @@ const LayoutGlobal = ({ children, pageName }) => {
         user={userData}
         logout={handleLogout}
         handleToggleSidebar={handleToggleSidebar}
+        setTriggerRef={(el) => (triggerRef.current = el)}
         isSidebarShown={isSidebarOpen}
         isDesktop={isDesktop}
       />
@@ -112,7 +115,7 @@ const LayoutGlobal = ({ children, pageName }) => {
       <div
         className="page-wrapper dashboard-page-wrapper d-flex flex-column"
         style={pageWrapperStyle}
-        inert={!isDesktop && isSidebarOpen ? "" : undefined}
+        inert={!isDesktop && isSidebarOpen}
       >
         <main
           id="main-content"
@@ -123,7 +126,7 @@ const LayoutGlobal = ({ children, pageName }) => {
           {children}
         </main>
 
-        <footer className="footer dashboard-footer text-center p-2 bg-white border-top">
+        <footer className="footer dashboard-footer text-center p-2">
           <div className="d-flex justify-content-between container-fluid">
             <small>Paguyuban Usaha Sukses @{CURRENT_YEAR}</small>
             <small className="text-muted">Powered By Manova</small>
