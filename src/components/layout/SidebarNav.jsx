@@ -8,7 +8,6 @@ import {
   FaHandHoldingUsd,
   FaPiggyBank,
   FaChartLine,
-  FaGraduationCap,
   FaFileAlt,
   FaCogs,
   FaUserShield,
@@ -30,18 +29,31 @@ const MenuItem = memo(function MenuItem({ item, currentPage, openKeys, onDropdow
 
   if (hasChildren) {
     const activeClass = isActive || isOpen ? "active" : "";
+    const handleToggle = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onDropdownToggle(key, e);
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        handleToggle(e);
+      }
+    };
     return (
-      <li className={activeClass} role="none">
+      <li className={activeClass}>
         <button
           className={`sidebar-link-btn has-arrow ${activeClass}`}
+          aria-haspopup="menu"
           aria-expanded={isOpen}
           aria-controls={`submenu-${key}`}
           type="button"
+          onClick={handleToggle}
+          onKeyDown={handleKeyDown}
         >
           {item.icon && <item.icon className="sidebar-icon" size={16} />}
           <span className="sidebar-text">{item.label}</span>
         </button>
-        <ul id={`submenu-${key}`} className={`sidebar-submenu list-unstyled ${isOpen ? "show" : ""}`}>
+        <ul id={`submenu-${key}`} className={`sidebar-submenu list-unstyled ${isOpen ? "show" : ""}`} role="group" aria-label={item.label}>
           {item.children.map((child, idx) => (
             <MenuItem
               key={child.key || `${key}-${idx}`}
@@ -58,7 +70,7 @@ const MenuItem = memo(function MenuItem({ item, currentPage, openKeys, onDropdow
   }
 
   return (
-    <li className={isActive ? "active" : ""} role="none">
+    <li className={isActive ? "active" : ""}>
       <button
         className={`sidebar-link-btn ${isActive ? "active" : ""}`}
         onClick={() => onNavigate(item.href)}
@@ -76,7 +88,6 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
   const [openKeys, setOpenKeys] = useState({});
   const asideRef = useRef(null);
 
-  // Fokus ke link pertama saat sidebar mobile dibuka (WCAG 2.4.3)
   useEffect(() => {
     if (!isDesktop && isSidebarOpen && asideRef.current) {
       const first = asideRef.current.querySelector(
@@ -86,12 +97,10 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
     }
   }, [isDesktop, isSidebarOpen]);
 
-  // Otomatis tutup semua dropdown saat halaman aktif berubah
   useEffect(() => {
     setOpenKeys({});
   }, [currentPage]);
 
-  // Tutup dropdown saat user mengklik di luar area navigasi (khusus desktop)
   useEffect(() => {
     if (!isDesktop) return;
     const handleClickOutside = (e) => {
@@ -126,29 +135,22 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
         ],
       },
       {
-        label: "Program",
+        label: "Pinjaman Lunak",
         icon: FaHandHoldingUsd,
-        key: "program",
+        key: "pinjaman_lunak",
         children: [
-          {
-            label: "Pinjaman Lunak",
-            icon: FaHandHoldingUsd,
-            key: "pinjaman_lunak",
-            children: [
-              { label: "List", href: "pinjamanList" },
-              { label: "Report", href: "pinjamanReport" },
-              { label: "Input Modal", href: "pinjamanInputModal" },
-            ],
-          },
-          {
-            label: "Arisan",
-            icon: FaUsers,
-            key: "arisan",
-            children: [
-              { label: "Arisan Batch", href: "arisanBatchPage" },
-              { label: "Report", href: "arisanReport" },
-            ],
-          },
+          { label: "List", href: "pinjamanList" },
+          { label: "Report", href: "pinjamanReport" },
+          { label: "Input Modal", href: "pinjamanInputModal" },
+        ],
+      },
+      {
+        label: "Arisan",
+        icon: FaUsers,
+        key: "arisan",
+        children: [
+          { label: "Arisan Batch", href: "arisanBatchPage" },
+          { label: "Report", href: "arisanReport" },
         ],
       },
       {
@@ -161,33 +163,22 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
         ],
       },
       {
-        label: "Investasi",
+        label: "Investasi Halal",
         icon: FaChartLine,
-        key: "investasi",
+        key: "investasi-halal",
         children: [
-          {
-            label: "Investasi Halal",
-            key: "investasi-halal",
-            children: [
-              { label: "List", href: "investasiHalalList" },
-              { label: "Report", href: "investasiHalalReport" },
-            ],
-          },
-          {
-            label: "Pendanaan Syariah",
-            key: "pendanaan-syariah",
-            children: [
-              { label: "List", href: "pendanaanSyariahList" },
-              { label: "Report", href: "pendanaanSyariahReport" },
-            ],
-          },
+          { label: "List", href: "investasiHalalList" },
+          { label: "Report", href: "investasiHalalReport" },
         ],
       },
       {
-        label: "Edukasi",
-        icon: FaGraduationCap,
-        key: "edu",
-        children: [{ label: "Kelola Training", href: "trainingPage" }],
+        label: "Pendanaan Syariah",
+        icon: FaChartLine,
+        key: "pendanaan-syariah",
+        children: [
+          { label: "List", href: "pendanaanSyariahList" },
+          { label: "Report", href: "pendanaanSyariahReport" },
+        ],
       },
       { label: "Laporan", href: "reportsPage", icon: FaFileAlt, key: "reports" },
       {
