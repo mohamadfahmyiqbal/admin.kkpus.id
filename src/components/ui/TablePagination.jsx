@@ -46,7 +46,7 @@ export const TablePagination = ({
   const endIndex = Math.min(currentPage * pageSize, totalItems);
 
   return (
-    <div className="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 mt-3 px-3">
+    <div className="d-flex flex-column flex-sm-row flex-wrap justify-content-between align-items-center gap-2 mt-3 px-3">
       <div className="d-flex align-items-center gap-2 flex-wrap">
         <span className="text-muted small">
           {totalItems > 0 ? (
@@ -87,7 +87,7 @@ export const TablePagination = ({
 
       {totalPages > 1 && (
         <nav aria-label={ariaLabel}>
-          <Pagination className="mb-0 custom-pagination" style={{ gap: "4px" }}>
+          <Pagination className="mb-0 custom-pagination" style={{ gap: "4px", flexWrap: "wrap", justifyContent: "center" }}>
             <Pagination.First
               disabled={currentPage === 1}
               onClick={() => onPageChange?.(1)}

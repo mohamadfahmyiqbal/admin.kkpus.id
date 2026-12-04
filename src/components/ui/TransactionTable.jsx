@@ -504,7 +504,7 @@ export const TransactionTable = ({
       </div>
 
       {pagination && (
-        <div className="d-flex flex-column flex-sm-row justify-content-between align-items-center px-4 py-3 border-top gap-3 bg-white">
+        <div className="d-flex flex-column flex-sm-row flex-wrap justify-content-between align-items-center px-4 py-3 border-top gap-3 bg-white">
           <div className="d-flex align-items-center gap-2 flex-wrap">
             <span className="text-muted small">
               {pagination.total_records > 0 ? (
@@ -552,7 +552,7 @@ export const TransactionTable = ({
           </div>
 
           {pagination.total_pages > 1 && (
-            <Pagination className="mb-0 custom-pagination" style={{ gap: '4px' }}>
+            <Pagination className="mb-0 custom-pagination" style={{ gap: '4px', flexWrap: 'wrap', justifyContent: 'center' }}>
               <Pagination.First
                 disabled={pagination.current_page === 1}
                 onClick={() => onPageChange?.(1)}
