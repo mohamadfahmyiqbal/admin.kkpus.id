@@ -396,4 +396,20 @@
 .dashboard-sidebar-backdrop.show {
   opacity: 1;
   pointer-events: auto;
+
+/* Force mobile sidebar behavior at < 768px as safety net */
+@media (max-width: 767px) {
+  .app-sidebar.sidebar-horizontal {
+    display: none !important;
+  }
+  .app-sidebar.sidebar-vertical {
+    display: flex !important;
+    left: -240px;
+  }
+  .app-sidebar.sidebar-vertical.open {
+    left: 0;
+  }
+  .dashboard-sidebar-backdrop {
+    display: block;
+  }
 }

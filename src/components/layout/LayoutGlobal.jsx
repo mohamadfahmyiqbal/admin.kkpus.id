@@ -29,6 +29,8 @@ const LayoutGlobal = ({ children, pageName }) => {
         setIsDesktop(window.innerWidth >= DESKTOP_WIDTH);
       });
     };
+    // Check on mount so desktop/mobile is correct immediately, not only after resize
+    handleResize();
     window.addEventListener("resize", handleResize);
     return () => {
       window.removeEventListener("resize", handleResize);
