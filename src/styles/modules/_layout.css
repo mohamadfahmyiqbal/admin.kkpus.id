@@ -396,6 +396,7 @@
 .dashboard-sidebar-backdrop.show {
   opacity: 1;
   pointer-events: auto;
+}
 
 /* Force mobile sidebar behavior at < 768px as safety net */
 @media (max-width: 767px) {
