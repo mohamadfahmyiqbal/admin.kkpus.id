@@ -205,7 +205,10 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
   const handleDropdownToggle = (key, e) => {
     e.preventDefault();
     e.stopPropagation();
-    setOpenKeys((prev) => ({ ...prev, [key]: !prev[key] }));
+    setOpenKeys((prev) => {
+      if (prev[key]) return {};
+      return { [key]: true };
+    });
   };
 
   const handleNavigate = (page) => {
