@@ -19,9 +19,7 @@ const LayoutGlobal = ({ children, pageName }) => {
   });
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth >= DESKTOP_WIDTH : true,
-  );
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     let rafId = 0;
