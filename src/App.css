@@ -341,8 +341,9 @@
 .tabs-scrollable-container .global-tabs,
 .global-tabs-scrollable {
   flex-wrap: nowrap !important;
-  width: max-content !important;
-  min-width: max-content !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
 }
 
 .custom-table-admin thead th {

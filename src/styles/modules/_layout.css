@@ -141,6 +141,8 @@
   border: 1px solid #f1f5f9;
   border-radius: 0 0 12px 12px;
   min-width: 220px;
+  max-width: 90vw;
+  overflow-x: auto;
   padding: 8px;
   transition: all 0.2s;
   position: absolute;

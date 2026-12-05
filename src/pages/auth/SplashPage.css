@@ -194,7 +194,51 @@
 }
 
 
-/* WCAG 2.3.3: Animation on Reduced Motion */
+
+/* Mobile responsive */
+@media (max-width: 576px) {
+  .splashx-content {
+    padding: 1.5rem;
+  }
+
+  .splashx-orb-left {
+    width: 200px;
+    height: 200px;
+    top: -50px;
+    left: -50px;
+  }
+
+  .splashx-orb-right {
+    width: 250px;
+    height: 250px;
+    bottom: -60px;
+    right: -60px;
+  }
+
+  .splashx-mosque-image {
+    max-width: 200px;
+  }
+
+  .splashx-loading-container {
+    max-width: 240px;
+  }
+
+  .splashx-controls {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .splashx-control-btn,
+  .splashx-skip-btn {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .splashx-stars {
+    background-size: 300px 100px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .splashx-stars {
     animation: none;

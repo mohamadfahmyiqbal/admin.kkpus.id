@@ -6,7 +6,7 @@
   position: absolute;
   top: calc(100% + 12px);
   right: -8px;
-  width: 410px;
+  width: 100%;
   max-width: calc(100vw - 24px);
   background-color: #ffffff;
   border-radius: 16px;
