@@ -36,6 +36,9 @@ export const jwtDecodePage = (token) => {
     }
     const decoded = atob(base64);
     const obj = JSON.parse(decodeURIComponent(decoded));
+    // Enforce expiry: reject expired or malformed tokens.
+    const exp = Number(obj?._exp);
+    if (!Number.isFinite(exp) || Date.now() > exp) return null;
     return obj;
   } catch (err) {
     /* console.warn: "Token decode failed:", err.message */

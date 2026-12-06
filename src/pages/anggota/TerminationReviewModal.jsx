@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Modal, Row, Col } from "react-bootstrap";
 import { UserMinus } from "phosphor-react";
 import Swal from "sweetalert2";
-import { jwtDecodePage } from "../../utils/helpers";
 import TerminationMemberInfoSection from "./components/TerminationMemberInfoSection";
 import TerminationReasonSection from "./components/TerminationReasonSection";
 import TerminationFinancialSummarySection from "./components/TerminationFinancialSummarySection";
@@ -33,10 +32,6 @@ function TerminationReviewModal({
         const parsed = JSON.parse(stored);
         if (parsed) return parsed;
       }
-    } catch (e) { /* ignore */ }
-    try {
-      const token = localStorage.getItem("token");
-      if (token) return jwtDecodePage(token)?.userData || jwtDecodePage(token) || null;
     } catch (e) { /* ignore */ }
     return null;
   })();

@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Modal, Button, Form, Row, Col, Spinner } from "react-bootstrap";
 import { CheckCircle, XCircle, Money } from "phosphor-react";
 import Swal from "sweetalert2";
-import { jwtDecodePage } from "../../utils/helpers";
 import WithdrawalInfoCard from "./withdrawal/WithdrawalInfoCard";
 import WithdrawalApprovalFlow from "./withdrawal/WithdrawalApprovalFlow";
 import WithdrawalTransferUpload from "./withdrawal/WithdrawalTransferUpload";
@@ -38,10 +37,6 @@ export const WithdrawalApprovalModal = ({
         const parsed = JSON.parse(stored);
         if (parsed) return parsed;
       }
-    } catch (e) { /* ignore */ }
-    try {
-      const token = localStorage.getItem("token");
-      if (token) return jwtDecodePage(token)?.userData || jwtDecodePage(token) || null;
     } catch (e) { /* ignore */ }
     return null;
   })();

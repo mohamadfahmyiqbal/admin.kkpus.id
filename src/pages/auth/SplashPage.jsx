@@ -1,9 +1,9 @@
-import React from "react";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Container, Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { FaPlay, FaPause, FaArrowRight, FaBuilding } from "react-icons/fa";
 import { jwtEncode } from "../../utils/helpers";
+import { APP } from "../../constants/app";
 import "./SplashPage.css";
 
 const LOADING_MESSAGES = [
@@ -13,7 +13,10 @@ const LOADING_MESSAGES = [
   "Hampir selesai...",
 ];
 
-const SplashPage = ({ delay = 1500, className = "" }) => {
+const MESSAGE_INTERVAL_MS = 1200;
+const CURRENT_YEAR = new Date().getFullYear();
+
+const SplashPage = () => {
   const [imageError, setImageError] = useState(false);
   const [msgIndex, setMsgIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -27,51 +30,37 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
     navigate(`/${jwtEncode({ page: "authLogin" })}`, { replace: true });
   }, [navigate]);
 
+  // Pause freezes both the message rotation and the redirect timer (WCAG 2.2.1).
   const handlePauseToggle = useCallback(() => {
-    setIsPaused((prev) => {
-      const next = !prev;
-      if (next) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      } else {
-        if (!intervalRef.current) {
-          intervalRef.current = setInterval(() => {
-            setMsgIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
-          }, 1200);
-        }
-      }
-      return next;
-    });
+    setIsPaused((prev) => !prev);
   }, []);
 
   useEffect(() => {
-    timerRef.current = setTimeout(handleSkip, delay);
-    return () => {
-      clearTimeout(timerRef.current);
-    };
-  }, [delay, handleSkip]);
-
-  useEffect(() => {
-    if (!isPaused) {
-      intervalRef.current = setInterval(() => {
-        setMsgIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
-      }, 1200);
-    }
+    if (isPaused) return undefined;
+    intervalRef.current = setInterval(() => {
+      setMsgIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
+    }, MESSAGE_INTERVAL_MS);
     return () => {
       clearInterval(intervalRef.current);
       intervalRef.current = null;
     };
   }, [isPaused]);
 
+  useEffect(() => {
+    if (isPaused) return undefined;
+    timerRef.current = setTimeout(handleSkip, APP.SPLASH_REDIRECT_MS);
+    return () => {
+      clearTimeout(timerRef.current);
+    };
+  }, [isPaused, handleSkip]);
+
   // HAPUS: purgeCacheAndCookies - melanggar privasi pengguna
-  // Cookie dan sessionStorage tidak boleh dihapus tanpa izin eksplisit
+  // Cookie dan localStorage tidak boleh dihapus tanpa izin eksplisit
   // Pengguna sudah login harus tetap dalam sesi (session persistence)
 
   return (
     <main
-      className={`splashx-screen ${className}`}
-      role="status"
-      aria-live="polite"
+      className="splashx-screen"
       aria-label="Memuat aplikasi Paguyuban Usaha Sukses"
     >
       <div className="splashx-stars" aria-hidden="true" />
@@ -95,6 +84,7 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
             {imageError ? (
               <div className="splashx-mosque-fallback" aria-hidden="true">
                 <FaBuilding className="splashx-mosque-icon" aria-hidden="true" />
+                <span className="visually-hidden">Logo PUS gagal dimuat</span>
               </div>
             ) : (
               <img
@@ -107,8 +97,15 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
           </div>
 
           <div className="splashx-loading-container">
-            <div className="splashx-loading-bar" aria-hidden="true">
-              <div className="splashx-loading-progress" />
+            <div
+              className="splashx-loading-bar"
+              role="progressbar"
+              aria-label="Memuat aplikasi"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuetext="Memuat"
+            >
+              <div className="splashx-loading-progress" aria-hidden="true" />
             </div>
             <p className="splashx-loading-text" aria-live="polite" aria-atomic="true">
               {LOADING_MESSAGES[msgIndex]}
@@ -152,7 +149,7 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
           </div>
 
           <p className="splashx-copyright">
-            © 2025 Paguyuban Usaha Sukses. All rights reserved.
+            © {CURRENT_YEAR} Paguyuban Usaha Sukses. All rights reserved.
           </p>
         </section>
       </Container>
@@ -160,4 +157,4 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
   );
 };
 
-export default React.memo(SplashPage);
+export default SplashPage;

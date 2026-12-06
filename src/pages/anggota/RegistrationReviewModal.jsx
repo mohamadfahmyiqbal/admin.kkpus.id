@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Modal } from "react-bootstrap";
 import { User } from "phosphor-react";
-import { jwtDecodePage } from "../../utils/helpers";
 import MemberIdentitySection from "./components/MemberIdentitySection";
 import MemberPaymentProofSection from "./components/MemberPaymentProofSection";
 import MemberDetailsSection from "./components/MemberDetailsSection";
@@ -30,10 +29,6 @@ function RegistrationReviewModal({
           return parsed;
         }
       }
-    } catch (e) { /* ignore */ }
-    try {
-      const token = localStorage.getItem("token");
-      if (token) return jwtDecodePage(token)?.userData || jwtDecodePage(token) || null;
     } catch (e) { /* ignore */ }
     return null;
   })();

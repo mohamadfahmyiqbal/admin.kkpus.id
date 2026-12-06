@@ -10,7 +10,7 @@ export const APP = {
 
   // Timeout & Delay (milliseconds)
   SWAL_AUTO_CLOSE_MS: 4000,
-  SPLASH_REDIRECT_MS: 3000,
+  SPLASH_REDIRECT_MS: 1500,
   SOCKET_RECONNECT_MS: 5000,
   API_TIMEOUT_MS: 30000,
 

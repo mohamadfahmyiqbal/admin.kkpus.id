@@ -4,6 +4,7 @@ import Topbar from "./Topbar";
 import SidebarNav from "./SidebarNav";
 import { jwtEncode } from "../../utils/helpers";
 import { APP } from "../../constants/app";
+import api from "../../utils/api/common";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -47,8 +48,13 @@ const LayoutGlobal = ({ children, pageName }) => {
     triggerRef.current?.focus();
   }, [triggerRef]);
 
-  const handleLogout = useCallback(() => {
-    localStorage.removeItem("token");
+  const handleLogout = useCallback(async () => {
+    try {
+      // Revoke token + clear HttpOnly cookie di server (ISO A.9.4).
+      await api.post("/auth/logout");
+    } catch {
+      // Gagal logout di server tidak boleh menghalangi logout lokal.
+    }
     localStorage.removeItem("userData");
     navigate(`/${jwtEncode({ page: "authLogin" })}`);
   }, [navigate]);

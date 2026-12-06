@@ -4,7 +4,6 @@ import { User, Coins, Calendar, Check, X, WarningCircle } from "phosphor-react";
 import Swal from "sweetalert2";
 import approvalService from "../../utils/api/UApproval";
 import ApprovalPlaceholder from "../ui/ApprovalPlaceholder";
-import { jwtDecodePage } from "../../utils/helpers";
 
 const TabunganApprovalModal = ({
   show,
@@ -31,12 +30,6 @@ const TabunganApprovalModal = ({
       }
     } catch (e) {
       // Ignore JSON parse errors for invalid stored data
-    }
-    try {
-      const token = localStorage.getItem("token");
-      if (token) return jwtDecodePage(token)?.userData || jwtDecodePage(token) || null;
-    } catch (e) {
-      // Ignore JWT decode errors
     }
     return null;
   })();
