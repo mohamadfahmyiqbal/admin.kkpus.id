@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import Topbar from "./Topbar";
 import SidebarNav from "./SidebarNav";
 import { jwtEncode } from "../../utils/helpers";
+import { APP } from "../../constants/app";
 
-const DESKTOP_WIDTH = 768;
 const CURRENT_YEAR = new Date().getFullYear();
 
 const LayoutGlobal = ({ children, pageName }) => {
@@ -26,7 +26,7 @@ const LayoutGlobal = ({ children, pageName }) => {
     const handleResize = () => {
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        setIsDesktop(window.innerWidth >= DESKTOP_WIDTH);
+        setIsDesktop(window.innerWidth >= APP.DESKTOP_WIDTH);
       });
     };
     // Check on mount so desktop/mobile is correct immediately, not only after resize

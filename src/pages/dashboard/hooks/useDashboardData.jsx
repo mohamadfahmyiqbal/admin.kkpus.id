@@ -7,7 +7,8 @@ import {
   Bank,
   TrendUp,
 } from "phosphor-react";
-import { toast } from "react-toastify";
+import Swal from "sweetalert2";
+import { APP } from "../../../constants/app";
 import DOMPurify from "dompurify";
 import approvalService from "../../../utils/api/UApproval";
 import dashboardService from "../../../utils/api/UDashboard";
@@ -60,7 +61,14 @@ export const useDashboardData = () => {
     } catch (err) {
       const msg = err?.response?.data?.message || "Gagal memuat data dashboard";
       setError(msg);
-      toast.error(msg);
+      Swal.fire({
+        icon: "error",
+        title: "Gagal Memuat Data",
+        text: msg,
+        confirmButtonText: "Tutup",
+        timer: APP.SWAL_AUTO_CLOSE_MS,
+        timerProgressBar: true,
+      });
     } finally {
       setLoading(false);
     }
@@ -90,13 +98,15 @@ export const useDashboardData = () => {
           const rawMessage = payload?.message || "Terdapat pembaruan data di antrian persetujuan.";
           const title = DOMPurify.sanitize(rawTitle);
           const message = DOMPurify.sanitize(rawMessage);
-          toast.info(
-            <div>
-              <div className="fw-bold">{title}</div>
-              <div className="small opacity-75">{message}</div>
-            </div>,
-            { autoClose: 5000 }
-          );
+          Swal.fire({
+            icon: "info",
+            title,
+            text: message,
+            showConfirmButton: false,
+            timer: APP.SWAL_AUTO_CLOSE_MS,
+            timerProgressBar: true,
+            position: "top-end",
+          });
         }
       };
 

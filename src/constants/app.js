@@ -9,7 +9,7 @@ export const APP = {
   VERSION: "1.0.0",
 
   // Timeout & Delay (milliseconds)
-  TOAST_AUTO_CLOSE_MS: 4000,
+  SWAL_AUTO_CLOSE_MS: 4000,
   SPLASH_REDIRECT_MS: 3000,
   SOCKET_RECONNECT_MS: 5000,
   API_TIMEOUT_MS: 30000,
