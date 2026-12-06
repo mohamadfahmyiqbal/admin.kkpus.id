@@ -9,6 +9,45 @@
 - Log the actual files, decisions, database/API/UI impact, and verification evidence.
 - Record `None` where a category does not apply.
 
+## [2026-12-06] — Audit & fix MembersPage + LayoutGlobal (QA-003, SEC-005/006)
+
+### Outcome
+Empat batch audit + fix pada `admin.kkpus.id`, semuanya committed, pushed, dan deployed ke VPS (branch `rollback/2026-11-02`):
+1. **SplashPage** (QA/ISO+OWC): `_exp` page-token divalidasi, ARIA tunggal, progressbar semantics, pause menahan redirect, props mati dibuang, tahun dinamis.
+2. **LayoutGlobal**: `userData` divalidasi + redirect bila kosong, `inert` → `data-inert` (React 18), `aria-current`, focus trap selector, logout memanggil `/auth/logout` (cookie HttpOnly di-revoke), debounce fetch notifikasi.
+3. **Breadcrumb + page title terpusat**: `PAGE_META` 37 halaman + `buildBreadcrumb()` di LayoutGlobal; breadcrumb/`<h4>` duplikat dibuang dari 15 halaman.
+4. **MembersPage UI/UX**: kontras warning 1.47:1 → 7.21:1, focus order header, skeleton loading (anti-CLS), card layout ≤768px, empty state filter aktif, fokus terlihat, spacing fraksional → skala bulat, emoji → ikon SVG.
+5. **api.kkpus.id** (SEC-005): kredensial DB literal di 2 skrip → env var + `scripts/dbLocal.{c,m}js`; gitleaks 0 leak (worktree & 475 commit); `ws` DoS (high) → `socket.io-adapter@2.5.9`.
+
+### Requirements and decisions
+- **Requirement:** User minta QA/UI-UX audit + fix pada area yang disebut, lalu commit/push/pantau.
+- **Decisions:**
+  - Page-token `_exp` divalidasi di klien; proteksi rute tetap `localStorage.userData` + authz server (token halaman bukan kredensial).
+  - Logout memanggil endpoint server agar cookie HttpOnly di-invalidate (bukan sekadar hapus localStorage).
+  - Breadcrumb & judul halaman dipusatkan di layout; halaman hanya menyimpan deskripsi.
+  - Gitleaks: allowlist sempit (helper env, template `.env*`, cert/key lokal, SHA lama) — password DB tidak dirotasi (keputusan pemilik sistem).
+
+### Implementation impact
+- **Files (admin.kkpus.id):** `src/pages/auth/SplashPage.jsx`, `src/utils/helpers/index.js`, `src/constants/app.js`, `src/components/layout/{LayoutGlobal,Topbar,SidebarNav,NotificationDropdown}.jsx`, `src/utils/api/socket.js`, 15 halaman (breadcrumb/title dihapus), `src/pages/anggota/**` (MembersPage + 14 komponen), `src/styles/modules/_accessibility.css`, `src/components/ui/TablePagination.jsx`
+- **Files (api.kkpus.id):** `create-test-user.cjs`, `scripts/reset_all_member_passwords.mjs`, `scripts/dbLocal.cjs` (baru), `scripts/dbLocal.mjs` (baru), `.gitleaks.toml`, `package.json`, `package-lock.json`
+- **Database:** None
+- **API:** `POST /api/auth/logout` dipakai admin (sudah ada sebelumnya)
+- **UI:** Kontras teks memenuhi 4.5:1; fokus keyboard logis; tabel responsif tanpa scroll horizontal; loading tanpa layout shift
+
+### Verification
+- ESLint: 0 error pada semua file yang diubah (admin & api)
+- `vite build`: success (135 precache, 2395 kB)
+- `npm run test:ci` (api): 2 suite / 10 test PASS; `npm run audit`: 0 high
+- gitleaks 8.18.4: 0 leak (worktree & history 475 commit)
+- CI/CD: admin `47617596463` ✅, api `47612104790` ✅ (deploy VPS)
+- Live: admin 200, api `/health/deep` `{"status":"ok","db":"connected"}`
+
+### Risks and follow-up
+- **Known issues:** Page-token tetap tanpa signature (memang bukan kredensial); password DB tidak dirotasi; 32 moderate vuln dev-dependency (jest/eslint/sequelize-cli) diterima.
+- **Next recommended task:** Verifikasi manual browser (MembersPage mobile cards, modal detail, filter empty state).
+
+---
+
 ## [2026-12-03] — Implementasi konfigurasi bisnis via admin UI (QA-002)
 
 ### Outcome

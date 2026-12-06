@@ -1,3 +1,46 @@
+# Implementation Summary: MembersPage & Layout Audit Fixes
+
+**Date:** 2026-12-06  
+**Issues:** QA-003 (SplashPage/LayoutGlobal/breadcrumb/MembersPage), SEC-005 (gitleaks), SEC-006 (ws DoS)  
+**Status:** ✅ COMPLETED & DEPLOYED
+
+---
+
+## 🎯 Problem Statement
+
+Audit QA/UI-UX pada `admin.kkpus.id` (SplashPage, LayoutGlobal, breadcrumb terpusat, MembersPage) dan `api.kkpus.id` (secret di VCS, dependency high vuln).
+
+---
+
+## ✅ Solution Implemented
+
+| # | Fix | Area | File(s) |
+|---|-----|------|---------|
+| 1 | `_exp` page-token divalidasi; ARIA tunggal; progressbar semantics; pause menahan redirect | SplashPage | `pages/auth/SplashPage.jsx`, `utils/helpers/index.js` |
+| 2 | `userData` validasi + redirect; `inert`→`data-inert`; `aria-current`; logout ke server; debounce notif | LayoutGlobal | `components/layout/*`, `utils/api/socket.js` |
+| 3 | Breadcrumb + page title terpusat (`PAGE_META` 37 halaman) | Layout | `LayoutGlobal.jsx` + 15 halaman |
+| 4 | Kontras 7.21:1; focus order; skeleton; card mobile; empty state; spacing; emoji→SVG | MembersPage | `pages/anggota/**`, `_accessibility.css` |
+| 5 | Kredensial DB → env var; gitleaks allowlist | API | `create-test-user.cjs`, `scripts/dbLocal.*`, `.gitleaks.toml` |
+| 6 | `socket.io@4.8.4` + `socket.io-adapter@2.5.9` (ws DoS) | API | `package.json`, `package-lock.json` |
+
+---
+
+## 🧪 Verification
+
+- ESLint: 0 error (admin & api)
+- `vite build`: success (135 precache, 2395 kB)
+- API: `test:ci` 10/10 PASS, `npm run audit` 0 high, gitleaks 0 leak (475 commit)
+- CI/CD: admin `47617596463` ✅, api `47612104790` ✅
+- Live: admin 200, api `/health/deep` db connected
+
+---
+
+**Status:** ✅ IMPLEMENTED, VERIFIED, DEPLOYED  
+**Risk:** 🔒 LOW  
+**Commits:** admin `5acdd5b` (MembersPage), `4315d2e` (breadcrumb), `c5a9ba1` (layout), `7f1dc96` (SplashPage); api `8e6a589`, `d202b6f`, `c85d139`
+
+---
+
 # Implementation Summary: Phone Number Validation Enhancement
 
 **Date:** 2026-11-28  
