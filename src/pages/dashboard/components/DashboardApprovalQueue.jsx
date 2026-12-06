@@ -1,7 +1,15 @@
-
 import { Card, Badge, Tab, Nav } from "react-bootstrap";
 import ApprovalTable from "./ApprovalTable";
 import { EmptyState } from "../../../components/ui/EmptyState";
+
+const TABS = [
+  { key: "registration", label: "Keanggotaan" },
+  { key: "simpanan", label: "Simpanan" },
+  { key: "jualBeli", label: "Jual Beli" },
+  { key: "program", label: "Program" },
+  { key: "tabungan", label: "Tabungan" },
+  { key: "investasi", label: "Investasi" },
+];
 
 const DashboardApprovalQueue = ({
   activeTab,
@@ -17,13 +25,28 @@ const DashboardApprovalQueue = ({
   handleInvestasiReviewClick,
   onSeeAll,
 }) => {
+  const actionMap = {
+    registration: handleReviewClick,
+    simpanan: handleWithdrawalReviewClick,
+    jualBeli: handleJualBeliReviewClick,
+    program: handleProgramReviewClick,
+    tabungan: handleTabunganReviewClick,
+    investasi: handleInvestasiReviewClick,
+  };
+
+  const visibleTabs = TABS.filter(
+    (t) => categorizedData[t.key] && categorizedData[t.key].length > 0
+  );
+
   return (
-    <Card className="border-0 shadow-sm h-100">
+    <Card className="border-0 shadow-sm h-100" aria-busy={loading}>
       <Card.Header className="bg-white py-3 border-0 d-flex justify-content-between align-items-center">
         <h5 className="mb-0 fw-bold">Antrian Persetujuan</h5>
-        <Badge bg="warning" pill className="px-3 py-2">
-          {totalPending} Menunggu
-        </Badge>
+        <span role="status" aria-atomic="true">
+          <Badge bg="warning" pill className="px-3 py-2">
+            {totalPending} Menunggu
+          </Badge>
+        </span>
       </Card.Header>
       <Card.Body className="pt-0">
         <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
@@ -53,163 +76,43 @@ const DashboardApprovalQueue = ({
                 }
               }}
             >
-              {categorizedData.registration.length > 0 && (
-                <Nav.Item role="presentation">
+              {visibleTabs.map((t) => (
+                <Nav.Item role="presentation" key={t.key}>
                   <Nav.Link
-                    eventKey="registration"
+                    eventKey={t.key}
                     role="tab"
-                    id="tab-registration"
-                    aria-controls="pane-registration"
+                    id={`tab-${t.key}`}
+                    aria-controls={`pane-${t.key}`}
+                    aria-selected={activeTab === t.key}
+                    tabIndex={activeTab === t.key ? 0 : -1}
                   >
-                    Keanggotaan ({categorizedData.registration.length})
+                    {t.label} ({categorizedData[t.key].length})
                   </Nav.Link>
                 </Nav.Item>
-              )}
-              {categorizedData.simpanan.length > 0 && (
-                <Nav.Item role="presentation">
-                  <Nav.Link
-                    eventKey="simpanan"
-                    role="tab"
-                    id="tab-simpanan"
-                    aria-controls="pane-simpanan"
-                  >
-                    Simpanan ({categorizedData.simpanan.length})
-                  </Nav.Link>
-                </Nav.Item>
-              )}
-              {categorizedData.jualBeli.length > 0 && (
-                <Nav.Item role="presentation">
-                  <Nav.Link
-                    eventKey="jualBeli"
-                    role="tab"
-                    id="tab-jualBeli"
-                    aria-controls="pane-jualBeli"
-                  >
-                  Jual Beli ({categorizedData.jualBeli.length})
-                  </Nav.Link>
-                </Nav.Item>
-              )}
-              {categorizedData.program.length > 0 && (
-                <Nav.Item role="presentation">
-                  <Nav.Link
-                    eventKey="program"
-                    role="tab"
-                    id="tab-program"
-                    aria-controls="pane-program"
-                  >
-                    Program ({categorizedData.program.length})
-                  </Nav.Link>
-                </Nav.Item>
-              )}
-              {categorizedData.tabungan.length > 0 && (
-                <Nav.Item role="presentation">
-                  <Nav.Link
-                    eventKey="tabungan"
-                    role="tab"
-                    id="tab-tabungan"
-                    aria-controls="pane-tabungan"
-                  >
-                    Tabungan ({categorizedData.tabungan.length})
-                  </Nav.Link>
-                </Nav.Item>
-              )}
-              {categorizedData.investasi.length > 0 && (
-                <Nav.Item role="presentation">
-                  <Nav.Link
-                    eventKey="investasi"
-                    role="tab"
-                    id="tab-investasi"
-                    aria-controls="pane-investasi"
-                  >
-                    Investasi ({categorizedData.investasi.length})
-                  </Nav.Link>
-                </Nav.Item>
-              )}
+              ))}
             </Nav>
           </div>
-          <Tab.Content role="tabpanel">
-            {categorizedData.registration.length > 0 && (
-              <Tab.Pane eventKey="registration" id="pane-registration" role="tabpanel" aria-labelledby="tab-registration">
+          <Tab.Content>
+            {visibleTabs.map((t) => (
+              <Tab.Pane
+                eventKey={t.key}
+                id={`pane-${t.key}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${t.key}`}
+                key={t.key}
+              >
                 <ApprovalTable
-                  data={categorizedData.registration}
-                  titleField="full_name"
-                  nameField="status_name"
+                  data={categorizedData[t.key]}
+                  titleField={t.key === "registration" ? "full_name" : "name"}
+                  nameField={t.key === "registration" ? "status_name" : "item"}
                   loading={loading}
-                  emptyMessage="Tidak ada antrian keanggotaan"
-                  onAction={handleReviewClick}
+                  emptyMessage={`Tidak ada antrian ${t.label.toLowerCase()}`}
+                  onAction={actionMap[t.key]}
                   onSeeAll={onSeeAll}
                   seeAllPage="approvalCenter"
                 />
               </Tab.Pane>
-            )}
-            {categorizedData.simpanan.length > 0 && (
-              <Tab.Pane eventKey="simpanan" id="pane-simpanan" role="tabpanel" aria-labelledby="tab-simpanan">
-                <ApprovalTable
-                  data={categorizedData.simpanan}
-                  loading={loading}
-                  emptyMessage="Tidak ada antrian simpanan"
-                  onAction={handleWithdrawalReviewClick}
-                  onSeeAll={onSeeAll}
-                  seeAllPage="approvalCenter"
-                />
-              </Tab.Pane>
-            )}
-            {categorizedData.jualBeli.length > 0 && (
-              <Tab.Pane eventKey="jualBeli" id="pane-jualBeli" role="tabpanel" aria-labelledby="tab-jualBeli">
-                <ApprovalTable
-                  data={categorizedData.jualBeli}
-                  titleField="name"
-                  nameField="item"
-                  loading={loading}
-                  emptyMessage="Tidak ada antrian jual beli"
-                  onAction={handleJualBeliReviewClick}
-                  onSeeAll={onSeeAll}
-                  seeAllPage="approvalCenter"
-                />
-              </Tab.Pane>
-            )}
-            {categorizedData.program.length > 0 && (
-              <Tab.Pane eventKey="program" id="pane-program" role="tabpanel" aria-labelledby="tab-program">
-                <ApprovalTable
-                  data={categorizedData.program}
-                  titleField="name"
-                  nameField="item"
-                  loading={loading}
-                  emptyMessage="Tidak ada antrian program"
-                  onAction={handleProgramReviewClick}
-                  onSeeAll={onSeeAll}
-                  seeAllPage="approvalCenter"
-                />
-              </Tab.Pane>
-            )}
-            {categorizedData.tabungan.length > 0 && (
-              <Tab.Pane eventKey="tabungan" id="pane-tabungan" role="tabpanel" aria-labelledby="tab-tabungan">
-                <ApprovalTable
-                  data={categorizedData.tabungan}
-                  titleField="name"
-                  nameField="item"
-                  loading={loading}
-                  emptyMessage="Tidak ada antrian tabungan"
-                  onAction={handleTabunganReviewClick}
-                  onSeeAll={onSeeAll}
-                  seeAllPage="approvalCenter"
-                />
-              </Tab.Pane>
-            )}
-            {categorizedData.investasi.length > 0 && (
-              <Tab.Pane eventKey="investasi" id="pane-investasi" role="tabpanel" aria-labelledby="tab-investasi">
-                <ApprovalTable
-                  data={categorizedData.investasi}
-                  titleField="name"
-                  nameField="item"
-                  loading={loading}
-                  emptyMessage="Tidak ada antrian investasi"
-                  onAction={handleInvestasiReviewClick}
-                  onSeeAll={onSeeAll}
-                  seeAllPage="approvalCenter"
-                />
-              </Tab.Pane>
-            )}
+            ))}
           </Tab.Content>
         </Tab.Container>
         {totalPending === 0 && !loading && (

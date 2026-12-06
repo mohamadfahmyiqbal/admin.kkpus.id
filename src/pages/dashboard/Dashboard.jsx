@@ -53,17 +53,21 @@ const Dashboard = () => {
   };
 
   return (
-    <main className="pb-5" id="main-content">
-      <DashboardHeader onOpenLogs={() => handleQuickNav("reportsPage")} />
+    <>
+      <a href="#main-content" className="visually-hidden-focusable pb-skip-link">
+        Lewati ke konten utama
+      </a>
+      <main className="pb-5" id="main-content">
+        <DashboardHeader onOpenLogs={() => handleQuickNav("reportsPage")} />
 
-      <DashboardStats stats={statsList} />
+        <DashboardStats stats={statsList} loading={loading} />
 
-      {error && (
-        <Alert variant="danger" className="d-flex justify-content-between align-items-center">
-          <span>{error}</span>
-          <button className="btn btn-sm btn-outline-danger" onClick={() => fetchData()}>Coba Lagi</button>
-        </Alert>
-      )}
+        {error && (
+          <Alert variant="danger" className="d-flex justify-content-between align-items-center" role="alert" aria-live="assertive">
+            <span>{error}</span>
+            <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => fetchData()}>Coba Lagi</button>
+          </Alert>
+        )}
 
       <Row>
         <Col xl={8} lg={12} className="mb-4">
@@ -92,7 +96,8 @@ const Dashboard = () => {
       </Row>
 
       <DashboardApprovalModals modalState={modalState} fetchData={fetchData} />
-    </main>
+      </main>
+    </>
   );
 };
 

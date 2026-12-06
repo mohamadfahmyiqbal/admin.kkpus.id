@@ -31,27 +31,25 @@ const DashboardNotificationsCard = ({
                 key={n.id}
                 className="border-0 border-bottom px-3 py-2 bg-transparent"
               >
-                <>
-                  <div
-                    className={`p-1 rounded-circle bg-${badgeType(n.type)} bg-opacity-10 text-${badgeType(n.type)} flex-shrink-0`}
-                    aria-hidden="true"
-                  >
-                    <Clock size={16} weight="bold" aria-hidden="true" />
+                <div
+                  className={`p-1 rounded-circle bg-${badgeType(n.type)} bg-opacity-10 text-${badgeType(n.type)} flex-shrink-0`}
+                  aria-hidden="true"
+                >
+                  <Clock size={16} weight="bold" aria-hidden="true" />
+                </div>
+                <div className="flex-grow-1 overflow-hidden">
+                  <div className="d-flex justify-content-between align-items-center mb-0">
+                    <h6 className="mb-0 fw-bold small text-truncate">
+                      {n.title}
+                    </h6>
+                    <small className="text-muted small ms-2 flex-shrink-0">
+                      {n.time}
+                    </small>
                   </div>
-                  <div className="flex-grow-1 overflow-hidden">
-                    <div className="d-flex justify-content-between align-items-center mb-0">
-                      <h6 className="mb-0 fw-bold extra-small text-truncate">
-                        {n.title}
-                      </h6>
-                      <small className="text-muted extra-small ms-2 flex-shrink-0">
-                        {n.time}
-                      </small>
-                    </div>
-                    <p className="mb-0 text-muted extra-small lh-sm text-truncate">
-                      {n.body}
-                    </p>
-                  </div>
-                </>
+                  <p className="mb-0 text-muted small lh-sm text-truncate">
+                    {n.body}
+                  </p>
+                </div>
               </ListGroup.Item>
             ))}
           </ListGroup>
