@@ -1,10 +1,27 @@
 .splashx-screen {
+  --splashx-bg-deep: #020b24;
+  --splashx-bg-mid: #031238;
+  --splashx-bg-bright: #0a2566;
+  --splashx-white: #ffffff;
+  --splashx-white-70: #ffffffb8;
+  --splashx-white-14: #ffffff14;
+  --splashx-white-0f: #ffffff0f;
+  --splashx-white-26: #ffffff26;
+  --splashx-white-40: #ffffff40;
+  --splashx-white-4d: #ffffff4d;
+  --splashx-accent-blue: #2563eb;
+  --splashx-accent-teal: #2dd4bf;
+  --splashx-accent-green: #00c896;
+  --splashx-orb-blue: #3b82f666;
+  --splashx-orb-teal: rgba(0, 217, 166, 0.25);
+
   z-index: 9999;
-  background: radial-gradient(circle, #0a2566 0%, #031238 60%, #020b24 100%);
+  background: radial-gradient(circle, var(--splashx-bg-bright) 0%, var(--splashx-bg-mid) 60%, var(--splashx-bg-deep) 100%);
   justify-content: center;
   align-items: center;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   position: fixed;
   top: 0;
@@ -14,9 +31,9 @@
 
 .splashx-stars {
   pointer-events: none;
-  background-image: radial-gradient(2px 2px at 20px 30px, #ffffff40, #0000),
-    radial-gradient(2px 2px at 40px 70px, #ffffff26, #0000),
-    radial-gradient(1px 1px at 90px 40px, #ffffff4d, #0000);
+  background-image: radial-gradient(2px 2px at 20px 30px, var(--splashx-white-40), #0000),
+    radial-gradient(2px 2px at 40px 70px, var(--splashx-white-26), #0000),
+    radial-gradient(1px 1px at 90px 40px, var(--splashx-white-4d), #0000);
   background-size: 450px 150px;
   width: 100%;
   height: 100%;
@@ -40,7 +57,7 @@
 }
 
 .splashx-orb-left {
-  background: radial-gradient(circle, #3b82f666 0%, #0000 70%);
+  background: radial-gradient(circle, var(--splashx-orb-blue) 0%, #0000 70%);
   width: 350px;
   height: 350px;
   top: -80px;
@@ -48,7 +65,7 @@
 }
 
 .splashx-orb-right {
-  background: radial-gradient(circle, rgba(0, 217, 166, 0.25) 0%, #0000 70%);
+  background: radial-gradient(circle, var(--splashx-orb-teal) 0%, #0000 70%);
   width: 450px;
   height: 450px;
   bottom: -100px;
@@ -78,18 +95,18 @@
 }
 
 .splashx-title-white {
-  color: #fff;
+  color: var(--splashx-white);
 }
 
 .splashx-title-green {
   color: var(--color-brand-primary);
-  background: linear-gradient(135deg, var(--color-brand-primary) 0%, #2dd4bf 100%);
+  background: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--splashx-accent-teal) 100%);
   -webkit-text-fill-color: transparent;
   -webkit-background-clip: text;
 }
 
 .splashx-subtitle {
-  color: #ffffffb8;
+  color: var(--splashx-white-70);
   font-size: clamp(0.9rem, 3vw, 1.05rem);
   line-height: 1.5;
   margin-bottom: 2rem;
@@ -106,6 +123,11 @@
   height: auto;
 }
 
+.splashx-mosque-icon {
+  font-size: 4rem;
+  color: var(--splashx-white-70);
+}
+
 .splashx-loading-container {
   width: 100%;
   max-width: 280px;
@@ -113,7 +135,7 @@
 }
 
 .splashx-loading-bar {
-  background: #ffffff14;
+  background: var(--splashx-white-14);
   border-radius: 99px;
   width: 100%;
   height: 7px;
@@ -123,7 +145,7 @@
 }
 
 .splashx-loading-progress {
-  background: linear-gradient(90deg, #00c896, #2563eb);
+  background: linear-gradient(90deg, var(--splashx-accent-green), var(--splashx-accent-blue));
   border-radius: 99px;
   height: 100%;
   animation: 3.5s ease-in-out infinite loadingProgress;
@@ -136,30 +158,40 @@
 }
 
 .splashx-loading-text {
-  color: #fff;
-  font-size: 14px;
+  color: var(--splashx-white);
+  font-size: 0.875rem;
   margin: 0;
 }
 
 .splashx-skip-btn {
-  color: #fff;
-  font-size: 14px;
-  background: #ffffff0f;
-  border: 1px solid #ffffff26;
+  color: var(--splashx-white);
+  font-size: 0.875rem;
+  background: var(--splashx-white-0f);
+  border: 1px solid var(--splashx-white-26);
   border-radius: 20px;
-  padding: 6px 20px;
+  padding: 8px 20px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   transition: all 0.3s;
 }
 
 .splashx-skip-btn:hover {
-  color: #fff;
-  background: #ffffff26;
+  color: var(--splashx-white);
+  background: var(--splashx-white-26);
+}
+
+.splashx-skip-btn:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
 }
 
 .splashx-copyright {
-  color: #ffffffb8;
+  color: var(--splashx-white-70);
   margin-top: 3.5rem;
-  font-size: 14px;
+  font-size: 0.8125rem;
 }
 
 /* Control buttons (Pause/Play + Skip) */
@@ -168,10 +200,10 @@
 }
 
 .splashx-control-btn {
-  color: #fff;
-  font-size: 14px;
-  background: #ffffff0f;
-  border: 1px solid #ffffff26;
+  color: var(--splashx-white);
+  font-size: 0.875rem;
+  background: var(--splashx-white-0f);
+  border: 1px solid var(--splashx-white-26);
   border-radius: 20px;
   padding: 8px 16px;
   transition: all 0.3s;
@@ -181,11 +213,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4rem;
 }
 
 .splashx-control-btn:hover {
-  color: #fff;
-  background: #ffffff26;
+  color: var(--splashx-white);
+  background: var(--splashx-white-26);
 }
 
 .splashx-control-btn:focus-visible {
@@ -193,7 +226,9 @@
   outline-offset: 2px;
 }
 
-
+.splashx-btn-icon {
+  flex-shrink: 0;
+}
 
 /* Mobile responsive */
 @media (max-width: 576px) {

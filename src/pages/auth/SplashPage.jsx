@@ -1,7 +1,8 @@
 import React from "react";
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Container } from "react-bootstrap";
+import { Container, Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
+import { FaPlay, FaPause, FaArrowRight, FaBuilding } from "react-icons/fa";
 import { jwtEncode } from "../../utils/helpers";
 import "./SplashPage.css";
 
@@ -21,8 +22,8 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
   const intervalRef = useRef(null);
 
   const handleSkip = useCallback(() => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    if (intervalRef.current) clearInterval(intervalRef.current);
+    clearTimeout(timerRef.current);
+    clearInterval(intervalRef.current);
     navigate(`/${jwtEncode({ page: "authLogin" })}`, { replace: true });
   }, [navigate]);
 
@@ -30,13 +31,9 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
     setIsPaused((prev) => {
       const next = !prev;
       if (next) {
-        // Pause message rotation
-        if (intervalRef.current) {
-          clearInterval(intervalRef.current);
-          intervalRef.current = null;
-        }
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
       } else {
-        // Resume message rotation
         if (!intervalRef.current) {
           intervalRef.current = setInterval(() => {
             setMsgIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
@@ -48,25 +45,21 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
   }, []);
 
   useEffect(() => {
-    // Kurangi delay dari 3000ms ke 1500ms (menghormati Doherty Threshold)
     timerRef.current = setTimeout(handleSkip, delay);
     return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      clearTimeout(timerRef.current);
     };
   }, [delay, handleSkip]);
 
   useEffect(() => {
-    // Rotasi pesan loading - bisa di-pause (WCAG 2.2.2 Timing Adjustable)
     if (!isPaused) {
       intervalRef.current = setInterval(() => {
         setMsgIndex((prev) => (prev + 1) % LOADING_MESSAGES.length);
       }, 1200);
     }
     return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
     };
   }, [isPaused]);
 
@@ -101,7 +94,7 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
           <div className="splashx-mosque-illustration">
             {imageError ? (
               <div className="splashx-mosque-fallback" aria-hidden="true">
-                <span className="splashx-mosque-icon">🕌</span>
+                <FaBuilding className="splashx-mosque-icon" aria-hidden="true" />
               </div>
             ) : (
               <img
@@ -113,7 +106,7 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
             )}
           </div>
 
-          <div className="splashx-loading-container" role="status" aria-label="Memuat aplikasi Paguyuban Usaha Sukses">
+          <div className="splashx-loading-container">
             <div className="splashx-loading-bar" aria-hidden="true">
               <div className="splashx-loading-progress" />
             </div>
@@ -123,24 +116,39 @@ const SplashPage = ({ delay = 1500, className = "" }) => {
           </div>
 
           <div className="splashx-controls d-flex gap-2 justify-content-center mb-3">
-            <button
+            <Button
               type="button"
+              variant="outline-light"
+              size="sm"
               className="splashx-control-btn"
               onClick={handlePauseToggle}
               aria-label={isPaused ? "Lanjutkan animasi" : "Jeda animasi"}
               aria-pressed={isPaused}
             >
-              {isPaused ? "▶ Lanjutkan" : "⏸ Jeda"}
-            </button>
+              {isPaused ? (
+                <>
+                  <FaPlay className="splashx-btn-icon" aria-hidden="true" />
+                  Lanjutkan
+                </>
+              ) : (
+                <>
+                  <FaPause className="splashx-btn-icon" aria-hidden="true" />
+                  Jeda
+                </>
+              )}
+            </Button>
 
-            <button
+            <Button
               type="button"
+              variant="outline-light"
+              size="sm"
               className="splashx-skip-btn"
               onClick={handleSkip}
               aria-label="Lewati halaman pembuka dan langsung ke login"
             >
-              Lewati →
-            </button>
+              Lewati
+              <FaArrowRight className="splashx-btn-icon" aria-hidden="true" />
+            </Button>
           </div>
 
           <p className="splashx-copyright">
