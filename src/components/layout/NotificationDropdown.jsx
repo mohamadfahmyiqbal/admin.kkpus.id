@@ -137,6 +137,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
   const [activeTab, setActiveTab] = useState("all"); // 'all' | 'unread' | 'approval'
   const dropdownRef = useRef(null);
   const bellRef = useRef(null);
+  const fetchedRef = useRef(false);
 
   const fetchNotifications = useCallback(async () => {
     if (!user) return;
@@ -215,7 +216,8 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
   const toggleDropdown = useCallback(() => {
     setIsOpen((prev) => {
       const next = !prev;
-      if (next) {
+      if (next && !fetchedRef.current) {
+        fetchedRef.current = true;
         fetchNotifications();
       }
       return next;

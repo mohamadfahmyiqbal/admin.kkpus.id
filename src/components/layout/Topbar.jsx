@@ -103,7 +103,14 @@ export const Topbar = memo(function Topbar({
                 ref={userButtonRef}
                 type="button"
                 className="btn btn-link p-0 border-0 d-flex align-items-center gap-2 text-white text-decoration-none shadow-none"
-                onClick={() => setUserMenuOpen((prev) => !prev)}
+                onClick={() => {
+                  setUserMenuOpen((prev) => !prev);
+                  if (!userMenuOpen) {
+                    setTimeout(() => {
+                      userMenuRef.current?.querySelector('[role="menuitem"]')?.focus();
+                    }, 0);
+                  }
+                }}
                 aria-expanded={userMenuOpen}
                 aria-haspopup="menu"
                 title="Menu pengguna"

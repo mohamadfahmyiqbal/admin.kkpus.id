@@ -76,6 +76,7 @@ const MenuItem = memo(function MenuItem({ item, currentPage, openKeys, onDropdow
         className={`sidebar-link-btn ${isActive ? "active" : ""}`}
         onClick={() => onNavigate(item.href)}
         type="button"
+        aria-current={isActive ? "page" : undefined}
       >
         {item.icon && <item.icon className="sidebar-icon" size={16} />}
         <span className="sidebar-text">{item.label}</span>
@@ -100,7 +101,7 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
       if (e.key !== "Tab") return;
 
       const focusable = asideRef.current?.querySelectorAll(
-        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
       );
       if (!focusable || focusable.length === 0) return;
 

@@ -29,7 +29,7 @@ export const initSocket = () => {
       const stored = localStorage.getItem("userData");
       if (stored) {
         const user = JSON.parse(stored);
-        const memberId = user.member_id || user.id || user.userId;
+        const memberId = user?.member_id || user?.id || user?.userId;
         if (memberId) {
           socket.emit("register", memberId);
           /* console.log: "👤 [Socket Admin] Register user ke socket:", memberId */

@@ -13,7 +13,8 @@ const LayoutGlobal = ({ children, pageName }) => {
   const triggerRef = useRef(null);
   const [userData] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("userData") || "{}");
+      const parsed = JSON.parse(localStorage.getItem("userData") || "{}");
+      return parsed && typeof parsed === "object" ? parsed : {};
     } catch {
       return {};
     }
@@ -21,6 +22,12 @@ const LayoutGlobal = ({ children, pageName }) => {
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    if (!userData || !Object.keys(userData).length) {
+      navigate(`/${jwtEncode({ page: "authLogin" })}`);
+    }
+  }, [userData, navigate]);
 
   useEffect(() => {
     let rafId = 0;
@@ -121,7 +128,7 @@ const LayoutGlobal = ({ children, pageName }) => {
       <div
         className="page-wrapper dashboard-page-wrapper d-flex flex-column"
         style={pageWrapperStyle}
-        inert={!isDesktop && isSidebarOpen}
+        data-inert={!isDesktop && isSidebarOpen ? "true" : "false"}
       >
         <main
           id="main-content"
