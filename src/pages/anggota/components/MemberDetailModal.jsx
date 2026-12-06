@@ -27,7 +27,7 @@ const InfoCard = ({ icon: Icon, label, value, subValue, colProps = { md: 6 } }) 
       <div>
         <div className="d-flex align-items-center gap-2 text-muted mb-1">
           {Icon && <Icon size={16} className="text-primary opacity-75" aria-hidden="true" />}
-          <small className="fw-semibold text-uppercase" style={{ fontSize: "11px", letterSpacing: "0.5px" }}>
+          <small className="fw-semibold text-uppercase" style={{ letterSpacing: "0.5px" }}>
             {label}
           </small>
         </div>
@@ -89,7 +89,7 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
   const fullAddress = addressParts.length > 0 ? addressParts.join(", ") : "-";
 
   return (
-    <Modal show={show} onHide={onHide} centered size="lg" className="member-detail-modal" animation={reduceMotion ? false : undefined}>
+    <Modal show={show} onHide={onHide} centered size="lg" scrollable className="member-detail-modal" animation={reduceMotion ? false : undefined}>
       <Modal.Header closeButton className="border-0 px-4 pt-4 pb-2">
         <Modal.Title className="fw-bold fs-5 d-flex align-items-center gap-2">
           <span>Detail Profil Lengkap Anggota</span>
@@ -118,7 +118,7 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                       ? "primary"
                       : "warning"
                   }
-                  className="rounded-pill px-2.5 py-1"
+                  className="rounded-pill px-3 py-1"
                 >
                   {member.member_type || "Reguler"}
                 </Badge>
@@ -128,18 +128,18 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                       ? "success"
                       : "secondary"
                   }
-                  className="rounded-pill px-2.5 py-1"
+                  className="rounded-pill px-3 py-1"
                 >
                   {member.status?.status_name || "Aktif"}
                 </Badge>
                 {roles.length > 0 ? (
                   roles.map((r, i) => (
-                    <Badge key={i} bg="dark" className="rounded-pill px-2.5 py-1">
+                    <Badge key={i} bg="dark" className="rounded-pill px-3 py-1">
                       {r}
                     </Badge>
                   ))
                 ) : (
-                  <Badge bg="light" text="muted" className="border rounded-pill px-2.5 py-1">
+                  <Badge bg="light" text="muted" className="border rounded-pill px-3 py-1">
                     Anggota
                   </Badge>
                 )}
@@ -172,28 +172,28 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
         <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
           <Nav variant="pills" className="bg-light p-1 rounded-3 mb-3 gap-1">
             <Nav.Item>
-              <Nav.Link eventKey="semua" className="py-1.5 px-3 rounded-2 small fw-semibold">
+              <Nav.Link eventKey="semua" className="py-2 px-3 rounded-2 small fw-semibold">
                 Semua Informasi
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
-              <Nav.Link eventKey="pribadi" className="py-1.5 px-3 rounded-2 small fw-semibold">
+              <Nav.Link eventKey="pribadi" className="py-2 px-3 rounded-2 small fw-semibold">
                 Biodata
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
-              <Nav.Link eventKey="keuangan" className="py-1.5 px-3 rounded-2 small fw-semibold">
+              <Nav.Link eventKey="keuangan" className="py-2 px-3 rounded-2 small fw-semibold">
                 Simpanan & Finansial
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
-              <Nav.Link eventKey="pekerjaan" className="py-1.5 px-3 rounded-2 small fw-semibold">
+              <Nav.Link eventKey="pekerjaan" className="py-2 px-3 rounded-2 small fw-semibold">
                 Pekerjaan & Rekening
               </Nav.Link>
             </Nav.Item>
             {(reg?.ktp_photo_path || reg?.selfie_photo_path) && (
               <Nav.Item>
-                <Nav.Link eventKey="dokumen" className="py-1.5 px-3 rounded-2 small fw-semibold">
+                <Nav.Link eventKey="dokumen" className="py-2 px-3 rounded-2 small fw-semibold">
                   Dokumen KTP
                 </Nav.Link>
               </Nav.Item>
@@ -206,7 +206,7 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
               <div className="d-flex flex-column gap-4">
                 {/* 1. Biodata */}
                 <div>
-                  <h6 className="fw-bold text-dark mb-2.5 small text-uppercase d-flex align-items-center gap-1.5">
+                  <h6 className="fw-bold text-dark mb-3 small text-uppercase d-flex align-items-center gap-2">
                     <User size={16} className="text-primary" aria-hidden="true" /> Biodata & Kontak Anggota
                   </h6>
                   <Row className="g-3">
@@ -267,7 +267,7 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
 
                 {/* 2. Pekerjaan & Rekening */}
                 <div>
-                  <h6 className="fw-bold text-dark mb-2.5 small text-uppercase d-flex align-items-center gap-1.5">
+                  <h6 className="fw-bold text-dark mb-3 small text-uppercase d-flex align-items-center gap-2">
                     <Buildings size={16} className="text-primary" aria-hidden="true" /> Pekerjaan, Rekening & Usaha
                   </h6>
                   <Row className="g-3">
@@ -314,7 +314,7 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
 
                 {/* 3. Finansial */}
                 <div>
-                  <h6 className="fw-bold text-dark mb-2.5 small text-uppercase d-flex align-items-center gap-1.5">
+                  <h6 className="fw-bold text-dark mb-3 small text-uppercase d-flex align-items-center gap-2">
                     <Wallet size={16} className="text-primary" aria-hidden="true" /> Simpanan & Finansial Koperasi
                   </h6>
                   {fin ? (
@@ -393,7 +393,7 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                 {/* 4. Dokumen KTP jika ada */}
                 {(reg?.ktp_photo_path || reg?.selfie_photo_path) && (
                   <div>
-                    <h6 className="fw-bold text-dark mb-2.5 small text-uppercase d-flex align-items-center gap-1.5">
+                    <h6 className="fw-bold text-dark mb-3 small text-uppercase d-flex align-items-center gap-2">
                       <FileImage size={16} className="text-primary" aria-hidden="true" /> Dokumen Registrasi
                     </h6>
                     <Row className="g-3">

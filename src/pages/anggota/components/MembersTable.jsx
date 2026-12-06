@@ -1,8 +1,28 @@
 import { useCallback, memo } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
-import { Table, Spinner, Badge, Button, Form } from "react-bootstrap";
+import { Table, Badge, Button, Form } from "react-bootstrap";
 import { Eye, CaretUp, CaretDown, ArrowsDownUp, Phone, EnvelopeSimple, IdentificationCard, X, UserGear } from "phosphor-react";
 import { maskSensitiveData } from "../../../utils/helpers";
+
+const COLUMNS = [
+  { key: "member_no", label: "No. Anggota / NIK", width: "18%", sortable: true },
+  { key: "full_name", label: "Nama & Kontak", width: "22%", sortable: true },
+  { key: "member_type", label: "Jenis Anggota", width: "14%", sortable: true },
+  { key: "roles", label: "Peran / Role", width: "13%", sortable: false },
+  { key: "join_date", label: "Bergabung", width: "12%", sortable: true },
+  { key: "status", label: "Status", width: "11%", sortable: true },
+];
+
+const SKELETON_ROWS = 8;
+
+const FILTER_LABELS = {
+  memberNo: "No. Anggota / NIK",
+  nameOrContact: "Nama / Kontak",
+  type: "Jenis Anggota",
+  role: "Peran",
+  joinDate: "Bergabung",
+  status: "Status",
+};
 
 const MembersTable = ({
   loading = false,
@@ -39,12 +59,12 @@ const MembersTable = ({
   const renderSortIcon = useCallback((key) => {
     const isSorted = sortConfig && sortConfig.key === key;
     const direction = isSorted ? sortConfig.direction : "unsorted";
-    
+
     if (!isSorted) {
       return (
-        <ArrowsDownUp 
-          size={16} 
-          className="text-muted ms-1 opacity-50" 
+        <ArrowsDownUp
+          size={16}
+          className="text-muted ms-1 opacity-50"
           weight="bold"
           aria-hidden="true"
         />
@@ -57,20 +77,61 @@ const MembersTable = ({
     );
   }, [sortConfig]);
 
-  const hasAnyFilter = Object.values(filters).some((v) => Boolean(v));
+  const activeFilterEntries = Object.entries(filters).filter(([, v]) => Boolean(v));
+  const hasAnyFilter = activeFilterEntries.length > 0;
+
+  const filterSummary = activeFilterEntries
+    .map(([key, value]) => `${FILTER_LABELS[key] || key}: "${value}"`)
+    .join(" · ");
+
+  const renderFilterCell = (key, control) => (
+    <th key={`filter-${key}`} className="py-2 px-2 members-filter-cell" scope="col">
+      {control}
+    </th>
+  );
+
+  const renderRowActions = (m) => (
+    <td className="text-center members-actions-cell">
+      <div className="d-flex align-items-center justify-content-center gap-2">
+        <Button
+          variant="light"
+          size="sm"
+          className="members-icon-btn text-primary border shadow-none"
+          onClick={() => onSelectMember(m)}
+          title="Lihat Detail Profil Lengkap"
+          aria-label={`Lihat detail profil ${m.full_name || "anggota"}`}
+        >
+          <Eye size={20} weight="bold" aria-hidden="true" />
+        </Button>
+        <Button
+          variant="light"
+          size="sm"
+          className="members-icon-btn text-warning-emphasis border shadow-none"
+          onClick={() => onEditRole?.(m)}
+          title="Ubah Role / Peran Anggota"
+          aria-label={`Ubah role atau peran ${m.full_name || "anggota"}`}
+        >
+          <UserGear size={20} weight="bold" aria-hidden="true" />
+        </Button>
+      </div>
+    </td>
+  );
 
   return (
     <>
-      <h3 ref={tableHeadingRef} tabIndex={-1} className="visually-hidden" style={{ outline: "none" }}>
-        Daftar Anggota Koperasi
-      </h3>
-      <div className="table-responsive">
+      <span ref={tableHeadingRef} tabIndex={-1} className="visually-hidden members-table-heading">
+        Daftar anggota koperasi
+      </span>
+
+      {/* Desktop / tablet: tabel 8 kolom */}
+      <div className="table-responsive members-table-desktop">
         <Table hover className="align-middle mb-0" aria-label="Daftar anggota koperasi">
-          <caption className="visually-hidden">Tabel daftar anggota koperasi dengan filter per kolom, pengurutan, dan aksi detail serta ubah role per baris.</caption>
+          <caption className="visually-hidden">
+            Tabel daftar anggota koperasi dengan filter per kolom, pengurutan, dan aksi detail serta ubah role per baris.
+          </caption>
           <thead className="table-light">
-            {/* Baris 1: Header Nama Kolom */}
             <tr>
-              <th className="text-center" style={{ width: "4%" }} scope="col">
+              <th className="text-center members-check-cell" scope="col">
                 <Form.Check
                   type="checkbox"
                   checked={isCurrentPageAllSelected}
@@ -87,223 +148,226 @@ const MembersTable = ({
                   aria-label="Pilih semua anggota di halaman ini"
                 />
               </th>
-              <th className="text-center text-nowrap" style={{ width: "6%" }} scope="col">
+              <th className="text-center text-nowrap members-action-head" scope="col">
                 Aksi
               </th>
-              <th
-                scope="col"
-                role="columnheader"
-                aria-sort={sortConfig?.key === "member_no" ? (sortConfig.direction === "asc" ? "ascending" : "descending") : "none"}
-                aria-current={sortConfig?.key === "member_no" ? "true" : undefined}
-                className="user-select-none text-nowrap"
-                style={{ width: "18%" }}
-                onClick={() => onSort?.("member_no")}
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSort?.("member_no"); }}
-              >
-                No. Anggota / NIK {renderSortIcon("member_no")}
-              </th>
-              <th
-                scope="col"
-                role="columnheader"
-                aria-sort={sortConfig?.key === "full_name" ? (sortConfig.direction === "asc" ? "ascending" : "descending") : "none"}
-                aria-current={sortConfig?.key === "full_name" ? "true" : undefined}
-                className="user-select-none text-nowrap"
-                style={{ width: "22%" }}
-                onClick={() => onSort?.("full_name")}
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSort?.("full_name"); }}
-              >
-                Nama & Kontak {renderSortIcon("full_name")}
-              </th>
-              <th
-                scope="col"
-                role="columnheader"
-                aria-sort={sortConfig?.key === "member_type" ? (sortConfig.direction === "asc" ? "ascending" : "descending") : "none"}
-                aria-current={sortConfig?.key === "member_type" ? "true" : undefined}
-                className="user-select-none text-nowrap"
-                style={{ width: "14%" }}
-                onClick={() => onSort?.("member_type")}
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSort?.("member_type"); }}
-              >
-                Jenis Anggota {renderSortIcon("member_type")}
-              </th>
-              <th scope="col" role="columnheader" style={{ width: "13%" }} className="text-nowrap">
-                Peran / Role
-              </th>
-              <th
-                scope="col"
-                role="columnheader"
-                aria-sort={sortConfig?.key === "join_date" ? (sortConfig.direction === "asc" ? "ascending" : "descending") : "none"}
-                aria-current={sortConfig?.key === "join_date" ? "true" : undefined}
-                className="user-select-none text-nowrap"
-                style={{ width: "12%" }}
-                onClick={() => onSort?.("join_date")}
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSort?.("join_date"); }}
-              >
-                Bergabung {renderSortIcon("join_date")}
-              </th>
-              <th
-                scope="col"
-                role="columnheader"
-                aria-sort={sortConfig?.key === "status" ? (sortConfig.direction === "asc" ? "ascending" : "descending") : "none"}
-                aria-current={sortConfig?.key === "status" ? "true" : undefined}
-                className="user-select-none text-nowrap"
-                style={{ width: "11%" }}
-                onClick={() => onSort?.("status")}
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") onSort?.("status"); }}
-              >
-                Status {renderSortIcon("status")}
-              </th>
+              {COLUMNS.map((col) =>
+                col.sortable ? (
+                  <th
+                    key={col.key}
+                    scope="col"
+                    aria-sort={
+                      sortConfig?.key === col.key
+                        ? sortConfig.direction === "asc"
+                          ? "ascending"
+                          : "descending"
+                        : "none"
+                    }
+                    className="user-select-none text-nowrap members-sort-head"
+                    style={{ width: col.width }}
+                  >
+                    <button
+                      type="button"
+                      className="members-sort-btn"
+                      onClick={() => onSort?.(col.key)}
+                      aria-label={`Urutkan berdasarkan ${col.label}`}
+                    >
+                      {col.label} {renderSortIcon(col.key)}
+                    </button>
+                  </th>
+                ) : (
+                  <th
+                    key={col.key}
+                    scope="col"
+                    className="text-nowrap members-sort-head"
+                    style={{ width: col.width }}
+                  >
+                    {col.label}
+                  </th>
+                ),
+              )}
             </tr>
 
-            {/* Baris 2: Input Pencarian / Filter di Setiap Kolom */}
             <tr className="bg-light bg-opacity-75">
               <th className="text-center py-2" scope="col">
-                {/* Checkbox row column spacer */}
+                {/* spacer kolom checkbox */}
               </th>
               <th className="py-2 px-1 text-center" scope="col">
                 {hasAnyFilter && (
                   <Button
                     variant="outline-danger"
                     size="sm"
-                    className="border-0"
+                    className="border-0 members-icon-btn"
                     onClick={onResetFilters}
                     title="Reset Semua Pencarian Kolom"
                     aria-label="Reset semua filter pencarian"
-                    style={{ minWidth: "44px", minHeight: "44px", display: "inline-flex", alignItems: "center", justifyContent: "center" }}
                   >
                     <X size={20} weight="bold" aria-hidden="true" />
                   </Button>
                 )}
               </th>
-              <th className="py-2 px-2" scope="col">
-                <label htmlFor="filter-member-no" className="visually-hidden">Filter nomor anggota atau NIK</label>
-                <Form.Control
-                  id="filter-member-no"
-                  size="sm"
-                  type="text"
-                  name="anggota-search"
-                  autoComplete="off"
-                  data-lpignore="true"
-                  data-1p-ignore="true"
-                  placeholder="Cari No/NIK..."
-                  aria-label="Filter nomor anggota atau NIK"
-                  value={filters.memberNo || ""}
-                  onChange={(e) => onFilterChange?.("memberNo", e.target.value)}
-                  className="bg-white border-1"
-                />
-              </th>
-              <th className="py-2 px-2" scope="col">
-                <label htmlFor="filter-name-contact" className="visually-hidden">Filter nama, nomor telepon, atau email</label>
-                <Form.Control
-                  id="filter-name-contact"
-                  size="sm"
-                  type="text"
-                  name="anggota-search"
-                  autoComplete="off"
-                  data-lpignore="true"
-                  data-1p-ignore="true"
-                  placeholder="Cari Nama/HP/Email..."
-                  aria-label="Filter nama, nomor telepon, atau email anggota"
-                  value={filters.nameOrContact || ""}
-                  onChange={(e) => onFilterChange?.("nameOrContact", e.target.value)}
-                  className="bg-white border-1"
-                />
-              </th>
-              <th className="py-2 px-2" scope="col">
-                <label htmlFor="filter-type" className="visually-hidden">Filter jenis anggota</label>
-                <Form.Select
-                  id="filter-type"
-                  size="sm"
-                  name="anggota-search"
-                  autoComplete="off"
-                  data-lpignore="true"
-                  data-1p-ignore="true"
-                  value={filters.type || ""}
-                  aria-label="Filter jenis anggota"
-                  onChange={(e) => onFilterChange?.("type", e.target.value)}
-                  className="bg-white border-1"
-                >
-                  <option value="">Semua</option>
-                  <option value="reguler">Reguler</option>
-                  <option value="luar biasa">Luar Biasa</option>
-                </Form.Select>
-              </th>
-              <th className="py-2 px-2" scope="col">
-                <label htmlFor="filter-role" className="visually-hidden">Filter peran atau role anggota</label>
-                <Form.Control
-                  id="filter-role"
-                  size="sm"
-                  type="text"
-                  name="anggota-search"
-                  autoComplete="off"
-                  data-lpignore="true"
-                  data-1p-ignore="true"
-                  placeholder="Filter Peran..."
-                  aria-label="Filter peran atau role anggota"
-                  value={filters.role || ""}
-                  onChange={(e) => onFilterChange?.("role", e.target.value)}
-                  className="bg-white border-1"
-                />
-              </th>
-              <th className="py-2 px-2" scope="col">
-                <label htmlFor="filter-join-date" className="visually-hidden">Filter tahun atau bulan bergabung</label>
-                <Form.Control
-                  id="filter-join-date"
-                  size="sm"
-                  type="text"
-                  name="anggota-search"
-                  autoComplete="off"
-                  data-lpignore="true"
-                  data-1p-ignore="true"
-                  placeholder="Cari Thn/Bln..."
-                  aria-label="Filter tahun atau bulan bergabung"
-                  value={filters.joinDate || ""}
-                  onChange={(e) => onFilterChange?.("joinDate", e.target.value)}
-                  className="bg-white border-1"
-                />
-              </th>
-              <th className="py-2 px-2" scope="col">
-                <label htmlFor="filter-status" className="visually-hidden">Filter status anggota</label>
-                <Form.Select
-                  id="filter-status"
-                  size="sm"
-                  name="anggota-search"
-                  autoComplete="off"
-                  data-lpignore="true"
-                  data-1p-ignore="true"
-                  value={filters.status || ""}
-                  aria-label="Filter status anggota"
-                  onChange={(e) => onFilterChange?.("status", e.target.value)}
-                  className="bg-white border-1"
-                >
-                  <option value="">Semua</option>
-                  <option value="aktif">Aktif</option>
-                  <option value="nonaktif">Nonaktif</option>
-                </Form.Select>
-              </th>
+              {renderFilterCell(
+                "member_no",
+                <>
+                  <label htmlFor="filter-member-no" className="visually-hidden">Filter nomor anggota atau NIK</label>
+                  <Form.Control
+                    id="filter-member-no"
+                    size="sm"
+                    type="text"
+                    name="anggota-search"
+                    autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    placeholder="Cari No/NIK..."
+                    aria-label="Filter nomor anggota atau NIK"
+                    value={filters.memberNo || ""}
+                    onChange={(e) => onFilterChange?.("memberNo", e.target.value)}
+                    className="bg-white border-1"
+                  />
+                </>,
+              )}
+              {renderFilterCell(
+                "full_name",
+                <>
+                  <label htmlFor="filter-name-contact" className="visually-hidden">Filter nama, nomor telepon, atau email</label>
+                  <Form.Control
+                    id="filter-name-contact"
+                    size="sm"
+                    type="text"
+                    name="anggota-search"
+                    autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    placeholder="Cari Nama/HP/Email..."
+                    aria-label="Filter nama, nomor telepon, atau email anggota"
+                    value={filters.nameOrContact || ""}
+                    onChange={(e) => onFilterChange?.("nameOrContact", e.target.value)}
+                    className="bg-white border-1"
+                  />
+                </>,
+              )}
+              {renderFilterCell(
+                "member_type",
+                <>
+                  <label htmlFor="filter-type" className="visually-hidden">Filter jenis anggota</label>
+                  <Form.Select
+                    id="filter-type"
+                    size="sm"
+                    name="anggota-search"
+                    autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    value={filters.type || ""}
+                    aria-label="Filter jenis anggota"
+                    onChange={(e) => onFilterChange?.("type", e.target.value)}
+                    className="bg-white border-1"
+                  >
+                    <option value="">Semua</option>
+                    <option value="reguler">Reguler</option>
+                    <option value="luar biasa">Luar Biasa</option>
+                  </Form.Select>
+                </>,
+              )}
+              {renderFilterCell(
+                "roles",
+                <>
+                  <label htmlFor="filter-role" className="visually-hidden">Filter peran atau role anggota</label>
+                  <Form.Control
+                    id="filter-role"
+                    size="sm"
+                    type="text"
+                    name="anggota-search"
+                    autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    placeholder="Filter Peran..."
+                    aria-label="Filter peran atau role anggota"
+                    value={filters.role || ""}
+                    onChange={(e) => onFilterChange?.("role", e.target.value)}
+                    className="bg-white border-1"
+                  />
+                </>,
+              )}
+              {renderFilterCell(
+                "join_date",
+                <>
+                  <label htmlFor="filter-join-date" className="visually-hidden">Filter tahun atau bulan bergabung</label>
+                  <Form.Control
+                    id="filter-join-date"
+                    size="sm"
+                    type="text"
+                    name="anggota-search"
+                    autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    placeholder="Cari Thn/Bln..."
+                    aria-label="Filter tahun atau bulan bergabung"
+                    value={filters.joinDate || ""}
+                    onChange={(e) => onFilterChange?.("joinDate", e.target.value)}
+                    className="bg-white border-1"
+                  />
+                </>,
+              )}
+              {renderFilterCell(
+                "status",
+                <>
+                  <label htmlFor="filter-status" className="visually-hidden">Filter status anggota</label>
+                  <Form.Select
+                    id="filter-status"
+                    size="sm"
+                    name="anggota-search"
+                    autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    value={filters.status || ""}
+                    aria-label="Filter status anggota"
+                    onChange={(e) => onFilterChange?.("status", e.target.value)}
+                    className="bg-white border-1"
+                  >
+                    <option value="">Semua</option>
+                    <option value="aktif">Aktif</option>
+                    <option value="nonaktif">Nonaktif</option>
+                  </Form.Select>
+                </>,
+              )}
             </tr>
           </thead>
           <tbody>
             {loading ? (
-              <tr>
-                <td colSpan="8" className="text-center py-5 text-muted">
-                  <Spinner animation="border" size="sm" className="me-2 text-primary" />
-                  Memuat daftar anggota...
-                </td>
-              </tr>
+              Array.from({ length: SKELETON_ROWS }, (_, i) => (
+                <tr key={`skeleton-${i}`} aria-hidden="true" className="members-skeleton-row">
+                  <td className="text-center"><div className="skeleton skeleton-box" /></td>
+                  <td className="text-center"><div className="skeleton skeleton-circle" /></td>
+                  <td><div className="skeleton skeleton-line w-60" /></td>
+                  <td>
+                    <div className="skeleton skeleton-line w-70 mb-1" />
+                    <div className="skeleton skeleton-line w-40" />
+                  </td>
+                  <td><div className="skeleton skeleton-pill" /></td>
+                  <td><div className="skeleton skeleton-line w-50" /></td>
+                  <td><div className="skeleton skeleton-line w-60" /></td>
+                  <td><div className="skeleton skeleton-pill w-70" /></td>
+                </tr>
+              ))
             ) : totalItems === 0 ? (
               <tr>
                 <td colSpan="8" className="text-center py-5 text-muted">
                   <div className="py-3">
                     <p className="mb-1 fw-medium text-dark">Tidak ada data anggota yang cocok.</p>
-                    <small className="text-muted d-block mb-2">
-                      Coba ubah kata kunci pada kolom pencarian di atas.
-                    </small>
+                    {hasAnyFilter ? (
+                      <>
+                        <small className="text-muted d-block mb-1">
+                          Filter aktif:
+                        </small>
+                        <p className="small text-dark fw-semibold mb-2 px-3">
+                          {filterSummary}
+                        </p>
+                      </>
+                    ) : (
+                      <small className="text-muted d-block mb-2">
+                        Belum ada anggota terdaftar di sistem.
+                      </small>
+                    )}
                     {hasAnyFilter && (
                       <Button
                         variant="link"
@@ -336,32 +400,7 @@ const MembersTable = ({
                         aria-label={`Pilih ${m.full_name || "anggota"}`}
                       />
                     </td>
-                    <td className="text-center">
-                      <div className="d-flex align-items-center justify-content-center gap-2">
-                        <Button
-                          variant="light"
-                          size="sm"
-                          className="rounded-circle text-primary border shadow-none"
-                          onClick={() => onSelectMember(m)}
-                          title="Lihat Detail Profil Lengkap"
-                          aria-label={`Lihat detail profil ${m.full_name || "anggota"}`}
-                          style={{ minWidth: "44px", minHeight: "44px", width: "44px", height: "44px", display: "inline-flex", alignItems: "center", justifyContent: "center" }}
-                        >
-                          <Eye size={20} weight="bold" aria-hidden="true" />
-                        </Button>
-                        <Button
-                          variant="light"
-                          size="sm"
-                          className="rounded-circle text-warning border shadow-none"
-                          onClick={() => onEditRole?.(m)}
-                          title="Ubah Role / Peran Anggota"
-                          aria-label={`Ubah role atau peran ${m.full_name || "anggota"}`}
-                          style={{ minWidth: "44px", minHeight: "44px", width: "44px", height: "44px", display: "inline-flex", alignItems: "center", justifyContent: "center" }}
-                        >
-                          <UserGear size={20} weight="bold" aria-hidden="true" />
-                        </Button>
-                      </div>
-                    </td>
+                    {renderRowActions(m)}
                     <td>
                       <div className="fw-bold text-primary font-monospace">
                         {m.member_no || `${m.member_id?.substring(0, 8)}...`}
@@ -382,8 +421,7 @@ const MembersTable = ({
                         )}
                         {m.email && (
                           <span
-                            className="d-inline-flex align-items-center gap-1 text-truncate"
-                            style={{ maxWidth: "160px" }}
+                            className="d-inline-flex align-items-center gap-1 text-truncate members-email"
                           >
                             <EnvelopeSimple size={13} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.email, { visibleChars: 4 })}
                           </span>
@@ -397,8 +435,7 @@ const MembersTable = ({
                             ? "primary"
                             : "warning"
                         }
-                        className="px-3 py-1 rounded-pill"
-                        style={{ minWidth: "110px", textAlign: "center" }}
+                        className="px-3 py-1 rounded-pill members-type-badge"
                       >
                         {m.member_type || "Reguler"}
                       </Badge>
@@ -428,8 +465,7 @@ const MembersTable = ({
                             ? "success"
                             : "secondary"
                         }
-                        className="px-3 py-1 rounded-pill"
-                        style={{ minWidth: "90px", textAlign: "center" }}
+                        className="px-3 py-1 rounded-pill members-status-badge"
                       >
                         {m.status?.status_name || "Aktif"}
                       </Badge>
@@ -440,6 +476,135 @@ const MembersTable = ({
             )}
           </tbody>
         </Table>
+      </div>
+
+      {/* Mobile: kartu per anggota (< 768px) */}
+      <div className="members-card-list d-md-none">
+        {loading ? (
+          Array.from({ length: 4 }, (_, i) => (
+            <div key={`card-skeleton-${i}`} aria-hidden="true" className="members-card members-skeleton-row">
+              <div className="d-flex justify-content-between align-items-center mb-2">
+                <div className="skeleton skeleton-line w-40" />
+                <div className="skeleton skeleton-pill w-20" />
+              </div>
+              <div className="skeleton skeleton-line w-70 mb-2" />
+              <div className="skeleton skeleton-line w-50" />
+            </div>
+          ))
+        ) : totalItems === 0 ? (
+          <div className="members-card text-center py-4 text-muted">
+            <p className="mb-1 fw-medium text-dark">Tidak ada data anggota yang cocok.</p>
+            {hasAnyFilter ? (
+              <>
+                <small className="d-block mb-1">Filter aktif:</small>
+                <p className="small text-dark fw-semibold mb-2">{filterSummary}</p>
+                <Button variant="link" size="sm" className="p-0 text-decoration-none" onClick={onResetFilters}>
+                  Reset Semua Pencarian
+                </Button>
+              </>
+            ) : (
+              <small>Belum ada anggota terdaftar di sistem.</small>
+            )}
+          </div>
+        ) : (
+          paginatedMembers.map((m) => {
+            const roles =
+              m.roleAssignments && m.roleAssignments.length > 0
+                ? m.roleAssignments.map((ra) => ra.role?.role_name).filter(Boolean)
+                : [];
+            const isSelected = selectedMemberIds.includes(m.member_id);
+
+            return (
+              <div
+                key={m.member_id}
+                className={`members-card ${isSelected ? "members-card-selected" : ""}`}
+              >
+                <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+                  <div className="min-w-0">
+                    <div className="fw-semibold text-dark text-break">{m.full_name || "-"}</div>
+                    <div className="fw-bold text-primary font-monospace small">
+                      {m.member_no || `${m.member_id?.substring(0, 8)}...`}
+                    </div>
+                  </div>
+                  <Form.Check
+                    type="checkbox"
+                    checked={isSelected}
+                    onChange={() => onToggleSelectMember?.(m.member_id)}
+                    aria-label={`Pilih ${m.full_name || "anggota"}`}
+                  />
+                </div>
+
+                <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <Badge
+                    bg={
+                      String(m.status?.status_name || "").toUpperCase() === "AKTIF"
+                        ? "success"
+                        : "secondary"
+                    }
+                    className="rounded-pill members-status-badge"
+                  >
+                    {m.status?.status_name || "Aktif"}
+                  </Badge>
+                  <Badge
+                    bg={
+                      String(m.member_type || "").toLowerCase().includes("reguler")
+                        ? "primary"
+                        : "warning"
+                    }
+                    className="rounded-pill members-type-badge"
+                  >
+                    {m.member_type || "Reguler"}
+                  </Badge>
+                  {roles.map((r, i) => (
+                    <Badge key={i} bg="light" text="dark" className="border">
+                      {r}
+                    </Badge>
+                  ))}
+                </div>
+
+                <div className="d-flex flex-wrap align-items-center gap-2 text-muted small mb-3">
+                  {m.phone_number && (
+                    <span className="d-inline-flex align-items-center gap-1">
+                      <Phone size={13} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.phone_number, { visibleChars: 4 })}
+                    </span>
+                  )}
+                  <span className="d-inline-flex align-items-center gap-1">
+                    <IdentificationCard size={13} weight="bold" aria-hidden="true" />
+                    {m.nik_ktp ? maskSensitiveData(m.nik_ktp, { visibleChars: 4 }) : "-"}
+                  </span>
+                </div>
+
+                <div className="d-flex justify-content-between align-items-center gap-2 pt-2 border-top">
+                  <small className="text-muted">
+                    Bergabung: {formatDate ? formatDate(m.join_date || m.created_at) : (m.join_date || "-")}
+                  </small>
+                  <div className="d-flex gap-2">
+                    <Button
+                      variant="light"
+                      size="sm"
+                      className="members-icon-btn text-primary border shadow-none"
+                      onClick={() => onSelectMember(m)}
+                      title="Lihat Detail Profil Lengkap"
+                      aria-label={`Lihat detail profil ${m.full_name || "anggota"}`}
+                    >
+                      <Eye size={20} weight="bold" aria-hidden="true" />
+                    </Button>
+                    <Button
+                      variant="light"
+                      size="sm"
+                      className="members-icon-btn text-warning-emphasis border shadow-none"
+                      onClick={() => onEditRole?.(m)}
+                      title="Ubah Role / Peran Anggota"
+                      aria-label={`Ubah role atau peran ${m.full_name || "anggota"}`}
+                    >
+                      <UserGear size={20} weight="bold" aria-hidden="true" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
       </div>
 
       {!loading && totalItems > 0 && (

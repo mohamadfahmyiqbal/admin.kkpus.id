@@ -15,7 +15,7 @@ const MembersHeader = ({
   return (
     <Row className="mb-4 align-items-center">
       <Col md={6}>
-        <h3 className="fw-bold mb-1">Daftar Anggota Koperasi</h3>
+        <h2 className="fw-bold mb-1">Daftar Anggota Koperasi</h2>
         <p className="text-muted mb-0">
           Kelola data akun seluruh anggota terdaftar di Paguyuban Usaha Sukses.
         </p>

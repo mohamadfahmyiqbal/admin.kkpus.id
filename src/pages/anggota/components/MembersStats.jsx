@@ -42,17 +42,17 @@ const MembersStats = ({ members = [], loading = false }) => {
       value: loading ? "..." : luarBiasaCount,
       icon: <UserPlus size={24} weight="duotone" aria-hidden="true" />,
       color: "warning",
-      bgLight: "bg-warning bg-opacity-10 text-warning",
+      bgLight: "bg-warning-subtle text-warning-emphasis",
     },
   ];
   return (
-    <Row className="g-3 mb-4" role="region" aria-label="Statistik anggota koperasi">
+    <Row className="g-3 mb-4" aria-label="Statistik anggota koperasi">
       {stats.map((item, idx) => (
         <Col key={item.title} xs={6} lg={3}>
           <Card className="border-0 shadow-sm rounded-4 h-100">
             <Card.Body className="p-3 d-flex align-items-center gap-3">
               <div
-                className={`rounded-3 d-flex align-items-center justify-content-center p-2.5 ${item.bgLight}`}
+                className={`rounded-3 d-flex align-items-center justify-content-center p-3 ${item.bgLight}`}
                 style={{ width: "48px", height: "48px", flexShrink: 0 }}
                 aria-hidden="true"
               >

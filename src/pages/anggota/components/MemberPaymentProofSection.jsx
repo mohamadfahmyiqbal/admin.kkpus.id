@@ -1,5 +1,6 @@
 
 import { Row, Col, Card } from "react-bootstrap";
+import { WarningCircle } from "phosphor-react";
 import { ProtectedImage } from "../../../components/ui/ProtectedImage";
 
 const MemberPaymentProofSection = ({ pendingPayment, fullName }) => {
@@ -58,7 +59,7 @@ const MemberPaymentProofSection = ({ pendingPayment, fullName }) => {
             Status Pembayaran
           </Col>
           <Col xs={8} md={8} className="text-start">
-            <span className="badge bg-warning bg-opacity-10 text-warning px-3 py-1 rounded-pill fw-bold">
+            <span className="badge bg-warning-subtle text-warning-emphasis px-3 py-1 rounded-pill fw-bold">
               {pendingPayment.status || "PENDING_VERIFICATION"}
             </span>
           </Col>
@@ -82,7 +83,7 @@ const MemberPaymentProofSection = ({ pendingPayment, fullName }) => {
             />
           ) : (
             <div className="alert alert-warning py-2 px-3 small mb-0 rounded-3 text-center">
-              ⚠️ Anggota belum mengunggah struk/screenshot bukti transfer.
+              <WarningCircle size={16} className="me-1" aria-hidden="true" /> Anggota belum mengunggah struk/screenshot bukti transfer.
             </div>
           )}
         </div>

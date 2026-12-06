@@ -264,7 +264,7 @@ const MembersPage = () => {
       title: "Konfirmasi Hard Delete Anggota",
       html: `
         <div class="text-start small">
-          <p class="text-danger fw-bold mb-1">⚠️ PERINGATAN: Tindakan ini permanen!</p>
+          <p class="text-danger fw-bold mb-1">PERINGATAN: Tindakan ini permanen!</p>
           <p class="text-muted mb-2">Seluruh data profil dan relasi anggota akan dihapus secara fisik dan dicatat dalam log audit aktivitas.</p>
           <p class="mb-1 fw-semibold text-dark">Pastikan sesi Anda masih valid sebelum melanjutkan.</p>
         </div>
@@ -304,7 +304,7 @@ const MembersPage = () => {
       title: "Konfirmasi Hard Delete Massal",
       html: `
         <div class="text-start small">
-          <p class="text-danger fw-bold mb-1">⚠️ PERINGATAN: Menghapus ${selectedMemberIds.length} Anggota Sekaligus!</p>
+          <p class="text-danger fw-bold mb-1">PERINGATAN: Menghapus ${selectedMemberIds.length} Anggota Sekaligus!</p>
           <p class="text-muted mb-2">Seluruh data profil dan relasi anggota terpilih akan dihapus permanen. Tindakan ini akan dicatat ke log audit sistem.</p>
           <p class="mb-1 fw-semibold text-dark">Pastikan sesi Anda masih valid sebelum melanjutkan.</p>
         </div>

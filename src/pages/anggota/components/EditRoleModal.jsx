@@ -1,7 +1,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import { Modal, Button, Form, Spinner, Alert, Badge } from "react-bootstrap";
-import { UserGear } from "phosphor-react";
+import { UserGear, WarningCircle } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../../utils/api/common";
 
@@ -129,7 +129,7 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
                 </div>
                 <Badge
                   bg={isReguler ? "primary" : "warning"}
-                  className="rounded-pill px-2.5 py-1"
+                  className="rounded-pill px-3 py-1"
                 >
                   {member.member_type || "Reguler"}
                 </Badge>
@@ -139,7 +139,7 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
 
           {!isReguler && (
             <Alert variant="warning" className="small py-2 border-0 mb-3">
-              <span aria-hidden="true">⚠️</span> Anggota berstatus <b>{member?.member_type || "Luar Biasa"}</b> tidak dapat diberikan role khusus kepengurusan. Ubah tipe menjadi <b>Reguler</b> jika ingin memberikan hak akses/role.
+              <WarningCircle size={16} className="me-1" aria-hidden="true" /> Anggota berstatus <b>{member?.member_type || "Luar Biasa"}</b> tidak dapat diberikan role khusus kepengurusan. Ubah tipe menjadi <b>Reguler</b> jika ingin memberikan hak akses/role.
             </Alert>
           )}
 
@@ -167,7 +167,7 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
                   return (
                     <div
                       key={r.role_id}
-                      className={`p-2.5 rounded-3 border d-flex align-items-center justify-content-between cursor-pointer ${
+                      className={`p-3 rounded-3 border d-flex align-items-center justify-content-between cursor-pointer ${
                         isChecked ? "border-primary bg-primary bg-opacity-10" : "bg-light"
                       }`}
                       onClick={() => isReguler && handleCheckboxChange(r.role_id)}

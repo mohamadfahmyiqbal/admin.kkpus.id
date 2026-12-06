@@ -207,3 +207,112 @@ textarea:focus-visible {
   padding: 0.5rem 0.75rem !important;
   font-size: 0.875rem !important;
 }
+
+/* ================================================================
+   MembersTable — skeleton, kartu mobile, fokus terlihat (WCAG 2.2 AA)
+   Dipakai src/pages/anggota/components/MembersTable.jsx
+   ================================================================ */
+
+/* Fokus terlihat pada heading target (WCAG 2.4.7) */
+.members-table-heading:focus-visible {
+  outline: 2px solid var(--color-border-focus, #2563eb);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Urutkan: tombol di dalam th, bukan tabindex pada th (WCAG 2.4.3) */
+.members-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  padding: 4px 2px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.members-sort-btn:focus-visible {
+  outline: 2px solid var(--color-border-focus, #2563eb);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Tombol aksi 44×44px (menggantikan inline style) */
+.members-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Lebar badge & email (menggantikan inline style) */
+.members-type-badge {
+  min-width: 110px;
+  text-align: center;
+}
+.members-status-badge {
+  min-width: 90px;
+  text-align: center;
+}
+.members-email {
+  max-width: 160px;
+}
+
+/* Skeleton loading — tinggi baris tetap (mencegah CLS) */
+.members-skeleton-row td {
+  height: 56px;
+}
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 37%, #e2e8f0 63%);
+  background-size: 400% 100%;
+  animation: membersSkeleton 1.4s ease infinite;
+  border-radius: 4px;
+  display: block;
+}
+.skeleton-line { height: 12px; }
+.skeleton-box { width: 20px; height: 20px; margin: 0 auto; border-radius: 4px; }
+.skeleton-circle { width: 44px; height: 44px; margin: 0 auto; border-radius: 50%; }
+.skeleton-pill { width: 90px; height: 22px; border-radius: 999px; }
+.w-20 { width: 20%; }
+.w-40 { width: 40%; }
+.w-50 { width: 50%; }
+.w-60 { width: 60%; }
+.w-70 { width: 70%; }
+
+@keyframes membersSkeleton {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* Kartu per anggota pada layar kecil (menggantikan scroll horizontal) */
+.members-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.members-card {
+  border: 1px solid var(--color-border-default, #e2e8f0);
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--color-bg-surface, #fff);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+.members-card-selected {
+  border-color: var(--color-border-focus, #2563eb);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+[data-theme="dark"] .skeleton {
+  background: linear-gradient(90deg, #334155 25%, #475569 37%, #334155 63%);
+  background-size: 400% 100%;
+}
+[data-theme="dark"] .members-card {
+  background: var(--color-bg-surface, #1e293b);
+}

@@ -65,7 +65,7 @@ export const TablePagination = ({
         </span>
 
         {onPageSizeChange && (
-          <div className="d-flex align-items-center gap-1.5 ms-sm-3">
+          <div className="d-flex align-items-center gap-2 ms-sm-3">
             <span className="text-muted extra-small">Baris:</span>
             <Form.Select
               size="sm"
