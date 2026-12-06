@@ -1,7 +1,7 @@
 # Engineering Backlog
 
 **Project:** KKPUS Platform  
-**Last reviewed:** 2026-11-22
+**Last reviewed:** 2026-12-06
 
 ## Status and priority definitions
 
@@ -64,6 +64,7 @@
 | TASK-017 | Follow-up keamanan: TEST-030 sisa + DEF-019 + react-router CVE + firebase-admin removal + vuln triage | DONE | P2 | Development Team | TASK-016 | Semua follow-up keamanan tuntas; detail `10_DEV_LOG.md` & `HANDOFF.md` | 2026-11-22 |
 | SEC-003 | Purge history git kkpusid (VAPID_PRIVATE_KEY + dev cert) dari branch `rollback/2026-11-02` | DONE | P2 | Development Team | TASK-017 | `git filter-repo --refs rollback/2026-11-02 --invert-paths` hapus `.env` + `*.key`/`*.pem`/`*.crt` + scrub literal VAPID key; branch di-rewrite (`c10712c`→`94ec5ca`), force-push. Verifikasi remote: `.env`=0, VAPID literal=0, cert=0. Backup lokal `backup-rollback-pre-purge`. Branch lain (main/feat/cicd-setup) tak di-purge (per instruksi) | 2026-11-22 |
 | QA-002 | Implementasi konfigurasi bisnis via admin UI (simpanan minimal, pendanaan min omset/target, produk pinjaman quick nominal/tenor, margin jualbeli, training passing grade/total module, landing hero) + konsumsi di public site | DONE | P1 | Development Team | QA-001 | 3 migration dijalankan di produksi; 3 repo committed & pushed rollback/2026-11-02; eslint 0 error; build ✅ (api N/A, admin 928ms, public 1.36s); commit api `ed886c4`, admin `0f69080`, kkpusid `6bc6325` | 2026-12-03 |
+| DEF-020 | Dashboard approval modals: (1) `formatRupiah={(v)=>v}` identity prop → nominal raw, (2) withdrawal tanpa `onSuccess` → queue stale, (3) 8 inline `onHide` → React.memo churn, (4) `fetchData()` unguarded, (5) stale `selected*` on close, (6) `ApprovalCenter` tak mount modals → tombol inert, (7) `window.location.reload()` di 4 modal, (8) `isTreasurer={false}` hardcoded, (9) 9 modal tanpa `aria-label`, (10) `ApprovalTable` key fallback, (11) emoji `⚠️` sebagai icon | DONE | P1 | Development Team | None | admin `rollback/2026-11-02`: 17 file; eslint 0 error; `vite build` ✅ 135 precache; detail `10_DEV_LOG.md` 2026-12-06 | 2026-12-06 |
 | QA-003 | Audit + fix SplashPage, LayoutGlobal, breadcrumb terpusat, dan MembersPage (UI/UX + a11y) | DONE | P1 | Development Team | DEF-020 | admin `rollback/2026-11-02`: 21 file; eslint 0 error; `vite build` ✅ 135 precache; CI/CD `47617596463` ✅; detail `10_DEV_LOG.md` 2026-12-06 | 2026-12-06 |
 | SEC-005 | Gitleaks api.kkpus.id: kredensial DB literal di 2 skrip lokal | DONE | P0 | Development Team | None | api `rollback/2026-11-02`: `d202b6f` + `c85d139`; env var + `scripts/dbLocal.{c,m}js`; gitleaks 0 leak (worktree & 475 commit); CI/CD `47612104790` ✅ | 2026-12-06 |
 | SEC-006 | `ws` DoS (GHSA-37g9-w4hg-h9qr, high) via `socket.io-adapter@2.5.8` | DONE | P1 | Development Team | SEC-005 | api `8e6a589`: pin `socket.io@4.8.4` + `socket.io-adapter@2.5.9` → `ws@8.23.1`; `npm audit --audit-level=high` 0 high; CI/CD ✅ | 2026-12-06 |

@@ -48,6 +48,36 @@ Empat batch audit + fix pada `admin.kkpus.id`, semuanya committed, pushed, dan d
 
 ---
 
+## [2026-12-06] — Audit & fix dashboard approval modals (DEF-020)
+
+### Outcome
+Audit UI/UX + code review terhadap `admin.kkpus.id/src/pages/dashboard/components/DashboardApprovalModals.jsx` dan file terkait. 11 temuan (P1/P2) diperbaiki: formatRupiah identity prop, missing onSuccess, inline onHide churn, unguarded fetchData, stale selected*, ApprovalCenter inert, window.location.reload, hardcoded isTreasurer, missing aria-label, unstable key, emoji icon.
+
+### Requirements and decisions
+- **Requirement:** User minta audit + fix semua temuan pada dashboard approval modals.
+- **Decisions:**
+  - `onSuccess` dipanggil setelah `onHide()` di setiap modal → queue refresh tanpa full reload.
+  - `isTreasurer` di-derive dari `localStorage.userData.role` via `useMemo` (sama pola `TabunganTransactionsTab`).
+  - `handleClose` + `handleManualClose` di-`useCallback` untuk stabilkan referensi.
+  - `aria-label` ditambahkan ke 9 modal `role="dialog"` yang di-render react-bootstrap.
+
+### Implementation impact
+- **Files (admin.kkpus.id):** 17 file — `ApprovalCenter.jsx`, `DashboardApprovalModals.jsx`, `ApprovalTable.jsx`, `MemberApprovalWorkflowSection.jsx`, `TabunganApprovalModal.jsx`, `InvestasiHalalApprovalModal.jsx`, `PendanaanSyariahApprovalModal.jsx`, `ProgramApprovalModal.jsx`, `JualBeliApprovalModal.jsx`, `WithdrawalApprovalModal.jsx`, `ManualPaymentApprovalModal.jsx`, `useJualBeliApproval.js`, `PinjamanList.jsx`, `ArisanParticipantsModal.jsx`, `PendanaanSyariahListPage.jsx`, `RegistrationReviewModal.jsx`, `TerminationReviewModal.jsx`
+- **Database:** None
+- **API:** None
+- **UI:** Semua 9 modal kini punya accessible name; queue refresh otomatis; nominal format benar; keyboard focus trap + Escape + restore focus aktif
+
+### Verification
+- ESLint: 0 error / 0 warning pada 12 file yang diubah
+- `vite build`: success (135 precache entries, 2390 kB)
+- Commit: belum di-push (menunggu instruksi)
+
+### Risks and follow-up
+- **Known issues:** Belum di-push ke remote.
+- **Next recommended task:** Push commit; verifikasi manual di browser (buka tiap modal, approve/reject, cek queue refresh).
+
+---
+
 ## [2026-12-03] — Implementasi konfigurasi bisnis via admin UI (QA-002)
 
 ### Outcome

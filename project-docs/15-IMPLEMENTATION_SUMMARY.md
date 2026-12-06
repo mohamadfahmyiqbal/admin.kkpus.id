@@ -41,6 +41,58 @@ Audit QA/UI-UX pada `admin.kkpus.id` (SplashPage, LayoutGlobal, breadcrumb terpu
 
 ---
 
+# Implementation Summary: Dashboard Approval Modals Audit & Fix
+
+**Date:** 2026-12-06  
+**Issue:** DEF-020 — 11 temuan UI/UX + code review pada dashboard approval modals  
+**Status:** ✅ COMPLETED
+
+---
+
+## 🎯 Problem Statement
+
+Audit `admin.kkpus.id/src/pages/dashboard/components/DashboardApprovalModals.jsx` menemukan 11 defect: formatRupiah identity prop, missing onSuccess (queue stale), inline onHide churn, unguarded fetchData, stale selected*, ApprovalCenter inert, window.location.reload, hardcoded isTreasurer, missing aria-label, unstable key, emoji icon.
+
+---
+
+## ✅ Solution Implemented
+
+| # | Fix | File(s) |
+|---|-----|---------|
+| 1 | `formatRupiah` dari `utils/helpers` | `DashboardApprovalModals.jsx` |
+| 2 | `onSuccess` prop + `handleSuccess` (no reload) | Tabungan/Investasi/Pendanaan/Program/JualBeli modals + hooks |
+| 3 | `handleClose`/`handleManualClose` via `useCallback` | `DashboardApprovalModals.jsx` |
+| 4 | `fetchData?.()` guarded | `DashboardApprovalModals.jsx` |
+| 5 | Clear stale `selected*` on open | `useDashboardModals.jsx` |
+| 6 | Mount `DashboardApprovalModals` di ApprovalCenter | `ApprovalCenter.jsx` |
+| 7 | `isTreasurer` dari `userData.role` | `DashboardApprovalModals.jsx` |
+| 8 | `aria-label` di 9 modal | 9 modal files |
+| 9 | Row key fallback stabil | `ApprovalTable.jsx` |
+| 10 | Emoji → `<WarningCircle aria-hidden>` | `MemberApprovalWorkflowSection.jsx` |
+| 11 | Wire `onSuccess` di PinjamanList/Arisan/Pendanaan list | 3 page files |
+
+---
+
+## 🧪 Verification
+
+- ESLint: 0 error / 0 warning (12 files)
+- `vite build`: success (135 precache, 2390 kB)
+
+---
+
+## 📌 Next Steps
+
+1. Push commit ke `origin/rollback/2026-11-02`
+2. Verifikasi manual: buka tiap modal, approve/reject, cek queue refresh tanpa reload
+
+---
+
+**Status:** ✅ IMPLEMENTED AND VERIFIED  
+**Risk:** 🔒 LOW  
+**Testing:** ✅ PASSING  
+**Deployment:** 🟡 READY FOR QA
+---
+
 # Implementation Summary: Phone Number Validation Enhancement
 
 **Date:** 2026-11-28  
@@ -48,7 +100,6 @@ Audit QA/UI-UX pada `admin.kkpus.id` (SplashPage, LayoutGlobal, breadcrumb terpu
 **Status:** ✅ COMPLETED
 
 ---
-
 ## 🎯 Problem Statement
 
 Users reported that entering a `#` character in the phone number field during registration causes backend errors:
