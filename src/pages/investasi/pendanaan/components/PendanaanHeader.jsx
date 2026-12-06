@@ -5,7 +5,6 @@ import { FunnelSimple, UploadSimple, ArrowClockwise, FileXls } from "phosphor-re
 const PendanaanHeader = ({ onImport, onExport, onRefresh, loading, hasData }) => (
   <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
     <div>
-      <h4 className="fw-bold text-dark mb-1">List Pendanaan Syariah</h4>
       <p className="text-muted small mb-0">
         Pantau dan kelola seluruh pengajuan Pendanaan Syariah anggota.
       </p>

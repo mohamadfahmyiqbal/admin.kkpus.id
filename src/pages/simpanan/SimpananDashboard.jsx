@@ -1,7 +1,6 @@
 import React from "react";
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { Row, Col, Card, Button, Tab, Nav, Breadcrumb } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { Row, Col, Card, Button, Tab, Nav } from "react-bootstrap";
 import Swal from "sweetalert2";
 import {
   Wallet,
@@ -15,7 +14,7 @@ import {
 import savingsService from "../../utils/api/USavings";
 import { exportToExcel } from "../../utils/helpers/exportToExcel";
 import TransactionTable from "../../components/ui/TransactionTable";
-import { formatRupiah, jwtEncode } from "../../utils/helpers";
+import { formatRupiah } from "../../utils/helpers";
 
 const TransactionDetailModal = React.lazy(() =>
   import("../../components/modals/TransactionDetailModal")
@@ -64,7 +63,6 @@ const SummaryCard = ({ summary = {} }) => {
 };
 
 const SimpananDashboard = () => {
-  const navigate = useNavigate();
   const [activeType, setActiveType] = useState("POKOK");
   const [activeSukarelaCategory, setActiveSukarelaCategory] = useState("SETORAN");
   const [summary, setSummary] = useState({
@@ -367,30 +365,9 @@ const SimpananDashboard = () => {
 
   return (
     <div className="pb-5">
-      {/* Breadcrumb */}
-      <div className="mb-2" aria-label="Navigasi utama">
-        <Breadcrumb className="mb-0">
-          <Breadcrumb.Item
-            onClick={() => navigate(`/${jwtEncode({ page: "dashboard" })}`)}
-            style={{ cursor: "pointer" }}
-            aria-current="page"
-          >
-            Dashboard
-          </Breadcrumb.Item>
-          <Breadcrumb.Item
-            onClick={() => navigate(`/${jwtEncode({ page: "simpananDashboard" })}`)}
-            style={{ cursor: "pointer" }}
-          >
-            Simpanan
-          </Breadcrumb.Item>
-          <Breadcrumb.Item active>Dashboard</Breadcrumb.Item>
-        </Breadcrumb>
-      </div>
-
       {/* Header Actions */}
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3" role="toolbar" aria-label="Aksi Dashboard Simpanan">
         <div>
-          <h4 className="fw-bold text-dark mb-1">Dashboard Simpanan</h4>
           <p className="text-muted small mb-0">
             Pantau dan kelola seluruh transaksi simpanan anggota koperasi secara terstruktur.
           </p>

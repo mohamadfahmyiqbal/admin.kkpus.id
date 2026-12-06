@@ -13,7 +13,6 @@ const JualBeliHeader = ({
   return (
     <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
       <div>
-        <h4 className="fw-bold text-dark mb-1">Dashboard Jual Beli</h4>
         <p className="text-muted small mb-0">
           Pantau dan kelola seluruh transaksi jual beli anggota koperasi.
         </p>

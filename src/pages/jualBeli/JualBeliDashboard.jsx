@@ -1,12 +1,10 @@
 import { useState, useEffect, useMemo } from "react";
-import { Card, Tab, Nav, Spinner, Breadcrumb } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { Card, Tab, Nav, Spinner } from "react-bootstrap";
 import { MagnifyingGlass } from "phosphor-react";
 import * as XLSX from "xlsx";
 import jualBeliService from "../../utils/api/UJualBeli";
 import JualBeliApprovalModal from "../../components/modals/JualBeliApprovalModal";
 import JualBeliSetoranModal from "../../components/modals/JualBeliSetoranModal";
-import { jwtEncode } from "../../utils/helpers";
 import Swal from "sweetalert2";
 
 import JualBeliHeader from "./components/JualBeliHeader";
@@ -15,7 +13,6 @@ import JualBeliTable from "./components/JualBeliTable";
 import ImportExcelModal from "./components/ImportExcelModal";
 
 const JualBeliDashboard = () => {
-  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [transactions, setTransactions] = useState([]);
   const [showApproval, setShowApproval] = useState(false);
@@ -213,27 +210,6 @@ const JualBeliDashboard = () => {
 
   return (
     <div className="simpanan-dashboard py-4 px-3 px-md-4">
-      {/* Breadcrumb */}
-      <div className="mb-2 animate-fade-in">
-        <Breadcrumb className="mb-0">
-          <Breadcrumb.Item
-            onClick={() => navigate(`/${jwtEncode({ page: "dashboard" })}`)}
-            style={{ cursor: "pointer" }}
-          >
-            Dashboard
-          </Breadcrumb.Item>
-          <Breadcrumb.Item
-            onClick={() =>
-              navigate(`/${jwtEncode({ page: "jualBeliDashboard" })}`)
-            }
-            style={{ cursor: "pointer" }}
-          >
-            Jual Beli
-          </Breadcrumb.Item>
-          <Breadcrumb.Item active>Dashboard</Breadcrumb.Item>
-        </Breadcrumb>
-      </div>
-
       {/* Header Dashboard & Tombol Aksi */}
       <JualBeliHeader
         loading={loading}

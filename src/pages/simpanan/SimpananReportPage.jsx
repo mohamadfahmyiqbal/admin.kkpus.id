@@ -1,15 +1,12 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { Card, Tab, Nav, Breadcrumb, Button } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { Card, Tab, Nav, Button } from "react-bootstrap";
 import savingsService from "../../utils/api/USavings";
 import { exportToExcel } from "../../utils/helpers/exportToExcel";
-import { jwtEncode } from "../../utils/helpers";
 import { formatRupiah } from "./components/reportConstants";
 import SimpananListReportTable from "./components/SimpananListReportTable";
 import SimpananJurnalReportTable from "./components/SimpananJurnalReportTable";
 
 const SimpananReportPage = () => {
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("list");
   const [reportList, setReportList] = useState([]);
   const [summary, setSummary] = useState({
@@ -137,27 +134,8 @@ const SimpananReportPage = () => {
 
   return (
     <div className="simpanan-dashboard px-md-4">
-      <div className="mb-2 animate-fade-in">
-        <Breadcrumb className="mb-0">
-          <Breadcrumb.Item
-            onClick={() => navigate(`/${jwtEncode({ page: "dashboard" })}`)}
-            style={{ cursor: "pointer" }}
-          >
-            Dashboard
-          </Breadcrumb.Item>
-          <Breadcrumb.Item
-            onClick={() => navigate(`/${jwtEncode({ page: "simpananDashboard" })}`)}
-            style={{ cursor: "pointer" }}
-          >
-            Simpanan
-          </Breadcrumb.Item>
-          <Breadcrumb.Item active>Report</Breadcrumb.Item>
-        </Breadcrumb>
-      </div>
-
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
         <div>
-          <h4 className="fw-bold text-dark mb-1">Report Simpanan</h4>
           <p className="text-muted small mb-0">
             Laporan list dan jurnal transaksi simpanan anggota.
           </p>

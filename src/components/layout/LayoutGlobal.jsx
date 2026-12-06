@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { Breadcrumb } from "react-bootstrap";
 import Topbar from "./Topbar";
 import SidebarNav from "./SidebarNav";
 import { jwtEncode } from "../../utils/helpers";
@@ -7,6 +8,76 @@ import { APP } from "../../constants/app";
 import api from "../../utils/api/common";
 
 const CURRENT_YEAR = new Date().getFullYear();
+
+/**
+ * Peta halaman -> { group, title }. Dipakai untuk breadcrumb + judul dinamis.
+ * `group` adalah label kategori di menu sidebar; `null` berarti halaman tanpa grup.
+ */
+const PAGE_META = {
+  dashboard: { group: null, title: "Dashboard" },
+  approvalCenter: { group: null, title: "Antrian Persetujuan" },
+  membersPage: { group: null, title: "Anggota" },
+  reportsPage: { group: null, title: "Laporan" },
+  settingsPage: { group: null, title: "Pengaturan" },
+  accountPage: { group: null, title: "Akun" },
+  registrationsPage: { group: null, title: "Registrasi" },
+  billingPage: { group: null, title: "Tagihan" },
+  transactionsPage: { group: null, title: "Transaksi" },
+  trainingPage: { group: null, title: "Pelatihan" },
+
+  simpananDashboard: { group: "Simpanan", title: "Dashboard" },
+  simpananReportPage: { group: "Simpanan", title: "Report" },
+  simpananConfigPage: { group: "Simpanan", title: "Nominal Simpanan" },
+
+  jualBeliDashboard: { group: "Jual Beli", title: "Dashboard" },
+  jualBeliReport: { group: "Jual Beli", title: "Report" },
+  jualBeliReportPage: { group: "Jual Beli", title: "Report" },
+  jualBeliMarginConfigPage: { group: "Jual Beli", title: "Margin" },
+
+  pinjamanList: { group: "Pinjaman Lunak", title: "List" },
+  pinjamanReport: { group: "Pinjaman Lunak", title: "Report" },
+  pinjamanInputModal: { group: "Pinjaman Lunak", title: "Input" },
+
+  arisanBatchPage: { group: "Arisan", title: "Arisan Batch" },
+  arisanReport: { group: "Arisan", title: "Report" },
+  arisanDraw: { group: "Arisan", title: "Riwayat Kocokan" },
+
+  tabunganList: { group: "Tabungan", title: "List" },
+  tabunganReport: { group: "Tabungan", title: "Report" },
+
+  investasiHalalList: { group: "Investasi Halal", title: "List" },
+  investasiHalalReport: { group: "Investasi Halal", title: "Report" },
+
+  pendanaanSyariahList: { group: "Pendanaan Syariah", title: "List" },
+  pendanaanSyariahReport: { group: "Pendanaan Syariah", title: "Report" },
+
+  akadConfigPage: { group: "Konfigurasi", title: "Akad" },
+  paymentFeeConfigPage: { group: "Konfigurasi", title: "Biaya Admin" },
+  landingContentPage: { group: "Konfigurasi", title: "Landing: Konten" },
+  landingDataPage: { group: "Konfigurasi", title: "Landing: Data" },
+  articleManagementPage: { group: "Konfigurasi", title: "Artikel" },
+  globalConfigPage: { group: "Konfigurasi", title: "Global Config" },
+  loanProductConfigPage: { group: "Konfigurasi", title: "Produk Pinjaman" },
+};
+
+/** Label halaman saat ini; fallback ke `pageName` bila belum terdaftar. */
+const getPageMeta = (pageName) =>
+  PAGE_META[pageName] || { group: null, title: pageName || "" };
+
+/**
+ * Susun entri breadcrumb: Dashboard > [Grup] > Halaman.
+ * `withHome` false dipakai untuk halaman dashboard itu sendiri.
+ */
+const buildBreadcrumb = (pageName) => {
+  const { group, title } = getPageMeta(pageName);
+  const items = [];
+  if (pageName !== "dashboard") {
+    items.push({ label: "Dashboard", page: "dashboard" });
+  }
+  if (group) items.push({ label: group, page: null });
+  items.push({ label: title || "Dashboard", page: null, active: true });
+  return items;
+};
 
 const LayoutGlobal = ({ children, pageName }) => {
   const navigate = useNavigate();
@@ -86,6 +157,9 @@ const LayoutGlobal = ({ children, pageName }) => {
     [isDesktop],
   );
 
+  const currentPageMeta = useMemo(() => getPageMeta(pageName), [pageName]);
+  const breadcrumbItems = useMemo(() => buildBreadcrumb(pageName), [pageName]);
+
   return (
     <div id="main-wrapper" className={wrapperClassName}>
       {/* WCAG 2.4.1: Skip Link for keyboard navigation */}
@@ -130,12 +204,40 @@ const LayoutGlobal = ({ children, pageName }) => {
         style={pageWrapperStyle}
         data-inert={!isDesktop && isSidebarOpen ? "true" : "false"}
       >
+        <div className="container-fluid px-3 px-md-4 pt-3">
+          <Breadcrumb className="dashboard-breadcrumb mb-0" aria-label="Breadcrumb halaman">
+            {breadcrumbItems.map((item, idx) =>
+              item.active ? (
+                <Breadcrumb.Item active key={`${item.label}-${idx}`} aria-current="page">
+                  {item.label}
+                </Breadcrumb.Item>
+              ) : item.page ? (
+                <Breadcrumb.Item
+                  key={`${item.label}-${idx}`}
+                  href={`#/${jwtEncode({ page: item.page })}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigate(`/${jwtEncode({ page: item.page })}`);
+                  }}
+                >
+                  {item.label}
+                </Breadcrumb.Item>
+              ) : (
+                <Breadcrumb.Item key={`${item.label}-${idx}`}>{item.label}</Breadcrumb.Item>
+              ),
+            )}
+          </Breadcrumb>
+        </div>
+
         <main
           id="main-content"
           className="container-fluid flex-grow-1 fade-in px-3 px-md-4 py-3"
           role="main"
           tabIndex={-1}
         >
+          <h1 className="dashboard-page-title h4 fw-bold text-dark mb-3">
+            {currentPageMeta.title || "Dashboard"}
+          </h1>
           {children}
         </main>
 

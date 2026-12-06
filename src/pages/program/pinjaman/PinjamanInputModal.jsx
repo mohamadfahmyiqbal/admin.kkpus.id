@@ -1,13 +1,10 @@
 import { useState, useEffect } from "react";
-import { Card, Button, Form, Row, Col, Breadcrumb } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { Card, Button, Form, Row, Col } from "react-bootstrap";
 import { ArrowLeft, FloppyDisk } from "phosphor-react";
 import Swal from "sweetalert2";
 import programService from "../../../utils/api/UProgram";
-import { jwtEncode } from "../../../utils/helpers";
 
 const PinjamanInputModal = () => {
-  const navigate = useNavigate();
   const userData = (() => {
     try {
       return JSON.parse(localStorage.getItem("userData") || "{}");
@@ -102,24 +99,8 @@ const PinjamanInputModal = () => {
       className="py-4 px-3 px-md-4"
       style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}
     >
-      {/* Breadcrumb Header */}
-      <div className="mb-3">
-        <Breadcrumb className="small mb-1">
-          <Breadcrumb.Item onClick={() => navigate(`/${jwtEncode("dashboard")}`)}>
-            Dashboard
-          </Breadcrumb.Item>
-          <Breadcrumb.Item
-            onClick={() => navigate(`/${jwtEncode("pinjamanList")}`)}
-          >
-            Pinjaman Lunak
-          </Breadcrumb.Item>
-          <Breadcrumb.Item active>Input Modal</Breadcrumb.Item>
-        </Breadcrumb>
-      </div>
-
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
         <div>
-          <h4 className="fw-bold text-dark mb-1">Input Modal</h4>
           <p className="text-muted small mb-0">
             Form input penambahan atau penarikan modal Pinjaman Lunak.
           </p>

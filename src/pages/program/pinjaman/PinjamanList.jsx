@@ -1,7 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useMemo } from "react";
-import { Card, Tab, Nav, Breadcrumb } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { Card, Tab, Nav } from "react-bootstrap";
 import Swal from "sweetalert2";
 import dashboardService from "../../../utils/api/UDashboard";
 import jualBeliService from "../../../utils/api/UJualBeli";
@@ -13,12 +12,10 @@ import ImportPinjamanModal from "./components/ImportPinjamanModal";
 import PinjamanListHeader from "./components/PinjamanListHeader";
 import PinjamanTable from "./components/PinjamanTable";
 import PinjamanApprovalTable from "./components/PinjamanApprovalTable";
-import { jwtEncode } from "../../../utils/helpers";
 import exportToExcel from "../../../utils/helpers/exportToExcel";
 import { maxZero, subtractAmounts, toDecimal, toNumber } from "../../../utils/money";
 
 const PinjamanList = () => {
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("list");
   const [filters, setFilters] = useState({
     anggota: "",
@@ -268,20 +265,8 @@ const PinjamanList = () => {
 
   return (
     <div className="simpanan-dashboard py-4 px-3 px-md-4">
-      {/* Breadcrumb Header */}
-      <div className="mb-3">
-        <Breadcrumb className="small mb-1">
-          <Breadcrumb.Item onClick={() => navigate(`/${jwtEncode("dashboard")}`)}>
-            Dashboard
-          </Breadcrumb.Item>
-          <Breadcrumb.Item>Pinjaman Lunak</Breadcrumb.Item>
-          <Breadcrumb.Item active>List</Breadcrumb.Item>
-        </Breadcrumb>
-      </div>
-
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
         <div>
-          <h4 className="fw-bold text-dark mb-1">Pinjaman Lunak Dashboard</h4>
           <p className="text-muted small mb-0">
             Kelola dan pantau transaksi pinjaman lunak anggota.
           </p>

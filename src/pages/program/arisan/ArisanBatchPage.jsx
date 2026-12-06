@@ -1,10 +1,8 @@
 import { useState, useEffect } from "react";
-import { Container, Button, Breadcrumb } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { Container, Button } from "react-bootstrap";
 import { FileArrowDown, Plus } from "phosphor-react";
 import Swal from "sweetalert2";
 import programService from "../../../utils/api/UProgram";
-import { jwtEncode } from "../../../utils/helpers";
 import exportToExcel from "../../../utils/helpers/exportToExcel";
 import { FileXls } from "phosphor-react";
 import ArisanBatchTable from "./components/ArisanBatchTable";
@@ -14,7 +12,6 @@ import ArisanDrawView from "./components/ArisanDrawView";
 import ImportArisanModal from "./components/ImportArisanModal";
 
 const ArisanBatchPage = () => {
-  const navigate = useNavigate();
   const [batches, setBatches] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -187,20 +184,6 @@ const ArisanBatchPage = () => {
   if (selectedBatchForDraw) {
     return (
       <div className="py-4 px-3 px-md-4">
-        {/* Breadcrumb Header */}
-        <div className="mb-3">
-          <Breadcrumb className="small mb-1">
-            <Breadcrumb.Item onClick={() => navigate(`/${jwtEncode("dashboard")}`)}>
-              Dashboard
-            </Breadcrumb.Item>
-            <Breadcrumb.Item
-              onClick={() => setSelectedBatchForDraw(null)}
-            >
-              Arisan Batch
-            </Breadcrumb.Item>
-            <Breadcrumb.Item active>Riwayat Kocokan</Breadcrumb.Item>
-          </Breadcrumb>
-        </div>
         <ArisanDrawView
           batch={selectedBatchForDraw}
           onBack={() => setSelectedBatchForDraw(null)}
@@ -211,20 +194,9 @@ const ArisanBatchPage = () => {
 
   return (
     <div className="page-content py-4 px-3 px-md-4">
-      <div className="mb-3">
-        <Breadcrumb className="small mb-1" aria-label="Navigasi utama">
-          <Breadcrumb.Item onClick={() => navigate(`/${jwtEncode("dashboard")}`)} style={{ cursor: "pointer" }}>
-            Dashboard
-          </Breadcrumb.Item>
-          <Breadcrumb.Item>Program</Breadcrumb.Item>
-          <Breadcrumb.Item active>Arisan Batch</Breadcrumb.Item>
-        </Breadcrumb>
-      </div>
-
       <Container fluid className="px-0">
         <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
           <div>
-            <h4 className="fw-bold text-dark mb-1">Manajemen Arisan Batch</h4>
             <p className="text-muted small mb-0">
               Kelola master data grup/batch arisan untuk anggota.
             </p>

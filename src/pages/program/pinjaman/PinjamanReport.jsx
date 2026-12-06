@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
-import { Card, Tab, Nav, Breadcrumb, Button } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { Card, Tab, Nav, Button } from "react-bootstrap";
 import jualBeliService from "../../../utils/api/UJualBeli";
 import exportToExcel from "../../../utils/helpers/exportToExcel";
-import { jwtEncode } from "../../../utils/helpers";
 import Swal from "sweetalert2";
 import {
   ModalTab,
@@ -15,7 +13,6 @@ import HutangKasTab from "./components/HutangKasTab";
 import AktivaTetapTab from "./components/AktivaTetapTab";
 
 const PinjamanReport = () => {
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("modal");
   const [loading, setLoading] = useState(false);
 
@@ -120,24 +117,8 @@ const PinjamanReport = () => {
 
   return (
     <div className="simpanan-dashboard py-4 px-3 px-md-4">
-      {/* Breadcrumb Header */}
-      <div className="mb-3">
-        <Breadcrumb className="small mb-1">
-          <Breadcrumb.Item onClick={() => navigate(`/${jwtEncode("dashboard")}`)}>
-            Dashboard
-          </Breadcrumb.Item>
-          <Breadcrumb.Item
-            onClick={() => navigate(`/${jwtEncode("pinjamanList")}`)}
-          >
-            Pinjaman Lunak
-          </Breadcrumb.Item>
-          <Breadcrumb.Item active>Report</Breadcrumb.Item>
-        </Breadcrumb>
-      </div>
-
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
         <div>
-          <h4 className="fw-bold text-dark mb-1">Report Pinjaman Lunak</h4>
           <p className="text-muted small mb-0">
             Laporan neraca dan jurnal transaksi pinjaman lunak anggota.
           </p>

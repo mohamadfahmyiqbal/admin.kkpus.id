@@ -1,9 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
-import { Card, Tab, Nav, Breadcrumb } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { Card, Tab, Nav } from "react-bootstrap";
 import jualBeliService from "../../utils/api/UJualBeli";
 import { exportToExcel } from "../../utils/helpers/exportToExcel";
-import { jwtEncode } from "../../utils/helpers";
 import Swal from "sweetalert2";
 
 import JualBeliReportHeader from "./report/JualBeliReportHeader";
@@ -11,7 +9,6 @@ import JualBeliReportListTable from "./report/JualBeliReportListTable";
 import JualBeliReportJurnalTable from "./report/JualBeliReportJurnalTable";
 
 const JualBeliReport = () => {
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("list");
   const [loading, setLoading] = useState(false);
   const [reportData, setReportData] = useState([]);
@@ -128,27 +125,6 @@ const JualBeliReport = () => {
 
   return (
     <div className="simpanan-dashboard px-md-4">
-      {/* Breadcrumb */}
-      <div className="mb-2 animate-fade-in">
-        <Breadcrumb className="mb-0">
-          <Breadcrumb.Item
-            onClick={() => navigate(`/${jwtEncode({ page: "dashboard" })}`)}
-            style={{ cursor: "pointer" }}
-          >
-            Dashboard
-          </Breadcrumb.Item>
-          <Breadcrumb.Item
-            onClick={() =>
-              navigate(`/${jwtEncode({ page: "jualBeliDashboard" })}`)
-            }
-            style={{ cursor: "pointer" }}
-          >
-            Jual Beli
-          </Breadcrumb.Item>
-          <Breadcrumb.Item active>Report</Breadcrumb.Item>
-        </Breadcrumb>
-      </div>
-
       {/* Header & Export Action */}
       <JualBeliReportHeader
         onExport={handleExport}

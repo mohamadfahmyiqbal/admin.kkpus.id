@@ -77,7 +77,6 @@ const PendanaanSyariahReportPage = () => {
     <div className="py-4 px-3 px-md-4">
       <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
         <div>
-          <h4 className="fw-bold text-dark mb-1">Laporan Pendanaan Syariah</h4>
           <p className="text-muted small mb-0">
             Laporan neraca piutang, jurnal mutasi, dan performa pembiayaan anggota.
           </p>

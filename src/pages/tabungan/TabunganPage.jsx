@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import { Button, Tab, Nav, Row, Col, Card, Breadcrumb, Table, Badge } from "react-bootstrap";
-import { useNavigate } from "react-router-dom";
+import { Button, Tab, Nav, Row, Col, Card, Table, Badge } from "react-bootstrap";
 import {
   FileArrowDown,
   Plus,
@@ -13,7 +12,6 @@ import {
 import Swal from "sweetalert2";
 import tabunganService from "../../utils/api/UTabungan";
 import commonApi from "../../utils/api/common";
-import { jwtEncode } from "../../utils/helpers";
 import exportToExcel from "../../utils/helpers/exportToExcel";
 import TabunganProgressTable from "./components/TabunganProgressTable";
 import TabunganTransactionsTab from "./components/TabunganTransactionsTab";
@@ -21,7 +19,6 @@ import MasterProgramModal from "./components/MasterProgramModal";
 import ImportTabunganModal from "./components/ImportTabunganModal";
 
 const TabunganPage = () => {
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("peserta");
   const [loadingSummary, setLoadingSummary] = useState(true);
   const [loadingPrograms, setLoadingPrograms] = useState(false);
@@ -198,20 +195,8 @@ const TabunganPage = () => {
 
   return (
     <div className="py-3 py-md-4 px-2 px-sm-3 px-md-4" style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}>
-      {/* Breadcrumb Header */}
-      <div className="mb-2 mb-md-3">
-        <Breadcrumb className="small mb-1">
-          <Breadcrumb.Item onClick={() => navigate(`/${jwtEncode("dashboard")}`)}>
-            Dashboard
-          </Breadcrumb.Item>
-          <Breadcrumb.Item>Tabungan</Breadcrumb.Item>
-          <Breadcrumb.Item active>List</Breadcrumb.Item>
-        </Breadcrumb>
-      </div>
-
       <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-3 mb-md-4 gap-3 animate-fade-in">
         <div>
-          <h4 className="fw-bold text-dark mb-1 fs-5 fs-sm-4">Manajemen Tabungan</h4>
           <p className="text-muted small mb-0">
             Kelola progress simpanan target/tabungan mudharabah anggota.
           </p>
