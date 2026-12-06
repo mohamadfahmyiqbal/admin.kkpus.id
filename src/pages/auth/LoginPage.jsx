@@ -62,7 +62,8 @@ const LoginPage = () => {
     setPasswordInvalid(false);
 
     const cleanEmail = emailHp.trim();
-    const cleanPass = password.trim();
+    // Password TIDAK di-trim: spasi adalah karakter yang sah.
+    const cleanPass = password;
 
     if (!cleanEmail || !cleanPass) {
       if (!cleanEmail) setEmailHpInvalid(true);
@@ -87,20 +88,15 @@ const LoginPage = () => {
       const data = response.data;
 
       if (data.success) {
-        const roles = data.data.user.roles || [];
-        const allowedRoles = ["pengawas", "ketua", "bendahara"];
-        const hasAccess = roles.some((r) =>
-          allowedRoles.includes(r.toLowerCase())
-        );
-
-        if (!hasAccess) {
-          setError(
-            "Akses ditolak: Hanya Pengawas, Ketua, atau Bendahara yang dapat mengakses aplikasi ini."
-          );
+        // Otorisasi sebenarnya di server (MidRole); gate role di klien hanya
+        // kosmetik dan bisa dipalsukan — backend tetap menolak akses.
+        const user = data.data?.user;
+        if (!user) {
+          setError("Respons login tidak lengkap. Silakan coba lagi.");
           return;
         }
 
-        localStorage.setItem("userData", JSON.stringify(data.data.user));
+        localStorage.setItem("userData", JSON.stringify(user));
         markLoginTime();
         window.dispatchEvent(new Event("storage_sync"));
         navigate(`/${jwtEncode({ page: "dashboard" })}`);
@@ -269,7 +265,7 @@ const LoginPage = () => {
                               onBlur={handleEmailBlur}
                               isInvalid={emailHpInvalid}
                               placeholder="pengguna@koperasi.com"
-                              aria-describedby={emailHpInvalid ? "emailHp-error" : undefined}
+                              aria-describedby="emailHp-error"
                             />
                             <Form.Control.Feedback type="invalid" id="emailHp-error">
                               Email atau Nomor HP wajib diisi
@@ -293,7 +289,7 @@ const LoginPage = () => {
                               onBlur={handlePasswordBlur}
                               isInvalid={passwordInvalid}
                               type={showPassword ? "text" : "password"}
-                              aria-describedby={passwordInvalid ? "password-error" : undefined}
+                              aria-describedby="password-error"
                             />
                             <Button
                               type="button"
