@@ -68,7 +68,7 @@ const LayoutGlobal = ({ children, pageName }) => {
         : "var(--header-height-mobile)",
       marginLeft: "0px",
       transition: "padding-top var(--transition-normal), margin-left var(--transition-normal)",
-      minHeight: "100vh",
+      minHeight: "100dvh",
     }),
     [isDesktop],
   );

@@ -12,6 +12,7 @@ import {
   FaCogs,
   FaUserShield,
 } from "react-icons/fa";
+import { X } from "phosphor-react";
 import { jwtEncode } from "../../utils/helpers";
 
 const MenuItem = memo(function MenuItem({ item, currentPage, openKeys, onDropdownToggle, onNavigate }) {
@@ -89,13 +90,35 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
   const asideRef = useRef(null);
 
   useEffect(() => {
-    if (!isDesktop && isSidebarOpen && asideRef.current) {
-      const first = asideRef.current.querySelector(
-        "button, a, [tabindex]:not([tabindex='-1'])",
+    if (isDesktop || !isSidebarOpen) return;
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      const focusable = asideRef.current?.querySelectorAll(
+        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
       );
-      if (first && "focus" in first) first.focus();
-    }
-  }, [isDesktop, isSidebarOpen]);
+      if (!focusable || focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isDesktop, isSidebarOpen, onClose]);
 
   useEffect(() => {
     setOpenKeys({});
@@ -248,7 +271,7 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
               onClick={onClose}
               aria-label="Close sidebar"
             >
-              <span className="sidebar-close-icon">×</span>
+              <X size={20} weight="bold" aria-hidden="true" />
             </button>
           </div>
         )}

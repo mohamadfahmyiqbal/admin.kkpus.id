@@ -136,6 +136,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("all"); // 'all' | 'unread' | 'approval'
   const dropdownRef = useRef(null);
+  const bellRef = useRef(null);
 
   const fetchNotifications = useCallback(async () => {
     if (!user) return;
@@ -199,6 +200,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
     const handleEsc = (e) => {
       if (e.key === "Escape") {
         setIsOpen(false);
+        bellRef.current?.focus();
       }
     };
 
@@ -316,15 +318,16 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
   return (
     <div className="position-relative" ref={dropdownRef}>
       <button
+        ref={bellRef}
         type="button"
         className={`btn btn-topbar-action btn-link text-white position-relative shadow-none rounded-circle d-flex align-items-center justify-content-center border-0 ${
           isOpen ? "bg-white bg-opacity-25" : ""
         }`}
         style={{
-          width: "38px",
-          height: "38px",
-          minWidth: "38px",
-          minHeight: "38px",
+          width: "44px",
+          height: "44px",
+          minWidth: "44px",
+          minHeight: "44px",
           padding: 0,
           color: "#ffffff",
           transition: "background-color 0.15s ease",
@@ -341,6 +344,9 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
           style={{ color: "#ffffff", display: "block" }} aria-hidden="true" />
         {unreadCount > 0 && (
           <span
+            role="status"
+            aria-atomic="true"
+            aria-label={`${unreadCount} notifikasi belum dibaca`}
             className="position-absolute"
             style={{
               top: "2px",
@@ -367,7 +373,31 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
       </button>
 
       {isOpen && (
-        <div className="notif-dropdown-menu" role="menu">
+        <div
+          className="notif-dropdown-menu"
+          role="menu"
+          onKeyDown={(e) => {
+            const items = Array.from(
+              e.currentTarget.querySelectorAll('.notif-item, .notif-tab-btn, .notif-btn-markall, .notif-refresh-btn, .notif-dropdown-footer button'),
+            );
+            if (items.length === 0) return;
+            const currentIndex = items.indexOf(document.activeElement);
+            let nextIndex = null;
+            if (e.key === "ArrowDown") {
+              nextIndex = (currentIndex + 1) % items.length;
+            } else if (e.key === "ArrowUp") {
+              nextIndex = (currentIndex - 1 + items.length) % items.length;
+            } else if (e.key === "Home") {
+              nextIndex = 0;
+            } else if (e.key === "End") {
+              nextIndex = items.length - 1;
+            }
+            if (nextIndex !== null) {
+              e.preventDefault();
+              items[nextIndex]?.focus();
+            }
+          }}
+        >
           {/* Header */}
           <div className="notif-dropdown-header">
             <div className="d-flex align-items-center justify-content-between mb-1">
@@ -379,7 +409,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
                   <span className="notif-role-badge">Pengawas</span>
                 )}
                 {unreadCount > 0 && (
-                  <span className="badge bg-danger rounded-pill extra-small px-2 py-0.5">
+                  <span className="badge bg-danger rounded-pill small px-2 py-0.5">
                     {unreadCount} Baru
                   </span>
                 )}
@@ -389,6 +419,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
                   type="button"
                   className="notif-refresh-btn"
                   onClick={fetchNotifications}
+                  aria-label="Refresh notifikasi"
                   title="Refresh Notifikasi"
                   disabled={loading}
                 >
@@ -398,7 +429,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
             </div>
 
             <div className="d-flex align-items-center justify-content-between pt-1">
-              <span className="extra-small text-muted">
+              <span className="small text-muted">
                 {unreadCount > 0
                   ? `Ada ${unreadCount} notifikasi yang belum dibaca`
                   : "Semua notifikasi telah dibaca"}
@@ -466,7 +497,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
                     ? "Tidak ada tugas persetujuan pending"
                     : "Belum ada notifikasi"}
                 </div>
-                <div className="extra-small text-muted">
+                <div className="small text-muted">
                   {activeTab === "unread"
                     ? "Semua notifikasi masuk sudah Anda baca."
                     : activeTab === "approval"
@@ -491,8 +522,8 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
                         handleItemClick(item);
                       }
                     }}
-                    role="button"
-                    tabIndex={0}
+                    role="menuitem"
+                    tabIndex={-1}
                   >
                     <div className="d-flex gap-2.5 align-items-start">
                       <div
@@ -508,7 +539,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
                       <div className="flex-grow-1 min-w-0">
                         <div className="d-flex align-items-center justify-content-between gap-2 mb-1">
                           <div className="d-flex align-items-center gap-1.5 flex-wrap">
-                            <span className={`badge rounded-pill extra-small px-2 py-0.5 fw-semibold ${meta.badgeClass}`}>
+                            <span className={`badge rounded-pill small px-2 py-0.5 fw-semibold ${meta.badgeClass}`}>
                               {meta.label}
                             </span>
                             {isUnread && (

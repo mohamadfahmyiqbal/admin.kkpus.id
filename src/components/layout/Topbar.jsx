@@ -109,7 +109,7 @@ export const Topbar = memo(function Topbar({
                 aria-pressed={theme === "dark"}
               >
                 <span style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  {theme === "dark" ? <Sun size={16} weight="bold" color="#ffffff" /> : <Moon size={16} weight="bold" color="#ffffff" />}
+                  {theme === "dark" ? <Sun size={16} weight="bold" color="#ffffff" aria-hidden="true" /> : <Moon size={16} weight="bold" color="#ffffff" aria-hidden="true" />}
                 </span>
               </button>
             </li>
