@@ -4,6 +4,7 @@ import { User } from "phosphor-react";
 import { ProtectedImage } from "../../../components/ui/ProtectedImage";
 
 const MemberIdentitySection = ({ data }) => {
+  const src = data?.registration || data?.member?.registration || data || {};
   const {
     full_name,
     nik_ktp,
@@ -17,8 +18,10 @@ const MemberIdentitySection = ({ data }) => {
     rt,
     rw,
     address_ktp,
-  } = data || {};
+  } = src;
 
+  const resolvedKtp = ktp_photo_path || data?.ktp_photo_path || data?.member?.ktp_photo_path || src?.foto_ktp || null;
+  const resolvedSelfie = selfie_photo_path || data?.selfie_photo_path || data?.member?.selfie_photo_path || src?.foto_swafoto || null;
   return (
     <>
       <h6 className="fw-bold mb-3 text-dark">1. Informasi Registrasi & Identitas</h6>
@@ -74,7 +77,7 @@ const MemberIdentitySection = ({ data }) => {
               <div className="text-center p-3 border rounded-3 bg-light shadow-sm">
                 <p className="small fw-bold text-muted mb-2">Foto KTP</p>
                 <ProtectedImage
-                  path={ktp_photo_path}
+path={resolvedKtp || '/default-ktp.svg'}
                   className="img-fluid rounded border shadow-sm"
                   alt="KTP"
                   style={{
@@ -90,7 +93,7 @@ const MemberIdentitySection = ({ data }) => {
               <div className="text-center p-3 border rounded-3 bg-light shadow-sm">
                 <p className="small fw-bold text-muted mb-2">Swafoto</p>
                 <ProtectedImage
-                  path={selfie_photo_path}
+path={resolvedSelfie || '/default-selfie.svg'}
                   className="img-fluid rounded border shadow-sm"
                   alt="Selfie"
                   style={{
