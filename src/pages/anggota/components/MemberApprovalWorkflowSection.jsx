@@ -162,7 +162,7 @@ const MemberApprovalWorkflowSection = ({
                   <Button
                     variant="outline-danger"
                     className="w-100 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center"
-                    onClick={() => onReject(data?.registration_id, currentStep?.step_id, note)}
+                    onClick={() => onReject(data?.registration_id, currentStep?.approval_step_id, note)}
                     disabled={processing}
                   >
                     {processing ? <Spinner size="sm" /> : <><X className="me-2" aria-hidden="true" /> Tolak</>}
@@ -172,7 +172,7 @@ const MemberApprovalWorkflowSection = ({
                   <Button
                     variant="success"
                     className="w-100 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center border-0 shadow-sm"
-                    onClick={() => onApprove(data?.registration_id, currentStep?.step_id, note)}
+                    onClick={() => onApprove(data?.registration_id, currentStep?.approval_step_id, note)}
                     disabled={processing}
                     style={{ backgroundColor: "#10b981" }}
                   >

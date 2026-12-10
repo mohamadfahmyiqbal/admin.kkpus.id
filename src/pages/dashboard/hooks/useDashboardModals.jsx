@@ -120,11 +120,11 @@ export const useDashboardModals = (fetchData) => {
   // Process Registration / Termination
   const handleProcessRegistration = useCallback(async (id, stepId, notes, type = "REGISTRATION", proof = null) => {
     // Input validation
-    if (typeof id !== "number" || id <= 0) {
+    if (!id || typeof id !== "string") {
       Swal.fire("Error", "ID tidak valid", "error");
       return;
     }
-    if (typeof stepId !== "number" || stepId <= 0) {
+    if (!stepId || typeof stepId !== "string") {
       Swal.fire("Error", "Step ID tidak valid", "error");
       return;
     }
@@ -168,11 +168,11 @@ export const useDashboardModals = (fetchData) => {
 
   const handleRejectRegistration = useCallback(async (id, stepId, notes, type = "REGISTRATION") => {
     // Input validation
-    if (typeof id !== "number" || id <= 0) {
+    if (!id || typeof id !== "string") {
       Swal.fire("Error", "ID tidak valid", "error");
       return;
     }
-    if (typeof stepId !== "number" || stepId <= 0) {
+    if (!stepId || typeof stepId !== "string") {
       Swal.fire("Error", "Step ID tidak valid", "error");
       return;
     }
