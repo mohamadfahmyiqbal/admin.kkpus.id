@@ -117,7 +117,7 @@ function RegistrationReviewModal({
           </div>
           <div>
             <div>Review Pendaftaran Anggota</div>
-            <div className="text-muted fw-normal">ID: {registration_id}</div>
+            <div className="text-muted fw-normal">Registration ID: {registration_id}</div>
           </div>
         </Modal.Title>
       </Modal.Header>
