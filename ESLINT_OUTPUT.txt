@@ -1,0 +1,47 @@
+D:\kkpus\admin.kkpus.id\src\components\modals\jualbeli\JualBeliApprovalActionForm.jsx:1:8: warning 'React' is defined but never used
+Top rules: no-unused-vars (32x), no-undef (7x), no-console (2x), react/jsx-no-undef (1x)
+D:\kkpus\admin.kkpus.id\src\components\modals\jualbeli\JualBeliApprovalActionForm.jsx:6:3: warning 'formatRp' is defined but never used. Allowed unused args must match /^_/u
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\memberDetail\AllInfoSection.jsx:1:10: warning 'Row' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\memberDetail\AllInfoSection.jsx:2:35: warning 'FileImage' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\memberDetail\FinancialSection.jsx:5:34: warning 'maskSensitiveData' is defined but never used. Allowed unused args must match /^_/u
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\memberDetail\MemberHeader.jsx:22:9: warning 'fullAddress' is assigned a value but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\CardList.jsx:2:32: warning 'EnvelopeSimple' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\FilterBar.jsx:4:7: warning 'FILTER_LABELS' is assigned a value but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableBody.jsx:1:10: warning 'Table' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableBody.jsx:1:23: warning 'Badge' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableBody.jsx:2:10: warning 'Eye' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableBody.jsx:2:15: warning 'UserGear' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableBody.jsx:2:25: warning 'Phone' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableBody.jsx:2:32: warning 'EnvelopeSimple' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableBody.jsx:2:48: warning 'IdentificationCard' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableBody.jsx:3:10: warning 'maskSensitiveData' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableBody.jsx:60:16: error 'Button' is not defined
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableHeader.jsx:2:10: warning 'ArrowsDownUp' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableHeader.jsx:2:24: warning 'CaretUp' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\anggota\components\membersTable\TableHeader.jsx:2:33: warning 'CaretDown' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\auth\SplashPage.jsx:5:10: warning 'jwtEncode' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\auth\SplashPage.jsx:23:10: warning 'progress' is assigned a value but never used
+D:\kkpus\admin.kkpus.id\src\pages\auth\SplashPage.jsx:23:20: warning 'setProgress' is assigned a value but never used
+D:\kkpus\admin.kkpus.id\src\pages\auth\SplashPage.jsx:93:19: warning Unexpected console statement
+D:\kkpus\admin.kkpus.id\src\pages\jualBeli\components\FilterBar.jsx:1:5: error Parsing error: 'return' outside of function
+D:\kkpus\admin.kkpus.id\src\pages\jualBeli\components\SortableHeader.jsx:4:89: error Parsing error: 'return' outside of function
+D:\kkpus\admin.kkpus.id\src\pages\jualBeli\components\TableHeader.jsx:2:7: error Parsing error: Unexpected token :
+D:\kkpus\admin.kkpus.id\src\pages\jualBeli\report\jualBeliReportListTable\ReportFilter.jsx:4:7: warning 'NUMERIC_FILTERS' is assigned a value but never used
+D:\kkpus\admin.kkpus.id\src\pages\jualBeli\report\jualBeliReportListTable\TableHeader.jsx:52:19: warning 'isLastCol' is assigned a value but never used
+D:\kkpus\admin.kkpus.id\src\pages\konfigurasi\ChartOfAccountsPage.jsx:154:9: warning 'formatCurrency' is assigned a value but never used
+D:\kkpus\admin.kkpus.id\src\pages\program\pinjaman\components\pinjamanTable\TableHeader.jsx:1:10: warning 'Th' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\program\pinjaman\components\pinjamanTable\TableHeader.jsx:2:10: warning 'ArrowsDownUp' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\program\pinjaman\components\pinjamanTable\TableHeader.jsx:2:24: warning 'CaretUp' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\program\pinjaman\components\pinjamanTable\TableHeader.jsx:2:33: warning 'CaretDown' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\program\pinjaman\components\pinjamanTable\TableHeader.jsx:4:24: warning 'sortConfig' is defined but never used. Allowed unused args must match /^_/u
+D:\kkpus\admin.kkpus.id\src\pages\program\pinjaman\components\pinjamanTable\TableRows.jsx:1:10: warning 'Table' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\simpanan\SimpananReportPage.jsx:49:7: warning Unexpected console statement
+D:\kkpus\admin.kkpus.id\src\pages\training\components\CurriculumModal.jsx:54:9: error 'Swal' is not defined
+D:\kkpus\admin.kkpus.id\src\pages\training\components\CurriculumModal.jsx:57:9: error 'Swal' is not defined
+D:\kkpus\admin.kkpus.id\src\pages\training\components\CurriculumModal.jsx:61:7: error 'Swal' is not defined
+D:\kkpus\admin.kkpus.id\src\pages\training\components\MaterialTab.jsx:2:17: warning 'Badge' is defined but never used
+D:\kkpus\admin.kkpus.id\src\pages\training\components\TrainingTabs.jsx:61:12: error 'props' is not defined
+D:\kkpus\admin.kkpus.id\src\pages\training\components\TrainingTabs.jsx:64:12: error 'props' is not defined
+D:\kkpus\admin.kkpus.id\src\pages\training\components\TrainingTabs.jsx:67:12: error 'props' is not defined
+D:\kkpus\admin.kkpus.id\src\pages\training\components\TrainingTabs.jsx:70:12: error 'props' is not defined
+✖ 45 problems (11 errors, 34 warnings)

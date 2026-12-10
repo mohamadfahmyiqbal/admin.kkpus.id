@@ -1,0 +1,74 @@
+/* ================================================================
+   KKPUS Admin — Dashboard Approval Queue (Light Theme)
+   Multi-warna komponen + aksen emas (#d4af37)
+   WCAG 2.1 AA: kontras ≥4.5:1, fokus visible, touch target ≥44×44px
+   ================================================================ */
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.dashboard-card-header {
+  background: #ffffff;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+/* Tabs multi-warna — aksen per kategori */
+.dashboard-tabs .nav-link {
+  color: #64748b;
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.5rem 1rem;
+  margin-right: 0.5rem;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  transition: all var(--transition-normal);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.dashboard-tabs .nav-link:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.04);
+  border-color: transparent;
+}
+
+.dashboard-tabs .nav-link.active {
+  color: #020c27;
+  background: rgba(212, 175, 55, 0.10);
+  border-bottom: 2px solid var(--tab-accent, #d4af37);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  box-shadow: 0 -2px 8px rgba(212, 175, 55, 0.15);
+}
+
+.dashboard-tabs .nav-link.active:hover {
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.dashboard-badge-pending {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+/* Responsive tabs */
+@media (max-width: 767px) {
+  .dashboard-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dashboard-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .dashboard-tabs .nav-link {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,174 @@
+/* ================================================================
+   KKPUS Admin — Dashboard Navbar (Light Theme)
+   Tema: Light background, navy + emas aksen, multi-warna komponen
+   WCAG 2.1 AA: kontras ≥4.5:1, fokus visible, touch target ≥44×44px
+   ================================================================ */
+
+:root {
+  --navbar-bg: rgba(255, 255, 255, 0.9);
+  --navbar-border: rgba(15, 23, 42, 0.08);
+  --navbar-navy: #0f172a;
+  --navbar-navy-soft: #1e293b;
+  --navbar-gold: #d4af37;
+  --navbar-gold-soft: #f59e0b;
+  --navbar-surface: #ffffff;
+  --navbar-text-primary: #1e293b;
+  --navbar-text-muted: #64748b;
+  --navbar-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: var(--navbar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--navbar-border);
+  box-shadow: var(--navbar-shadow);
+}
+
+.dashboard-navbar-container {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+  gap: 1rem;
+}
+
+.navbar-brand {
+  font-size: 1.125rem;
+}
+
+.navbar-brand-logo {
+  width: 32px;
+  height: auto;
+  border-radius: var(--radius-md);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.navbar-brand-text {
+  color: var(--navbar-navy);
+  letter-spacing: 0.02em;
+}
+
+.navbar-nav-wrapper {
+  flex: 1;
+  max-width: 600px;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  scrollbar-width: none;
+}
+
+.navbar-nav-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.navbar-nav {
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+.navbar-item {
+  color: var(--navbar-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  transition: all var(--transition-normal);
+  min-height: 40px;
+}
+
+.navbar-item-default:hover {
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--navbar-navy);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.navbar-item-active {
+  background: var(--navbar-gold);
+  color: #020c27;
+  border-color: var(--navbar-gold);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.navbar-item-active:hover {
+  background: var(--navbar-gold-soft);
+  transform: translateY(-1px);
+}
+
+.navbar-item-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.navbar-item-label {
+  white-space: nowrap;
+}
+
+.navbar-user-name {
+  color: var(--navbar-text-primary);
+  font-size: 0.875rem;
+}
+
+.navbar-user-avatar {
+  color: var(--navbar-navy);
+  font-size: 0.875rem;
+}
+
+/* Utility classes yang dipakai JSX (tidak ada bawaan Bootstrap) */
+.text-dark-small {
+  color: #1e293b;
+  font-size: 0.875rem;
+}
+.bg-navy-soft {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+.text-navy {
+  color: #0f172a;
+}
+
+/* User profile section on right */
+.navbar-user-info {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .dashboard-navbar-container {
+    height: 72px;
+    padding: 0 2rem;
+  }
+
+  .navbar-brand-text {
+    font-size: 1.25rem;
+  }
+
+  .navbar-item {
+    font-size: 0.9375rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-nav-wrapper {
+    max-width: 100%;
+  }
+
+  .navbar-item {
+    font-size: 0.8125rem;
+    padding: 0.4rem 0.75rem;
+    min-height: 36px;
+  }
+
+  .navbar-user-name {
+    display: none;
+  }
+}

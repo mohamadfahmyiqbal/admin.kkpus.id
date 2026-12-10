@@ -1,0 +1,1333 @@
+diff --git a/controllers/core/anggota/importAnggota.js b/controllers/core/anggota/importAnggota.js
+index 6aa10e2..c518de5 100644
+--- a/controllers/core/anggota/importAnggota.js
++++ b/controllers/core/anggota/importAnggota.js
+@@ -37,6 +37,18 @@ export const importAnggota = async (req, res) => {
+     const successData = [];
+     const errorData = [];
+ 
++    // Helper: catat baris gagal beserta identitas akun agar UI admin bisa
++    // menampilkan "akun mana yang gagal" + penyebabnya.
++    const pushError = (rowIndex, memberNo, fullName, reason, field = "") => {
++      errorData.push({
++        row: rowIndex + 2,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: fullName ? String(fullName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
++
+     // Helper untuk parsing tanggal dari format Excel (baik serial number maupun string YYYY-MM-DD / DD-MM-YYYY)
+     const parseExcelDate = (val) => {
+       if (!val) return null;
+@@ -128,7 +140,21 @@ export const importAnggota = async (req, res) => {
+       const accountHolder = row["Nama Pemilik Rekening"];
+ 
+       if (!memberNo || !fullName) {
+-        errorData.push({ row: i + 2, reason: "No. Anggota dan Nama Lengkap wajib diisi" });
++        pushError(
++          i,
++          memberNo,
++          fullName,
++          !memberNo && !fullName
++            ? "No. Anggota dan Nama Lengkap wajib diisi"
++            : !memberNo
++            ? "No. Anggota wajib diisi"
++            : "Nama Lengkap wajib diisi",
++          !memberNo && !fullName
++            ? "No. Anggota, Nama Lengkap"
++            : !memberNo
++            ? "No. Anggota"
++            : "Nama Lengkap"
++        );
+         continue;
+       }
+ 
+@@ -138,7 +164,13 @@ export const importAnggota = async (req, res) => {
+       });
+ 
+       if (existingMember) {
+-        errorData.push({ row: i + 2, reason: `No. Anggota ${memberNo} sudah terdaftar` });
++        pushError(
++          i,
++          memberNo,
++          fullName,
++          `No. Anggota ${memberNo} sudah terdaftar`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -217,7 +249,7 @@ export const importAnggota = async (req, res) => {
+         successData.push(newMember);
+       } catch (err) {
+         if (transaction) await transaction.rollback();
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(i, memberNo, fullName, err.message);
+       }
+     }
+ 
+diff --git a/controllers/financing/importInvestasi.js b/controllers/financing/importInvestasi.js
+index 1f2abbf..46d8d19 100644
+--- a/controllers/financing/importInvestasi.js
++++ b/controllers/financing/importInvestasi.js
+@@ -22,10 +22,21 @@ export const importInvestasi = async (req, res) => {
+     const successData = [];
+     const errorData = [];
+ 
++    const pushError = (rowNumber, memberNo, memberName, reason, field = "") => {
++      errorData.push({
++        row: rowNumber,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: memberName ? String(memberName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
++
+     // Header Template: No. Anggota, Nama Produk Investasi, Nilai Investasi (Rp), Durasi (Bulan), Proyeksi Bagi Hasil (%), Keterangan
+     for (let i = 0; i < data.length; i++) {
+       const row = data[i];
+       const memberNo = row["No. Anggota"];
++      const referenceName = row["Nama Anggota (Referensi)"] || row["Nama Anggota"];
+       const namaProduk = row["Nama Produk Investasi"];
+       const nilaiInvestasi = parseFloat(row["Nilai Investasi (Rp)"]) || 0;
+       const durasi = parseInt(row["Durasi (Bulan)"]) || 12;
+@@ -38,7 +49,13 @@ export const importInvestasi = async (req, res) => {
+       }
+ 
+       if (!memberNo) {
+-        errorData.push({ row: i + 2, reason: "Kolom wajib (No. Anggota, Nama Produk, Nilai) tidak lengkap/valid" });
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          "Kolom wajib (No. Anggota) tidak lengkap/valid",
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -47,7 +64,13 @@ export const importInvestasi = async (req, res) => {
+       });
+ 
+       if (!existingMember) {
+-        errorData.push({ row: i + 2, reason: `Anggota dengan No. ${memberNo} tidak ditemukan` });
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Anggota dengan No. ${memberNo} tidak ditemukan`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -89,7 +112,12 @@ export const importInvestasi = async (req, res) => {
+         });
+         successData.push(newOrder);
+       } catch (err) {
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          err.message
++        );
+       }
+     }
+ 
+diff --git a/controllers/financing/importPendanaan.js b/controllers/financing/importPendanaan.js
+index fe4bb6b..d02cea5 100644
+--- a/controllers/financing/importPendanaan.js
++++ b/controllers/financing/importPendanaan.js
+@@ -21,10 +21,21 @@ export const importPendanaan = async (req, res) => {
+     const successData = [];
+     const errorData = [];
+ 
++    const pushError = (rowNumber, memberNo, memberName, reason, field = "") => {
++      errorData.push({
++        row: rowNumber,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: memberName ? String(memberName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
++
+     // Header Template: No. Anggota, Nama Pendanaan, Jumlah Pendanaan (Rp), Tenor (Bulan), Margin/Bagi Hasil (Rp), Keterangan
+     for (let i = 0; i < data.length; i++) {
+       const row = data[i];
+       const memberNo = row["No. Anggota"];
++      const referenceName = row["Nama Anggota (Referensi)"] || row["Nama Anggota"];
+       const namaPendanaan = row["Nama Pendanaan"];
+       const jumlahPendanaan = parseFloat(row["Jumlah Pendanaan (Rp)"]) || 0;
+       const margin = parseFloat(row["Margin/Bagi Hasil (Rp)"]) || 0;
+@@ -37,7 +48,16 @@ export const importPendanaan = async (req, res) => {
+       }
+ 
+       if (!memberNo || tenor <= 0) {
+-        errorData.push({ row: i + 2, reason: "Kolom wajib (No. Anggota, Nama Pendanaan, Jumlah, Tenor) tidak lengkap/valid" });
++        const missing = [];
++        if (!memberNo) missing.push("No. Anggota");
++        if (tenor <= 0) missing.push("Tenor (Bulan)");
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Kolom wajib belum lengkap/valid: ${missing.join(", ")}`,
++          missing.join(", ")
++        );
+         continue;
+       }
+ 
+@@ -46,7 +66,13 @@ export const importPendanaan = async (req, res) => {
+       });
+ 
+       if (!existingMember) {
+-        errorData.push({ row: i + 2, reason: `Anggota dengan No. ${memberNo} tidak ditemukan` });
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Anggota dengan No. ${memberNo} tidak ditemukan`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -69,7 +95,12 @@ export const importPendanaan = async (req, res) => {
+         });
+         successData.push(newFinancing);
+       } catch (err) {
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          err.message
++        );
+       }
+     }
+ 
+diff --git a/controllers/jualbeli/importCicilanJualBeli.js b/controllers/jualbeli/importCicilanJualBeli.js
+index a16fb6f..9c3d5ea 100644
+--- a/controllers/jualbeli/importCicilanJualBeli.js
++++ b/controllers/jualbeli/importCicilanJualBeli.js
+@@ -27,9 +27,20 @@ export const importCicilanJualBeli = async (req, res) => {
+     const successData = [];
+     const errorData = [];
+ 
++    const pushError = (rowNumber, memberNo, memberName, reason, field = "") => {
++      errorData.push({
++        row: rowNumber,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: memberName ? String(memberName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
++
+     for (let i = 0; i < data.length; i++) {
+       const row = data[i];
+       const memberNo = row["No. Anggota"];
++      const referenceName = row["Nama Anggota (Referensi)"] || row["Nama Anggota"];
+       const namaBarang = row["Nama Barang / Transaksi"] || row["Nama Barang"];
+       const installmentNo = parseInt(row["Cicilan Ke"] || row["Cicilan"]) || 1;
+       const nominal = parseFloat(row["Nominal Bayar"] || row["Nominal"] || row["Jumlah"]) || 0;
+@@ -42,10 +53,16 @@ export const importCicilanJualBeli = async (req, res) => {
+       }
+ 
+       if (!memberNo || nominal <= 0) {
+-        errorData.push({
+-          row: i + 2,
+-          reason: "No. Anggota atau Nominal Bayar tidak valid",
+-        });
++        const missing = [];
++        if (!memberNo) missing.push("No. Anggota");
++        if (nominal <= 0) missing.push("Nominal Bayar");
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Kolom wajib tidak valid: ${missing.join(", ")}`,
++          missing.join(", ")
++        );
+         continue;
+       }
+ 
+@@ -54,10 +71,13 @@ export const importCicilanJualBeli = async (req, res) => {
+       });
+ 
+       if (!existingMember) {
+-        errorData.push({
+-          row: i + 2,
+-          reason: `Anggota dengan No. ${memberNo} tidak ditemukan`,
+-        });
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Anggota dengan No. ${memberNo} tidak ditemukan`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -77,10 +97,13 @@ export const importCicilanJualBeli = async (req, res) => {
+       });
+ 
+       if (!financing) {
+-        errorData.push({
+-          row: i + 2,
+-          reason: `Kontrak Jual Beli ${namaBarang ? `(${namaBarang}) ` : ""}untuk anggota ${memberNo} tidak ditemukan`,
+-        });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          `Kontrak Jual Beli ${namaBarang ? `(${namaBarang}) ` : ""}untuk anggota ${memberNo} tidak ditemukan`,
++          "Nama Barang / Transaksi"
++        );
+         continue;
+       }
+ 
+@@ -148,7 +171,12 @@ export const importCicilanJualBeli = async (req, res) => {
+ 
+         successData.push(newBillItem);
+       } catch (err) {
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          err.message
++        );
+       }
+     }
+ 
+diff --git a/controllers/jualbeli/importJualBeli.js b/controllers/jualbeli/importJualBeli.js
+index de649d9..101db8b 100644
+--- a/controllers/jualbeli/importJualBeli.js
++++ b/controllers/jualbeli/importJualBeli.js
+@@ -21,11 +21,22 @@ export const importJualBeli = async (req, res) => {
+     const successData = [];
+     const errorData = [];
+ 
++    const pushError = (rowNumber, memberNo, memberName, reason, field = "") => {
++      errorData.push({
++        row: rowNumber,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: memberName ? String(memberName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
++
+     // Header Template mendukung:
+     // "No. Anggota", "Type / Kategori" atau "Kategori", "Nama Barang", "Harga Barang", "DP", "Margin (Rp)", "Tenor (Bulan)", "Status", "Keterangan"
+     for (let i = 0; i < data.length; i++) {
+       const row = data[i];
+       const memberNo = row["No. Anggota"];
++      const referenceName = row["Nama Anggota (Referensi)"] || row["Nama Anggota"];
+       const kategori = row["Type / Kategori"] || row["Kategori"] || row["Type"] || "Elektronik";
+       const namaBarang = row["Nama Barang"] || row["Barang"];
+       const hargaBarang = parseFloat(row["Harga Barang"]) || 0;
+@@ -48,7 +59,16 @@ export const importJualBeli = async (req, res) => {
+       }
+ 
+       if (!memberNo || tenor <= 0) {
+-        errorData.push({ row: i + 2, reason: "Kolom wajib (No. Anggota, Nama Barang, Harga Barang, Tenor) tidak lengkap/valid" });
++        const missing = [];
++        if (!memberNo) missing.push("No. Anggota");
++        if (tenor <= 0) missing.push("Tenor (Bulan)");
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Kolom wajib belum lengkap/valid: ${missing.join(", ")}`,
++          missing.join(", ")
++        );
+         continue;
+       }
+ 
+@@ -57,7 +77,13 @@ export const importJualBeli = async (req, res) => {
+       });
+ 
+       if (!existingMember) {
+-        errorData.push({ row: i + 2, reason: `Anggota dengan No. ${memberNo} tidak ditemukan` });
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Anggota dengan No. ${memberNo} tidak ditemukan`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -83,7 +109,12 @@ export const importJualBeli = async (req, res) => {
+         });
+         successData.push(newFinancing);
+       } catch (err) {
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          err.message
++        );
+       }
+     }
+ 
+diff --git a/controllers/program/importArisan.js b/controllers/program/importArisan.js
+index b2cc595..71c9d64 100644
+--- a/controllers/program/importArisan.js
++++ b/controllers/program/importArisan.js
+@@ -21,10 +21,21 @@ export const importArisan = async (req, res) => {
+     const successData = [];
+     const errorData = [];
+ 
++    const pushError = (rowNumber, memberNo, memberName, reason, field = "") => {
++      errorData.push({
++        row: rowNumber,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: memberName ? String(memberName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
++
+     // Header Template: No. Anggota, Nama Arisan, Nilai Arisan, Biaya Admin (Rp), Tenor (Bulan), Keterangan
+     for (let i = 0; i < data.length; i++) {
+       const row = data[i];
+       const memberNo = row["No. Anggota"];
++      const referenceName = row["Nama Anggota (Referensi)"] || row["Nama Anggota"];
+       const namaArisan = row["Nama Arisan"];
+       const nilaiArisan = parseFloat(row["Nilai Arisan"]) || 0;
+       const admin = parseFloat(row["Biaya Admin (Rp)"]) || 0;
+@@ -37,7 +48,16 @@ export const importArisan = async (req, res) => {
+       }
+ 
+       if (!memberNo || tenor <= 0) {
+-        errorData.push({ row: i + 2, reason: "Kolom wajib (No. Anggota, Nama Arisan, Nilai, Tenor) tidak lengkap/valid" });
++        const missing = [];
++        if (!memberNo) missing.push("No. Anggota");
++        if (tenor <= 0) missing.push("Tenor (Bulan)");
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Kolom wajib belum lengkap/valid: ${missing.join(", ")}`,
++          missing.join(", ")
++        );
+         continue;
+       }
+ 
+@@ -49,7 +69,13 @@ export const importArisan = async (req, res) => {
+       });
+ 
+       if (!existingMember) {
+-        errorData.push({ row: i + 2, reason: `Anggota dengan No. ${memberNo} tidak ditemukan` });
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Anggota dengan No. ${memberNo} tidak ditemukan`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -72,7 +98,12 @@ export const importArisan = async (req, res) => {
+         });
+         successData.push(newFinancing);
+       } catch (err) {
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          err.message
++        );
+       }
+     }
+ 
+diff --git a/controllers/program/importCicilanPinjaman.js b/controllers/program/importCicilanPinjaman.js
+index 6bb82cf..4805005 100644
+--- a/controllers/program/importCicilanPinjaman.js
++++ b/controllers/program/importCicilanPinjaman.js
+@@ -44,9 +44,20 @@ export const importCicilanPinjaman = async (req, res) => {
+     const successData = [];
+     const errorData = [];
+ 
++    const pushError = (rowNumber, memberNo, memberName, reason, field = "") => {
++      errorData.push({
++        row: rowNumber,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: memberName ? String(memberName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
++
+     for (let i = 0; i < data.length; i++) {
+       const row = data[i];
+       const memberNo = row["No. Anggota"];
++      const referenceName = row["Nama Anggota (Referensi)"] || row["Nama Anggota"];
+       const loanName = row["Nama Pinjaman"] || row["Nama Transaksi"] || row["Pinjaman"];
+       const installmentNo = parseInt(row["Cicilan Ke"] || row["Cicilan"]) || 1;
+       const nominal = parseFloat(row["Nominal Bayar"] || row["Nominal"] || row["Jumlah"]) || 0;
+@@ -59,10 +70,16 @@ export const importCicilanPinjaman = async (req, res) => {
+       }
+ 
+       if (!memberNo || nominal <= 0) {
+-        errorData.push({
+-          row: i + 2,
+-          reason: "No. Anggota atau Nominal Bayar tidak valid/kosong",
+-        });
++        const missing = [];
++        if (!memberNo) missing.push("No. Anggota");
++        if (nominal <= 0) missing.push("Nominal Bayar");
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Kolom wajib tidak valid/kosong: ${missing.join(", ")}`,
++          missing.join(", ")
++        );
+         continue;
+       }
+ 
+@@ -71,10 +88,13 @@ export const importCicilanPinjaman = async (req, res) => {
+       });
+ 
+       if (!existingMember) {
+-        errorData.push({
+-          row: i + 2,
+-          reason: `Anggota dengan No. ${memberNo} tidak ditemukan`,
+-        });
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Anggota dengan No. ${memberNo} tidak ditemukan`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -94,10 +114,13 @@ export const importCicilanPinjaman = async (req, res) => {
+       });
+ 
+       if (!financing) {
+-        errorData.push({
+-          row: i + 2,
+-          reason: `Data Pinjaman ${loanName ? `(${loanName}) ` : ""}untuk anggota ${memberNo} tidak ditemukan`,
+-        });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          `Data Pinjaman ${loanName ? `(${loanName}) ` : ""}untuk anggota ${memberNo} tidak ditemukan`,
++          "Nama Pinjaman"
++        );
+         continue;
+       }
+ 
+@@ -134,7 +157,12 @@ export const importCicilanPinjaman = async (req, res) => {
+ 
+         successData.push(newBillItem);
+       } catch (err) {
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          err.message
++        );
+       }
+     }
+ 
+diff --git a/controllers/program/importPinjaman.js b/controllers/program/importPinjaman.js
+index 646ce64..dceaeec 100644
+--- a/controllers/program/importPinjaman.js
++++ b/controllers/program/importPinjaman.js
+@@ -38,6 +38,18 @@ export const importPinjaman = async (req, res) => {
+     const successData = [];
+     const errorData = [];
+ 
++    // Helper: catat baris gagal beserta identitas akun agar UI admin bisa
++    // menampilkan "akun mana yang gagal" + penyebabnya.
++    const pushError = (rowNumber, memberNo, memberName, reason, field = "") => {
++      errorData.push({
++        row: rowNumber,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: memberName ? String(memberName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
++
+     // Header Template: No. Anggota, Kategori, Nama Pinjaman, Jumlah Pinjaman, Uang Muka / DP, Margin/Bunga (Rp), Tenor (Bulan), Tanggal Pengajuan, Status, Metode Pencairan, Bank Tujuan, No. Rekening, Keterangan
+     for (let i = 0; i < data.length; i++) {
+       const row = data[i];
+@@ -66,7 +78,16 @@ export const importPinjaman = async (req, res) => {
+       }
+ 
+       if (!memberNo || tenor <= 0) {
+-        errorData.push({ row: i + 2, reason: "Kolom wajib (No. Anggota, Nama Pinjaman, Jumlah, Tenor) tidak lengkap/valid" });
++        const missing = [];
++        if (!memberNo) missing.push("No. Anggota");
++        if (tenor <= 0) missing.push("Tenor (Bulan)");
++        pushError(
++          i + 2,
++          memberNo,
++          row["Nama Anggota (Referensi)"] || row["Nama Anggota"],
++          `Kolom wajib belum lengkap/valid: ${missing.join(", ")}`,
++          missing.join(", ")
++        );
+         continue;
+       }
+ 
+@@ -78,7 +99,13 @@ export const importPinjaman = async (req, res) => {
+       });
+ 
+       if (!existingMember) {
+-        errorData.push({ row: i + 2, reason: `Anggota dengan No. ${memberNo} tidak ditemukan` });
++        pushError(
++          i + 2,
++          memberNo,
++          row["Nama Anggota (Referensi)"] || row["Nama Anggota"],
++          `Anggota dengan No. ${memberNo} tidak ditemukan`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -110,7 +137,12 @@ export const importPinjaman = async (req, res) => {
+         });
+         successData.push(newFinancing);
+       } catch (err) {
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(
++          i + 2,
++          memberNo,
++          row["Nama Anggota (Referensi)"] || row["Nama Anggota"],
++          err.message
++        );
+       }
+     }
+ 
+diff --git a/controllers/savings/downloadTemplateSimpanan.js b/controllers/savings/downloadTemplateSimpanan.js
+index bc0663d..9213be9 100644
+--- a/controllers/savings/downloadTemplateSimpanan.js
++++ b/controllers/savings/downloadTemplateSimpanan.js
+@@ -1,55 +1,117 @@
+ import xlsx from "xlsx";
+ import db from "../../models/index.js";
++import { VALID_SIMPANAN_TYPES, normalizeSavingsType } from "./simpananConstants.js";
+ 
+ const { Member } = db;
+ 
++/** Kolom template import simpanan (urut sesuai tampilan Excel) */
++const TEMPLATE_HEADERS = [
++  "No. Anggota",
++  "Nama Anggota (Referensi)",
++  "Jenis Simpanan",
++  "Nominal",
++  "Tanggal Transaksi",
++  "Keterangan",
++];
++
++const TEMPLATE_COL_WIDTHS = [
++  { wch: 15 }, // No. Anggota
++  { wch: 28 }, // Nama Anggota (Referensi)
++  { wch: 18 }, // Jenis Simpanan
++  { wch: 16 }, // Nominal
++  { wch: 20 }, // Tanggal Transaksi
++  { wch: 34 }, // Keterangan
++];
++
++/**
++ * Ambil daftar anggota untuk referensi template.
++ */
++const getMemberReference = async () => {
++  const members = await Member.findAll({
++    attributes: ["member_no", "full_name"],
++    order: [["member_no", "ASC"]],
++  });
++  return members || [];
++};
++
++/** Format tanggal lokal (YYYY-MM-DD) agar tidak bergeser karena konversi UTC. */
++const todayDateOnly = () => {
++  const now = new Date();
++  const month = String(now.getMonth() + 1).padStart(2, "0");
++  const day = String(now.getDate()).padStart(2, "0");
++  return `${now.getFullYear()}-${month}-${day}`;
++};
++
+ export const downloadTemplateSimpanan = async (req, res) => {
+   try {
+-    const workbook = xlsx.utils.book_new();
++    // Tab import mengirim ?type=POKOK|WAJIB|SUKARELA|BERJANGKA.
++    // Default: POKOK agar template tetap informatif bila dipanggil tanpa query.
++    const requestedType = normalizeSavingsType(req.query.type);
++    const selectedType = VALID_SIMPANAN_TYPES.includes(requestedType)
++      ? requestedType
++      : "POKOK";
+ 
+-    // Ambil daftar anggota aktif dari database
+-    const members = await Member.findAll({
+-      attributes: ["member_no", "full_name"],
+-      order: [["member_no", "ASC"]],
+-    });
++    const workbook = xlsx.utils.book_new();
++    const members = await getMemberReference();
++    const today = todayDateOnly();
+ 
+-    let templateData = [];
++    // --- Sheet 1: template sesuai jenis simpanan pada tab aktif ---
++    const templateData =
++      members.length > 0
++        ? members.map((m) => ({
++            "No. Anggota": m.member_no,
++            "Nama Anggota (Referensi)": m.full_name,
++            "Jenis Simpanan": selectedType,
++            "Nominal": 0,
++            "Tanggal Transaksi": today,
++            Keterangan: "",
++          }))
++        : [
++            {
++              "No. Anggota": "A001",
++              "Nama Anggota (Referensi)": "Contoh Anggota 1",
++              "Jenis Simpanan": selectedType,
++              "Nominal": 50000,
++              "Tanggal Transaksi": today,
++              Keterangan: "Setoran awal",
++            },
++          ];
+ 
+-    if (members && members.length > 0) {
+-      templateData = members.map((m) => ({
+-        "No. Anggota": m.member_no,
+-        "Nama Anggota (Referensi)": m.full_name,
+-        "Jenis Simpanan": "SUKARELA",
+-        "Nominal": 0,
+-        "Tanggal Transaksi": new Date().toISOString().split("T")[0],
+-        "Keterangan": "",
+-      }));
+-    } else {
+-      templateData = [
+-        {
+-          "No. Anggota": "A001",
+-          "Nama Anggota (Referensi)": "Contoh Anggota 1",
+-          "Jenis Simpanan": "SUKARELA",
+-          "Nominal": 50000,
+-          "Tanggal Transaksi": "2024-01-15",
+-          "Keterangan": "Setoran awal",
+-        },
+-      ];
+-    }
++    const worksheet = xlsx.utils.json_to_sheet(templateData, {
++      header: TEMPLATE_HEADERS,
++    });
++    worksheet["!cols"] = TEMPLATE_COL_WIDTHS;
++    worksheet["!freeze"] = { xSplit: 0, ySplit: 1 };
+ 
+-    const worksheet = xlsx.utils.json_to_sheet(templateData);
++    xlsx.utils.book_append_sheet(
++      workbook,
++      worksheet,
++      `Simpanan_${selectedType}`.substring(0, 31)
++    );
+ 
+-    // Set lebar kolom
+-    worksheet["!cols"] = [
+-      { wch: 15 }, // No. Anggota
+-      { wch: 25 }, // Nama Anggota (Referensi)
+-      { wch: 15 }, // Jenis Simpanan
+-      { wch: 15 }, // Nominal
+-      { wch: 20 }, // Tanggal Transaksi
+-      { wch: 30 }, // Keterangan
+-    ];
++    // --- Sheet 2: panduan pengisian ---
++    const guideSheet = xlsx.utils.aoa_to_sheet([
++      ["PANDUAN IMPORT SIMPANAN"],
++      [],
++      ["Jenis Simpanan", selectedType],
++      [],
++      ["Kolom", "Keterangan"],
++      ["No. Anggota", "Wajib. Nomor anggota sesuai data master anggota (kolom member_no)."],
++      ["Nama Anggota (Referensi)", "Opsional. Hanya referensi, tidak divalidasi oleh sistem."],
++      ["Jenis Simpanan", `Wajib. Isi "${selectedType}" (sudah terisi otomatis pada template ini).`],
++      ["Nominal", "Wajib. Nominal transaksi dalam Rupiah tanpa titik/koma (contoh: 100000)."],
++      ["Tanggal Transaksi", "Wajib. Format YYYY-MM-DD (contoh: 2026-01-15)."],
++      ["Keterangan", "Opsional. Catatan transaksi (contoh: Setoran Wajib Januari 2026)."],
++      [],
++      ["Catatan"],
++      ["1. Gunakan template resmi yang diunduh dari modal Import Excel."],
++      ["2. Baris dengan Nominal kosong / 0 akan otomatis dilewati."],
++      ["3. Data yang berhasil diimpor langsung berstatus Selesai (COMPLETED)."],
++      ["4. Simpan file dalam format .xlsx atau .xls sebelum diunggah."],
++    ]);
++    guideSheet["!cols"] = [{ wch: 26 }, { wch: 80 }];
+ 
+-    xlsx.utils.book_append_sheet(workbook, worksheet, "Template_Import_Simpanan");
++    xlsx.utils.book_append_sheet(workbook, guideSheet, "Panduan");
+ 
+     const buffer = xlsx.write(workbook, { bookType: "xlsx", type: "buffer" });
+ 
+@@ -59,7 +121,7 @@ export const downloadTemplateSimpanan = async (req, res) => {
+     );
+     res.setHeader(
+       "Content-Disposition",
+-      "attachment; filename=Template_Import_Simpanan.xlsx"
++      `attachment; filename="Template_Import_Simpanan_${selectedType}.xlsx"`
+     );
+ 
+     return res.send(buffer);
+@@ -71,4 +133,4 @@ export const downloadTemplateSimpanan = async (req, res) => {
+       error: error.message,
+     });
+   }
+-};
++};
+\ No newline at end of file
+diff --git a/controllers/savings/importSimpanan.js b/controllers/savings/importSimpanan.js
+index 1006ee3..9378c6a 100644
+--- a/controllers/savings/importSimpanan.js
++++ b/controllers/savings/importSimpanan.js
+@@ -1,18 +1,161 @@
+ import xlsx from "xlsx";
+ import db from "../../models/index.js";
++import { VALID_SIMPANAN_TYPES, normalizeSavingsType } from "./simpananConstants.js";
++
+ const Member = db.Member;
+ const Savings = db.Savings;
+ 
++/**
++ * Cocokkan nilai bebas (mis. "Simpanan Pokok", "pokok") ke jenis simpanan valid.
++ */
++const matchSavingsType = (value) => {
++  const raw = normalizeSavingsType(value);
++  if (!raw) return null;
++  if (VALID_SIMPANAN_TYPES.includes(raw)) return raw;
++  return VALID_SIMPANAN_TYPES.find((type) => raw.includes(type)) || null;
++};
++
++/**
++ * Tentukan jenis simpanan yang akan diimpor.
++ *
++ * Prioritas: nilai dari form (tab yang aktif) > kolom "Jenis Simpanan" pada baris Excel.
++ * Bila keduanya tidak dikenali, kembalikan null (baris akan ditandai error).
++ */
++const resolveSavingsType = (formType, rowValue) => {
++  const fromForm = matchSavingsType(formType);
++  if (fromForm) return fromForm;
++
++  return matchSavingsType(rowValue);
++};
++
++/**
++ * Ubah nilai tanggal dari Excel (serial number / string / Date) menjadi objek Date.
++ * Mengembalikan null bila format tidak valid.
++ */
++const parseExcelDate = (value) => {
++  if (value === undefined || value === null || value === "") return null;
++
++  if (value instanceof Date && !isNaN(value.getTime())) return value;
++
++  if (typeof value === "number") {
++    // Excel serial date (epoch 1899-12-30)
++    const parsed = new Date(Math.round((value - 25569) * 86400 * 1000));
++    return isNaN(parsed.getTime()) ? null : parsed;
++  }
++
++  const parsed = new Date(String(value).trim());
++  return isNaN(parsed.getTime()) ? null : parsed;
++};
++
++/**
++ * Ubah nilai nominal menjadi angka.
++ * Mendukung format Indonesia: "Rp 50.000", "1.000.000", "50.000,50", "100000".
++ *
++ * Aturan pemisah:
++ * - Ada titik DAN koma  -> titik = ribuan, koma = desimal  (1.000.000,50 -> 1000000.5)
++ * - Hanya koma          -> koma = desimal                   (50000,50    -> 50000.5)
++ * - Hanya titik, >1     -> semua titik = ribuan             (1.000.000   -> 1000000)
++ * - Hanya titik, 3 digit setelahnya -> titik = ribuan       (50.000      -> 50000)
++ */
++const parseNominal = (value) => {
++  if (value === undefined || value === null || value === "") return NaN;
++
++  if (typeof value === "number") return value;
++
++  // Buang prefix mata uang ("Rp", "Rp.") dan spasi non-breaking
++  let raw = String(value)
++    .replace(/\u00a0/g, " ")
++    .trim()
++    .replace(/^rp\.?\s*/i, "")
++    .replace(/[Rr][Pp]\s*/g, "")
++    .replace(/\s+/g, "");
++
++  if (raw === "") return NaN;
++
++  const hasDot = raw.includes(".");
++  const hasComma = raw.includes(",");
++
++  if (hasDot && hasComma) {
++    // 1.000.000,50 -> 1000000.50
++    raw = raw.replace(/\./g, "").replace(",", ".");
++  } else if (hasComma) {
++    // 50000,50 -> 50000.50
++    raw = raw.replace(",", ".");
++  } else if (hasDot) {
++    const dotCount = (raw.match(/\./g) || []).length;
++    const decimals = raw.split(".").pop();
++    // 1.000.000 -> 1000000 ; 50.000 -> 50000 ; 1.5 -> 1.5 (desimal)
++    if (dotCount > 1 || decimals.length === 3) {
++      raw = raw.replace(/\./g, "");
++    }
++  }
++
++  const parsed = parseFloat(raw);
++  return isNaN(parsed) ? NaN : parsed;
++};
++
++/**
++ * Format objek Date menjadi "YYYY-MM-DD" pada zona waktu lokal server.
++ * (toISOString() memakai UTC sehingga bisa bergeser satu hari di Asia/Jakarta.)
++ */
++const formatDateOnly = (dateObj) => {
++  const year = dateObj.getFullYear();
++  const month = String(dateObj.getMonth() + 1).padStart(2, "0");
++  const day = String(dateObj.getDate()).padStart(2, "0");
++  return `${year}-${month}-${day}`;
++};
++
+ export const importSimpanan = async (req, res) => {
+   try {
+     if (!req.file) {
+       return res.status(400).json({ success: false, message: "Tidak ada file yang diunggah" });
+     }
+ 
++    // Jenis simpanan dikirim dari tab yang aktif pada modal Import Excel
++    const formSavingsType = normalizeSavingsType(
++      req.body?.savings_type || req.body?.jenis_simpanan || req.body?.type
++    );
++
++    if (formSavingsType && !VALID_SIMPANAN_TYPES.includes(formSavingsType)) {
++      return res.status(400).json({
++        success: false,
++        message: `Jenis simpanan '${formSavingsType}' tidak valid (pilih: ${VALID_SIMPANAN_TYPES.join(
++          ", "
++        )})`,
++      });
++    }
++
+     const workbook = xlsx.read(req.file.buffer, { type: "buffer" });
+-    const sheetName = workbook.SheetNames[0];
+-    const worksheet = workbook.Sheets[sheetName];
+-    const data = xlsx.utils.sheet_to_json(worksheet);
++
++    // Cari sheet template: prioritas sheet bernama "Template"/"Simpanan_*", lalu sheet pertama.
++    const preferredSheet =
++      workbook.SheetNames.find((name) => /^template/i.test(name)) ||
++      workbook.SheetNames.find((name) => /^simpanan_/i.test(name)) ||
++      workbook.SheetNames[0];
++
++    if (!preferredSheet) {
++      return res.status(400).json({ success: false, message: "File Excel kosong" });
++    }
++
++    const worksheet = workbook.Sheets[preferredSheet];
++    let data = xlsx.utils.sheet_to_json(worksheet, { defval: "" });
++
++    // Validasi header: pastikan kolom wajib tersedia pada sheet yang dipilih.
++    if (data.length > 0) {
++      const headers = Object.keys(data[0]);
++      const hasCoreColumns =
++        headers.includes("No. Anggota") &&
++        headers.includes("Nominal") &&
++        headers.some((h) => /tanggal/i.test(h));
++
++      if (!hasCoreColumns) {
++        return res.status(400).json({
++          success: false,
++          message:
++            "Format file tidak sesuai template. Gunakan tombol 'Unduh Template' dan isi kolom No. Anggota, Jenis Simpanan, Nominal, serta Tanggal Transaksi.",
++        });
++      }
++    }
+ 
+     if (data.length === 0) {
+       return res.status(400).json({ success: false, message: "File Excel kosong" });
+@@ -20,69 +163,107 @@ export const importSimpanan = async (req, res) => {
+ 
+     const successData = [];
+     const errorData = [];
++    const skippedRows = [];
++
++    // Helper: catat baris gagal beserta identitas akun agar UI admin bisa
++    // menampilkan "akun mana yang gagal" + penyebabnya.
++    const pushError = (rowNumber, memberNo, memberName, reason, field = "") => {
++      errorData.push({
++        row: rowNumber,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: memberName ? String(memberName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
+ 
+-    // Format Excel: No. Anggota, Jenis Simpanan, Nominal, Tanggal Transaksi, Keterangan
++    // Format Excel: No. Anggota, Nama Anggota (Referensi), Jenis Simpanan, Nominal, Tanggal Transaksi, Keterangan
+     for (let i = 0; i < data.length; i++) {
+       const row = data[i];
++      const rowNumber = i + 2; // +1 header, +1 karena 1-based
++
+       const memberNo = row["No. Anggota"];
+-      const jenisSimpanan = row["Jenis Simpanan"] ? String(row["Jenis Simpanan"]).toUpperCase() : "";
+-      const nominal = row["Nominal"];
+-      
+-      // Tangani tanggal dari Excel (bisa berupa serial number atau string)
+-      let tanggal = row["Tanggal Transaksi"];
+-      let txDate;
+-      if (typeof tanggal === 'number') {
+-        // Excel serial date to JS Date
+-        txDate = new Date((tanggal - (25567 + 2)) * 86400 * 1000);
+-      } else {
+-        txDate = new Date(tanggal);
+-      }
+-      
++      const referenceName = row["Nama Anggota (Referensi)"] || row["Nama Anggota"];
++      const tanggal = row["Tanggal Transaksi"] || row["Tanggal"];
+       const keterangan = row["Keterangan"];
+ 
+-      // Sanitasi nominal (dukung format koma Indonesia: '0,1' -> 0.1)
+-      let parsedNominal = nominal;
+-      if (typeof nominal === 'string') {
+-        parsedNominal = nominal.replace(/\./g, '').replace(',', '.');
++      const numAmount = parseNominal(row["Nominal"]);
++      const jenisSimpanan = resolveSavingsType(formSavingsType, row["Jenis Simpanan"]);
++
++      // Lewati baris kosong / nominal kosong (tidak dianggap error)
++      if (
++        (memberNo === undefined || memberNo === null || String(memberNo).trim() === "") &&
++        (row["Nominal"] === undefined || row["Nominal"] === null || row["Nominal"] === "")
++      ) {
++        continue;
+       }
+-      const numAmount = parseFloat(parsedNominal);
+ 
+-      // Jika nominal kosong atau 0/negatif, lewati baris ini (tidak diimpor)
+-      if (nominal === undefined || nominal === null || nominal === "" || isNaN(numAmount) || numAmount <= 0) {
++      // Nominal kosong atau tidak valid -> lewati baris (tidak diimpor)
++      if (row["Nominal"] === undefined || row["Nominal"] === null || row["Nominal"] === "") {
++        skippedRows.push({ row: rowNumber, reason: "Nominal kosong, baris dilewati" });
+         continue;
+       }
+ 
+-      if (!memberNo || !jenisSimpanan || !tanggal) {
+-        errorData.push({ row: i + 2, reason: "Kolom wajib (No. Anggota, Jenis Simpanan, Nominal, Tanggal) tidak boleh kosong" });
++      if (isNaN(numAmount) || numAmount <= 0) {
++        pushError(
++          rowNumber,
++          memberNo,
++          referenceName,
++          "Nominal harus berupa angka lebih dari 0",
++          "Nominal"
++        );
+         continue;
+       }
+ 
+-      // Validasi jenis simpanan
+-      const validJenis = ["SUKARELA", "WAJIB", "BERJANGKA", "POKOK"];
+-      if (!validJenis.includes(jenisSimpanan)) {
+-        errorData.push({ row: i + 2, reason: `Jenis Simpanan '${jenisSimpanan}' tidak valid (pilih: SUKARELA, WAJIB, BERJANGKA, POKOK)` });
++      if (!memberNo) {
++        pushError(
++          rowNumber,
++          memberNo,
++          referenceName,
++          "Kolom 'No. Anggota' tidak boleh kosong",
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+-      // Validasi nominal
+-      if (isNaN(numAmount)) {
+-        errorData.push({ row: i + 2, reason: "Nominal harus berupa angka" });
++      if (!jenisSimpanan) {
++        pushError(
++          rowNumber,
++          memberNo,
++          referenceName,
++          `Jenis Simpanan tidak valid${
++            row["Jenis Simpanan"] ? ` ('${row["Jenis Simpanan"]}')` : ""
++          }. Pilih salah satu tab import: ${VALID_SIMPANAN_TYPES.join(", ")}`,
++          "Jenis Simpanan"
++        );
+         continue;
+       }
+ 
+-      // Validasi tanggal
+-      if (isNaN(txDate.getTime())) {
+-        errorData.push({ row: i + 2, reason: "Format Tanggal Transaksi tidak valid" });
++      const txDate = parseExcelDate(tanggal);
++      if (!txDate) {
++        pushError(
++          rowNumber,
++          memberNo,
++          referenceName,
++          "Format Tanggal Transaksi tidak valid (gunakan YYYY-MM-DD)",
++          "Tanggal Transaksi"
++        );
+         continue;
+       }
+ 
+       // Cari anggota berdasarkan No. Anggota
+       const existingMember = await Member.findOne({
+-        where: { member_no: String(memberNo) }
++        where: { member_no: String(memberNo).trim() },
+       });
+ 
+       if (!existingMember) {
+-        errorData.push({ row: i + 2, reason: `Anggota dengan No. ${memberNo} tidak ditemukan` });
++        pushError(
++          rowNumber,
++          memberNo,
++          referenceName,
++          `Anggota dengan No. ${memberNo} tidak ditemukan`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -91,32 +272,44 @@ export const importSimpanan = async (req, res) => {
+           member_id: existingMember.member_id,
+           savings_type: jenisSimpanan,
+           amount: numAmount,
+-          description: keterangan || "Import Data Simpanan",
+-          transaction_date: txDate.toISOString().split('T')[0],
+-          status: "COMPLETED", // Langsung sukses karena data historis/import
++          description: keterangan || `Import Data Simpanan ${jenisSimpanan}`,
++          transaction_date: formatDateOnly(txDate),
++          status: "COMPLETED", // Data historis/import langsung dianggap selesai
+         });
+         successData.push(newSaving);
+       } catch (err) {
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(
++          rowNumber,
++          memberNo,
++          existingMember.full_name || referenceName,
++          err.message
++        );
+       }
+     }
+ 
++    const totalImported = successData.length;
++    const totalFailed = errorData.length;
++
++    // Tetap 200 dengan success: true selama file berhasil diproses,
++    // agar modal dapat menampilkan rincian keberhasilan/kegagalan per baris.
+     return res.status(200).json({
+       success: true,
+       message: "Proses import simpanan selesai",
+       data: {
+-        totalImported: successData.length,
+-        totalFailed: errorData.length,
+-        errors: errorData
+-      }
++        savings_type: formSavingsType || null,
++        totalImported,
++        totalFailed,
++        totalSkipped: skippedRows.length,
++        errors: errorData,
++        skipped: skippedRows.slice(0, 20),
++      },
+     });
+-
+   } catch (error) {
+     console.error("Import Simpanan Error:", error);
+     return res.status(500).json({
+       success: false,
+       message: "Terjadi kesalahan server saat import simpanan",
+-      error: error.message
++      error: error.message,
+     });
+   }
+ };
+diff --git a/controllers/savings/importTabungan.js b/controllers/savings/importTabungan.js
+index 0ae4fee..93e4dc7 100644
+--- a/controllers/savings/importTabungan.js
++++ b/controllers/savings/importTabungan.js
+@@ -21,10 +21,21 @@ export const importTabungan = async (req, res) => {
+     const successData = [];
+     const errorData = [];
+ 
++    const pushError = (rowNumber, memberNo, memberName, reason, field = "") => {
++      errorData.push({
++        row: rowNumber,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: memberName ? String(memberName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
++
+     // Header Template: No. Anggota, Kategori Tabungan, Nama Program, Saldo Saat Ini (Rp), Target (Rp), Jangka Waktu (Bulan)
+     for (let i = 0; i < data.length; i++) {
+       const row = data[i];
+       const memberNo = row["No. Anggota"];
++      const referenceName = row["Nama Anggota (Referensi)"] || row["Nama Anggota"];
+       const kategori = row["Kategori Tabungan"] || "Lainnya";
+       const namaProgram = row["Nama Program"];
+       const saldo = parseFloat(row["Saldo Saat Ini (Rp)"]) || 0;
+@@ -37,7 +48,13 @@ export const importTabungan = async (req, res) => {
+       }
+ 
+       if (!memberNo) {
+-        errorData.push({ row: i + 2, reason: "Kolom wajib (No. Anggota, Nama Program) tidak lengkap/valid" });
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          "Kolom wajib (No. Anggota) tidak lengkap/valid",
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -46,7 +63,13 @@ export const importTabungan = async (req, res) => {
+       });
+ 
+       if (!existingMember) {
+-        errorData.push({ row: i + 2, reason: `Anggota dengan No. ${memberNo} tidak ditemukan` });
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Anggota dengan No. ${memberNo} tidak ditemukan`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -82,7 +105,12 @@ export const importTabungan = async (req, res) => {
+         });
+         successData.push(newTarget);
+       } catch (err) {
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          err.message
++        );
+       }
+     }
+ 
+diff --git a/controllers/savings/importTransaksiTabungan.js b/controllers/savings/importTransaksiTabungan.js
+index 64d5f67..897a530 100644
+--- a/controllers/savings/importTransaksiTabungan.js
++++ b/controllers/savings/importTransaksiTabungan.js
+@@ -34,10 +34,21 @@ export const importTransaksiTabungan = async (req, res) => {
+     const successData = [];
+     const errorData = [];
+ 
++    const pushError = (rowNumber, memberNo, memberName, reason, field = "") => {
++      errorData.push({
++        row: rowNumber,
++        member_no: memberNo ? String(memberNo).trim() : null,
++        member_name: memberName ? String(memberName).trim() : null,
++        field: field || null,
++        reason,
++      });
++    };
++
+     // Header: No. Anggota, Nama Program, Nominal, Tanggal Transaksi, Keterangan, Status
+     for (let i = 0; i < data.length; i++) {
+       const row = data[i];
+       const memberNo = row["No. Anggota"];
++      const referenceName = row["Nama Anggota (Referensi)"] || row["Nama Anggota"];
+       const namaProgram = row["Nama Program"];
+       const rawNominal = row["Nominal"] || row["Nominal Setoran"] || row["Nominal (Rp)"];
+       
+@@ -75,10 +86,16 @@ export const importTransaksiTabungan = async (req, res) => {
+       }
+ 
+       if (!memberNo || nominal <= 0) {
+-        errorData.push({
+-          row: i + 2,
+-          reason: "Kolom No. Anggota atau Nominal tidak valid/kosong",
+-        });
++        const missing = [];
++        if (!memberNo) missing.push("No. Anggota");
++        if (nominal <= 0) missing.push("Nominal");
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Kolom tidak valid/kosong: ${missing.join(", ")}`,
++          missing.join(", ")
++        );
+         continue;
+       }
+ 
+@@ -87,10 +104,13 @@ export const importTransaksiTabungan = async (req, res) => {
+       });
+ 
+       if (!existingMember) {
+-        errorData.push({
+-          row: i + 2,
+-          reason: `Anggota dengan No. ${memberNo} tidak ditemukan`,
+-        });
++        pushError(
++          i + 2,
++          memberNo,
++          referenceName,
++          `Anggota dengan No. ${memberNo} tidak ditemukan`,
++          "No. Anggota"
++        );
+         continue;
+       }
+ 
+@@ -126,10 +146,13 @@ export const importTransaksiTabungan = async (req, res) => {
+       }
+ 
+       if (!memberTarget) {
+-        errorData.push({
+-          row: i + 2,
+-          reason: `Akun Tabungan ${namaProgram ? `("${namaProgram}") ` : ""}untuk anggota No. ${memberNo} tidak ditemukan. Silakan daftarkan/import master tabungan anggota terlebih dahulu.`,
+-        });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          `Akun Tabungan ${namaProgram ? `("${namaProgram}") ` : ""}untuk anggota No. ${memberNo} tidak ditemukan. Silakan daftarkan/import master tabungan anggota terlebih dahulu.`,
++          "Nama Program"
++        );
+         continue;
+       }
+ 
+@@ -156,7 +179,12 @@ export const importTransaksiTabungan = async (req, res) => {
+ 
+         successData.push(newBillItem);
+       } catch (err) {
+-        errorData.push({ row: i + 2, reason: err.message });
++        pushError(
++          i + 2,
++          memberNo,
++          existingMember.full_name || referenceName,
++          err.message
++        );
+       }
+     }
+ 
