@@ -1,18 +1,12 @@
 import { useState, useEffect } from "react";
+import { useRouter } from "react-router-dom";
 import { Card, Button, Form, Row, Col } from "react-bootstrap";
 import { ArrowLeft, FloppyDisk } from "phosphor-react";
 import Swal from "sweetalert2";
 import programService from "../../../utils/api/UProgram";
 
 const PinjamanInputModal = () => {
-  const userData = (() => {
-    try {
-      return JSON.parse(localStorage.getItem("userData") || "{}");
-    } catch {
-      return {};
-    }
-  })();
-
+  const router = useRouter();
   const [formData, setFormData] = useState({
     bulan: "",
     noTransaksi: "",
@@ -24,16 +18,6 @@ const PinjamanInputModal = () => {
 
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (userData) {
-      const name =
-        userData.name ||
-        userData.full_name ||
-        userData.username ||
-        "Pengguna";
-      setFormData((prev) => ({ ...prev, pic: name }));
-    }
-  }, [userData]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -53,7 +37,23 @@ const PinjamanInputModal = () => {
     setLoading(true);
 
     try {
-      const res = await programService.postInputModal(formData);
+      const numericAmount = parseFloat(formData.jumlah.replace(/\D/g, "")) || 0;
+      if (!numericAmount || numericAmount <= 0 || numericAmount > 1e12) {
+        Swal.fire({
+          icon: "error",
+          title: "Jumlah tidak valid",
+          text: "Masukkan jumlah antara 0 dan 1.000.000.000.000",
+          confirmButtonColor: "#d33",
+        });
+        setLoading(false);
+        return;
+      }
+
+      const res = await programService.postInputModal({
+        ...formData,
+        jumlah: numericAmount,
+        pic: "",
+      });
       if (res.data?.status) {
         Swal.fire({
           icon: "success",
@@ -64,11 +64,7 @@ const PinjamanInputModal = () => {
         setFormData({
           bulan: "",
           noTransaksi: "",
-          pic:
-            userData?.name ||
-            userData?.full_name ||
-            userData?.username ||
-            "Pengguna",
+          pic: "",
           keperluan: "",
           jenis: "DEBET",
           jumlah: "",
@@ -82,7 +78,6 @@ const PinjamanInputModal = () => {
         });
       }
     } catch (err) {
-      /* console.error: "Submit Error:", err */
       Swal.fire({
         icon: "error",
         title: "Terjadi Kesalahan",
@@ -108,7 +103,7 @@ const PinjamanInputModal = () => {
         <Button
           variant="outline-secondary"
           className="d-flex align-items-center gap-2"
-          onClick={() => window.history.back()}
+          onClick={() => router.push('/program/pinjaman')}
           style={{ borderRadius: "8px" }}
         >
           <ArrowLeft size={18} aria-hidden="true" />
@@ -122,10 +117,10 @@ const PinjamanInputModal = () => {
             <Row>
               <Col md={6}>
                 <Form.Group className="mb-3">
-                  <Form.Label className="fw-medium text-dark">
+                  <Form.Label className="fw-medium text-dark" htmlFor="id-bulan">
                     Bulan / Tanggal <span className="text-danger">*</span>
                   </Form.Label>
-                  <Form.Control
+                  <Form.Control id="id-bulan"
                     type="date"
                     name="bulan"
                     value={formData.bulan}
@@ -153,7 +148,7 @@ const PinjamanInputModal = () => {
             </Row>
 
             <Form.Group className="mb-3">
-              <Form.Label className="fw-medium text-dark">
+              <Form.Label className="fw-medium text-dark" htmlFor="id-pic">
                 PIC (Person In Charge) <span className="text-danger">*</span>
               </Form.Label>
               <Form.Control

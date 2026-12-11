@@ -1,4 +1,5 @@
 import { Card, Table } from "react-bootstrap";
+import { useMemo } from "react";
 import { useDashboardData } from "./hooks/useDashboardData.jsx";
 import { useDashboardModals } from "./hooks/useDashboardModals.jsx";
 
@@ -38,9 +39,8 @@ const getRowFields = (item, category) => {
   };
   return fields;
 };
-
 const ApprovalCenter = () => {
-  const { loading, categorizedData, totalPending } = useDashboardData();
+  const { loading, categorizedData, totalPending, fetchData } = useDashboardData();
   const {
     handleReviewClick,
     handleWithdrawalReviewClick,
@@ -48,7 +48,7 @@ const ApprovalCenter = () => {
     handleProgramReviewClick,
     handleTabunganReviewClick,
     handleInvestasiReviewClick,
-  } = useDashboardModals(() => {});
+  } = useDashboardModals(fetchData);
 
   const actionHandlers = {
     registration: handleReviewClick,
@@ -59,12 +59,15 @@ const ApprovalCenter = () => {
     investasi: handleInvestasiReviewClick,
   };
 
-  const allItems = [];
-  Object.entries(categorizedData || {}).forEach(([category, items]) => {
-    (items || []).forEach((item) => {
-      allItems.push({ ...item, _category: category });
+  const allItems = useMemo(() => {
+    const result = [];
+    Object.entries(categorizedData || {}).forEach(([category, items]) => {
+      (items || []).forEach((item) => {
+        result.push({ ...item, _category: category });
+      });
     });
-  });
+    return result;
+  }, [categorizedData]);
 
   return (
     <Card className="border-0 shadow-sm h-100">
