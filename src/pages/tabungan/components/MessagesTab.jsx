@@ -19,7 +19,7 @@ const MessagesTab = ({ onRefresh }) => {
         setMessages(res.data.data || []);
       }
     } catch (err) {
-      Swal.error("Gagal memuat pesan tabungan", err.message);
+      Swal.fire({ icon: 'error', title: 'Error', text: "Gagal memuat pesan tabungan" });
     } finally {
       setLoading(false);
     }

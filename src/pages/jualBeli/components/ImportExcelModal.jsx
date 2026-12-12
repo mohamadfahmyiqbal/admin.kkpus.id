@@ -199,7 +199,7 @@ const ImportExcelModal = ({ show, onHide, onSuccess }) => {
               Unggah File Excel ({activeTab === "kontrak" ? "Kontrak Jual Beli" : "Riwayat Cicilan"})
             </Form.Label>
             <div className="position-relative">
-              <Form.Control
+              <Form.Control type="file"
                 id="import-excel-file"
                 accept=".xlsx, .xls"
                 onChange={handleFileChange}

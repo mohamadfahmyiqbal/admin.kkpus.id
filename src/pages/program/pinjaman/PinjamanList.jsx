@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useMemo } from "react";
-import { Card, Tab, Nav } from "react-bootstrap";
+import { Card, Tab, Nav, Button } from "react-bootstrap";
 import Swal from "sweetalert2";
 import dashboardService from "../../../utils/api/UDashboard";
 import jualBeliService from "../../../utils/api/UJualBeli";
@@ -67,7 +67,7 @@ const PinjamanList = () => {
         setPendingApprovals(programPending);
       }
     } catch (err) {
-      Swal.error("Gagal memuat data pinjaman", err.message);
+      Swal.fire({ icon: 'error', title: 'Error', text: "Gagal memuat data pinjaman" });
     } finally {
       setLoading(false);
     }
@@ -273,7 +273,7 @@ const PinjamanList = () => {
         </div>
       </div>
 
-      <Card className="border-0 shadow-sm rounded-4 overflow-hidden animate-fade-in h-100">
+      <Card className="border-0 shadow-sm rounded-4 overflow-hidden animate-fade-in h-100" aria-busy={loading}>
         <Card.Body className="p-0">
           <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
             <div className="global-tabs-wrapper mb-3 px-4 pt-3">
@@ -284,36 +284,33 @@ const PinjamanList = () => {
                 role="tablist"
                 aria-label="Tab Pinjaman"
               >
-                <Nav.Item>
-                  <Nav.Link
-                    eventKey="list"
-                    className="fw-medium"
-                    role="tab"
-                    aria-selected={activeTab === "list"}
-                    aria-controls="pane-pinjaman-list"
-                  >
-                    Daftar Pinjaman
-                  </Nav.Link>
-                </Nav.Item>
-                <Nav.Item>
-                  <Nav.Link
-                    eventKey="approval"
-                    className="fw-medium d-flex align-items-center gap-2"
-                    role="tab"
-                    aria-selected={activeTab === "approval"}
-                    aria-controls="pane-pinjaman-approval"
-                  >
-                    <span>Approval</span>
-                    {pendingApprovals.length > 0 && (
-                      <span
-                        className="badge rounded-pill bg-danger"
-                        style={{ fontSize: "11px" }}
-                      >
-                        {pendingApprovals.length}
-                      </span>
-                    )}
-                  </Nav.Link>
-                </Nav.Item>
+                <Nav.Link
+                  as={Button}
+                  eventKey="list"
+                  className="fw-medium"
+                  role="tab"
+                  aria-selected={activeTab === "list"}
+                >
+                  Daftar Pinjaman
+                </Nav.Link>
+                <Nav.Link
+                  as={Button}
+                  eventKey="approval"
+                  className="fw-medium d-flex align-items-center gap-2"
+                  role="tab"
+                  aria-selected={activeTab === "approval"}
+                >
+                  <span>Approval</span>
+                  {pendingApprovals.length > 0 && (
+                    <span
+                      className="badge rounded-pill bg-danger"
+                      style={{ fontSize: "11px" }}
+                      aria-label={`${pendingApprovals.length} persetujuan menunggu`}
+                    >
+                      {pendingApprovals.length}
+                    </span>
+                  )}
+                </Nav.Link>
               </Nav>
             </div>
 

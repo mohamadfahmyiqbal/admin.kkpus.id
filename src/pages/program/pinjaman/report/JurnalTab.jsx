@@ -78,9 +78,9 @@ export const JurnalTab = ({ jurnal, formatRupiah }) => (
                 <tr>
                   <td className="text-center">5</td>
                   <td>Kerugian Pinjaman Lunak</td>
-                  <td className="text-end text-success">{formatRupiah(0)}</td>
-                  <td className="text-end text-danger">{formatRupiah(0)}</td>
-                  <td className="text-end fw-bold text-primary">{formatRupiah(0)}</td>
+                  <td className="text-end text-success">Tidak tersedia</td>
+                  <td className="text-end text-danger">Tidak tersedia</td>
+                  <td className="text-end fw-bold text-primary">Tidak tersedia</td>
                 </tr>
               </tbody>
               <tfoot className="table-light fw-bold">
@@ -162,7 +162,7 @@ export const JurnalTab = ({ jurnal, formatRupiah }) => (
                 <tr>
                   <td className="text-center">4</td>
                   <td>Kerugian Pinjaman Lunak</td>
-                  <td className="text-end text-success">{formatRupiah(0)}</td>
+                  <td className="text-end text-success">Tidak tersedia</td>
                   <td className="text-end text-danger">
                     {formatRupiah(jurnal?.mutasi?.beban?.total || 0)}
                   </td>

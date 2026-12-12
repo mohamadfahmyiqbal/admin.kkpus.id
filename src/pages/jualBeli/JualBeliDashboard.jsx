@@ -23,25 +23,30 @@ const JualBeliDashboard = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedIds, setSelectedIds] = useState([]);
 
-  const fetchTransactions = async () => {
+  const fetchTransactions = async (signal) => {
     setLoading(true);
     try {
       const res = await jualBeliService.getFinancingHistory({
         type: "jualbeli",
         all: true,
       });
+      if (signal?.aborted) return;
       if (res.data?.status) {
-        setTransactions(res.data.data.transactions || res.data.data || []);
+        const data = res.data.data.transactions || res.data.data || [];
+        setTransactions(Array.isArray(data) ? data : []);
       }
     } catch (err) {
-      Swal.error("Gagal memuat data transaksi", err.message);
+      if (signal?.aborted) return;
+      Swal.fire({ icon: 'error', title: 'Error', text: "Gagal memuat data transaksi" });
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchTransactions();
+    const abort = new AbortController();
+    fetchTransactions(abort.signal);
+    return () => abort.abort();
   }, []);
 
   const formatRp = (val) =>
@@ -76,7 +81,7 @@ const JualBeliDashboard = () => {
       XLSX.utils.book_append_sheet(wb, ws, "Data Jual Beli");
       XLSX.writeFile(wb, "Laporan_Jual_Beli.xlsx");
     } catch (err) {
-      Swal.error("Gagal export data", err.message);
+      Swal.fire({ icon: 'error', title: 'Error', text: "Gagal export data" });
     }
   };
 

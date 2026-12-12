@@ -123,7 +123,7 @@ const InvestasiHalalListPage = () => {
       <ImportInvestasiModal
         show={showImport}
         onHide={() => setShowImport(false)}
-        onSuccess={() => window.location.reload()}
+        onSuccess={() => setShowImport(false)}
       />
     </div>
   );

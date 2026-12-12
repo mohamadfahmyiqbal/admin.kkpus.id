@@ -87,20 +87,20 @@ export const ListReportTab = ({
             </tr>
             <tr>
               <th className="text-end">Tahun Ini</th>
-              <th className="text-end">{currentYear - 1}</th>
+              <th className="text-end">Thn Lalu</th>
               <th
                 className="text-end"
                 style={{ borderRight: "1px solid #dee2e6" }}
               >
-                {currentYear - 2}
+                2 Thn Lalu
               </th>
               <th className="text-end">Tahun Ini</th>
-              <th className="text-end">{currentYear - 1}</th>
+              <th className="text-end">Thn Lalu</th>
               <th
                 className="text-end"
                 style={{ borderRight: "1px solid #dee2e6" }}
               >
-                {currentYear - 2}
+                2 Thn Lalu
               </th>
             </tr>
           </thead>
@@ -190,7 +190,7 @@ export const ListReportTab = ({
                       className="text-end"
                       style={{ borderRight: "1px solid #dee2e6" }}
                     >
-                      Rp 0
+                      Tidak tersedia
                     </td>
                     <td
                       className="text-center"
@@ -273,7 +273,7 @@ export const ListReportTab = ({
                   className="text-end text-danger"
                   style={{ borderRight: "1px solid #dee2e6" }}
                 >
-                  Rp 0
+                      Tidak tersedia
                 </td>
                 <td
                   className="text-center"

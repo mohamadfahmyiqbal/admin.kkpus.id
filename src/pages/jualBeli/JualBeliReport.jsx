@@ -21,7 +21,7 @@ const JualBeliReport = () => {
         setReportData(res.data.data || []);
       }
     } catch (err) {
-      Swal.error("Gagal memuat laporan", err.message);
+      Swal.fire({ icon: 'error', title: 'Error', text: "Gagal memuat laporan" });
     } finally {
       setLoading(false);
     }
