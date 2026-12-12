@@ -20,8 +20,20 @@ const MemberIdentitySection = ({ data }) => {
     address_ktp,
   } = src;
 
-  const resolvedKtp = ktp_photo_path || data?.ktp_photo_path || data?.member?.ktp_photo_path || src?.foto_ktp || null;
-  const resolvedSelfie = selfie_photo_path || data?.selfie_photo_path || data?.member?.selfie_photo_path || src?.foto_swafoto || null;
+  const resolvedKtp =
+    ktp_photo_path ||
+    data?.foto_ktp ||
+    data?.ktp_photo_path ||
+    data?.member?.ktp_photo_path ||
+    src?.foto_ktp ||
+    null;
+  const resolvedSelfie =
+    selfie_photo_path ||
+    data?.foto_swafoto ||
+    data?.selfie_photo_path ||
+    data?.member?.selfie_photo_path ||
+    src?.foto_swafoto ||
+    null;
   return (
     <>
       <h6 className="fw-bold mb-3 text-dark">1. Informasi Registrasi & Identitas</h6>

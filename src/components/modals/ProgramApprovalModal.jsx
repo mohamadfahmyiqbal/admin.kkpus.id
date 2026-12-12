@@ -54,21 +54,17 @@ const ProgramApprovalModal = ({
 
   const isMyStep = (() => {
     if (isApprovedFinal || isRejectedFinal) return false;
-    if (!currentStepRole) return true;
-    if (!userData) return false;
+    if (!userData || Object.keys(userData).length === 0) return false;
 
     const userRole = typeof userData.role === "string" ? userData.role.toLowerCase() : "";
     const roleAssignments = Array.isArray(userData.roleAssignments)
       ? userData.roleAssignments.map((ra) => ra.role?.role_name?.toLowerCase())
       : [];
-    const fullName = typeof userData.full_name === "string" ? userData.full_name.toLowerCase() : "";
+    const targetRole = (currentStepRole || "").toLowerCase();
 
-    const targetRole = currentStepRole.toLowerCase();
-    return (
-      userRole.includes(targetRole) ||
-      roleAssignments.includes(targetRole) ||
-      fullName.includes(targetRole)
-    );
+    // Hanya EXACT match (case-insensitive) pada role, bukan substring nama
+    if (!targetRole) return false;
+    return userRole === targetRole || roleAssignments.includes(targetRole);
   })();
 
   const itemString = (

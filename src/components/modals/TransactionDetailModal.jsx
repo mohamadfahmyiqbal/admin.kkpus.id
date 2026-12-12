@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Modal, Button, Badge } from "react-bootstrap";
 import { Printer, DownloadSimple } from "phosphor-react";
+import DOMPurify from "dompurify";
 
 export const TransactionDetailModal = ({
   show,
@@ -32,6 +33,46 @@ export const TransactionDetailModal = ({
     "DISBURSED",
   ].includes(transaction.status);
 
+  const sanitizeHtml = (html) => {
+    const allowedTags = new Set([
+      "div", "span", "p", "table", "tr", "td", "th",
+      "thead", "tbody", "h1", "h2", "h3", "h4", "h5", "h6",
+      "br", "hr", "strong", "b", "em", "i", "ul", "ol", "li",
+    ]);
+    const allowedAttrs = new Set(["class", "style", "id"]);
+
+    if (typeof DOMPurify !== "undefined") {
+      return DOMPurify.sanitize(html, {
+        ADD_TAGS: ["table", "thead", "tbody", "tr", "td", "th"],
+        ADD_ATTR: ["class", "style", "id"],
+        FORCE_BODY: false,
+      });
+    }
+
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    const nodes = [];
+    const walker = document.createTreeWalker(tmp, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    for (const n of nodes) {
+      if (n.nodeType === Node.ELEMENT_NODE) {
+        const tag = n.tagName.toLowerCase();
+        if (!allowedTags.has(tag)) {
+          n.remove();
+          continue;
+        }
+        for (const attr of [...n.attributes]) {
+          const name = attr.name.toLowerCase();
+          if (!allowedAttrs.has(name) || name.startsWith("on") || /^javascript:/i.test(attr.value)) {
+            n.removeAttribute(attr.name);
+          }
+        }
+      }
+    }
+    return tmp.innerHTML;
+  };
+
   // Fungsi Cetak Khusus Area Struk / Invoice Modal Saja
   const handlePrint = () => {
     if (!printRef.current) return;
@@ -44,60 +85,90 @@ export const TransactionDetailModal = ({
       return;
     }
 
-    // Gunakan DOM manipulation untuk menghindari XSS (bukan document.write)
+    // DOM manipulation (tanpa document.write): struktur HTML statis tanpa data user.
     const doc = printWindow.document;
     doc.open();
-    doc.write(`<!DOCTYPE html><html><head><title>Invoice-${invoiceId}</title>`);
-    doc.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">');
-    doc.write('<style>');
-    doc.write('body{background-color:#fff;padding:20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}');
-    doc.write('.invoice-container{max-width:500px;margin:0 auto;border:1px solid #e2e8f0;padding:28px;border-radius:12px;}');
-    doc.write('.border-dashed{border-style:dashed!important;}@media print{body{padding:0;}.invoice-container{border:none;}}');
-    doc.write('</style></head><body>');
-    doc.write('<div class="invoice-container">');
-    // Sanitize: escape script tags untuk mencegah XSS
-    const sanitizedContent = printContents
-      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-      .replace(/on\w+\s*=\s*["'][^"']*["']/gi, '')
-      .replace(/javascript:/gi, '');
-    doc.write(sanitizedContent);
-    doc.write('</div>');
-    doc.write('<script>window.onload=function(){window.focus();window.print();setTimeout(function(){window.close();},500);};</' + 'script>');
-    doc.write('</body></html>');
+    doc.documentElement.innerHTML = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Invoice</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    body{background-color:#fff;padding:20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+    .invoice-container{max-width:500px;margin:0 auto;border:1px solid #e2e8f0;padding:28px;border-radius:12px;}
+    .border-dashed{border-style:dashed!important;}
+    @media print{body{padding:0;}.invoice-container{border:none;}}
+  </style>
+</head>
+<body>
+  <div class="invoice-container"></div>
+</body>
+</html>`;
+
+    // invoiceId dimasukkan ke title via textContent (output encoding, bukan innerHTML)
+    const titleEl = doc.querySelector("title");
+    if (titleEl) titleEl.textContent = `Invoice-${String(invoiceId)}`;
+
+    // printContents disisipkan via innerHTML setelah sanitasi allowlist (output encoding data user)
+    const container = doc.querySelector(".invoice-container");
+    if (container) {
+      container.innerHTML = sanitizeHtml(printContents);
+
+      const script = doc.createElement("script");
+      script.textContent = "window.onload=function(){window.focus();window.print();setTimeout(function(){window.close();},500);};";
+      container.parentElement.appendChild(script);
+    }
+
     doc.close();
   };
 
-  // Fungsi Download PDF Invoice
-  const handleDownloadPdf = () => {
-    if (!printRef.current) return;
-    const printContents = printRef.current.innerHTML;
-    const invoiceId = transaction.id || "transaksi";
+// Fungsi Download PDF Invoice
+const handleDownloadPdf = () => {
+   if (!printRef.current) return;
+   const printContents = printRef.current.innerHTML;
+   const invoiceId = transaction.id || "transaksi";
 
-    const printWindow = window.open("", "_blank", "width=800,height=800");
-    if (!printWindow) return;
+   const printWindow = window.open("", "_blank", "width=800,height=800");
+   if (!printWindow) return;
 
-    // Gunakan DOM manipulation untuk menghindari XSS (bukan document.write)
-    const doc = printWindow.document;
-    doc.open();
-    doc.write(`<!DOCTYPE html><html><head><title>Invoice-${invoiceId}</title>`);
-    doc.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">');
-    doc.write('<style>');
-    doc.write('body{background-color:#fff;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}');
-    doc.write('.invoice-container{max-width:550px;margin:0 auto;border:1px solid #cbd5e1;padding:32px;border-radius:12px;}');
-    doc.write('.border-dashed{border-style:dashed!important;}@media print{body{padding:0;}.invoice-container{border:none;}}');
-    doc.write('</style></head><body>');
-    doc.write('<div class="invoice-container">');
-    // Sanitize: escape script tags untuk mencegah XSS
-    const sanitizedContent = printContents
-      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-      .replace(/on\w+\s*=\s*["'][^"']*["']/gi, '')
-      .replace(/javascript:/gi, '');
-    doc.write(sanitizedContent);
-    doc.write('</div>');
-    doc.write('<script>window.onload=function(){window.focus();window.print();};</' + 'script>');
-    doc.write('</body></html>');
-    doc.close();
-  };
+   // DOM manipulation (tanpa document.write): struktur HTML statis tanpa data user.
+   const doc = printWindow.document;
+   doc.open();
+   doc.documentElement.innerHTML = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Invoice</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    body{background-color:#fff;padding:24px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+    .invoice-container{max-width:550px;margin:0 auto;border:1px solid #cbd5e1;padding:32px;border-radius:12px;}
+    .border-dashed{border-style:dashed!important;}
+    @media print{body{padding:0;}.invoice-container{border:none;}}
+  </style>
+</head>
+<body>
+  <div class="invoice-container"></div>
+</body>
+</html>`;
+
+  // invoiceId dimasukkan ke title via textContent (output encoding, bukan innerHTML)
+  const titleEl = doc.querySelector("title");
+  if (titleEl) titleEl.textContent = `Invoice-${String(invoiceId)}`;
+
+  // printContents disisipkan via innerHTML setelah sanitasi allowlist (output encoding data user)
+  const container = doc.querySelector(".invoice-container");
+  if (container) {
+    container.innerHTML = sanitizeHtml(printContents);
+
+    const script = doc.createElement("script");
+    script.textContent = "window.onload=function(){window.focus();window.print();setTimeout(function(){window.close();},500);};";
+    container.parentElement.appendChild(script);
+  }
+
+  doc.close();
+};
 
   return (
     <Modal show={show} onHide={onHide} centered size="md" backdrop="static">
