@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import { useRouter } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Card, Button, Form, Row, Col } from "react-bootstrap";
 import { ArrowLeft, FloppyDisk } from "phosphor-react";
 import Swal from "sweetalert2";
 import programService from "../../../utils/api/UProgram";
 
 const PinjamanInputModal = () => {
-  const router = useRouter();
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     bulan: "",
     noTransaksi: "",
@@ -103,7 +103,7 @@ const PinjamanInputModal = () => {
         <Button
           variant="outline-secondary"
           className="d-flex align-items-center gap-2"
-          onClick={() => router.push('/program/pinjaman')}
+          onClick={() =>  navigate('/program/pinjaman')}
           style={{ borderRadius: "8px" }}
         >
           <ArrowLeft size={18} aria-hidden="true" />
