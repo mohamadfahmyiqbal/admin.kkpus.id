@@ -82,7 +82,6 @@ export const useDashboardData = () => {
     if (socket) {
       let lastToastTime = 0;
       const refreshHandler = (payload) => {
-<<<<<<< Updated upstream
         // Debounce fetchData: 300ms
         if (fetchDebounceRef.current) {
           clearTimeout(fetchDebounceRef.current);
@@ -90,10 +89,6 @@ export const useDashboardData = () => {
         fetchDebounceRef.current = setTimeout(() => {
           fetchData();
         }, 300);
-=======
-        if (!isMounted) return;
-        fetchData();
->>>>>>> Stashed changes
 
         const now = Date.now();
         if (now - lastToastTime > 1500) {
