@@ -10,7 +10,7 @@ const UnlockAccountPage = () => {
   const fetchLockouts = async () => {
     setLoading(true);
     try {
-      const res = await api.get("/api/auth/lockouts");
+      const res = await api.get("/auth/lockouts");
 
       if (res.data?.status) {
         setLockouts(res.data.data || []);
@@ -40,7 +40,7 @@ const UnlockAccountPage = () => {
   const handleUnlock = async (emailHp) => {
     setUnlocking((prev) => new Set(prev).add(emailHp));
     try {
-      const res = await api.put("/api/auth/unlock-account", {
+      const res = await api.put("/auth/unlock-account", {
         emailHp: emailHp.trim(),
       });
 
