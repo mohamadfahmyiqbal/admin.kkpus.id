@@ -1,0 +1,14 @@
+Assignment complete: Explored api.kkpus.id directory structure and found all registration/verification files.
+
+Key files discovered:
+- controllers/core/anggota/submitRegistration.js - Member registration submission
+- controllers/core/anggota/getRegistrationStatus.js - Registration status retrieval
+- controllers/core/approvals/processApproval.js - Approval processing
+- controllers/core/approvals/performFinalAction.js - Final action dispatch
+- controllers/core/approvals/handlers/handleMemberFinalAction.js - Member finalization
+- models/core/member_registrations.js - MemberRegistration model
+- models/approvals/approval_steps.js - Approval steps (Pengawas/Ketua/Bendahara)
+- models/approvals/entity_step_approvals.js - Per-entity approval tracking
+- middleware/verifyApprovalChain.js - Role-based approval chain verification
+
+Approval flow: 3-step process (Pengawas → Ketua → Bendahara), finalization sets final_status=APPROVED, syncs to Member table, processes initial deposit, activates member with is_registration_done=1.

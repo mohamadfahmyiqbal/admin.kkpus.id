@@ -1,0 +1,68 @@
+{
+  "skills": {
+    "e2e-testing": {
+      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
+      "computedHash": "b7a7131543b37d8dd6ff45f7eb6535819b7b1384a36bf2c1335c03608196a226",
+      "skillPath": "skills/e2e-testing/SKILL.md",
+      "source": "merged from e2e-devops and e2e-playwright-testing",
+      "sourceType": "github"
+    },
+    "ui-ux-design": {
+      "commit": "d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f",
+      "computedHash": "68a6e7798653ef3a7aa41660e3f621b7c9cbc4e3f79ef4ec58052e0dc8d593af",
+      "skillPath": "skills/ui-ux-design/SKILL.md",
+      "source": "merged from impeccable, ui-ux-pro-max, and qa-senior-uiux-designer",
+      "sourceType": "github"
+    },
+    "qa-ux-review": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "2d2d41d7a78fa6cbe98f1b5ed9147eafd97bbc79984f63f6881ee7c8b94b8afa",
+      "skillPath": "skills/qa-ux-review/SKILL.md",
+      "source": "merged from qa-review, qa-senior-uiux-designer, and code-review-excellence",
+      "sourceType": "github"
+    },
+    "security-reviewer": {
+      "commit": "new-skill-2026",
+      "computedHash": "83cfb81ee12d529f84ae56332efec8345d863f0ebd60d0e8e946191ffc96aaf9",
+      "skillPath": "skills/security-reviewer/SKILL.md",
+      "source": "new skill definition",
+      "sourceType": "inline"
+    },
+    "testing": {
+      "commit": "new-skill-2026",
+      "computedHash": "fee17e5aeb050b66d0d224560724567f06887d569c82e8cc68b845f1afcb000a",
+      "skillPath": "skills/testing/SKILL.md",
+      "source": "new skill definition",
+      "sourceType": "inline"
+    },
+    "containerization": {
+      "commit": "new-skill-2026",
+      "computedHash": "c30a79e160c36c7c6da5b54c1fbd93e3e9a0db467cf4420a62c5296f82971c57",
+      "skillPath": "skills/containerization/SKILL.md",
+      "source": "new skill definition",
+      "sourceType": "inline"
+    },
+    "observability": {
+      "commit": "new-skill-2026",
+      "computedHash": "0888caaec074b853547e0edd8df77697598467a20624b90218671de57a7142df",
+      "skillPath": "skills/observability/SKILL.md",
+      "source": "new skill definition",
+      "sourceType": "inline"
+    },
+    "db-admin": {
+      "commit": "new-skill-2026",
+      "computedHash": "c8799ef4ef249bbef7d54afafeeb4f4c63883699fcad92802cfb52998f01b964",
+      "skillPath": "skills/db-admin/SKILL.md",
+      "source": "new skill definition",
+      "sourceType": "inline"
+    },
+    "performance-engineering": {
+      "commit": "new-skill-2026",
+      "computedHash": "06497ba2d9e9c81b1c0d8c41a53feaeb1dc5876af037ff00e585f12e97d90e32",
+      "skillPath": "skills/performance-engineering/SKILL.md",
+      "source": "new skill definition",
+      "sourceType": "inline"
+    }
+  },
+  "version": 3
+}

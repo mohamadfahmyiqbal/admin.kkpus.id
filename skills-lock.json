@@ -1,68 +1,124 @@
 {
   "skills": {
+    "accessibility-audit": {
+      "commit": "b0a6a596009deae77e8b99666af348093dde2c51",
+      "computedHash": "b317d8572871ec6891f9724291e525a7ed8d7c12054e85d926eec2b02491e3ad",
+      "skillPath": "skills/accessibility-audit/SKILL.md",
+      "source": "squirrelscan/skills",
+      "sourceType": "github"
+    },
+    "agent-fullstack-developer": {
+      "commit": "735cb47ec5c7944d509ab012d9f5e53d80b9eb0f",
+      "computedHash": "74c730d8e0cd4837fc533e10add91ccabbd4c32073afeb4d055f20362a8eef21",
+      "skillPath": ".claude/skills/agent-fullstack-developer/SKILL.md",
+      "source": "Tony363/SuperClaude",
+      "sourceType": "github"
+    },
+    "awesome-database-audit": {
+      "commit": "b731bd3ef9680c71af5824a2fc0c83201f63ab32",
+      "computedHash": "3c61f7b87e7b3fda9e7a7966b138969a13da1921fbb16a629f6c6297752241ef",
+      "skillPath": "skills/awesome-database-audit/SKILL.md",
+      "source": "khasky/awesome-agent-skills",
+      "sourceType": "github"
+    },
+    "devops-cicd": {
+      "commit": "73632f218e5b3e9d29c87b00c7955964f354833d",
+      "computedHash": "ab7f1c578edf425b0bd04c063dfb0f2581376e02596f8c26683f9dc10342ff7a",
+      "skillPath": "software-engineering/devops-cicd/SKILL.md",
+      "source": "miles990/claude-software-skills",
+      "sourceType": "github"
+    },
+    "docker-containerization": {
+      "commit": "1a12bc7aadcc7b211f77a7455db454b77a71f827",
+      "computedHash": "ace9cfb38a86636b16a3d8da0c04a3a30b6a92b678a28f0b8c7477a237911651",
+      "skillPath": "packages/skills/docker-containerization/SKILL.md",
+      "source": "ailabs-393/ai-labs-claude-skills",
+      "sourceType": "github"
+    },
     "e2e-testing": {
-      "commit": "dfb77aa27984f3249bfa1b34dc52e80cfc048470",
-      "computedHash": "b7a7131543b37d8dd6ff45f7eb6535819b7b1384a36bf2c1335c03608196a226",
+      "commit": "85e3a3919d9e0ec7f7302a5143ec4b3e66f5f6ad",
+      "computedHash": "82f5011daaafff91e85f3a07c0dec55f27ead8019162b9ff1647d7a61a3fb5c8",
       "skillPath": "skills/e2e-testing/SKILL.md",
-      "source": "merged from e2e-devops and e2e-playwright-testing",
+      "source": "oakoss/agent-skills",
       "sourceType": "github"
     },
-    "ui-ux-design": {
-      "commit": "d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f",
-      "computedHash": "68a6e7798653ef3a7aa41660e3f621b7c9cbc4e3f79ef4ec58052e0dc8d593af",
-      "skillPath": "skills/ui-ux-design/SKILL.md",
-      "source": "merged from impeccable, ui-ux-pro-max, and qa-senior-uiux-designer",
+    "fullstack-guardian": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "269967425189416ab717d16a5fb05b296c5ef520f86f806aa4a6e54652b74a2a",
+      "skillPath": "plugin/skills/fullstack-guardian/SKILL.md",
+      "source": "Jeffallan/claude-skills",
       "sourceType": "github"
     },
-    "qa-ux-review": {
-      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
-      "computedHash": "2d2d41d7a78fa6cbe98f1b5ed9147eafd97bbc79984f63f6881ee7c8b94b8afa",
-      "skillPath": "skills/qa-ux-review/SKILL.md",
-      "source": "merged from qa-review, qa-senior-uiux-designer, and code-review-excellence",
+    "generic-react-design-system": {
+      "commit": "caef7fc788d6409bc10b097bb62c0910d37a8720",
+      "computedHash": "542d7637945c13287b7ca048275535fe75534d512ddf147da452e6198e612c9f",
+      "skillPath": "skills/generic-react-design-system/SKILL.md",
+      "source": "travisjneuman/.claude",
       "sourceType": "github"
     },
-    "security-reviewer": {
-      "commit": "new-skill-2026",
-      "computedHash": "83cfb81ee12d529f84ae56332efec8345d863f0ebd60d0e8e946191ffc96aaf9",
-      "skillPath": "skills/security-reviewer/SKILL.md",
-      "source": "new skill definition",
-      "sourceType": "inline"
+    "nodejs-express-server": {
+      "commit": "3f5182cfd739fc113f4af5244a1cf342ad7f7911",
+      "computedHash": "fe3e3849bfac7f8f67630ba4f38e5dd9ac36faf564e3451be291c02e269ace27",
+      "skillPath": "skills/nodejs-express-server/SKILL.md",
+      "source": "aj-geddes/useful-ai-prompts",
+      "sourceType": "github"
     },
-    "testing": {
-      "commit": "new-skill-2026",
-      "computedHash": "fee17e5aeb050b66d0d224560724567f06887d569c82e8cc68b845f1afcb000a",
-      "skillPath": "skills/testing/SKILL.md",
-      "source": "new skill definition",
-      "sourceType": "inline"
-    },
-    "containerization": {
-      "commit": "new-skill-2026",
-      "computedHash": "c30a79e160c36c7c6da5b54c1fbd93e3e9a0db467cf4420a62c5296f82971c57",
-      "skillPath": "skills/containerization/SKILL.md",
-      "source": "new skill definition",
-      "sourceType": "inline"
-    },
-    "observability": {
-      "commit": "new-skill-2026",
-      "computedHash": "0888caaec074b853547e0edd8df77697598467a20624b90218671de57a7142df",
-      "skillPath": "skills/observability/SKILL.md",
-      "source": "new skill definition",
-      "sourceType": "inline"
-    },
-    "db-admin": {
-      "commit": "new-skill-2026",
-      "computedHash": "c8799ef4ef249bbef7d54afafeeb4f4c63883699fcad92802cfb52998f01b964",
-      "skillPath": "skills/db-admin/SKILL.md",
-      "source": "new skill definition",
-      "sourceType": "inline"
+    "observability-monitoring": {
+      "commit": "1861cc9720d5656410415e5c19b06bef3e4609e8",
+      "computedHash": "4922e776e5df8baa85419831f84b7885f8d126c6f684b76e1cba5bc2bc47a63c",
+      "skillPath": "plugins/luxor-devops-suite/skills/observability-monitoring/SKILL.md",
+      "source": "manutej/luxor-claude-marketplace",
+      "sourceType": "github"
     },
     "performance-engineering": {
-      "commit": "new-skill-2026",
-      "computedHash": "06497ba2d9e9c81b1c0d8c41a53feaeb1dc5876af037ff00e585f12e97d90e32",
+      "commit": "caef7fc788d6409bc10b097bb62c0910d37a8720",
+      "computedHash": "907da1607a5332e676a9cd8c50d6a7ba11795b20a6224f1e007e8f1d7c43d12b",
       "skillPath": "skills/performance-engineering/SKILL.md",
-      "source": "new skill definition",
-      "sourceType": "inline"
+      "source": "travisjneuman/.claude",
+      "sourceType": "github"
+    },
+    "security-audit": {
+      "commit": "b0a6a596009deae77e8b99666af348093dde2c51",
+      "computedHash": "658724897ae1086696df75489bbf369ec729756358176cdbd4350299b7c17a9c",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "source": "squirrelscan/skills",
+      "sourceType": "github"
+    },
+    "security-compliance-audit": {
+      "commit": "3f5182cfd739fc113f4af5244a1cf342ad7f7911",
+      "computedHash": "1c4b5c609f82d2e64593b527887af4b93d47300d3183bd0ea0233c9e06355771",
+      "skillPath": "skills/security-compliance-audit/SKILL.md",
+      "source": "aj-geddes/useful-ai-prompts",
+      "sourceType": "github"
+    },
+    "sequelize": {
+      "commit": "7682ca77710e0971eab4e0ae5dddfa281aea0ba5",
+      "computedHash": "0182b3ec242d2eea5a5fa2d1e43e296cbed12df32f183be4e94a50a531d76b90",
+      "skillPath": "sequelize/SKILL.md",
+      "source": "Mindrally/skills",
+      "sourceType": "github"
+    },
+    "ui-ux-audit": {
+      "commit": "d167b41af7f013d3d3c35dca87a6cc72817721d2",
+      "computedHash": "107ac3e49f9bb5ac01871cd360617c7f6597698a7b4996ead913ad0aa1f8b749",
+      "skillPath": "workflows/marketing-pro-workflow/.claude/skills/ui-ux-audit/SKILL.md",
+      "source": "nicepkg/ai-workflow",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "visual-regression-testing": {
+      "commit": "3f5182cfd739fc113f4af5244a1cf342ad7f7911",
+      "computedHash": "3f65a8b89566af60366439735159ba853c529729614c13cf784ad4f6e962f254",
+      "skillPath": "skills/visual-regression-testing/SKILL.md",
+      "source": "aj-geddes/useful-ai-prompts",
+      "sourceType": "github"
     }
   },
-  "version": 3
+  "version": 2
 }

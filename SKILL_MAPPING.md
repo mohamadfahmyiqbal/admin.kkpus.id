@@ -35,6 +35,9 @@
 ### performance-engineering
 - **Description**: Performance engineering skill covering profiling, benchmarking, performance testing, load testing, and optimization techniques for applications and databases.
 
+### functional-audit
+- **Description**: Functional audit skill for kkpus — verifying business logic, API endpoint status codes, request/response validation, auth/RBAC, database integrity, error handling, and configuration across api.kkpus.id, admin.kkpus.id, and kkpusid.
+
 ## Skill Paths
 
 - `skills/e2e-testing/SKILL.md`
@@ -46,3 +49,4 @@
 - `skills/observability/SKILL.md`
 - `skills/db-admin/SKILL.md`
 - `skills/performance-engineering/SKILL.md`
+- `skills/functional-audit/SKILL.md`
