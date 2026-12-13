@@ -353,6 +353,7 @@ const GenericImportModal = ({
             <Form.Control
               ref={fileInputRef}
               id="generic-import-file"
+              type="file"
               accept=".xlsx, .xls"
               onChange={handleFileChange}
               disabled={uploading}
