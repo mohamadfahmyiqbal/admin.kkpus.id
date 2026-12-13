@@ -36,6 +36,8 @@ function RegistrationReviewModal({
   if (!data) return null;
 
   const { registration_id, full_name, currentStep } = data || {};
+  // Gunakan registration_id jika ada, segera fallback ke data.id untuk non-manual registration
+  const registrationId = registration_id || data?.id;
   const targetRole = currentStep?.verifierRole?.role_name || "";
   const finalStatus = data?.final_status?.toUpperCase() || "";
   const isApproved = finalStatus === "APPROVED" || finalStatus === "DISETUJUI";
@@ -100,6 +102,9 @@ function RegistrationReviewModal({
     return true;
   })();
 
+  const wrappedOnApprove = onApprove ? ((id, stepId, notes) => onApprove(registrationId, stepId, notes)) : undefined;
+  const wrappedOnReject = onReject ? ((id, stepId, notes) => onReject(registrationId, stepId, notes)) : undefined;
+
   return (
     <Modal show={show} onHide={onHide} size="lg" centered scrollable>
       <Modal.Header closeButton className="border-0 bg-light pb-0 pt-4 px-4">
@@ -117,7 +122,7 @@ function RegistrationReviewModal({
           </div>
           <div>
             <div>Review Pendaftaran Anggota</div>
-            <div className="text-muted fw-normal">Registration ID: {registration_id}</div>
+            <div className="text-muted fw-normal">Registration ID: {registrationId}</div>
           </div>
         </Modal.Title>
       </Modal.Header>
@@ -146,8 +151,8 @@ function RegistrationReviewModal({
           canApprove={canApprove}
           isApproved={isApproved}
           isRejected={isRejected}
-          onApprove={onApprove}
-          onReject={onReject}
+          onApprove={wrappedOnApprove}
+          onReject={wrappedOnReject}
           onHide={onHide}
           processing={processing}
         />
