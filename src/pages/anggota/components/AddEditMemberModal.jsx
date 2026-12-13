@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, memo } from "react";
 import { Modal, Button, Form, Spinner, Alert } from "react-bootstrap";
-import { Plus, Pencil, Save } from "phosphor-react";
+import { Plus, Pencil } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../../utils/api/common";
 
@@ -279,7 +279,6 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
             disabled={submitting}
             className="d-flex align-items-center gap-2 fw-semibold px-4 shadow-sm"
           >
-            <Save size={18} weight="bold" aria-hidden="true" />
             {submitting ? "Menyimpan..." : mode === "edit" ? "Perbarui" : "Simpan"}
           </Button>
         </Modal.Footer>
