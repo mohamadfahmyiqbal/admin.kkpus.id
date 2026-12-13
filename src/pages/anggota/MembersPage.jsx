@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useCallback, useDeferredValue, Suspense, lazy, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
-import { Card } from "react-bootstrap";
+import { Card, Button } from "react-bootstrap";
+import { Plus } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../utils/api/common";
 import exportToExcel from "../../utils/helpers/exportToExcel";
@@ -12,6 +13,7 @@ import MembersTable from "./components/MembersTable";
 const MemberDetailModal = lazy(() => import("./components/MemberDetailModal"));
 const EditRoleModal = lazy(() => import("./components/EditRoleModal"));
 const ImportAnggotaModal = lazy(() => import("./components/ImportAnggotaModal"));
+const AddEditMemberModal = lazy(() => import("./components/AddEditMemberModal"));
 
 const MembersPage = () => {
   const [members, setMembers] = useState([]);
@@ -21,6 +23,9 @@ const MembersPage = () => {
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
   const [showRoleModal, setShowRoleModal] = useState(false);
+  const [showMemberModal, setShowMemberModal] = useState(false);
+  const [memberFormMode, setMemberFormMode] = useState("create");
+  const [memberToEdit, setMemberToEdit] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedMemberIds, setSelectedMemberIds] = useState([]);
   const pageSize = 10;
@@ -350,6 +355,17 @@ const MembersPage = () => {
     }
   }, [selectedMemberIds, fetchMembers, restoreTableFocus]);
 
+  const handleAddMember = useCallback(() => {
+    setMemberFormMode("create");
+    setMemberToEdit(null);
+    setShowMemberModal(true);
+  }, []);
+
+  const handleEditMember = useCallback((member) => {
+    setMemberFormMode("edit");
+    setMemberToEdit(member);
+    setShowMemberModal(true);
+  }, []);
 
   return (
     <div className="pb-5">
@@ -360,6 +376,15 @@ const MembersPage = () => {
         selectedCount={selectedMemberIds.length}
         onDeleteBatch={handleDeleteBatch}
       />
+
+      <Button
+        variant="primary"
+        className="mb-3"
+        onClick={handleAddMember}
+      >
+        <Plus size={18} weight="bold" aria-hidden="true" />
+        Tambah Anggota
+      </Button>
 
       <MembersStats members={members} loading={loading} />
 
@@ -388,6 +413,7 @@ const MembersPage = () => {
               setMemberToEditRole(member);
               setShowRoleModal(true);
             }}
+            onEditMember={handleEditMember}
             tableHeadingRef={tableHeadingRef}
           />
         </Card.Body>
@@ -420,6 +446,21 @@ const MembersPage = () => {
             onSuccess={() => {
               fetchMembers();
               setShowDetailModal(false);
+            }}
+          />
+        )}
+
+        {showMemberModal && (
+          <AddEditMemberModal
+            show={showMemberModal}
+            onHide={() => {
+              setShowMemberModal(false);
+              setMemberToEdit(null);
+            }}
+            mode={memberFormMode}
+            member={memberToEdit}
+            onSuccess={() => {
+              fetchMembers();
             }}
           />
         )}

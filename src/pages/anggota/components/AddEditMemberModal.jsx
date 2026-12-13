@@ -1,0 +1,291 @@
+import { useState, useCallback, useEffect } from "react";
+import { Modal, Button, Form, Spinner, Alert } from "react-bootstrap";
+import { Plus, Pencil, Save } from "phosphor-react";
+import Swal from "sweetalert2";
+import api from "../../../utils/api/common";
+
+const MEMBER_TYPES = ["Reguler", "Luar Biasa", "Honorer"];
+const GENDERS = ["Laki-laki", "Perempuan"];
+
+const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }) => {
+  const [form, setForm] = useState({
+    member_no: "",
+    full_name: "",
+    email: "",
+    phone_number: "",
+    member_type: "Reguler",
+    gender: "",
+    date_of_brith: "",
+    join_date: "",
+    nik_ktp: "",
+    address: "",
+    status: "Aktif",
+  });
+  const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState("");
+
+  const resetForm = useCallback(() => {
+    setErrors({});
+    setServerError("");
+    setForm({
+      member_no: "",
+      full_name: "",
+      email: "",
+      phone_number: "",
+      member_type: "Reguler",
+      gender: "",
+      date_of_brith: "",
+      join_date: "",
+      nik_ktp: "",
+      address: "",
+      status: "Aktif",
+    });
+  }, []);
+
+  useEffect(() => {
+    if (mode === "edit" && member && show) {
+      setForm({
+        member_no: member.member_no || "",
+        full_name: member.full_name || "",
+        email: member.email || "",
+        phone_number: member.phone_number || "",
+        member_type: member.member_type || "Reguler",
+        gender: member.gender || "",
+        date_of_brith: member.date_of_brith || "",
+        join_date: member.join_date || "",
+        nik_ktp: member.nik_ktp || "",
+        address: member.address || "",
+        status: member.status || "Aktif",
+      });
+      setErrors({});
+      setServerError("");
+    } else if (mode === "create" && show) {
+      resetForm();
+    }
+  }, [mode, member, show, resetForm]);
+
+  const handleChange = (name, value) => {
+    setErrors((prev) => ({ ...prev, [name]: "" }));
+    setServerError("");
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const validate = useCallback(() => {
+    const next = {};
+    if (!form.member_no.trim()) next.member_no = "No. Anggota / NIK wajib diisi.";
+    if (!form.full_name.trim()) next.full_name = "Nama Lengkap wajib diisi.";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  }, [form]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    setSubmitting(true);
+    setServerError("");
+    try {
+      if (mode === "edit") {
+        await api.put(`/anggota/${member.member_id}`, form);
+      } else {
+        await api.post("/anggota", form);
+      }
+      Swal.fire(
+        mode === "edit" ? "Berhasil!" : "Ditambahkan!",
+        mode === "edit"
+          ? "Data anggota berhasil diperbarui."
+          : "Anggota berhasil ditambahkan.",
+        "success"
+      );
+      onSuccess?.();
+      onHide();
+    } catch (err) {
+      setServerError(err.response?.data?.message || "Gagal menyimpan data anggota.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <Modal show={show} onHide={onHide} centered>
+      <Form onSubmit={handleSubmit}>
+        <Modal.Header closeButton className="border-0 px-4 pt-4 pb-2">
+          <Modal.Title className="fw-bold fs-5 d-flex align-items-center gap-2">
+            {mode === "edit" ? (
+              <>
+                <Pencil size={24} className="text-primary" weight="bold" aria-hidden="true" />
+                <span>Edit Anggota</span>
+              </>
+            ) : (
+              <>
+                <Plus size={24} className="text-primary" weight="bold" aria-hidden="true" />
+                <span>Tambah Anggota</span>
+              </>
+            )}
+          </Modal.Title>
+        </Modal.Header>
+
+        <Modal.Body className="px-4 pb-4">
+          {serverError && (
+            <Alert variant="danger" className="small mb-3">
+              {serverError}
+            </Alert>
+          )}
+          <div className="row g-3">
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">
+                No. Anggota / NIK <span className="text-danger">*</span>
+              </Form.Label>
+              <Form.Control
+                isInvalid={!!errors.member_no}
+                id="member_no"
+                placeholder="Masukkan No. Anggota / NIK"
+                value={form.member_no}
+                onChange={(e) => handleChange("member_no", e.target.value)}
+                disabled={mode === "edit"}
+              />
+              {errors.member_no && (
+                <Form.Control.Feedback type="invalid">{errors.member_no}</Form.Control.Feedback>
+              )}
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Nama Lengkap <span className="text-danger">*</span>
+              </Form.Label>
+              <Form.Control
+                isInvalid={!!errors.full_name}
+                id="full_name"
+                placeholder="Masukkan nama lengkap"
+                value={form.full_name}
+                onChange={(e) => handleChange("full_name", e.target.value)}
+              />
+              {errors.full_name && (
+                <Form.Control.Feedback type="invalid">{errors.full_name}</Form.Control.Feedback>
+              )}
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Email</Form.Label>
+              <Form.Control
+                type="email"
+                id="email"
+                placeholder="email@contoh.com"
+                value={form.email}
+                onChange={(e) => handleChange("email", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">No. HP / Telepon</Form.Label>
+              <Form.Control
+                type="tel"
+                id="phone_number"
+                placeholder="081234567890"
+                value={form.phone_number}
+                onChange={(e) => handleChange("phone_number", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Jenis Anggota</Form.Label>
+              <Form.Select
+                id="member_type"
+                value={form.member_type}
+                onChange={(e) => handleChange("member_type", e.target.value)}
+              >
+                {MEMBER_TYPES.map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
+              </Form.Select>
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Jenis Kelamin</Form.Label>
+              <Form.Select
+                id="gender"
+                value={form.gender}
+                onChange={(e) => handleChange("gender", e.target.value)}
+              >
+                <option value="">Pilih</option>
+                {GENDERS.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </Form.Select>
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Tanggal Lahir</Form.Label>
+              <Form.Control
+                type="date"
+                id="date_of_brith"
+                value={form.date_of_brith}
+                onChange={(e) => handleChange("date_of_brith", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Tanggal Bergabung</Form.Label>
+              <Form.Control
+                type="date"
+                id="join_date"
+                value={form.join_date}
+                onChange={(e) => handleChange("join_date", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">NIK KTP</Form.Label>
+              <Form.Control
+                id="nik_ktp"
+                placeholder="NIK KTP"
+                value={form.nik_ktp}
+                onChange={(e) => handleChange("nik_ktp", e.target.value)}
+              />
+            </div>
+            <div className="col-12">
+              <Form.Label className="fw-bold small text-dark mb-1">Alamat</Form.Label>
+              <Form.Control
+                as="textarea"
+                rows={3}
+                id="address"
+                placeholder="Alamat lengkap"
+                value={form.address}
+                onChange={(e) => handleChange("address", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Status</Form.Label>
+              <Form.Select
+                id="status"
+                value={form.status}
+                onChange={(e) => handleChange("status", e.target.value)}
+              >
+                <option value="Aktif">Aktif</option>
+                <option value="NonAktif">Non Aktif</option>
+              </Form.Select>
+            </div>
+          </div>
+        </Modal.Body>
+
+        <Modal.Footer className="px-4 pb-3">
+          <Button
+            variant="outline-secondary"
+            onClick={onHide}
+            disabled={submitting}
+          >
+            Batal
+          </Button>
+          <Button
+            variant="primary"
+            type="submit"
+            disabled={submitting}
+            className="d-flex align-items-center gap-2 fw-semibold px-4 shadow-sm"
+          >
+            <Save size={18} weight="bold" aria-hidden="true" />
+            {submitting ? "Menyimpan..." : mode === "edit" ? "Perbarui" : "Simpan"}
+          </Button>
+        </Modal.Footer>
+      </Form>
+    </Modal>
+  );
+};
+
+export default React.memo(AddEditMemberModal);

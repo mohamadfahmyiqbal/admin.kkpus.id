@@ -1,7 +1,7 @@
 import { useCallback, memo } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
 import { Table, Badge, Button, Form } from "react-bootstrap";
-import { Eye, CaretUp, CaretDown, ArrowsDownUp, Phone, EnvelopeSimple, IdentificationCard, X, UserGear } from "phosphor-react";
+import { Eye, CaretUp, CaretDown, ArrowsDownUp, Phone, EnvelopeSimple, IdentificationCard, X, UserGear, Pencil } from "phosphor-react";
 import { maskSensitiveData } from "../../../utils/helpers";
 
 const COLUMNS = [
@@ -41,6 +41,7 @@ const MembersTable = ({
   onToggleSelectAll,
   onToggleSelectMember,
   onEditRole,
+  onEditMember,
   tableHeadingRef,
 }) => {
   const totalItems = members?.length || 0;
@@ -112,6 +113,16 @@ const MembersTable = ({
           aria-label={`Ubah role atau peran ${m.full_name || "anggota"}`}
         >
           <UserGear size={20} weight="bold" aria-hidden="true" />
+        </Button>
+        <Button
+          variant="light"
+          size="sm"
+          className="members-icon-btn text-warning-emphasis border shadow-none"
+          onClick={() => onEditMember?.(m)}
+          title="Edit Data Anggota"
+          aria-label={`Edit data ${m.full_name || "anggota"}`}
+        >
+          <Pencil size={20} weight="bold" aria-hidden="true" />
         </Button>
       </div>
     </td>

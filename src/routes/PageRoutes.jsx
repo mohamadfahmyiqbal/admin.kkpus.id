@@ -69,6 +69,10 @@ const PAGE_COMPONENTS = {
     component: lazy(() => import("../pages/konfigurasi/GlobalConfigPage")),
     isProtected: true,
   },
+  unlockAccountPage: {
+    component: lazy(() => import("../pages/konfigurasi/UnlockAccountPage")),
+    isProtected: true,
+  },
   loanProductConfigPage: {
     component: lazy(() => import("../pages/konfigurasi/LoanProductConfigPage")),
     isProtected: true,
