@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, memo } from "react";
 import { Modal, Button, Form, Spinner, Alert } from "react-bootstrap";
 import { Plus, Pencil, Save } from "phosphor-react";
 import Swal from "sweetalert2";
@@ -288,4 +288,4 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
   );
 };
 
-export default React.memo(AddEditMemberModal);
+export default memo(AddEditMemberModal);
