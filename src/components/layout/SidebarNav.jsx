@@ -11,7 +11,7 @@ import {
   FaFileAlt,
   FaCogs,
   FaUserShield,
-  FaUnlockOpen,
+  FaLockOpen,
 } from "react-icons/fa";
 import { X } from "phosphor-react";
 import { jwtEncode } from "../../utils/helpers";
@@ -220,7 +220,7 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
           { label: "Global Config", href: "globalConfigPage" },
           { label: "Produk Pinjaman", href: "loanProductConfigPage" },
           { label: "Margin Jual Beli", href: "jualBeliMarginConfigPage" },
-          { label: "Buka Kunci Akun", href: "unlockAccountPage", icon: FaUnlockOpen },
+          { label: "Buka Kunci Akun", href: "unlockAccountPage", icon: FaLockOpen },
         ],
       },
       { label: "Pengaturan", href: "settingsPage", icon: FaCogs, key: "settings" },
