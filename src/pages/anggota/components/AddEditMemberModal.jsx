@@ -106,10 +106,23 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
     setSubmitting(true);
     setServerError("");
     try {
+      const normalizedDateOfBrith =
+        !form.date_of_brith || form.date_of_brith === "Invalid date"
+          ? null
+          : form.date_of_brith;
+      const normalizedJoinDate =
+        !form.join_date || form.join_date === "Invalid date"
+          ? null
+          : form.join_date;
+      const payload = {
+        ...form,
+        date_of_brith: normalizedDateOfBrith,
+        join_date: normalizedJoinDate,
+      };
       if (mode === "edit") {
-        await api.put(`/anggota/${member.member_id}`, form);
+        await api.put(`/anggota/${member.member_id}`, payload);
       } else {
-        await api.post("/anggota", form);
+        await api.post("/anggota", payload);
       }
       Swal.fire(
         mode === "edit" ? "Berhasil!" : "Ditambahkan!",
