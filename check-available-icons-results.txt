@@ -1,0 +1,15 @@
+react-icons version: 5.7.0
+
+Lock/Unlock icon files found in node_modules/react-icons/fa/:
+- FaLock (exported at line 2763 of index.mjs)
+- FaLockOpen (exported at line 2766 of index.mjs)
+- FaUnlock (exported at line 1599 of index.mjs)
+- FaUnlockAlt (exported at line 1602 of index.mjs)
+- FaUserLock (exported at line 1560 of index.mjs)
+
+FaUnlockOpen exists: NO - confirmed by grep search and directory listing
+
+Recommended valid alternatives:
+- For unlock: FaUnlock or FaUnlockAlt
+- For lock: FaLock or FaLockOpen
+- FaUserLock is also available if user-lock semantics are needed

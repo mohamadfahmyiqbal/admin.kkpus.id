@@ -40,6 +40,16 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
       nik_ktp: "",
       address: "",
       status: "Aktif",
+      status_id: "",
+      province_id: "",
+      city_id: "",
+      district_id: "",
+      subdistrict_id: "",
+      rt: "",
+      rw: "",
+      ktp_photo_path: "",
+      selfie_photo_path: "",
+      profile_photo_path: "",
     });
   }, []);
 
@@ -57,6 +67,16 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
         nik_ktp: member.nik_ktp || "",
         address: member.address || "",
         status: member.status || "Aktif",
+        status_id: member.status_id || "",
+        province_id: member.province_id || "",
+        city_id: member.city_id || "",
+        district_id: member.district_id || "",
+        subdistrict_id: member.subdistrict_id || "",
+        rt: member.rt || "",
+        rw: member.rw || "",
+        ktp_photo_path: member.ktp_photo_path || "",
+        selfie_photo_path: member.selfie_photo_path || "",
+        profile_photo_path: member.profile_photo_path || "",
       });
       setErrors({});
       setServerError("");
@@ -143,7 +163,6 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
                 placeholder="Masukkan No. Anggota / NIK"
                 value={form.member_no}
                 onChange={(e) => handleChange("member_no", e.target.value)}
-                disabled={mode === "edit"}
               />
               {errors.member_no && (
                 <Form.Control.Feedback type="invalid">{errors.member_no}</Form.Control.Feedback>
@@ -261,6 +280,96 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
                 <option value="Aktif">Aktif</option>
                 <option value="NonAktif">Non Aktif</option>
               </Form.Select>
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Status ID</Form.Label>
+              <Form.Control
+                id="status_id"
+                placeholder="Status ID"
+                value={form.status_id}
+                onChange={(e) => handleChange("status_id", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Provinsi ID</Form.Label>
+              <Form.Control
+                id="province_id"
+                placeholder="Provinsi ID"
+                value={form.province_id}
+                onChange={(e) => handleChange("province_id", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Kota ID</Form.Label>
+              <Form.Control
+                id="city_id"
+                placeholder="Kota ID"
+                value={form.city_id}
+                onChange={(e) => handleChange("city_id", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Kecamatan ID</Form.Label>
+              <Form.Control
+                id="district_id"
+                placeholder="Kecamatan ID"
+                value={form.district_id}
+                onChange={(e) => handleChange("district_id", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Kelurahan ID</Form.Label>
+              <Form.Control
+                id="subdistrict_id"
+                placeholder="Kelurahan ID"
+                value={form.subdistrict_id}
+                onChange={(e) => handleChange("subdistrict_id", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">RT</Form.Label>
+              <Form.Control
+                id="rt"
+                placeholder="RT"
+                value={form.rt}
+                onChange={(e) => handleChange("rt", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">RW</Form.Label>
+              <Form.Control
+                id="rw"
+                placeholder="RW"
+                value={form.rw}
+                onChange={(e) => handleChange("rw", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Foto KTP</Form.Label>
+              <Form.Control
+                id="ktp_photo_path"
+                placeholder="Foto KTP path"
+                value={form.ktp_photo_path}
+                onChange={(e) => handleChange("ktp_photo_path", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Foto Selfie</Form.Label>
+              <Form.Control
+                id="selfie_photo_path"
+                placeholder="Foto Selfie path"
+                value={form.selfie_photo_path}
+                onChange={(e) => handleChange("selfie_photo_path", e.target.value)}
+              />
+            </div>
+            <div className="col-md-6">
+              <Form.Label className="fw-bold small text-dark mb-1">Foto Profil</Form.Label>
+              <Form.Control
+                id="profile_photo_path"
+                placeholder="Foto Profil path"
+                value={form.profile_photo_path}
+                onChange={(e) => handleChange("profile_photo_path", e.target.value)}
+              />
             </div>
           </div>
         </Modal.Body>
