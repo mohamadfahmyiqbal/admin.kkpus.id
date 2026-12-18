@@ -1,5 +1,4 @@
-import React from "react";
-import { Button, Form, Alert, Card } from "react-bootstrap";
+import { Form } from "react-bootstrap";
 
 const JualBeliActionForm = ({
   verifierRole,
@@ -19,7 +18,10 @@ const JualBeliActionForm = ({
         <>
           {!isPelunasan && (
             <Form.Group className="mb-4">
-              <Form.Label htmlFor="operational-cost" className="small fw-bold text-muted mb-2">
+              <Form.Label
+                htmlFor="operational-cost"
+                className="small fw-bold text-muted mb-2"
+              >
                 Input Biaya Operasional
               </Form.Label>
               <div className="input-group input-group-merge rounded-3 overflow-hidden border border-light focus-ring-primary transition-all">
@@ -37,7 +39,10 @@ const JualBeliActionForm = ({
 
           {isPelunasan && (
             <Form.Group className="mb-4">
-              <Form.Label htmlFor="discount-amount" className="small fw-bold text-muted mb-2">
+              <Form.Label
+                htmlFor="discount-amount"
+                className="small fw-bold text-muted mb-2"
+              >
                 Input Diskon Pelunasan
               </Form.Label>
               <div className="input-group input-group-merge rounded-3 overflow-hidden border border-light focus-ring-primary transition-all">
@@ -56,7 +61,10 @@ const JualBeliActionForm = ({
       )}
 
       <Form.Group>
-        <Form.Label htmlFor="jualbeli-note" className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
+        <Form.Label
+          htmlFor="jualbeli-note"
+          className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1"
+        >
           Catatan (Opsional)
         </Form.Label>
         <Form.Control

@@ -1,4 +1,3 @@
-
 import { Table, Spinner } from "react-bootstrap";
 
 export const ListReportTab = ({
@@ -7,7 +6,6 @@ export const ListReportTab = ({
   listTotals,
   formatRupiah,
 }) => {
-  const currentYear = new Date().getFullYear();
   return (
     <div className="p-3 p-md-4">
       <div className="table-responsive border rounded-3">
@@ -17,7 +15,11 @@ export const ListReportTab = ({
           bordered
           className="align-middle mb-0 text-nowrap custom-table-admin compact-table"
         >
-          <caption className="visually-hidden">Laporan data pinjaman meliputi nama, keperluan, jumlah pinjaman, termin, pembayaran cicilan, sisa cicilan, cicilan tak tertagih, dan status</caption>
+          <caption className="visually-hidden">
+            Laporan data pinjaman meliputi nama, keperluan, jumlah pinjaman,
+            termin, pembayaran cicilan, sisa cicilan, cicilan tak tertagih, dan
+            status
+          </caption>
           <thead
             className="table-light text-center sticky-top"
             style={{ zIndex: 2 }}
@@ -44,10 +46,7 @@ export const ListReportTab = ({
               >
                 Keperluan
               </th>
-              <th
-                colSpan="3"
-                style={{ borderRight: "1px solid #dee2e6" }}
-              >
+              <th colSpan="3" style={{ borderRight: "1px solid #dee2e6" }}>
                 Jumlah Pinjaman
               </th>
               <th
@@ -57,10 +56,7 @@ export const ListReportTab = ({
               >
                 Termin
               </th>
-              <th
-                colSpan="3"
-                style={{ borderRight: "1px solid #dee2e6" }}
-              >
+              <th colSpan="3" style={{ borderRight: "1px solid #dee2e6" }}>
                 Pembayaran Cicilan
               </th>
               <th
@@ -203,9 +199,7 @@ export const ListReportTab = ({
                             : "bg-warning text-dark"
                         }`}
                       >
-                        {item.status === "COMPLETED"
-                          ? "Lunas"
-                          : "Belum Lunas"}
+                        {item.status === "COMPLETED" ? "Lunas" : "Belum Lunas"}
                       </span>
                     </td>
                   </tr>
@@ -266,14 +260,14 @@ export const ListReportTab = ({
                       (listTotals?.tahun_lalu2?.total || 0) -
                       ((listTotals?.tahun_ini?.cicilan || 0) +
                         (listTotals?.tahun_lalu?.cicilan || 0) +
-                        (listTotals?.tahun_lalu2?.cicilan || 0))
+                        (listTotals?.tahun_lalu2?.cicilan || 0)),
                   )}
                 </td>
                 <td
                   className="text-end text-danger"
                   style={{ borderRight: "1px solid #dee2e6" }}
                 >
-                      Tidak tersedia
+                  Tidak tersedia
                 </td>
                 <td
                   className="text-center"

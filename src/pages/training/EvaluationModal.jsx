@@ -8,7 +8,8 @@ const BASE_URL = "/training/admin";
 const trainingService = {
   getEvaluations: () => api.get(`${BASE_URL}/evaluations`),
   createEvaluation: (data) => api.post(`${BASE_URL}/evaluations`, data),
-  updateEvaluation: (id, data) => api.put(`${BASE_URL}/evaluations/${id}`, data),
+  updateEvaluation: (id, data) =>
+    api.put(`${BASE_URL}/evaluations/${id}`, data),
   deleteEvaluation: (id) => api.delete(`${BASE_URL}/evaluations/${id}`),
 };
 
@@ -33,6 +34,7 @@ const EvaluationModal = ({ show, onHide, evaluation, onSuccess }) => {
           /* console.error: err */
         }
       };
+      loadMaterials();
       setForm(
         evaluation
           ? {
@@ -48,7 +50,7 @@ const EvaluationModal = ({ show, onHide, evaluation, onSuccess }) => {
               options: { A: "", B: "", C: "", D: "" },
               correct_answer: "A",
               points: 10,
-            }
+            },
       );
     }
   }, [show, evaluation]);
@@ -81,7 +83,7 @@ const EvaluationModal = ({ show, onHide, evaluation, onSuccess }) => {
       Swal.fire(
         "Gagal",
         err.response?.data?.message || "Terjadi kesalahan",
-        "error"
+        "error",
       );
     } finally {
       setLoading(false);
@@ -187,7 +189,11 @@ const EvaluationModal = ({ show, onHide, evaluation, onSuccess }) => {
             Batal
           </Button>
           <Button variant="primary" type="submit" disabled={loading}>
-            {loading ? <span className="spinner-border spinner-border-sm me-1" /> : "Simpan"}
+            {loading ? (
+              <span className="spinner-border spinner-border-sm me-1" />
+            ) : (
+              "Simpan"
+            )}
           </Button>
         </Modal.Footer>
       </Form>

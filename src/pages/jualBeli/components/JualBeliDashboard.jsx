@@ -3,23 +3,18 @@ import { Card, Spinner, Button, Tab, Nav } from "react-bootstrap";
 import { Plus, FileXls } from "phosphor-react";
 import Swal from "sweetalert2";
 import UJualBeli from "../../../utils/api/UJualBeli";
-import FormJualBeliUmum from "../../../pages/jualBeli/FormJualBeliUmum";
 
 const JualBeliDashboard = () => {
   const [activeTab, setActiveTab] = useState("overview");
   const [loading, setLoading] = useState(true);
   const [masterData, setMasterData] = useState(null);
-  const [showModal, setShowModal] = useState(false);
-  const [selectedItem, setSelectedItem] = useState(null);
+  const [, setShowModal] = useState(false);
 
   const fetchData = async () => {
     setLoading(true);
     try {
-      const [overviewRes, reportRes] = await Promise.all([
-        UJualBeli.getOverview(),
-        UJualBeli.getReport()
-      ]);
-      
+      const overviewRes = await UJualBeli.getOverview();
+
       if (overviewRes.data?.success) {
         setMasterData(overviewRes.data.data);
       }
@@ -34,19 +29,12 @@ const JualBeliDashboard = () => {
     fetchData();
   }, []);
 
-  const handleOpenModal = (item) => {
-    setSelectedItem(item);
-    setShowModal(true);
-  };
-
-  const handleCloseModal = () => {
-    setShowModal(false);
-    setSelectedItem(null);
-  };
-
   if (loading) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ minHeight: "40vh" }}>
+      <div
+        className="d-flex justify-content-center align-items-center"
+        style={{ minHeight: "40vh" }}
+      >
         <Spinner animation="border" variant="primary" />
       </div>
     );
@@ -71,7 +59,12 @@ const JualBeliDashboard = () => {
                 disabled={loading || !loading}
                 title="Lihat Transaksi"
               >
-                <FileXls size={18} weight="bold" className="text-success" aria-hidden="true" />
+                <FileXls
+                  size={18}
+                  weight="bold"
+                  className="text-success"
+                  aria-hidden="true"
+                />
                 <span>Lihat Transaksi</span>
               </Button>
               <Button
@@ -95,7 +88,12 @@ const JualBeliDashboard = () => {
                 disabled={loading || !loading}
                 title="Kembali ke Ringkasan"
               >
-                <FileXls size={18} weight="bold" className="text-success" aria-hidden="true" />
+                <FileXls
+                  size={18}
+                  weight="bold"
+                  className="text-success"
+                  aria-hidden="true"
+                />
                 <span>Kembali ke Ringkasan</span>
               </Button>
             </>
@@ -134,15 +132,17 @@ const JualBeliDashboard = () => {
             <div className="col-md-6">
               <Card className="shadow-sm">
                 <Card.Body>
-                  <Card.Title className="fw-bold">Ringkasan Jual Beli</Card.Title>
+                  <Card.Title className="fw-bold">
+                    Ringkasan Jual Beli
+                  </Card.Title>
                   <Card.Text className="text-muted">
-                    Total transaksi: {masterData?.totalTransactions || 0} | 
+                    Total transaksi: {masterData?.totalTransactions || 0} |
                     Total omzet: Rp {masterData?.totalRevenue || 0}
                   </Card.Text>
                 </Card.Body>
               </Card>
             </div>
-            
+
             <div className="col-md-6">
               <Card className="shadow-sm">
                 <Card.Body>
@@ -153,13 +153,18 @@ const JualBeliDashboard = () => {
                       onClick={() => setActiveTab("overview")}
                       className="btn-sm d-flex align-items-center gap-1"
                     >
-                      <FileXls size={18} weight="bold" className="text-primary" aria-hidden="true" />
+                      <FileXls
+                        size={18}
+                        weight="bold"
+                        className="text-primary"
+                        aria-hidden="true"
+                      />
                       <span>Export</span>
                     </Button>
                     <Button
                       variant="success"
                       onClick={() => setShowModal(true)}
-                    className="btn-sm d-flex align-items-center gap-1"
+                      className="btn-sm d-flex align-items-center gap-1"
                     >
                       <Plus size={18} weight="bold" aria-hidden="true" />
                       <span>Tambah Transaksi</span>
@@ -169,14 +174,16 @@ const JualBeliDashboard = () => {
               </Card>
             </div>
           </div>
-          </Tab.Pane>
+        </Tab.Pane>
 
         <Tab.Pane eventKey="transactions">
           <div className="p-4">
             <Card className="shadow-sm">
               <Card.Body>
                 <Card.Title className="fw-bold">Transaksi Jual Beli</Card.Title>
-                <Card.Text className="text-muted">Data transaksi jual beli belum diimplementasikan.</Card.Text>
+                <Card.Text className="text-muted">
+                  Data transaksi jual beli belum diimplementasikan.
+                </Card.Text>
               </Card.Body>
             </Card>
           </div>

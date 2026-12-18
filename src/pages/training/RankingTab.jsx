@@ -1,9 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  Table,
-  Button,
-  Badge,
-} from "react-bootstrap";
+import { Table } from "react-bootstrap";
 import Swal from "sweetalert2";
 import api from "../../utils/api/common";
 
@@ -47,7 +43,8 @@ const RankingTab = () => {
     <div className="bg-white rounded-4 shadow-sm p-4">
       <Table responsive hover className="align-middle border-top-0 mb-0">
         <caption className="visually-hidden">
-          Peringkat peserta training berdasarkan total skor dan jumlah materi yang telah diselesaikan
+          Peringkat peserta training berdasarkan total skor dan jumlah materi
+          yang telah diselesaikan
         </caption>
         <thead className="table-light">
           <tr>
@@ -57,9 +54,7 @@ const RankingTab = () => {
             <th className="text-secondary fw-semibold border-0">
               Nama Anggota
             </th>
-            <th className="text-secondary fw-semibold border-0">
-              Total Skor
-            </th>
+            <th className="text-secondary fw-semibold border-0">Total Skor</th>
             <th className="text-secondary fw-semibold border-0 text-center rounded-end-2">
               Materi Selesai
             </th>
@@ -75,10 +70,10 @@ const RankingTab = () => {
                       idx === 0
                         ? "bg-warning text-white"
                         : idx === 1
-                        ? "bg-secondary text-white"
-                        : idx === 2
-                        ? "bg-orange text-white"
-                        : "bg-light text-muted"
+                          ? "bg-secondary text-white"
+                          : idx === 2
+                            ? "bg-orange text-white"
+                            : "bg-light text-muted"
                     }`}
                     style={{ width: "32px", height: "32px" }}
                   >

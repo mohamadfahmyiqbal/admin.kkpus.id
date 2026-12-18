@@ -1,8 +1,14 @@
 import { Button } from "react-bootstrap";
-import { formatRp } from "../../../utils/format";
 import { Eye, Coins } from "phosphor-react";
 
-const SaleListRows = ({ items, formatRp, onViewDetail, onViewSetoran, selectedIds, onToggleSelect }) => {
+const SaleListRows = ({
+  items,
+  formatRp,
+  onViewDetail,
+  onViewSetoran,
+  selectedIds,
+  onToggleSelect,
+}) => {
   return (
     <>
       {items.map((item, index) => (
@@ -71,7 +77,9 @@ const SaleListRows = ({ items, formatRp, onViewDetail, onViewSetoran, selectedId
           <td className="px-3 py-2 text-end">{formatRp(item.piutang)}</td>
 
           {/* Diskon Pelunasan */}
-          <td className="px-3 py-2 text-end">{formatRp(item.diskonPelunasan)}</td>
+          <td className="px-3 py-2 text-end">
+            {formatRp(item.diskonPelunasan)}
+          </td>
 
           {/* Sisa Cicilan */}
           <td className="px-3 py-2 text-end">{formatRp(item.sisaCicilan)}</td>

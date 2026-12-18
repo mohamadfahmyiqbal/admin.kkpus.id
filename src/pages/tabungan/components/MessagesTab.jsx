@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { Button, Card, Table, Badge, Spinner } from "react-bootstrap";
-import { Plus, FileArrowDown, Trash, FolderOpen } from "phosphor-react";
+import { Button, Card, Table, Spinner, Badge } from "react-bootstrap";
+import { Plus, Trash } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../utils/api/common";
 
@@ -8,8 +8,7 @@ const MessagesTab = ({ onRefresh }) => {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [newMessage, setNewMessage] = useState("");
-  const [showNewMessageModal, setShowNewMessageModal] = useState(false);
-  const [selectedMessage, setSelectedMessage] = useState(null);
+  const [, setShowNewMessageModal] = useState(false);
 
   const fetchMessages = async () => {
     setLoading(true);
@@ -19,7 +18,11 @@ const MessagesTab = ({ onRefresh }) => {
         setMessages(res.data.data || []);
       }
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Error', text: "Gagal memuat pesan tabungan" });
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: "Gagal memuat pesan tabungan",
+      });
     } finally {
       setLoading(false);
     }
@@ -69,7 +72,10 @@ const MessagesTab = ({ onRefresh }) => {
 
   if (loading) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ minHeight: "40vh" }}>
+      <div
+        className="d-flex justify-content-center align-items-center"
+        style={{ minHeight: "40vh" }}
+      >
         <Spinner animation="border" variant="primary" />
       </div>
     );
@@ -79,8 +85,10 @@ const MessagesTab = ({ onRefresh }) => {
     <Card className="shadow-sm">
       <Card.Body>
         <Card.Title className="fw-bold mb-4">Pesan Tabungan</Card.Title>
-        <Card.Text className="text-muted">Kelola pesan untuk anggota tabungan</Card.Text>
-        
+        <Card.Text className="text-muted">
+          Kelola pesan untuk anggota tabungan
+        </Card.Text>
+
         <div className="d-flex justify-content-between align-items-center mb-3">
           <Badge bg="primary" className="me-2">
             {messages.length}
@@ -109,7 +117,9 @@ const MessagesTab = ({ onRefresh }) => {
               messages.map((msg) => (
                 <tr key={msg.id} className="align-middle">
                   <td className="fw-medium text-dark">{msg.content}</td>
-                  <td className="text-center text-muted">{new Date(msg.created_at).toLocaleString()}</td>
+                  <td className="text-center text-muted">
+                    {new Date(msg.created_at).toLocaleString()}
+                  </td>
                   <td className="text-center">
                     <Badge
                       className={`fw-bold ${msg.read ? "text-secondary" : "text-success"}`}
@@ -145,7 +155,8 @@ const MessagesTab = ({ onRefresh }) => {
               <Card.Body>
                 <Card.Title className="fw-bold mb-3">Tambah Pesan</Card.Title>
                 <Card.Text className="text-muted">
-                  Isi pesan untuk dikirim ke anggota tabungan. Pesan ini akan terlihat di dashboard anggota.
+                  Isi pesan untuk dikirim ke anggota tabungan. Pesan ini akan
+                  terlihat di dashboard anggota.
                 </Card.Text>
                 <div className="d-flex gap-2">
                   <input

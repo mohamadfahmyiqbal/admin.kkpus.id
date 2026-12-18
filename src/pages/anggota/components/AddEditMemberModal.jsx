@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, memo } from "react";
-import { Modal, Button, Form, Spinner, Alert } from "react-bootstrap";
+import { Modal, Button, Form, Alert } from "react-bootstrap";
 import { Plus, Pencil } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../../utils/api/common";
@@ -7,7 +7,13 @@ import api from "../../../utils/api/common";
 const MEMBER_TYPES = ["Reguler", "Luar Biasa", "Honorer"];
 const GENDERS = ["Laki-laki", "Perempuan"];
 
-const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }) => {
+const AddEditMemberModal = ({
+  show,
+  onHide,
+  mode = "create",
+  member,
+  onSuccess,
+}) => {
   const [form, setForm] = useState({
     member_no: "",
     full_name: "",
@@ -93,7 +99,8 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
 
   const validate = useCallback(() => {
     const next = {};
-    if (!form.member_no.trim()) next.member_no = "No. Anggota / NIK wajib diisi.";
+    if (!form.member_no.trim())
+      next.member_no = "No. Anggota / NIK wajib diisi.";
     if (!form.full_name.trim()) next.full_name = "Nama Lengkap wajib diisi.";
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -129,12 +136,14 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
         mode === "edit"
           ? "Data anggota berhasil diperbarui."
           : "Anggota berhasil ditambahkan.",
-        "success"
+        "success",
       );
       onSuccess?.();
       onHide();
     } catch (err) {
-      setServerError(err.response?.data?.message || "Gagal menyimpan data anggota.");
+      setServerError(
+        err.response?.data?.message || "Gagal menyimpan data anggota.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -147,12 +156,22 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
           <Modal.Title className="fw-bold fs-5 d-flex align-items-center gap-2">
             {mode === "edit" ? (
               <>
-                <Pencil size={24} className="text-primary" weight="bold" aria-hidden="true" />
+                <Pencil
+                  size={24}
+                  className="text-primary"
+                  weight="bold"
+                  aria-hidden="true"
+                />
                 <span>Edit Anggota</span>
               </>
             ) : (
               <>
-                <Plus size={24} className="text-primary" weight="bold" aria-hidden="true" />
+                <Plus
+                  size={24}
+                  className="text-primary"
+                  weight="bold"
+                  aria-hidden="true"
+                />
                 <span>Tambah Anggota</span>
               </>
             )}
@@ -178,7 +197,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
                 onChange={(e) => handleChange("member_no", e.target.value)}
               />
               {errors.member_no && (
-                <Form.Control.Feedback type="invalid">{errors.member_no}</Form.Control.Feedback>
+                <Form.Control.Feedback type="invalid">
+                  {errors.member_no}
+                </Form.Control.Feedback>
               )}
             </div>
             <div className="col-md-6">
@@ -193,11 +214,15 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
                 onChange={(e) => handleChange("full_name", e.target.value)}
               />
               {errors.full_name && (
-                <Form.Control.Feedback type="invalid">{errors.full_name}</Form.Control.Feedback>
+                <Form.Control.Feedback type="invalid">
+                  {errors.full_name}
+                </Form.Control.Feedback>
               )}
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Email</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Email
+              </Form.Label>
               <Form.Control
                 type="email"
                 id="email"
@@ -207,7 +232,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">No. HP / Telepon</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                No. HP / Telepon
+              </Form.Label>
               <Form.Control
                 type="tel"
                 id="phone_number"
@@ -217,7 +244,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Jenis Anggota</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Jenis Anggota
+              </Form.Label>
               <Form.Select
                 id="member_type"
                 value={form.member_type}
@@ -231,7 +260,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               </Form.Select>
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Jenis Kelamin</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Jenis Kelamin
+              </Form.Label>
               <Form.Select
                 id="gender"
                 value={form.gender}
@@ -246,7 +277,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               </Form.Select>
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Tanggal Lahir</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Tanggal Lahir
+              </Form.Label>
               <Form.Control
                 type="date"
                 id="date_of_brith"
@@ -255,7 +288,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Tanggal Bergabung</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Tanggal Bergabung
+              </Form.Label>
               <Form.Control
                 type="date"
                 id="join_date"
@@ -264,7 +299,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">NIK KTP</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                NIK KTP
+              </Form.Label>
               <Form.Control
                 id="nik_ktp"
                 placeholder="NIK KTP"
@@ -273,7 +310,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-12">
-              <Form.Label className="fw-bold small text-dark mb-1">Alamat</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Alamat
+              </Form.Label>
               <Form.Control
                 as="textarea"
                 rows={3}
@@ -284,7 +323,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Status</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Status
+              </Form.Label>
               <Form.Select
                 id="status"
                 value={form.status}
@@ -295,7 +336,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               </Form.Select>
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Status ID</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Status ID
+              </Form.Label>
               <Form.Control
                 id="status_id"
                 placeholder="Status ID"
@@ -304,7 +347,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Provinsi ID</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Provinsi ID
+              </Form.Label>
               <Form.Control
                 id="province_id"
                 placeholder="Provinsi ID"
@@ -313,7 +358,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Kota ID</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Kota ID
+              </Form.Label>
               <Form.Control
                 id="city_id"
                 placeholder="Kota ID"
@@ -322,7 +369,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Kecamatan ID</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Kecamatan ID
+              </Form.Label>
               <Form.Control
                 id="district_id"
                 placeholder="Kecamatan ID"
@@ -331,7 +380,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Kelurahan ID</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Kelurahan ID
+              </Form.Label>
               <Form.Control
                 id="subdistrict_id"
                 placeholder="Kelurahan ID"
@@ -340,7 +391,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">RT</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                RT
+              </Form.Label>
               <Form.Control
                 id="rt"
                 placeholder="RT"
@@ -349,7 +402,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">RW</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                RW
+              </Form.Label>
               <Form.Control
                 id="rw"
                 placeholder="RW"
@@ -358,7 +413,9 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Foto KTP</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Foto KTP
+              </Form.Label>
               <Form.Control
                 id="ktp_photo_path"
                 placeholder="Foto KTP path"
@@ -367,21 +424,29 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Foto Selfie</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Foto Selfie
+              </Form.Label>
               <Form.Control
                 id="selfie_photo_path"
                 placeholder="Foto Selfie path"
                 value={form.selfie_photo_path}
-                onChange={(e) => handleChange("selfie_photo_path", e.target.value)}
+                onChange={(e) =>
+                  handleChange("selfie_photo_path", e.target.value)
+                }
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">Foto Profil</Form.Label>
+              <Form.Label className="fw-bold small text-dark mb-1">
+                Foto Profil
+              </Form.Label>
               <Form.Control
                 id="profile_photo_path"
                 placeholder="Foto Profil path"
                 value={form.profile_photo_path}
-                onChange={(e) => handleChange("profile_photo_path", e.target.value)}
+                onChange={(e) =>
+                  handleChange("profile_photo_path", e.target.value)
+                }
               />
             </div>
           </div>
@@ -401,7 +466,11 @@ const AddEditMemberModal = ({ show, onHide, mode = "create", member, onSuccess }
             disabled={submitting}
             className="d-flex align-items-center gap-2 fw-semibold px-4 shadow-sm"
           >
-            {submitting ? "Menyimpan..." : mode === "edit" ? "Perbarui" : "Simpan"}
+            {submitting
+              ? "Menyimpan..."
+              : mode === "edit"
+                ? "Perbarui"
+                : "Simpan"}
           </Button>
         </Modal.Footer>
       </Form>

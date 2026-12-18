@@ -1,9 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  Table,
-  Button,
-  Badge,
-} from "react-bootstrap";
+import { Table, Button } from "react-bootstrap";
 import Swal from "sweetalert2";
 import { PencilSimple, Trash } from "phosphor-react";
 import api from "../../utils/api/common";
@@ -72,7 +68,8 @@ const MaterialTab = ({ onEdit }) => {
     <div className="bg-white rounded-4 shadow-sm p-4">
       <Table responsive hover className="align-middle border-top-0 mb-0">
         <caption className="visually-hidden">
-          Daftar materi pelatihan meliputi urutan, judul, tipe, dan aksi pengelolaan
+          Daftar materi pelatihan meliputi urutan, judul, tipe, dan aksi
+          pengelolaan
         </caption>
         <thead className="table-light">
           <tr>
@@ -82,9 +79,7 @@ const MaterialTab = ({ onEdit }) => {
             <th className="text-secondary fw-semibold border-0">
               Judul Materi
             </th>
-            <th className="text-secondary fw-semibold border-0">
-              Tipe
-            </th>
+            <th className="text-secondary fw-semibold border-0">Tipe</th>
             <th className="text-secondary fw-semibold border-0 text-center rounded-end-2">
               Aksi
             </th>

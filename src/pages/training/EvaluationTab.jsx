@@ -1,9 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  Table,
-  Button,
-  Badge,
-} from "react-bootstrap";
+import { Table, Button } from "react-bootstrap";
 import Swal from "sweetalert2";
 import { PencilSimple, Trash } from "phosphor-react";
 import api from "../../utils/api/common";
@@ -13,7 +9,8 @@ const BASE_URL = "/training/admin";
 const trainingService = {
   getEvaluations: () => api.get(`${BASE_URL}/evaluations`),
   createEvaluation: (data) => api.post(`${BASE_URL}/evaluations`, data),
-  updateEvaluation: (id, data) => api.put(`${BASE_URL}/evaluations/${id}`, data),
+  updateEvaluation: (id, data) =>
+    api.put(`${BASE_URL}/evaluations/${id}`, data),
   deleteEvaluation: (id) => api.delete(`${BASE_URL}/evaluations/${id}`),
 };
 
@@ -60,7 +57,8 @@ const EvaluationTab = ({ onEdit }) => {
     <div className="bg-white rounded-4 shadow-sm p-4">
       <Table responsive hover className="align-middle border-top-0 mb-0">
         <caption className="visually-hidden">
-          Daftar soal evaluasi meliputi pertanyaan, kunci jawaban, poin, dan aksi pengelolaan
+          Daftar soal evaluasi meliputi pertanyaan, kunci jawaban, poin, dan
+          aksi pengelolaan
         </caption>
         <thead className="table-light">
           <tr>
@@ -70,9 +68,7 @@ const EvaluationTab = ({ onEdit }) => {
             <th className="text-secondary fw-semibold border-0">
               Kunci Jawaban
             </th>
-            <th className="text-secondary fw-semibold border-0">
-              Poin
-            </th>
+            <th className="text-secondary fw-semibold border-0">Poin</th>
             <th className="text-secondary fw-semibold border-0 text-center rounded-end-2">
               Aksi
             </th>

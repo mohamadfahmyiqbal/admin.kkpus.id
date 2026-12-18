@@ -31,11 +31,11 @@ const ArisanReport = () => {
             totalSetoran: 0,
             totalPenarikan: 0,
             totalProgram: 0,
-          }
+          },
         );
       }
     } catch (err) {
-      console.error("Failed to fetch data", err);
+      // Error handled by UI state
     } finally {
       setLoading(false);
     }
@@ -68,7 +68,7 @@ const ArisanReport = () => {
         pembayaran_ini: 0,
         pembayaran_lalu: 0,
         pembayaran_lalu2: 0,
-      }
+      },
     );
 
     const dTotals = danaList.reduce(
@@ -86,7 +86,7 @@ const ArisanReport = () => {
         penggunaan_ini: 0,
         penggunaan_lalu: 0,
         penggunaan_lalu2: 0,
-      }
+      },
     );
 
     return { listTotals: lTotals, danaTotals: dTotals };
@@ -125,7 +125,7 @@ const ArisanReport = () => {
 
     exportToExcel(
       dataToExport,
-      `Laporan_Arisan_${new Date().toISOString().split("T")[0]}`
+      `Laporan_Arisan_${new Date().toISOString().split("T")[0]}`,
     );
   };
 
@@ -164,20 +164,35 @@ const ArisanReport = () => {
                 >
                   {hasArisanData && (
                     <Nav.Item role="presentation">
-                      <Nav.Link eventKey="arisan" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "arisan"}>
+                      <Nav.Link
+                        eventKey="arisan"
+                        role="tab"
+                        className="fw-medium"
+                        aria-selected={effectiveActiveTab === "arisan"}
+                      >
                         Arisan
                       </Nav.Link>
                     </Nav.Item>
                   )}
                   {hasDanaData && (
                     <Nav.Item role="presentation">
-                      <Nav.Link eventKey="penggunaan_dana" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "penggunaan_dana"}>
+                      <Nav.Link
+                        eventKey="penggunaan_dana"
+                        role="tab"
+                        className="fw-medium"
+                        aria-selected={effectiveActiveTab === "penggunaan_dana"}
+                      >
                         Penggunaan Dana
                       </Nav.Link>
                     </Nav.Item>
                   )}
                   <Nav.Item role="presentation">
-                    <Nav.Link eventKey="jurnal" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "jurnal"}>
+                    <Nav.Link
+                      eventKey="jurnal"
+                      role="tab"
+                      className="fw-medium"
+                      aria-selected={effectiveActiveTab === "jurnal"}
+                    >
                       Jurnal
                     </Nav.Link>
                   </Nav.Item>

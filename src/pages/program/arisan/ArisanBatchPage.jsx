@@ -44,7 +44,7 @@ const ArisanBatchPage = () => {
         setBatches(res.data.data || []);
       }
     } catch (err) {
-      console.error("Error fetching batches:", err);
+      setBatches([]);
     } finally {
       setLoading(false);
     }
@@ -83,11 +83,10 @@ const ArisanBatchPage = () => {
         Swal.fire(
           "Berhasil",
           `Batch arisan berhasil ${editingId ? "diperbarui" : "dibuat"}`,
-          "success"
+          "success",
         );
       }
     } catch (err) {
-      console.error("Error saving batch:", err);
       Swal.fire("Error", "Gagal menyimpan data", "error");
     }
   };
@@ -103,10 +102,8 @@ const ArisanBatchPage = () => {
       monthly_installment: item.monthly_installment || "",
       jumlah_keberangkatan: item.jumlah_keberangkatan || "",
       term_months: item.cooperation_months || "",
-      period_start_month:
-        item.period_start_month || new Date().getMonth() + 1,
-      period_start_year:
-        item.period_start_year || new Date().getFullYear(),
+      period_start_month: item.period_start_month || new Date().getMonth() + 1,
+      period_start_year: item.period_start_year || new Date().getFullYear(),
       status: item.status || "DRAFT",
     });
     setShowBatchModal(true);
@@ -132,7 +129,6 @@ const ArisanBatchPage = () => {
           fetchBatches();
         }
       } catch (err) {
-        console.error("Error deleting batch:", err);
         Swal.fire("Error", "Gagal menghapus data", "error");
       }
     }
@@ -155,7 +151,8 @@ const ArisanBatchPage = () => {
       "Iuran Bulanan": parseFloat(b.monthly_installment) || 0,
       "Jumlah Keberangkatan": b.jumlah_keberangkatan || 0,
       "Tenor (Bulan)": b.term_months || 0,
-      "Periode Mulai": (b.period_start_month || "-") + "/" + (b.period_start_year || "-"),
+      "Periode Mulai":
+        (b.period_start_month || "-") + "/" + (b.period_start_year || "-"),
       Status: b.status || "-",
     }));
 
@@ -209,7 +206,8 @@ const ArisanBatchPage = () => {
               disabled={loading || batches.length === 0}
               title="Export Batch Arisan ke Excel"
             >
-              <FileXls size={20} className="text-success" aria-hidden="true" /> Export Excel
+              <FileXls size={20} className="text-success" aria-hidden="true" />{" "}
+              Export Excel
             </Button>
             <Button
               variant="success"

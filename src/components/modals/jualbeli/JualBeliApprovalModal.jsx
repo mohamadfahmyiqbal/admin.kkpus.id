@@ -1,7 +1,6 @@
 import React from "react";
 import { Modal } from "react-bootstrap";
 import JualBeliModalHeader from "./jualbeli/JualBeliModalHeader";
-import JualBeliNominalHeader from "./jualbeli/JualBeliNominalHeader";
 import JualBeliInfoCard from "./jualbeli/JualBeliInfoCard";
 import JualBeliDPProofCard from "./jualbeli/JualBeliDPProofCard";
 import JualBeliApprovalFlow from "./jualbeli/JualBeliApprovalFlow";

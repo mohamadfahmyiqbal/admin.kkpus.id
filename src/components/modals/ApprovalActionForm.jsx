@@ -1,9 +1,8 @@
-import React, { useState, useCallback } from "react";
-import { Button, Form, Alert, Card } from "react-bootstrap";
+import { useState, useCallback } from "react";
+import { Button, Form, Card, Alert } from "react-bootstrap";
 
 const ApprovalActionForm = ({
   transaction,
-  formatRp,
   onSubmit,
   onCancel,
   isLoading,
@@ -16,7 +15,7 @@ const ApprovalActionForm = ({
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = useCallback(async () => {

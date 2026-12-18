@@ -34,6 +34,7 @@ const MaterialModal = ({ show, onHide, material, onSuccess }) => {
           /* console.error: err */
         }
       };
+      loadCurriculums();
       setForm(
         material
           ? {
@@ -51,7 +52,7 @@ const MaterialModal = ({ show, onHide, material, onSuccess }) => {
               content: "",
               media_url: "",
               sequence_no: 1,
-            }
+            },
       );
     }
   }, [show, material]);
@@ -77,7 +78,7 @@ const MaterialModal = ({ show, onHide, material, onSuccess }) => {
       Swal.fire(
         "Gagal",
         err.response?.data?.message || "Terjadi kesalahan",
-        "error"
+        "error",
       );
     } finally {
       setLoading(false);
@@ -195,7 +196,11 @@ const MaterialModal = ({ show, onHide, material, onSuccess }) => {
             Batal
           </Button>
           <Button variant="primary" type="submit" disabled={loading}>
-            {loading ? <span className="spinner-border spinner-border-sm me-1" /> : "Simpan"}
+            {loading ? (
+              <span className="spinner-border spinner-border-sm me-1" />
+            ) : (
+              "Simpan"
+            )}
           </Button>
         </Modal.Footer>
       </Form>

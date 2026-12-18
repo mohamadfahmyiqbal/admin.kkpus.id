@@ -1,10 +1,21 @@
 import { useState, useEffect } from "react";
-import { Card, Spinner, Button, CardBody, CardTitle, CardText } from "react-bootstrap";
-import { Plus, FileArrowDown, Trash } from "phosphor-react";
+import {
+  Card,
+  Spinner,
+  Button,
+  // eslint-disable-next-line no-unused-vars
+  CardBody,
+  CardTitle,
+  CardText,
+} from "react-bootstrap";
+import { Plus, FileArrowDown } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../utils/api/common";
 
-const NoTabunganState = ({ onRefresh, setShowImportModal, setShowProgramModal }) => {
+const NoTabunganState = ({
+  setShowImportModal,
+  setShowProgramModal,
+}) => {
   const [loading, setLoading] = useState(true);
   const [tabunganData, setTabunganData] = useState(null);
 
@@ -31,7 +42,10 @@ const NoTabunganState = ({ onRefresh, setShowImportModal, setShowProgramModal })
 
   if (loading) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ minHeight: "40vh" }}>
+      <div
+        className="d-flex justify-content-center align-items-center"
+        style={{ minHeight: "40vh" }}
+      >
         <Spinner animation="border" variant="primary" />
       </div>
     );
@@ -43,7 +57,8 @@ const NoTabunganState = ({ onRefresh, setShowImportModal, setShowProgramModal })
         <Card.Body className="text-center py-8">
           <CardTitle className="fw-bold mb-4">Tidak Ada Tabungan</CardTitle>
           <CardText className="text-muted mb-4">
-            Belum ada data tabungan untuk ditampilkan. Klik tombol di bawah ini untuk mengimpor data atau membuat program tabungan baru.
+            Belum ada data tabungan untuk ditampilkan. Klik tombol di bawah ini
+            untuk mengimpor data atau membuat program tabungan baru.
           </CardText>
           <div className="d-flex justify-content-center gap-3">
             <Button

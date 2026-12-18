@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, Button, Form, Row, Col } from "react-bootstrap";
 import { ArrowLeft, FloppyDisk } from "phosphor-react";
@@ -17,7 +17,6 @@ const PinjamanInputModal = () => {
   });
 
   const [loading, setLoading] = useState(false);
-
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -103,7 +102,7 @@ const PinjamanInputModal = () => {
         <Button
           variant="outline-secondary"
           className="d-flex align-items-center gap-2"
-          onClick={() =>  navigate('/program/pinjaman')}
+          onClick={() => navigate("/program/pinjaman")}
           style={{ borderRadius: "8px" }}
         >
           <ArrowLeft size={18} aria-hidden="true" />
@@ -117,10 +116,14 @@ const PinjamanInputModal = () => {
             <Row>
               <Col md={6}>
                 <Form.Group className="mb-3">
-                  <Form.Label className="fw-medium text-dark" htmlFor="id-bulan">
+                  <Form.Label
+                    className="fw-medium text-dark"
+                    htmlFor="id-bulan"
+                  >
                     Bulan / Tanggal <span className="text-danger">*</span>
                   </Form.Label>
-                  <Form.Control id="id-bulan"
+                  <Form.Control
+                    id="id-bulan"
                     type="date"
                     name="bulan"
                     value={formData.bulan}
@@ -135,7 +138,8 @@ const PinjamanInputModal = () => {
                   <Form.Label className="fw-medium text-dark">
                     No Transaksi
                   </Form.Label>
-                  <Form.Control aria-label="Filter Auto-generate jika kosong"
+                  <Form.Control
+                    aria-label="Filter Auto-generate jika kosong"
                     type="text"
                     name="noTransaksi"
                     value={formData.noTransaksi}
@@ -165,7 +169,8 @@ const PinjamanInputModal = () => {
               <Form.Label className="fw-medium text-dark">
                 Keperluan <span className="text-danger">*</span>
               </Form.Label>
-              <Form.Control aria-label="Filter Contoh: Penambahan modal awal"
+              <Form.Control
+                aria-label="Filter Contoh: Penambahan modal awal"
                 as="textarea"
                 rows={3}
                 name="keperluan"
@@ -200,7 +205,8 @@ const PinjamanInputModal = () => {
                   <Form.Label className="fw-medium text-dark">
                     Jumlah (Rp) <span className="text-danger">*</span>
                   </Form.Label>
-                  <Form.Control aria-label="Filter 0"
+                  <Form.Control
+                    aria-label="Filter 0"
                     type="text"
                     name="jumlah"
                     value={formData.jumlah}
