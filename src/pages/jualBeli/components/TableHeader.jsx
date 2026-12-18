@@ -1,32 +1,19 @@
+/* eslint-disable no-unused-vars */
 import { OverlayTrigger, Tooltip, Button } from "react-bootstrap";
 import { CheckCircle } from "phosphor-react";
-// eslint-disable-next-line no-unused-vars
 const TableHeader = ({
-  // eslint-disable-next-line no-unused-vars
   paginatedList,
-  // eslint-disable-next-line no-unused-vars
   currentPage,
-  // eslint-disable-next-line no-unused-vars
   onPageChange,
-  // eslint-disable-next-line no-unused-vars
   pageSize,
-  // eslint-disable-next-line no-unused-vars
   onPageSizeChange,
-  // eslint-disable-next-line no-unused-vars
   formatRp,
-  // eslint-disable-next-line no-unused-vars
   handleFilter,
-  // eslint-disable-next-line no-unused-vars
   colFilters,
-  // eslint-disable-next-line no-unused-vars
   sortConfig,
-  // eslint-disable-next-line no-unused-vars
   onSort,
-  // eslint-disable-next-line no-unused-vars
   renderSort,
-  // eslint-disable-next-line no-unused-vars
   handleReset,
-  // eslint-disable-next-line no-unused-vars
   onToggleSelectAll,
 }) => {
   // Determine which action buttons to show in the header

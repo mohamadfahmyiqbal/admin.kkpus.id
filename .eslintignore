@@ -1,0 +1,8 @@
+# Ignore generated/artifact files
+backup-stash/
+scripts/
+playwright-report/
+node_modules/
+dist/
+build/
+*.log
