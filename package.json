@@ -9,7 +9,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "ESLINT_USE_FLAT_CONFIG=false eslint . --ext js,jsx --report-unused-disable-directives",
-    "lint:fix": "ESLINT_USE_FLAT_CONFIG=false eslint . --ext js,jsx --fix"
+    "lint:fix": "ESLINT_USE_FLAT_CONFIG=false eslint . --ext js,jsx --fix",
+    "test": "playwright test",
+    "test:update-snapshots": "playwright test --update-snapshots",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed"
   },
   "dependencies": {
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
@@ -42,9 +46,12 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.2",
+    "axe-core": "^4.14.1",
+    "axe-playwright": "^2.2.2",
     "eslint": "^8.57.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^4.6.2",
+    "playwright": "^1.66.1",
     "sharp": "^0.35.5",
     "vite": "^8.0.14",
     "vite-plugin-pwa": "^2.0.0"

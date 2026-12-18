@@ -16,7 +16,12 @@
   --splashx-orb-teal: rgba(0, 217, 166, 0.25);
 
   z-index: 9999;
-  background: radial-gradient(circle, var(--splashx-bg-bright) 0%, var(--splashx-bg-mid) 60%, var(--splashx-bg-deep) 100%);
+  background: radial-gradient(
+    circle,
+    var(--splashx-bg-bright) 0%,
+    var(--splashx-bg-mid) 60%,
+    var(--splashx-bg-deep) 100%
+  );
   justify-content: center;
   align-items: center;
   width: 100%;
@@ -31,7 +36,8 @@
 
 .splashx-stars {
   pointer-events: none;
-  background-image: radial-gradient(2px 2px at 20px 30px, var(--splashx-white-40), #0000),
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, var(--splashx-white-40), #0000),
     radial-gradient(2px 2px at 40px 70px, var(--splashx-white-26), #0000),
     radial-gradient(1px 1px at 90px 40px, var(--splashx-white-4d), #0000);
   background-size: 450px 150px;
@@ -44,8 +50,13 @@
 }
 
 @keyframes twinkle {
-  0%, 100% { opacity: 0.7; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .splashx-orb {
@@ -100,7 +111,11 @@
 
 .splashx-title-green {
   color: var(--color-brand-primary);
-  background: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--splashx-accent-teal) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-brand-primary) 0%,
+    var(--splashx-accent-teal) 100%
+  );
   -webkit-text-fill-color: transparent;
   -webkit-background-clip: text;
 }
@@ -145,16 +160,15 @@
 }
 
 .splashx-loading-progress {
-  background: linear-gradient(90deg, var(--splashx-accent-green), var(--splashx-accent-blue));
+  background: linear-gradient(
+    90deg,
+    var(--splashx-accent-green),
+    var(--splashx-accent-blue)
+  );
   border-radius: 99px;
   height: 100%;
-  animation: 3.5s ease-in-out infinite loadingProgress;
-}
-
-@keyframes loadingProgress {
-  0% { width: 0%; transform: translateX(-100%); }
-  50% { width: 75%; transform: translateX(0%); }
-  100% { width: 100%; transform: translateX(0%); }
+  width: 0%;
+  transition: width 0.3s ease-out;
 }
 
 .splashx-loading-text {
@@ -230,6 +244,14 @@
   flex-shrink: 0;
 }
 
+.splashx-skip-btn {
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.splashx-control-btn {
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
 /* Mobile responsive */
 @media (max-width: 576px) {
   .splashx-content {
@@ -278,17 +300,17 @@
   .splashx-stars {
     animation: none;
   }
-  
+
   .splashx-orb-left,
   .splashx-orb-right {
     animation: none;
   }
-  
+
   .splashx-loading-progress {
     animation: none;
     width: 100%;
   }
-  
+
   .splashx-title-green {
     animation: none;
   }

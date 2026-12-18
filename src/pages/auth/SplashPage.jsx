@@ -20,6 +20,8 @@ const SplashPage = () => {
   const [imageError, setImageError] = useState(false);
   const [msgIndex, setMsgIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [timerStartedAt, setTimerStartedAt] = useState(null);
+  const [elapsedOnPause, setElapsedOnPause] = useState(0);
   const navigate = useNavigate();
   const timerRef = useRef(null);
   const intervalRef = useRef(null);
@@ -32,9 +34,20 @@ const SplashPage = () => {
 
   // Pause freezes both the message rotation and the redirect timer (WCAG 2.2.1).
   const handlePauseToggle = useCallback(() => {
-    setIsPaused((prev) => !prev);
-  }, []);
+    setIsPaused((prev) => {
+      const next = !prev;
+      if (next) {
+        // Pausing: capture elapsed time so the countdown can resume correctly.
+        if (timerStartedAt !== null) {
+          setElapsedOnPause((prev) => prev + (Date.now() - timerStartedAt));
+          setTimerStartedAt(null);
+        }
+      }
+      return next;
+    });
+  }, [setTimerStartedAt, timerStartedAt]);
 
+  // Message rotation pauses when user pauses (WCAG 2.2.2).
   useEffect(() => {
     if (isPaused) return undefined;
     intervalRef.current = setInterval(() => {
@@ -46,13 +59,29 @@ const SplashPage = () => {
     };
   }, [isPaused]);
 
+  // Redirect timer respects pause: elapsed time is banked while paused,
+  // and only the remaining time runs when unpaused (WCAG 2.2.1).
   useEffect(() => {
     if (isPaused) return undefined;
-    timerRef.current = setTimeout(handleSkip, APP.SPLASH_REDIRECT_MS);
+
+    const now = Date.now();
+    const startedAt = timerStartedAt !== null ? timerStartedAt : now;
+    setTimerStartedAt(startedAt);
+
+    const elapsed = elapsedOnPause + (now - startedAt);
+    const remaining = Math.max(0, APP.SPLASH_REDIRECT_MS - elapsed);
+
+    timerRef.current = setTimeout(handleSkip, remaining);
     return () => {
       clearTimeout(timerRef.current);
     };
-  }, [isPaused, handleSkip]);
+  }, [isPaused, timerStartedAt, elapsedOnPause, handleSkip, setTimerStartedAt]);
+
+  // Progress bar synced to the actual redirect timer (not an independent CSS loop).
+  const now = Date.now();
+  const activeElapsed = timerStartedAt !== null ? now - timerStartedAt : 0;
+  const totalElapsed = elapsedOnPause + activeElapsed;
+  const progressPct = Math.min(100, Math.floor((totalElapsed / APP.SPLASH_REDIRECT_MS) * 100));
 
   // HAPUS: purgeCacheAndCookies - melanggar privasi pengguna
   // Cookie dan localStorage tidak boleh dihapus tanpa izin eksplisit
@@ -83,7 +112,10 @@ const SplashPage = () => {
           <div className="splashx-mosque-illustration">
             {imageError ? (
               <div className="splashx-mosque-fallback" aria-hidden="true">
-                <FaBuilding className="splashx-mosque-icon" aria-hidden="true" />
+                <FaBuilding
+                  className="splashx-mosque-icon"
+                  aria-hidden="true"
+                />
                 <span className="visually-hidden">Logo PUS gagal dimuat</span>
               </div>
             ) : (
@@ -91,6 +123,10 @@ const SplashPage = () => {
                 src="/assets/icons/PUSlogo.png"
                 alt="Logo PUS"
                 className="splashx-mosque-image"
+                width="280"
+                height="280"
+                decoding="async"
+                data-testid="splash-logo"
                 onError={() => setImageError(true)}
               />
             )}
@@ -103,11 +139,23 @@ const SplashPage = () => {
               aria-label="Memuat aplikasi"
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-valuetext="Memuat"
+              aria-valuenow={progressPct}
+              aria-valuetext={`Memuat ${progressPct}%`}
+              data-testid="splash-progress-bar"
             >
-              <div className="splashx-loading-progress" aria-hidden="true" />
+              <div
+                className="splashx-loading-progress"
+                aria-hidden="true"
+                style={{ width: `${progressPct}%` }}
+                data-testid="splash-progress-fill"
+              />
             </div>
-            <p className="splashx-loading-text" aria-live="polite" aria-atomic="true">
+            <p
+              className="splashx-loading-text"
+              aria-live="polite"
+              aria-atomic="true"
+              data-testid="splash-loading-text"
+            >
               {LOADING_MESSAGES[msgIndex]}
             </p>
           </div>
@@ -118,6 +166,7 @@ const SplashPage = () => {
               variant="outline-light"
               size="sm"
               className="splashx-control-btn"
+              data-testid="splash-pause-btn"
               onClick={handlePauseToggle}
               aria-label={isPaused ? "Lanjutkan animasi" : "Jeda animasi"}
               aria-pressed={isPaused}
@@ -140,6 +189,7 @@ const SplashPage = () => {
               variant="outline-light"
               size="sm"
               className="splashx-skip-btn"
+              data-testid="splash-skip-btn"
               onClick={handleSkip}
               aria-label="Lewati halaman pembuka dan langsung ke login"
             >
