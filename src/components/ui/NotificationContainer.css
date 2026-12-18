@@ -1,0 +1,151 @@
+/* ================================================================
+   NotificationContainer — Global inline notifications
+   WCAG 2.2 AA compliant
+   ================================================================ */
+
+.notification-container {
+  position: fixed;
+  top: var(--space-5, 1rem);
+  right: var(--space-5, 1rem);
+  z-index: var(--z-toast, 1080);
+  pointer-events: none;
+}
+
+.notification-container .notification-alert {
+  pointer-events: auto;
+  border: none;
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1));
+  padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+  animation: notification-slide-in 0.3s ease-out forwards;
+}
+
+.notification-alert .notification-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.notification-alert.alert-success .notification-icon {
+  color: var(--color-success, #16a34a);
+}
+
+.notification-alert.alert-danger .notification-icon {
+  color: var(--color-danger, #dc2626);
+}
+
+.notification-alert.alert-warning .notification-icon {
+  color: var(--color-warning, #d97706);
+}
+
+.notification-alert.alert-info .notification-icon {
+  color: var(--color-info, #0ea5e9);
+}
+
+.notification-message {
+  font-size: var(--font-size-sm, 0.875rem);
+  line-height: var(--line-height-normal, 1.5);
+  color: inherit;
+}
+
+.notification-close-btn {
+  padding: var(--space-1, 0.25rem);
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.notification-close-btn:hover {
+  opacity: 1;
+}
+
+/* Alert variant overrides for dark mode */
+[data-theme="dark"] .notification-alert.alert-success {
+  background-color: var(--color-success-light, #f0fdf4);
+  color: var(--color-success, #16a34a);
+  border-color: var(--color-success-border, #dcfce7);
+}
+
+[data-theme="dark"] .notification-alert.alert-danger {
+  background-color: var(--color-danger-light, #fef2f2);
+  color: var(--color-danger, #dc2626);
+  border-color: var(--color-danger-border, #fee2e2);
+}
+
+[data-theme="dark"] .notification-alert.alert-warning {
+  background-color: var(--color-warning-light, #fffbeb);
+  color: var(--color-warning, #d97706);
+  border-color: var(--color-warning-border, #fde68a);
+}
+
+[data-theme="dark"] .notification-alert.alert-info {
+  background-color: var(--color-info-light, #f0f9ff);
+  color: var(--color-info, #0ea5e9);
+  border-color: var(--color-info-border, #bae6fd);
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .notification-alert {
+  background-color: var(--color-bg-surface, #1e293b);
+  color: var(--color-text-primary, #f1f5f9);
+  border-color: var(--color-border-default, #334155);
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.3));
+}
+
+[data-theme="dark"] .notification-alert.alert-success {
+  background-color: rgba(22, 163, 74, 0.15);
+  border-color: var(--color-success, #16a34a);
+  color: var(--color-success, #4ade80);
+}
+
+[data-theme="dark"] .notification-alert.alert-danger {
+  background-color: rgba(220, 38, 38, 0.15);
+  border-color: var(--color-danger, #dc2626);
+  color: var(--color-danger, #f87171);
+}
+
+[data-theme="dark"] .notification-alert.alert-warning {
+  background-color: rgba(217, 119, 6, 0.15);
+  border-color: var(--color-warning, #d97706);
+  color: var(--color-warning, #fbbf24);
+}
+
+[data-theme="dark"] .notification-alert.alert-info {
+  background-color: rgba(14, 165, 233, 0.15);
+  border-color: var(--color-info, #0ea5e9);
+  color: var(--color-info, #38bdf8);
+}
+
+/* Animations */
+@keyframes notification-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(100%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .notification-alert {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 576px) {
+  .notification-container {
+    top: var(--space-3, 0.75rem);
+    right: var(--space-3, 0.75rem);
+    left: var(--space-3, 0.75rem);
+  }
+
+  .notification-alert {
+    min-width: auto !important;
+    max-width: none !important;
+    width: 100%;
+  }
+}

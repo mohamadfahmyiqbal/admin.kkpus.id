@@ -16,6 +16,8 @@ import { initSocket, disconnectSocket } from "./utils/api/socket";
 import PwaUpdatePrompt from "./components/pwa/PwaUpdatePrompt";
 import OfflineIndicator from "./components/pwa/OfflineIndicator";
 import { ThemeProvider } from "./context/ThemeContext";
+import NotificationProvider from "./context/NotificationContext";
+import NotificationContainer from "./components/ui/NotificationContainer";
 
 /**
  * Production env guard — shows a user-friendly error screen when
@@ -34,24 +36,40 @@ const EnvErrorScreen = () => (
     }}
   >
     <div
+      className="error-content"
       style={{
-        textAlign: "center",
-        padding: "2rem",
-        maxWidth: "480px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        minHeight: "100vh",
+        fontFamily: "system-ui, sans-serif",
+        backgroundColor: "#f8fafc",
       }}
     >
-      <div style={{ fontSize: "48px", marginBottom: "16px" }}>⚠️</div>
-      <h1 style={{ color: "#dc2626", fontSize: "1.5rem", marginBottom: "12px" }}>
-        Konfigurasi Belum Lengkap
-      </h1>
-      <p style={{ color: "#64748b", marginBottom: "24px", lineHeight: 1.6 }}>
-        Alamat API belum dikonfigurasi. Jika Anda melihat ini setelah
-        pembaruan, silakan klik <strong>Perbarui Sekarang</strong> di pojok
-        kanan bawah untuk memuat versi terbaru.
-      </p>
-      <p style={{ color: "#94a3b8", fontSize: "0.875rem" }}>
-        Hubungi administrator sistem jika masalah berlanjut.
-      </p>
+      <div
+        style={{
+          textAlign: "center",
+          padding: "2rem",
+          maxWidth: "480px",
+        }}
+      >
+        <div style={{ fontSize: "48px", marginBottom: "16px" }}>⚠️</div>
+        <h1
+          style={{ color: "#dc2626", fontSize: "1.5rem", marginBottom: "12px" }}
+        >
+          Konfigurasi Belum Lengkap
+        </h1>
+        <p
+          style={{ color: "#64748b", marginBottom: "24px", lineHeight: 1.6 }}
+        >
+          Alamat API belum dikonfigurasi. Jika Anda melihat ini setelah pembaruan,
+          silakan klik <strong>Perbarui Sekarang</strong> di pojok kanan bawah
+          untuk memuat versi terbaru.
+        </p>
+        <p style={{ color: "#94a3b8", fontSize: "0.875rem" }}>
+          Hubungi administrator sistem jika masalah berlanjut.
+        </p>
+      </div>
     </div>
   </div>
 );
@@ -93,17 +111,20 @@ const App = () => {
 
   return (
     <ThemeProvider>
-      <ErrorBoundary>
-        <OfflineIndicator />
-        <PwaUpdatePrompt />
-        {isEnvMissing ? (
-          <EnvErrorScreen />
-        ) : (
-          <>
-            <RouterProvider router={router} />
-          </>
-        )}
-      </ErrorBoundary>
+      <NotificationProvider>
+        <ErrorBoundary>
+          <OfflineIndicator />
+          <PwaUpdatePrompt />
+          {isEnvMissing ? (
+            <EnvErrorScreen />
+          ) : (
+            <>
+              <RouterProvider router={router} />
+              <NotificationContainer />
+            </>
+          )}
+        </ErrorBoundary>
+      </NotificationProvider>
     </ThemeProvider>
   );
 };

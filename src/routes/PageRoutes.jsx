@@ -6,7 +6,7 @@ const PAGE_COMPONENTS = {
     isProtected: false,
   },
   authLogin: {
-    component: lazy(() => import("../pages/auth/LoginPage")),
+    component: lazy(() => import("../pages/auth/LoginScreen")),
     isProtected: false,
   },
   dashboard: {
@@ -78,7 +78,9 @@ const PAGE_COMPONENTS = {
     isProtected: true,
   },
   jualBeliMarginConfigPage: {
-    component: lazy(() => import("../pages/konfigurasi/JualBeliMarginConfigPage")),
+    component: lazy(
+      () => import("../pages/konfigurasi/JualBeliMarginConfigPage"),
+    ),
     isProtected: true,
   },
   pinjamanList: {
@@ -90,7 +92,9 @@ const PAGE_COMPONENTS = {
     isProtected: true,
   },
   pinjamanInputModal: {
-    component: lazy(() => import("../pages/program/pinjaman/PinjamanInputModal")),
+    component: lazy(
+      () => import("../pages/program/pinjaman/PinjamanInputModal"),
+    ),
     isProtected: true,
   },
   arisanBatchPage: {
@@ -110,26 +114,26 @@ const PAGE_COMPONENTS = {
     isProtected: true,
   },
   investasiHalalList: {
-    component: lazy(() =>
-      import("../pages/investasi/halal/InvestasiHalalListPage")
+    component: lazy(
+      () => import("../pages/investasi/halal/InvestasiHalalListPage"),
     ),
     isProtected: true,
   },
   investasiHalalReport: {
-    component: lazy(() =>
-      import("../pages/investasi/halal/InvestasiReportPage")
+    component: lazy(
+      () => import("../pages/investasi/halal/InvestasiReportPage"),
     ),
     isProtected: true,
   },
   pendanaanSyariahList: {
-    component: lazy(() =>
-      import("../pages/investasi/pendanaan/PendanaanSyariahListPage")
+    component: lazy(
+      () => import("../pages/investasi/pendanaan/PendanaanSyariahListPage"),
     ),
     isProtected: true,
   },
   pendanaanSyariahReport: {
-    component: lazy(() =>
-      import("../pages/investasi/pendanaan/PendanaanSyariahReportPage")
+    component: lazy(
+      () => import("../pages/investasi/pendanaan/PendanaanSyariahReportPage"),
     ),
     isProtected: true,
   },
