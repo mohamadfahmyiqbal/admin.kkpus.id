@@ -142,6 +142,7 @@ const ImportInvestasiModal = ({ show, onHide, onSuccess }) => {
             <div className="position-relative">
               <Form.Control
                 id="import-investasi-file"
+                type="file"
                 accept=".xlsx, .xls"
                 onChange={handleFileChange}
                 disabled={loading}
