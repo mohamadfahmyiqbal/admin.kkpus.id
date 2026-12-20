@@ -16,7 +16,7 @@ import { initSocket, disconnectSocket } from "./utils/api/socket";
 import PwaUpdatePrompt from "./components/pwa/PwaUpdatePrompt";
 import OfflineIndicator from "./components/pwa/OfflineIndicator";
 import { ThemeProvider } from "./context/ThemeContext";
-import NotificationProvider from "./context/NotificationContext";
+import { NotificationProvider } from "./context/NotificationContext";
 import NotificationContainer from "./components/ui/NotificationContainer";
 
 /**

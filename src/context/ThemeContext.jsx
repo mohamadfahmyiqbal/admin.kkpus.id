@@ -43,7 +43,7 @@ const applyTheme = (theme) => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const [theme, setTheme] = useState(() => getInitialTheme());
 
   // Terapkan tema ke DOM setiap kali berubah.
   useEffect(() => {

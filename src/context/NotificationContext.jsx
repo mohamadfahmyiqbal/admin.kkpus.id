@@ -23,33 +23,36 @@ const generateId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)
 export const NotificationProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([]);
 
-  const addNotification = useCallback((message, variant = "info", options = {}) => {
-    const id = generateId();
-    const notification = {
-      id,
-      message,
-      variant, // 'success' | 'error' | 'warning' | 'info'
-      dismissible: options.dismissible !== false,
-      duration: options.duration ?? (variant === "error" ? 0 : 5000),
-      onClose: options.onClose,
-      ...options,
-    };
-
-    setNotifications((prev) => [...prev, notification]);
-
-    // Auto-dismiss jika duration > 0
-    if (notification.duration > 0) {
-      setTimeout(() => {
-        removeNotification(id);
-      }, notification.duration);
-    }
-
-    return id;
-  }, [removeNotification]);
-
   const removeNotification = useCallback((id) => {
     setNotifications((prev) => prev.filter((n) => n.id !== id));
   }, []);
+
+  const addNotification = useCallback(
+    (message, variant = "info", options = {}) => {
+      const id = generateId();
+      const notification = {
+        id,
+        message,
+        variant, // 'success' | 'error' | 'warning' | 'info'
+        dismissible: options.dismissible !== false,
+        duration: options.duration ?? (variant === "error" ? 0 : 5000),
+        onClose: options.onClose,
+        ...options,
+      };
+
+      setNotifications((prev) => [...prev, notification]);
+
+      // Auto-dismiss jika duration > 0
+      if (notification.duration > 0) {
+        setTimeout(() => {
+          removeNotification(id);
+        }, notification.duration);
+      }
+
+      return id;
+    },
+    [removeNotification]
+  );
 
   const clearAll = useCallback(() => {
     setNotifications([]);
