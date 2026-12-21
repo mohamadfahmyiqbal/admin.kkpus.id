@@ -235,14 +235,14 @@ const CooperativeBankConfigPage = () => {
                   <tr key={acc.id}>
                     <td className="px-4">
                       <span className="badge bg-primary text-uppercase px-2 py-1">
-                        {acc.bank_code}
+                        {acc.bank_code || "-"}
                       </span>
                     </td>
-                    <td className="px-4 fw-semibold text-dark">{acc.bank_name}</td>
+                    <td className="px-4 fw-semibold text-dark">{acc.bank_name || "-"}</td>
                     <td className="px-4 text-center fw-bold text-primary font-monospace">
-                      {acc.account_number}
+                      {acc.account_number || "-"}
                     </td>
-                    <td className="px-4">{acc.account_holder}</td>
+                    <td className="px-4">{acc.account_holder || "-"}</td>
                     <td className="px-4 text-center">
                       <span className="text-muted small">{acc.branch || "-"}</span>
                     </td>
