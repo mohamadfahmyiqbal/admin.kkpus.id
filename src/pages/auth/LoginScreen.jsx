@@ -161,7 +161,7 @@ const LoginScreen = () => {
       setError(null);
       try {
         const res = await UAnggota.login({
-          email: formData.email.trim(),
+          emailHp: formData.email.trim(),
           password: formData.password,
         });
 
