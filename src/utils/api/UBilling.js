@@ -47,6 +47,22 @@ class BillingService {
   verifyManualPayment(payload) {
     return api.post("/billing/verify-manual-payment", payload);
   }
+
+  getCooperativeBanks() {
+    return api.get("/billing/cooperative-banks");
+  }
+
+  createCooperativeBank(payload) {
+    return api.post("/billing/cooperative-banks", payload);
+  }
+
+  updateCooperativeBank(id, payload) {
+    return api.put(`/billing/cooperative-banks/${id}`, payload);
+  }
+
+  deleteCooperativeBank(id) {
+    return api.delete(`/billing/cooperative-banks/${id}`);
+  }
 }
 
 const billingService = new BillingService();

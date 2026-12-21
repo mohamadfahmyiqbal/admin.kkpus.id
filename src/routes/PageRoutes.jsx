@@ -53,6 +53,10 @@ const PAGE_COMPONENTS = {
     component: lazy(() => import("../pages/konfigurasi/PaymentFeeConfigPage")),
     isProtected: true,
   },
+  cooperativeBankConfigPage: {
+    component: lazy(() => import("../pages/konfigurasi/CooperativeBankConfigPage")),
+    isProtected: true,
+  },
   landingContentPage: {
     component: lazy(() => import("../pages/konfigurasi/LandingContentPage")),
     isProtected: true,

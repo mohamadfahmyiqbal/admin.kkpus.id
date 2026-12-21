@@ -214,6 +214,7 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
           { label: "Akad", href: "akadConfigPage" },
           { label: "Nominal Simpanan", href: "simpananConfigPage" },
           { label: "Biaya Admin", href: "paymentFeeConfigPage" },
+          { label: "Rekening Koperasi", href: "cooperativeBankConfigPage" },
           { label: "Landing: Konten", href: "landingContentPage" },
           { label: "Landing: Data", href: "landingDataPage" },
           { label: "Artikel", href: "articleManagementPage" },

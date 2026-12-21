@@ -53,6 +53,7 @@ const PAGE_META = {
 
   akadConfigPage: { group: "Konfigurasi", title: "Akad" },
   paymentFeeConfigPage: { group: "Konfigurasi", title: "Biaya Admin" },
+  cooperativeBankConfigPage: { group: "Konfigurasi", title: "Rekening Koperasi" },
   landingContentPage: { group: "Konfigurasi", title: "Landing: Konten" },
   landingDataPage: { group: "Konfigurasi", title: "Landing: Data" },
   articleManagementPage: { group: "Konfigurasi", title: "Artikel" },
