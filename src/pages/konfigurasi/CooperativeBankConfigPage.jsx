@@ -5,6 +5,7 @@ import {
   Card,
   Spinner,
   Form,
+  Row,
   Table,
   Badge,
   Modal,
@@ -289,7 +290,7 @@ const CooperativeBankConfigPage = () => {
         </Modal.Header>
         <Modal.Body>
           <Form onSubmit={handleSave}>
-            <Form.Row>
+            <Row>
               <Form.Group as={Col} md={6} controlId="bank_code">
                 <Form.Label>Kode Bank</Form.Label>
                 <Form.Control
@@ -312,7 +313,7 @@ const CooperativeBankConfigPage = () => {
                   required
                 />
               </Form.Group>
-            </Form.Row>
+            </Row>
 
             <Form.Group className="mt-3" controlId="account_number">
               <Form.Label>Nomor Rekening</Form.Label>
