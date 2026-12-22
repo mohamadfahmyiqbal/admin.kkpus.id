@@ -9,6 +9,7 @@
 .pbs-login-screen {
   --pbs-navbar-height: 74px;
   min-height: 100vh;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   background-color: var(--color-bg-body, #f8fafc);
@@ -67,16 +68,11 @@
 
 /* ---- Main Content ---- */
 .pbs-login-main {
-  padding-top: var(--pbs-navbar-height); /* Height of fixed navbar */
-  min-height: calc(100vh - var(--pbs-navbar-height));
-  min-height: calc(100svh - var(--pbs-navbar-height));
-  overflow-y: auto;
-  background: linear-gradient(
-    164deg,
-    var(--color-header-bg-start, #13547A) 0%,
-    #2a7a8c 50%,
-    var(--color-brand-primary, #00896d) 78%
-  );
+  padding-top: var(--pbs-navbar-height);
+  flex: 1;
+  min-height: auto;
+  overflow-y: visible;
+  background: linear-gradient(90deg, #02113d 0%, #031b5a 50%, #05246f 100%);
   position: relative;
 }
 
@@ -494,6 +490,10 @@
   border-color: var(--color-brand-primary, #00896d);
   color: var(--color-text-inverse, #ffffff);
   min-height: 52px; /* WCAG 2.5.5 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   transition: background-color 0.2s ease, border-color 0.2s ease,
     transform 0.1s ease, box-shadow 0.2s ease;
 }
