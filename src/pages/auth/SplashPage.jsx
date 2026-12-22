@@ -1,4 +1,3 @@
-import React from 'react';
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Container, Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";

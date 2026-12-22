@@ -1,4 +1,3 @@
-import React from 'react';
 import { useState, useMemo, useEffect } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
 import { Table, Spinner } from "react-bootstrap";

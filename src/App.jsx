@@ -1,4 +1,3 @@
-import React from 'react';
 import { useEffect } from "react";
 import { RouterProvider } from "react-router-dom";
 import ErrorBoundary from "./components/ui/ErrorBoundary";

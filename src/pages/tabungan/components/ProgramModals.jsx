@@ -1,4 +1,3 @@
-import React from 'react';
 import { useState } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
 import { Modal, Table, Button, Badge } from "react-bootstrap";

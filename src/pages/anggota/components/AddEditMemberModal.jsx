@@ -1,4 +1,3 @@
-import React from 'react';
 import { useState, useCallback, useEffect, memo } from "react";
 import { Modal, Button, Form, Alert } from "react-bootstrap";
 import { Plus, Pencil } from "phosphor-react";

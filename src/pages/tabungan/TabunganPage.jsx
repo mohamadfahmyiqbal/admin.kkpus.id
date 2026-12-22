@@ -1,4 +1,3 @@
-import React from 'react';
 import { useState, useEffect } from "react";
 import { Button, Tab, Nav, Row, Col, Card, Table, Badge } from "react-bootstrap";
 import {

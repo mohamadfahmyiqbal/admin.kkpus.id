@@ -1,4 +1,3 @@
-import React from 'react';
 import { memo } from "react";
 import { List, X } from "phosphor-react";
 

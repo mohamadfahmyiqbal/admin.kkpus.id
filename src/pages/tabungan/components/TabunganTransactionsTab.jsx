@@ -1,4 +1,3 @@
-import React from 'react';
 import { useState, useEffect, useCallback } from "react";
 import { Card, Button, Form } from "react-bootstrap";
 import { MagnifyingGlass, ArrowClockwise } from "phosphor-react";

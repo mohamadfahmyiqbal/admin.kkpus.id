@@ -1,4 +1,3 @@
-import React from 'react';
 import { Card, Badge, Tab, Nav } from "react-bootstrap";
 import ApprovalTable from "./ApprovalTable";
 import { EmptyState } from "../../../components/ui/EmptyState";

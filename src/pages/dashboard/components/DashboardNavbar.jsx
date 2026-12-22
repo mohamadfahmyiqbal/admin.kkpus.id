@@ -1,4 +1,3 @@
-import React from 'react';
 // PATH: src/pages/dashboard/components/DashboardNavbar.jsx
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";

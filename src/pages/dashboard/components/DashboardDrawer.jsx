@@ -1,4 +1,3 @@
-import React from 'react';
 // PATH: src/pages/dashboard/components/DashboardDrawer.jsx
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";

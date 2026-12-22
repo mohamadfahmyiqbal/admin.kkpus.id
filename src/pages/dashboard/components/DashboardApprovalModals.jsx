@@ -1,4 +1,3 @@
-import React from 'react';
 // PATH: src/pages/dashboard/components/DashboardApprovalModals.jsx
 import { Suspense, lazy } from "react";
 import { Spinner } from "react-bootstrap";

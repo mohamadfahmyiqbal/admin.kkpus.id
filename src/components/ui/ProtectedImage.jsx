@@ -1,4 +1,3 @@
-import React from 'react';
 // path: src/components/ui/ProtectedImage.jsx
 //
 // Menampilkan gambar dokumen terproteksi. Berkas diambil lewat API dengan

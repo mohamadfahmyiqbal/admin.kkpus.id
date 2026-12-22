@@ -1,4 +1,3 @@
-import React from 'react';
 import { Button } from "react-bootstrap";
 import { Eye, Coins } from "phosphor-react";
 

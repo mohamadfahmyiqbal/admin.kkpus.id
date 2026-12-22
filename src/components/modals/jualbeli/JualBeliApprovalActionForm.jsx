@@ -1,4 +1,3 @@
-import React from 'react';
 import { useState, useCallback } from "react";
 import { Button, Form, Alert, Card } from "react-bootstrap";
 

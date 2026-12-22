@@ -1,4 +1,3 @@
-import React from 'react';
 import { useState, useEffect } from "react";
 import { Button, Card, Table, Spinner, Badge } from "react-bootstrap";
 import { Plus, Trash } from "phosphor-react";

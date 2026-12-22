@@ -1,4 +1,3 @@
-import React from 'react';
 // PATH: src/components/modals/jualbeli/JualBeliDPProofCard.jsx
 import { useState } from "react";
 import { Card, Badge, Modal, Row, Col } from "react-bootstrap";

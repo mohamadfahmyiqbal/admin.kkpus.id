@@ -1,4 +1,3 @@
-import React from 'react';
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { Card, Tab, Nav, Button } from "react-bootstrap";
 import savingsService from "../../utils/api/USavings";

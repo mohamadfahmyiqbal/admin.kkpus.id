@@ -1,4 +1,3 @@
-import React from 'react';
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useMemo, memo } from "react";
 import { Modal, Button } from "react-bootstrap";

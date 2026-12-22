@@ -1,4 +1,3 @@
-import React from 'react';
 
 import { useRegisterSW } from "virtual:pwa-register/react";
 import { Alert, Button } from "react-bootstrap";

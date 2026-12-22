@@ -1,4 +1,3 @@
-import React from 'react';
 import { Table, Spinner } from "react-bootstrap";
 
 export const ListReportTab = ({
