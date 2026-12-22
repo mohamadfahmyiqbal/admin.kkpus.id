@@ -96,12 +96,6 @@ const LayoutGlobal = ({ children, pageName }) => {
   const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    if (!userData || !Object.keys(userData).length) {
-      navigate(`/${jwtEncode({ page: "authLogin" })}`);
-    }
-  }, [userData, navigate]);
-
-  useEffect(() => {
     let rafId = 0;
     const handleResize = () => {
       if (rafId) cancelAnimationFrame(rafId);
@@ -172,7 +166,7 @@ const LayoutGlobal = ({ children, pageName }) => {
           if (el) el.focus();
         }}
       >
-        Skip to main content
+        Lewati ke konten utama
       </a>
 
       <Topbar
@@ -203,8 +197,7 @@ const LayoutGlobal = ({ children, pageName }) => {
       <div
         className="page-wrapper dashboard-page-wrapper d-flex flex-column"
         style={pageWrapperStyle}
-        data-inert={!isDesktop && isSidebarOpen ? "true" : "false"}
-      >
+        inert={!isDesktop && isSidebarOpen}>
         <div className="container-fluid px-3 px-md-4 pt-3">
           <Breadcrumb className="dashboard-breadcrumb mb-0" aria-label="Breadcrumb halaman">
             {breadcrumbItems.map((item, idx) =>
