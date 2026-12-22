@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { Container, Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { FaPlay, FaPause, FaArrowRight, FaBuilding } from "react-icons/fa";
-import { jwtEncode } from "../../utils/helpers";
+import { encodePageToken } from "../../utils/helpers";
 import { APP } from "../../constants/app";
 import "./SplashPage.css";
 
@@ -29,7 +29,7 @@ const SplashPage = () => {
   const handleSkip = useCallback(() => {
     clearTimeout(timerRef.current);
     clearInterval(intervalRef.current);
-    navigate(`/${jwtEncode({ page: "authLogin" })}`, { replace: true });
+    navigate(`/${encodePageToken({ page: "authLogin" })}`, { replace: true });
   }, [navigate]);
 
   // Pause freezes both the message rotation and the redirect timer (WCAG 2.2.1).

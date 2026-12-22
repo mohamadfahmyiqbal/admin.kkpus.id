@@ -1,5 +1,5 @@
 import axios from "axios";
-import { jwtEncode } from "../helpers";
+import { encodePageToken } from "../helpers";
 
 // Validate API base URL is properly configured
 const validateApiBaseUrl = (url) => {
@@ -45,7 +45,7 @@ api.interceptors.request.use(
 
 // Rute login memakai token halaman (lihat routes/RouterConfig.jsx: "/" dan "/:token"),
 // bukan path "/login". Redirect ke "/login" akan jatuh ke Navigate "/" -> SplashPage.
-const AUTH_LOGIN_PATH = `/${jwtEncode({ page: "authLogin" })}`;
+const AUTH_LOGIN_PATH = `/${encodePageToken({ page: "authLogin" })}`;
 
 let isRedirecting = false;
 let lastLoginTime = 0;

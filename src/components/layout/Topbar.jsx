@@ -1,7 +1,7 @@
 import { memo, useCallback, useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import SidebarToggleButton from "./SidebarToggleButton";
-import { jwtEncode } from "../../utils/helpers";
+import { encodePageToken } from "../../utils/helpers";
 import { Sun, Moon, UserCircle, SignOut } from "phosphor-react";
 import { useTheme } from "../../context/ThemeContext";
 import NotificationDropdown from "./NotificationDropdown";
@@ -21,7 +21,7 @@ export const Topbar = memo(function Topbar({
 
   const handleNav = useCallback(
     (page) => {
-      navigate(`/${jwtEncode({ page })}`);
+      navigate(`/${encodePageToken({ page })}`);
     },
     [navigate],
   );

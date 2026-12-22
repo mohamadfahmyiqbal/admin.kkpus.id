@@ -15,7 +15,7 @@ import {
 } from "phosphor-react";
 import UNotification from "../../utils/api/UNotification";
 import { getSocket } from "../../utils/api/socket";
-import { jwtEncode } from "../../utils/helpers";
+import { encodePageToken } from "../../utils/helpers";
 import "./NotificationDropdown.css";
 
 const formatRelativeTime = (dateString) => {
@@ -265,7 +265,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
       }
       setIsOpen(false);
       if (meta.targetPage) {
-        navigate(`/${jwtEncode({ page: meta.targetPage })}`);
+        navigate(`/${encodePageToken({ page: meta.targetPage })}`);
       }
     },
     [navigate]
@@ -273,7 +273,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
 
   const handleGoToDashboard = useCallback(() => {
     setIsOpen(false);
-    navigate(`/${jwtEncode({ page: "dashboard" })}`);
+    navigate(`/${encodePageToken({ page: "dashboard" })}`);
   }, [navigate]);
 
   const isPengawas = useMemo(() => {

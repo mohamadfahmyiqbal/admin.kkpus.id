@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Breadcrumb } from "react-bootstrap";
 import Topbar from "./Topbar";
 import SidebarNav from "./SidebarNav";
-import { jwtEncode } from "../../utils/helpers";
+import { encodePageToken } from "../../utils/helpers";
 import { APP } from "../../constants/app";
 import api from "../../utils/api/common";
 
@@ -129,7 +129,7 @@ const LayoutGlobal = ({ children, pageName }) => {
       // Gagal logout di server tidak boleh menghalangi logout lokal.
     }
     localStorage.removeItem("userData");
-    navigate(`/${jwtEncode({ page: "authLogin" })}`);
+    navigate(`/${encodePageToken({ page: "authLogin" })}`);
   }, [navigate]);
 
   const wrapperClassName = useMemo(
@@ -208,10 +208,10 @@ const LayoutGlobal = ({ children, pageName }) => {
               ) : item.page ? (
                 <Breadcrumb.Item
                   key={`${item.label}-${idx}`}
-                  href={`#/${jwtEncode({ page: item.page })}`}
+                  href={`#/${encodePageToken({ page: item.page })}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    navigate(`/${jwtEncode({ page: item.page })}`);
+                    navigate(`/${encodePageToken({ page: item.page })}`);
                   }}
                 >
                   {item.label}

@@ -1,6 +1,6 @@
 // PATH: src/pages/dashboard/Dashboard.jsx
 import { useState, useEffect } from "react";
-import { jwtEncode } from "../../utils/helpers";
+import { encodePageToken } from "../../utils/helpers";
 import { Row, Col, Alert } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 
@@ -49,7 +49,7 @@ const Dashboard = () => {
       membersPage: "membersPage",
     };
     const page = routeMap[pageName] || pageName;
-    if (page) navigate(`/${jwtEncode({ page })}`);
+    if (page) navigate(`/${encodePageToken({ page })}`);
   };
 
   return (

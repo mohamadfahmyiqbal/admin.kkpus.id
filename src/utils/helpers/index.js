@@ -1,4 +1,10 @@
-export const jwtEncode = (payload, options = {}) => {
+/**
+ * Token routing HALAMAN — BUKAN token autentikasi.
+ * Base64 JSON tanpa tanda tangan (alg: "none"): isinya termodifikasi-able
+ * dan bukan batas keamanan. Auth asli lewat HttpOnly cookie + server RBAC.
+ * Jangan dipakai untuk keputusan otorisasi.
+ */
+export const encodePageToken = (payload, options = {}) => {
   try {
     const data = {
       ...payload,
@@ -19,12 +25,16 @@ export const jwtEncode = (payload, options = {}) => {
     const header = { alg: "none", typ: "JWT", ver: "1.0" };
     return `${encode(header)}.${encode(data)}.`;
   } catch (err) {
-    /* console.error: "jwtEncode Error:", err */
+    /* console.error: "encodePageToken Error:", err */
     return "";
   }
 };
 
-export const jwtDecodePage = (token) => {
+/**
+ * Decode token routing HALAMAN untuk memilih halaman di EncryptedPage.
+ * Hanya membaca `page`; BUKAN verifikasi autentikasi.
+ */
+export const decodePageToken = (token) => {
   if (!token || typeof token !== "string") return null;
   try {
     const parts = token.split(".");
@@ -125,8 +135,8 @@ export const maskSensitiveData = (value, { visibleChars = 4, maskChar = '*' } = 
 };
 
 export default {
-  jwtEncode,
-  jwtDecodePage,
+  encodePageToken,
+  decodePageToken,
   formatRupiah,
   toProtectedFileRequestPath,
   SVG_FALLBACK_IMAGE,

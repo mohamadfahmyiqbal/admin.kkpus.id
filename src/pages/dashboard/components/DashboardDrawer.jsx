@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { jwtEncode } from "../../../utils/helpers";
+import { encodePageToken } from "../../../utils/helpers";
 import { X } from "phosphor-react";
 import "./DashboardDrawer.css";
 
@@ -31,7 +31,7 @@ const DashboardDrawer = ({ open, onClose }) => {
   }, [onClose]);
 
   const handleNavClick = (page) => {
-    navigate(`/${jwtEncode({ page })}`);
+    navigate(`/${encodePageToken({ page })}`);
     onClose();
   };
 

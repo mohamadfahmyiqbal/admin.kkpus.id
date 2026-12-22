@@ -34,7 +34,7 @@ import {
   FaExclamationCircle,
 } from "react-icons/fa";
 import { useNavigate, Link } from "react-router-dom";
-import { jwtEncode } from "../../utils/helpers";
+import { encodePageToken } from "../../utils/helpers";
 import UAnggota from "../../utils/api/UAnggota";
 import { useNotification } from "../../context/NotificationContext";
 import "./LoginScreen.css";
@@ -174,7 +174,7 @@ const LoginScreen = () => {
           // Navigate after short delay to show notification
           setTimeout(() => {
             if (isMounted.current) {
-              const token = jwtEncode({ page: "dashboard" });
+              const token = encodePageToken({ page: "dashboard" });
               navigate(`/${token}`);
             }
           }, 1500);
@@ -239,7 +239,7 @@ const LoginScreen = () => {
         <Container fluid>
           <Navbar.Brand
             as={Link}
-            to={`/${jwtEncode({ page: "landing" })}`}
+            to={`/${encodePageToken({ page: "landing" })}`}
             aria-label="Beranda Paguyuban Usaha Sukses"
             className="pbs-navbar-brand d-flex align-items-center gap-2 text-decoration-none"
           >
@@ -259,7 +259,7 @@ const LoginScreen = () => {
             <Nav.Item>
               <Nav.Link
                 as={Link}
-                to={`/${jwtEncode({ page: "register" })}`}
+                to={`/${encodePageToken({ page: "register" })}`}
                 className="d-flex align-items-center text-white pbs-nav-link"
                 aria-label="Daftar akun baru"
               >

@@ -14,7 +14,7 @@ import {
   FaLockOpen,
 } from "react-icons/fa";
 import { X } from "phosphor-react";
-import { jwtEncode } from "../../utils/helpers";
+import { encodePageToken } from "../../utils/helpers";
 
 const MenuItem = memo(function MenuItem({ item, currentPage, openKeys, onDropdownToggle, onNavigate }) {
   const hasChildren = Boolean(item.children && item.children.length);
@@ -241,7 +241,7 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
   const handleNavigate = (page) => {
     if (!page) return;
     setOpenKeys({});
-    navigate(`/${jwtEncode({ page })}`);
+    navigate(`/${encodePageToken({ page })}`);
     if (!isDesktop) onClose();
   };
 

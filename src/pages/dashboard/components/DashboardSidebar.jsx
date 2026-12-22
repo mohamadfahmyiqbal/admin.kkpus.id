@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { jwtEncode } from "../../../utils/helpers";
+import { encodePageToken } from "../../../utils/helpers";
 import { Menu, X, ChevronRight } from "phosphor-react";
 import "./DashboardSidebar.css";
 
@@ -34,7 +34,7 @@ const DashboardSidebar = ({ open, onToggle }) => {
   }, []);
 
   const handleNavClick = (page) => {
-    navigate(`/${jwtEncode({ page })}`);
+    navigate(`/${encodePageToken({ page })}`);
     if (window.innerWidth < 992) onToggle();
   };
 

@@ -1,7 +1,7 @@
 // PATH: src/pages/dashboard/components/DashboardNavbar.jsx
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import { jwtEncode } from "../../../utils/helpers";
+import { encodePageToken } from "../../../utils/helpers";
 import { ChevronRight } from "phosphor-react";
 import "./DashboardNavbar.css";
 
@@ -21,7 +21,7 @@ const DashboardNavbar = () => {
   const navigate = useNavigate();
 
   const handleNavClick = (page) => {
-    navigate(`/${jwtEncode({ page })}`);
+    navigate(`/${encodePageToken({ page })}`);
   };
 
   return (
