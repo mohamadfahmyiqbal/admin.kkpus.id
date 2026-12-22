@@ -54,10 +54,10 @@ const Dashboard = () => {
 
   return (
     <>
-      <a href="#main-content" className="visually-hidden-focusable pb-skip-link">
+      <a href="#main-content" className="skip-link">
         Lewati ke konten utama
       </a>
-      <main className="pb-5" id="main-content">
+      <main className="pb-5" id="main-content" role="main">
         <DashboardHeader onOpenLogs={() => handleQuickNav("reportsPage")} />
 
         <DashboardStats stats={statsList} loading={loading} />
