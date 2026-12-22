@@ -422,3 +422,157 @@
     padding: var(--space-4) 1rem;
   }
 }
+
+/* ================================================================
+   Kartu Notifikasi Dashboard — UI/UX & Visual Polish (WCAG 2.2 AA)
+   ================================================================ */
+
+/* Badge tipe notifikasi — lingkaran proporsional, kontras non-teks ≥3:1 */
+.dashboard-notif-card-badge {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Item notifikasi — touch target, hover/focus feedback */
+.dashboard-notif-card-item {
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  cursor: pointer;
+}
+
+.dashboard-notif-card-item:hover {
+  background: rgba(212, 175, 55, 0.06);
+}
+
+.dashboard-notif-card-item:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: -2px;
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: var(--radius-md);
+}
+
+.dashboard-notif-card-item:active {
+  background: rgba(212, 175, 55, 0.12);
+}
+
+/* Konten teks — judul dan body */
+.dashboard-notif-card-title {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.dashboard-notif-card-body {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--dashboard-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Waktu — kecil, netral */
+.dashboard-notif-card-time {
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Empty state — ikon + teks terpusat */
+.dashboard-notif-card-empty-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  background: rgba(100, 116, 139, 0.1);
+  color: var(--dashboard-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.dashboard-notif-card-empty-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--dashboard-text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.dashboard-notif-card-empty-sub {
+  font-size: 0.8125rem;
+  color: var(--dashboard-text-muted);
+}
+
+/* Footer tombol — link style sesuai design system */
+.dashboard-notif-card-footer-btn {
+  color: #d4af37 !important;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dashboard-notif-card-footer-btn:hover {
+  color: #020c27 !important;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.dashboard-notif-card-footer-btn:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+/* List container — tinggi fleksibel, scroll halus */
+.dashboard-notif-card-list {
+  max-height: 340px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.3) transparent;
+}
+
+.dashboard-notif-card-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dashboard-notif-card-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dashboard-notif-card-list::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 3px;
+}
+
+/* Reduced motion — nonaktifkan transisi & animasi */
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-notif-card-item,
+  .dashboard-notif-card-footer-btn,
+  .dashboard-notif-card-list {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .dashboard-notif-card-item:hover,
+  .dashboard-notif-card-item:focus-visible,
+  .dashboard-notif-card-item:active,
+  .dashboard-notif-card-footer-btn:hover {
+    background: transparent !important;
+  }
+}

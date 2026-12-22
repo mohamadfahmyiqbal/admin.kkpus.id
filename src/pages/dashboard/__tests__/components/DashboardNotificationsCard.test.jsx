@@ -12,6 +12,13 @@ describe("DashboardNotificationsCard", () => {
     render(<DashboardNotificationsCard notifications={[]} onOpenNotifications={vi.fn()} />);
     expect(screen.getByText("Tidak ada notifikasi")).toBeInTheDocument();
     expect(screen.getByText("Buka Semua Notifikasi")).toBeInTheDocument();
+    expect(screen.getByText("Semua notifikasi Anda telah dibaca")).toBeInTheDocument();
+  });
+
+  it("menampilkan ikon pada empty state", () => {
+    render(<DashboardNotificationsCard notifications={[]} onOpenNotifications={vi.fn()} />);
+    const emptyIcon = document.querySelector(".dashboard-notif-card-empty-icon");
+    expect(emptyIcon).toBeInTheDocument();
   });
 
   it("menampilkan setiap notifikasi dengan title dan body", () => {
@@ -34,13 +41,13 @@ describe("DashboardNotificationsCard", () => {
     expect(onOpenNotifications).toHaveBeenCalledTimes(1);
   });
 
-  it("menurunkan jenis badge yang tidak valid", () => {
+  it("menurunkan jenis badge yang tidak valid ke primary", () => {
     const invalidType = [{ id: 3, title: "T", body: "B", time: "x", type: "bogus" }];
     const { container } = render(
       <DashboardNotificationsCard notifications={invalidType} onOpenNotifications={vi.fn()} />,
     );
-    const icon = container.querySelector(".rounded-circle");
-    expect(icon).toHaveClass("bg-primary");
+    const badge = container.querySelector(".dashboard-notif-card-badge");
+    expect(badge).toHaveClass("bg-primary");
   });
 
   it("Card punya landmark region dengan aria-label", () => {
@@ -49,14 +56,14 @@ describe("DashboardNotificationsCard", () => {
     expect(card).toBeInTheDocument();
   });
 
-  it("badge menampilkan nama tipe notifikasi untuk aksesibilitas warna", () => {
+  it("badge menampilkan nama tipe notifikasi dalam bahasa Indonesia untuk aksesibilitas warna", () => {
     render(
       <DashboardNotificationsCard
         notifications={[{ id: 1, title: "T", body: "B", time: "x", type: "warning" }]}
         onOpenNotifications={vi.fn()}
       />
     );
-    const badge = screen.getByText("warning");
+    const badge = screen.getByLabelText("Peringatan");
     expect(badge).toBeInTheDocument();
   });
 
@@ -64,6 +71,12 @@ describe("DashboardNotificationsCard", () => {
     render(<DashboardNotificationsCard notifications={[]} onOpenNotifications={vi.fn()} />);
     const btn = screen.getByText("Buka Semua Notifikasi");
     expect(btn).toHaveStyle("min-height: 44px");
+  });
+
+  it("tombol footer berwarna emas sesuai design system", () => {
+    render(<DashboardNotificationsCard notifications={[]} onOpenNotifications={vi.fn()} />);
+    const btn = screen.getByText("Buka Semua Notifikasi");
+    expect(btn).toHaveClass("dashboard-notif-card-footer-btn");
   });
 
   it("title yang terpotong memiliki atribut title untuk baca penuh", () => {
