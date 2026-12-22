@@ -130,7 +130,12 @@ const MembersTable = ({
 
   return (
     <>
-      <span ref={tableHeadingRef} tabIndex={-1} className="visually-hidden members-table-heading">
+      <span
+        ref={tableHeadingRef}
+        tabIndex={-1}
+        className="visually-hidden members-table-heading"
+        aria-label="Daftar anggota koperasi"
+      >
         Daftar anggota koperasi
       </span>
 

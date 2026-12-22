@@ -186,41 +186,45 @@ const AddEditMemberModal = ({
           )}
           <div className="row g-3">
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="member_no" className="fw-bold small text-dark mb-1">
                 No. Anggota / NIK <span className="text-danger">*</span>
               </Form.Label>
               <Form.Control
-                isInvalid={!!errors.member_no}
                 id="member_no"
                 placeholder="Masukkan No. Anggota / NIK"
                 value={form.member_no}
                 onChange={(e) => handleChange("member_no", e.target.value)}
+                isInvalid={!!errors.member_no}
+                aria-invalid={errors.member_no ? "true" : undefined}
+                aria-describedby={errors.member_no ? "member_no-feedback" : undefined}
               />
               {errors.member_no && (
-                <Form.Control.Feedback type="invalid">
+                <Form.Control.Feedback type="invalid" id="member_no-feedback">
                   {errors.member_no}
                 </Form.Control.Feedback>
               )}
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="full_name" className="fw-bold small text-dark mb-1">
                 Nama Lengkap <span className="text-danger">*</span>
               </Form.Label>
               <Form.Control
-                isInvalid={!!errors.full_name}
                 id="full_name"
                 placeholder="Masukkan nama lengkap"
                 value={form.full_name}
                 onChange={(e) => handleChange("full_name", e.target.value)}
+                isInvalid={!!errors.full_name}
+                aria-invalid={errors.full_name ? "true" : undefined}
+                aria-describedby={errors.full_name ? "full_name-feedback" : undefined}
               />
               {errors.full_name && (
-                <Form.Control.Feedback type="invalid">
+                <Form.Control.Feedback type="invalid" id="full_name-feedback">
                   {errors.full_name}
                 </Form.Control.Feedback>
               )}
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="email" className="fw-bold small text-dark mb-1">
                 Email
               </Form.Label>
               <Form.Control
@@ -232,7 +236,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="phone_number" className="fw-bold small text-dark mb-1">
                 No. HP / Telepon
               </Form.Label>
               <Form.Control
@@ -244,7 +248,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="member_type" className="fw-bold small text-dark mb-1">
                 Jenis Anggota
               </Form.Label>
               <Form.Select
@@ -260,7 +264,7 @@ const AddEditMemberModal = ({
               </Form.Select>
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="gender" className="fw-bold small text-dark mb-1">
                 Jenis Kelamin
               </Form.Label>
               <Form.Select
@@ -277,7 +281,7 @@ const AddEditMemberModal = ({
               </Form.Select>
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="date_of_brith" className="fw-bold small text-dark mb-1">
                 Tanggal Lahir
               </Form.Label>
               <Form.Control
@@ -288,7 +292,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="join_date" className="fw-bold small text-dark mb-1">
                 Tanggal Bergabung
               </Form.Label>
               <Form.Control
@@ -299,7 +303,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="nik_ktp" className="fw-bold small text-dark mb-1">
                 NIK KTP
               </Form.Label>
               <Form.Control
@@ -310,7 +314,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-12">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="address" className="fw-bold small text-dark mb-1">
                 Alamat
               </Form.Label>
               <Form.Control
@@ -323,7 +327,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="status" className="fw-bold small text-dark mb-1">
                 Status
               </Form.Label>
               <Form.Select
@@ -336,7 +340,7 @@ const AddEditMemberModal = ({
               </Form.Select>
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="status_id" className="fw-bold small text-dark mb-1">
                 Status ID
               </Form.Label>
               <Form.Control
@@ -347,7 +351,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="province_id" className="fw-bold small text-dark mb-1">
                 Provinsi ID
               </Form.Label>
               <Form.Control
@@ -358,7 +362,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="city_id" className="fw-bold small text-dark mb-1">
                 Kota ID
               </Form.Label>
               <Form.Control
@@ -369,7 +373,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="district_id" className="fw-bold small text-dark mb-1">
                 Kecamatan ID
               </Form.Label>
               <Form.Control
@@ -380,7 +384,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="subdistrict_id" className="fw-bold small text-dark mb-1">
                 Kelurahan ID
               </Form.Label>
               <Form.Control
@@ -391,7 +395,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="rt" className="fw-bold small text-dark mb-1">
                 RT
               </Form.Label>
               <Form.Control
@@ -402,7 +406,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="rw" className="fw-bold small text-dark mb-1">
                 RW
               </Form.Label>
               <Form.Control
@@ -413,7 +417,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="ktp_photo_path" className="fw-bold small text-dark mb-1">
                 Foto KTP
               </Form.Label>
               <Form.Control
@@ -424,7 +428,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="selfie_photo_path" className="fw-bold small text-dark mb-1">
                 Foto Selfie
               </Form.Label>
               <Form.Control
@@ -437,7 +441,7 @@ const AddEditMemberModal = ({
               />
             </div>
             <div className="col-md-6">
-              <Form.Label className="fw-bold small text-dark mb-1">
+              <Form.Label htmlFor="profile_photo_path" className="fw-bold small text-dark mb-1">
                 Foto Profil
               </Form.Label>
               <Form.Control
@@ -457,6 +461,7 @@ const AddEditMemberModal = ({
             variant="outline-secondary"
             onClick={onHide}
             disabled={submitting}
+            aria-label={`Batal ${mode === "edit" ? "edit" : "tambah"} anggota`}
           >
             Batal
           </Button>
@@ -465,6 +470,7 @@ const AddEditMemberModal = ({
             type="submit"
             disabled={submitting}
             className="d-flex align-items-center gap-2 fw-semibold px-4 shadow-sm"
+            aria-label={submitting ? "Menyimpan data anggota..." : `Simpan data anggota (${mode === "edit" ? "edit" : "tambah"})`}
           >
             {submitting
               ? "Menyimpan..."

@@ -381,6 +381,7 @@ const MembersPage = () => {
         variant="primary"
         className="mb-3"
         onClick={handleAddMember}
+        aria-label="Tambah anggota baru"
       >
         <Plus size={18} weight="bold" aria-hidden="true" />
         Tambah Anggota
