@@ -10,9 +10,9 @@ const DashboardNotificationsCard = ({
   onOpenNotifications,
 }) => {
   return (
-    <Card className="border-0 shadow-sm h-100">
+    <Card className="border-0 shadow-sm h-100" role="region" aria-label="Notifikasi Sistem">
       <Card.Header className="bg-white py-2 border-0">
-        <h6 className="mb-0 fw-bold small">Notifikasi Sistem</h6>
+        <h5 className="mb-0 fw-bold small">Notifikasi Sistem</h5>
       </Card.Header>
       <Card.Body className="p-0 d-flex flex-column h-100">
         {notifications.length === 0 ? (
@@ -34,6 +34,7 @@ const DashboardNotificationsCard = ({
                 <div
                   className={`p-1 rounded-circle bg-${badgeType(n.type)} bg-opacity-10 text-${badgeType(n.type)} flex-shrink-0`}
                   aria-hidden="true"
+                  title={n.type}
                 >
                   <Clock size={16} weight="bold" aria-hidden="true" />
                 </div>
@@ -56,10 +57,11 @@ const DashboardNotificationsCard = ({
         )}
         <div className="p-2 text-center border-top">
           <Button
+            type="button"
             variant="link"
             size="sm"
             className="w-100 fw-bold text-decoration-none py-2"
-            onClick={onOpenNotifications}
+            onClick={onOpenNotifications || (() => {})}
             style={{ minHeight: "44px" }}
           >
             Buka Semua Notifikasi
