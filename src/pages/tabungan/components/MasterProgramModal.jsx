@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState, useEffect } from "react";
 import { Modal, Form, Button, Spinner } from "react-bootstrap";
 import { Money } from "phosphor-react";

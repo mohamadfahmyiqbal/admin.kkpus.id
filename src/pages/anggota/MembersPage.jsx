@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState, useEffect, useMemo, useCallback, useDeferredValue, Suspense, lazy, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Card, Button } from "react-bootstrap";

@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState } from "react";
 import { Modal, Button, Form, Alert, Spinner, Nav, Tab } from "react-bootstrap";
 import { UploadSimple, DownloadSimple, Coins, Receipt } from "phosphor-react";

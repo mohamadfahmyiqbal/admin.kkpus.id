@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState, useEffect, useMemo } from "react";
 import { Card, Tab, Nav, Spinner } from "react-bootstrap";
 import { MagnifyingGlass } from "phosphor-react";

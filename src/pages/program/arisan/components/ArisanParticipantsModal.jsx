@@ -1,3 +1,4 @@
+import React from 'react';
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useMemo } from "react";
 import { Modal, Card } from "react-bootstrap";

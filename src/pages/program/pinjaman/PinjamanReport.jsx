@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState, useEffect } from "react";
 import { Card, Tab, Nav, Button } from "react-bootstrap";
 import jualBeliService from "../../../utils/api/UJualBeli";

@@ -1,3 +1,4 @@
+import React from 'react';
 import { Row, Col, Card, Placeholder } from "react-bootstrap";
 import { motion, useReducedMotion } from "framer-motion";
 

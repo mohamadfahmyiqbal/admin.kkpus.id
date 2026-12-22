@@ -1,3 +1,4 @@
+import React from 'react';
 import { Card, Table } from "react-bootstrap";
 import { useMemo } from "react";
 import { useDashboardData } from "./hooks/useDashboardData.jsx";

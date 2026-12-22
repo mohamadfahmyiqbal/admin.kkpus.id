@@ -1,3 +1,4 @@
+import React from 'react';
 import { memo, useCallback, useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import SidebarToggleButton from "./SidebarToggleButton";

@@ -1,3 +1,4 @@
+import React from 'react';
 // PATH: src/pages/dashboard/components/DashboardSidebar.jsx
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";

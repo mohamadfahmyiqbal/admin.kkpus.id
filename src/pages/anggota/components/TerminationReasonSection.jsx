@@ -1,3 +1,4 @@
+import React from 'react';
 import { Card } from "react-bootstrap";
 import { ProtectedImage } from "../../../components/ui/ProtectedImage";
 import { ProtectedFileLink } from "../../../components/ui/ProtectedFileLink";

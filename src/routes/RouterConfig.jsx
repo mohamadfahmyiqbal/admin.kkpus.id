@@ -1,3 +1,4 @@
+import React from 'react';
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { jwtEncode } from "../utils/helpers";
 import { EncryptedPage } from "./EncryptedPage";

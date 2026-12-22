@@ -1,3 +1,4 @@
+import React from 'react';
 
 import { Receipt } from "phosphor-react";
 

@@ -1,3 +1,4 @@
+import React from 'react';
 
 import { CurrencyCircleDollar } from "phosphor-react";
 

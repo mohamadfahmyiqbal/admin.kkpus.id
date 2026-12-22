@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState, useEffect } from "react";
 import { Modal, Row, Col } from "react-bootstrap";
 import { UserMinus } from "phosphor-react";

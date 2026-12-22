@@ -1,3 +1,4 @@
+import React from 'react';
 import { Button, Plus } from "phosphor-react";
 
 const TrainingHeader = ({ activeTab, onAddCurriculum, onAddMaterial, onAddEvaluation }) => {

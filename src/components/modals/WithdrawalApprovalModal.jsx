@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState, useEffect, useRef } from "react";
 import { Modal, Button, Form, Row, Col, Spinner } from "react-bootstrap";
 import { CheckCircle, XCircle, Money } from "phosphor-react";
