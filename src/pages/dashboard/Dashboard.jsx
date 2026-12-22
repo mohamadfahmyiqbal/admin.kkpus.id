@@ -37,8 +37,7 @@ const Dashboard = () => {
     if (availableTabs.length > 0 && !availableTabs.includes(activeTab)) {
       setActiveTab(availableTabs[0]);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [categorizedData, loading]);
+  }, [categorizedData, loading, activeTab]);
 
   const modalState = useDashboardModals(fetchData);
 
