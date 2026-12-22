@@ -42,7 +42,7 @@ import "./LoginScreen.css";
 
 /**
  * LoginScreen — Unified login page combining best features:
- * - Split desktop layout (info left, form right) from current LoginPage
+ * - Split desktop layout (info left, form right)
  * - Glass-morphism card, fixed-top navbar, gradient background, sticky footer from backup-stash
  * - Dark mode support via CSS custom properties (data-theme on <html>)
  * - Mobile responsive design
@@ -67,15 +67,11 @@ const BENEFITS = [
   },
 ];
 
-const useInitialForm = () =>
-  useMemo(
-    () => ({
-      email: "",
-      password: "",
-      remember: false,
-    }),
-    [],
-  );
+const INITIAL_FORM = {
+  email: "",
+  password: "",
+  remember: false,
+};
 
 const validate = (values) => {
   const errors = {};
@@ -97,7 +93,6 @@ const validate = (values) => {
 };
 
 const LoginScreen = () => {
-  const INITIAL_FORM = useInitialForm();
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -107,7 +102,6 @@ const LoginScreen = () => {
   const navigate = useNavigate();
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
-  const errorAlertRef = useRef(null);
   const navbarRef = useRef(null);
   const [navbarHeight, setNavbarHeight] = useState(74);
   const isMounted = useRef(true);
@@ -131,26 +125,12 @@ const LoginScreen = () => {
     return () => ro.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (error && errorAlertRef.current) {
-      errorAlertRef.current.focus();
-    }
-  }, [error]);
-
   const handleChange = useCallback((e) => {
     const { name, value, type, checked } = e.target;
     const val = type === "checkbox" ? checked : value;
     setFormData((p) => ({ ...p, [name]: val }));
     setErrors((p) => ({ ...p, [name]: undefined }));
   }, []);
-
-  const handleClick = useCallback(
-    (link) => {
-      const token = jwtEncode({ page: link.replace(/^\//, "") });
-      navigate(`/${token}`, { replace: true });
-    },
-    [navigate],
-  );
 
   const isFormValid = useMemo(
     () => Object.keys(validate(formData)).length === 0,
@@ -186,9 +166,6 @@ const LoginScreen = () => {
             return;
           }
           localStorage.setItem("userData", JSON.stringify(user));
-          if (res.data.data?.token) {
-            localStorage.setItem("token", res.data.data.token);
-          }
           // Dispatch storage sync event for socket re-initialization
           window.dispatchEvent(new Event("storage_sync"));
 
@@ -247,6 +224,10 @@ const LoginScreen = () => {
       data-testid="login-screen"
       style={{ "--pbs-navbar-height": `${navbarHeight}px` }}
     >
+      <a href="#login-form" className="pbs-skip-link">
+        Lewati ke form login
+      </a>
+
       {/* Navbar fixed top */}
         <Navbar
           ref={navbarRef}
@@ -258,17 +239,10 @@ const LoginScreen = () => {
       >
         <Container fluid>
           <Navbar.Brand
-            role="button"
-            tabIndex={0}
-            onClick={() => handleClick("landing")}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                handleClick("landing");
-              }
-            }}
+            as={Link}
+            to={`/${jwtEncode({ page: "landing" })}`}
             aria-label="Beranda Paguyuban Usaha Sukses"
-            className="pbs-navbar-brand d-flex align-items-center gap-2"
+            className="pbs-navbar-brand d-flex align-items-center gap-2 text-decoration-none"
           >
             <img
               src="/assets/icons/PUSlogo.png"
@@ -284,19 +258,12 @@ const LoginScreen = () => {
 
           <Nav className="ms-auto" role="navigation" aria-label="Navigasi utama">
             <Nav.Item>
-                <Nav.Link
-                  onClick={() => handleClick("register")}
-                  className="d-flex align-items-center text-white pbs-nav-link"
-                  role="button"
-                  tabIndex={0}
-                  aria-label="Daftar akun baru"
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleClick("register");
-                    }
-                  }}
-                >
+              <Nav.Link
+                as={Link}
+                to={`/${jwtEncode({ page: "register" })}`}
+                className="d-flex align-items-center text-white pbs-nav-link"
+                aria-label="Daftar akun baru"
+              >
                 <FaSignInAlt className="me-1" aria-hidden="true" />
                 <span className="d-none d-sm-inline">Daftar</span>
               </Nav.Link>
@@ -307,6 +274,7 @@ const LoginScreen = () => {
 
       {/* Main: gradient background, fills remaining space */}
       <main
+        id="login-form"
         className="pbs-login-main flex-fill d-flex align-items-center"
         role="main"
       >
@@ -402,7 +370,6 @@ const LoginScreen = () => {
 
                     {error && (
                       <div
-                        ref={errorAlertRef}
                         tabIndex={-1}
                         className="alert alert-danger mb-4 p-3 d-flex align-items-center gap-3 border-0 rounded-4 pbs-login-error-alert pbs-error-anim"
                         role="alert"
@@ -419,7 +386,6 @@ const LoginScreen = () => {
                     <Form
                       onSubmit={handleSubmit}
                       noValidate
-                      autoComplete="off"
                       data-testid="login-form"
                     >
                       <Row className="g-4">
@@ -445,17 +411,6 @@ const LoginScreen = () => {
                               value={formData.email}
                               onChange={handleChange}
                               onBlur={handleEmailBlur}
-                              onKeyPress={(e) => {
-                                // Hanya izinkan karakter yang valid untuk email/HP
-                                if (
-                                  e.key !== "Backspace" &&
-                                  e.key !== "Tab" &&
-                                  !/^[\w@._+-\d]$/.test(e.key) &&
-                                  e.key !== "@"
-                                ) {
-                                  e.preventDefault();
-                                }
-                              }}
                               placeholder="pengguna@koperasi.com atau 0812xxxx"
                               isInvalid={!!errors.email}
                               disabled={loading}

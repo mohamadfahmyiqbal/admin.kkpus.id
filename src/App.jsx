@@ -93,7 +93,7 @@ const App = () => {
 
     initSocketIfAuthenticated();
 
-    // Re-init socket setelah login (storage event dari LoginPage)
+    // Re-init socket setelah login (storage event dari LoginScreen)
     const handleStorage = (e) => {
       if (e.key === "userData" && e.newValue) {
         initSocketIfAuthenticated();

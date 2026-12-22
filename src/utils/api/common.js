@@ -125,8 +125,7 @@ export default api;
 export { api as t };
 
 /**
- * Catat waktu login terakhir (dipanggil LoginPage setelah sukses)
- * untuk mencegah redirect instan jika API kembali 401 secepatnya.
+ * Catat waktu login terakhir untuk mencegah redirect instan jika API kembali 401 secepatnya.
  */
 export const markLoginTime = () => {
   lastLoginTime = Date.now();

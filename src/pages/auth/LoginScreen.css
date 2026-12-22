@@ -17,6 +17,23 @@
   font-family: var(--font-family-base, system-ui, sans-serif);
 }
 
+/* ---- Skip Link (a11y) ---- */
+.pbs-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1100;
+  padding: 0.75rem 1rem;
+  background: var(--color-primary, #198754);
+  color: #ffffff;
+  border-radius: 0 0 0.25rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pbs-skip-link:focus {
+  left: 0;
+}
+
 /* ---- Navbar ---- */
 .pbs-login-navbar {
   background-color: var(--color-header-bg-start, #02113d) !important;
