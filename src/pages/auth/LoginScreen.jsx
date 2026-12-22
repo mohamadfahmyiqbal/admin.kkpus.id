@@ -83,7 +83,8 @@ const validate = (values) => {
   } else {
     const val = values.email.trim();
     const isEmail = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/.test(val);
-    const isPhone = /^\d{10,15}$/.test(val);
+    const digits = val.replace(/[\s-]+/g, "");
+    const isPhone = /^\+?\d{10,15}$/.test(digits);
     if (!isEmail && !isPhone) {
       errors.email = "Format email atau nomor HP tidak valid";
     }
@@ -106,6 +107,8 @@ const LoginScreen = () => {
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
   const errorAlertRef = useRef(null);
+  const navbarRef = useRef(null);
+  const [navbarHeight, setNavbarHeight] = useState(74);
   const isMounted = useRef(true);
   const { success: notifySuccess, error: notifyError } = useNotification();
 
@@ -115,6 +118,16 @@ const LoginScreen = () => {
     return () => {
       isMounted.current = false;
     };
+  }, []);
+
+  useEffect(() => {
+    const el = navbarRef.current;
+    if (!el) return;
+    const update = () => setNavbarHeight(el.offsetHeight || 74);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, []);
 
   useEffect(() => {
@@ -228,12 +241,17 @@ const LoginScreen = () => {
   }, [formData.password]);
 
   return (
-    <div className="pbs-login-screen" data-testid="login-screen">
+    <div
+      className="pbs-login-screen"
+      data-testid="login-screen"
+      style={{ "--pbs-navbar-height": `${navbarHeight}px` }}
+    >
       {/* Navbar fixed top */}
-      <Navbar
-        variant="dark"
-        expand="md"
-        fixed="top"
+        <Navbar
+          ref={navbarRef}
+          variant="dark"
+          expand="md"
+          fixed="top"
         className="pbs-login-navbar shadow-sm border-bottom"
         role="banner"
       >
@@ -242,9 +260,12 @@ const LoginScreen = () => {
             role="button"
             tabIndex={0}
             onClick={() => handleClick("landing")}
-            onKeyDown={(e) =>
-              (e.key === "Enter" || e.key === " ") && handleClick("landing")
-            }
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleClick("landing");
+              }
+            }}
             aria-label="Beranda Paguyuban Usaha Sukses"
             className="pbs-navbar-brand d-flex align-items-center gap-2"
           >
@@ -262,16 +283,19 @@ const LoginScreen = () => {
 
           <Nav className="ms-auto" role="navigation" aria-label="Navigasi utama">
             <Nav.Item>
-              <Nav.Link
-                onClick={() => handleClick("register")}
-                className="d-flex align-items-center text-white pbs-nav-link"
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) =>
-                  (e.key === "Enter" || e.key === " ") &&
-                  handleClick("register")
-                }
-              >
+                <Nav.Link
+                  onClick={() => handleClick("register")}
+                  className="d-flex align-items-center text-white pbs-nav-link"
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Daftar akun baru"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      handleClick("register");
+                    }
+                  }}
+                >
                 <FaSignInAlt className="me-1" aria-hidden="true" />
                 <span className="d-none d-sm-inline">Daftar</span>
               </Nav.Link>
@@ -296,7 +320,7 @@ const LoginScreen = () => {
                 <div className="mosque-overlay" aria-hidden="true" />
                 <div className="pbs-login-info-wrap">
                   <div className="mb-4">
-                    <span className="badge rounded-pill bg-success bg-opacity-25 text-success px-3 py-2 mb-3 pbs-login-badge">
+                    <span className="badge rounded-pill bg-success text-white px-3 py-2 mb-3 pbs-login-badge">
                       PAGUYUBAN USAHA
                     </span>
                     <h1 className="display-5 fw-bold text-white mb-3 pbs-login-title">
@@ -306,7 +330,7 @@ const LoginScreen = () => {
                       <br />
                       <span className="pbs-text-highlight">Backoffice</span>
                     </h1>
-                    <p className="text-white-50 pbs-login-desc">
+                      <p className="text-white pbs-login-desc">
                       Panel administrasi untuk mengelola usaha, memantau
                       simpanan, dan memproses layanan pembiayaan syariah.
                       Bersama membangun ekonomi yang lebih berkah.
@@ -537,7 +561,6 @@ const LoginScreen = () => {
                                 onChange={handleChange}
                                 disabled={loading}
                                 className="form-check-input pbs-remember-checkbox"
-                                aria-describedby="login-remember-help"
                                 data-testid="remember-checkbox"
                               />
                               <label
