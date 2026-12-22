@@ -144,5 +144,14 @@ export default defineConfig(({ mode }) => {
       outDir: 'dist',
       chunkSizeWarningLimit: 2000,
     },
+    test: {
+      environment: 'jsdom',
+      setupFiles: ['./src/setupTests.jsx'],
+      include: ['src/**/*.{test,spec}.{js,jsx,ts,tsx}'],
+      globals: true,
+      deps: {
+        inline: ['phosphor-react', 'framer-motion'],
+      },
+    },
   };
 });
