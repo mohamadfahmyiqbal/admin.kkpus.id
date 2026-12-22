@@ -414,11 +414,11 @@
 }
 
 /* Remember Checkbox */
-.pbs-remember-checkbox {
-  width: 1rem;
-  height: 1rem;
-  min-width: 1rem;
-  min-height: 1rem;
+.form-check-input.pbs-remember-checkbox {
+  width: 1rem !important;
+  height: 1rem !important;
+  min-width: 1rem !important;
+  min-height: 1rem !important;
   border-radius: var(--radius-sm, 4px);
   border: 2px solid var(--color-border-default, #e2e8f0);
   accent-color: var(--color-brand-primary, #00896d);
@@ -432,7 +432,7 @@
   box-shadow: var(--shadow-focus, 0 0 0 3px rgba(0, 137, 109, 0.25));
 }
 
-[data-theme="dark"] .pbs-remember-checkbox {
+[data-theme="dark"] .form-check-input.pbs-remember-checkbox {
   border-color: var(--color-border-default, #334155);
   background-color: var(--color-bg-surface, #1e293b);
 }
