@@ -1,3 +1,4 @@
+import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import DashboardNotificationsCard from "../../components/DashboardNotificationsCard";
 
@@ -40,5 +41,52 @@ describe("DashboardNotificationsCard", () => {
     );
     const icon = container.querySelector(".rounded-circle");
     expect(icon).toHaveClass("bg-primary");
+  });
+
+  it("Card punya landmark region dengan aria-label", () => {
+    render(<DashboardNotificationsCard notifications={[]} onOpenNotifications={vi.fn()} />);
+    const card = screen.getByRole("region", { name: "Notifikasi Sistem" });
+    expect(card).toBeInTheDocument();
+  });
+
+  it("badge menampilkan nama tipe notifikasi untuk aksesibilitas warna", () => {
+    render(
+      <DashboardNotificationsCard
+        notifications={[{ id: 1, title: "T", body: "B", time: "x", type: "warning" }]}
+        onOpenNotifications={vi.fn()}
+      />
+    );
+    const badge = screen.getByText("warning");
+    expect(badge).toBeInTheDocument();
+  });
+
+  it("tombol Buka Semua Notifikasi punya target sentuh minimal 44px", () => {
+    render(<DashboardNotificationsCard notifications={[]} onOpenNotifications={vi.fn()} />);
+    const btn = screen.getByText("Buka Semua Notifikasi");
+    expect(btn).toHaveStyle("min-height: 44px");
+  });
+
+  it("title yang terpotong memiliki atribut title untuk baca penuh", () => {
+    const longTitle = "Pendaftaran baru anggota koperasi yang sangat panjang";
+    render(
+      <DashboardNotificationsCard
+        notifications={[{ id: 1, title: longTitle, body: "B", time: "x", type: "info" }]}
+        onOpenNotifications={vi.fn()}
+      />
+    );
+    const heading = screen.getByText(longTitle);
+    expect(heading).toHaveAttribute("title", longTitle);
+  });
+
+  it("body yang terpotong memiliki atribut title untuk baca penuh", () => {
+    const longBody = "Isi notifikasi yang sangat panjang dan perlu dibaca sepenuhnya";
+    render(
+      <DashboardNotificationsCard
+        notifications={[{ id: 1, title: "T", body: longBody, time: "x", type: "info" }]}
+        onOpenNotifications={vi.fn()}
+      />
+    );
+    const paragraph = screen.getByText(longBody);
+    expect(paragraph).toHaveAttribute("title", longBody);
   });
 });

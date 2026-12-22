@@ -7,7 +7,7 @@ const badgeType = (type) => validTypes.includes(type) ? type : "primary";
 
 const DashboardNotificationsCard = ({
   notifications = [],
-  onOpenNotifications,
+  onOpenNotifications = () => {},
 }) => {
   return (
     <Card className="border-0 shadow-sm h-100" role="region" aria-label="Notifikasi Sistem">
@@ -37,17 +37,18 @@ const DashboardNotificationsCard = ({
                   title={n.type}
                 >
                   <Clock size={16} weight="bold" aria-hidden="true" />
+                  <span className="visually-hidden">{n.type}</span>
                 </div>
                 <div className="flex-grow-1 overflow-hidden">
                   <div className="d-flex justify-content-between align-items-center mb-0">
-                    <h6 className="mb-0 fw-bold small text-truncate">
+                    <h6 className="mb-0 fw-bold small text-truncate" title={n.title}>
                       {n.title}
                     </h6>
                     <small className="text-muted small ms-2 flex-shrink-0">
                       {n.time}
                     </small>
                   </div>
-                  <p className="mb-0 text-muted small lh-sm text-truncate">
+                  <p className="mb-0 text-muted small lh-sm text-truncate" title={n.body}>
                     {n.body}
                   </p>
                 </div>
@@ -61,7 +62,7 @@ const DashboardNotificationsCard = ({
             variant="link"
             size="sm"
             className="w-100 fw-bold text-decoration-none py-2"
-            onClick={onOpenNotifications || (() => {})}
+            onClick={onOpenNotifications}
             style={{ minHeight: "44px" }}
           >
             Buka Semua Notifikasi
