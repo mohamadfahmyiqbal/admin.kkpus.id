@@ -5,34 +5,8 @@ import {
   useCallback,
   useMemo,
 } from "react";
-import {
-  Navbar,
-  Container,
-  Nav,
-  Row,
-  Col,
-  Card,
-  Form,
-  InputGroup,
-  Button,
-  Spinner,
-  FormControl,
-  FormLabel,
-  FormText,
-} from "react-bootstrap";
-import {
-  FaUser,
-  FaLock,
-  FaEye,
-  FaEyeSlash,
-  FaShieldAlt,
-  FaUsers,
-  FaChartLine,
-  FaHeadset,
-  FaSignInAlt,
-  FaArrowRight,
-  FaExclamationCircle,
-} from "react-icons/fa";
+import { Container, Card, Form, Button, FormControl, FormLabel, FormText } from "react-bootstrap";
+import { FaEye, FaEyeSlash, FaHeadset, FaSignInAlt, FaArrowRight, FaExclamationCircle } from "react-icons/fa";
 import { useNavigate, Link } from "react-router-dom";
 import { encodePageToken } from "../../utils/helpers";
 import UAnggota from "../../utils/api/UAnggota";
@@ -40,27 +14,28 @@ import { useNotification } from "../../context/NotificationContext";
 import "./LoginScreen.css";
 
 /**
- * LoginScreen — Unified login page combining best features:
- * - Split desktop layout (info left, form right)
- * - Glass-morphism card, fixed-top navbar, gradient background, sticky footer from backup-stash
- * - Dark mode support via CSS custom properties (data-theme on <html>)
- * - Mobile responsive design
- * - WCAG 2.2 AA accessibility
+ * LoginScreen — Login page matching Stitch reference design (admin.kkpus.id)
+ * - Navy gradient backdrop with stars overlay + floating orbs
+ * - Sticky top header (backdrop-blur, border-bottom)
+ * - Split desktop layout (info left, white form card right)
+ * - Form card: bg-white, rounded-lg, shadow-2xl, icons inside inputs
+ * - Submit button: emerald #00896d
+ * - WCAG 2.2 AA accessibility, 44px touch targets
  */
 
 const BENEFITS = [
   {
-    icon: <FaShieldAlt size={22} aria-hidden="true" />,
+    icon: <span className="material-symbols-outlined text-xl text-emerald-300" aria-hidden="true">shield</span>,
     title: "Manajemen Aman",
     desc: "Sistem administrasi terpusat dan aman.",
   },
   {
-    icon: <FaUsers size={22} aria-hidden="true" />,
+    icon: <span className="material-symbols-outlined text-xl text-sky-300" aria-hidden="true">group</span>,
     title: "Kelola Anggota",
     desc: "Pantau dan verifikasi data anggota dengan mudah.",
   },
   {
-    icon: <FaChartLine size={22} aria-hidden="true" />,
+    icon: <span className="material-symbols-outlined text-xl text-indigo-200" aria-hidden="true">monitoring</span>,
     title: "Laporan Real-time",
     desc: "Akses laporan keuangan dan pertumbuhan secara instan.",
   },
@@ -101,8 +76,6 @@ const LoginScreen = () => {
   const navigate = useNavigate();
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
-  const navbarRef = useRef(null);
-  const [navbarHeight, setNavbarHeight] = useState(74);
   const isMounted = useRef(true);
   const { success: notifySuccess, error: notifyError } = useNotification();
 
@@ -112,16 +85,6 @@ const LoginScreen = () => {
     return () => {
       isMounted.current = false;
     };
-  }, []);
-
-  useEffect(() => {
-    const el = navbarRef.current;
-    if (!el) return;
-    const update = () => setNavbarHeight(el.offsetHeight || 74);
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
   }, []);
 
   const handleChange = useCallback((e) => {
@@ -221,59 +184,51 @@ const LoginScreen = () => {
     <div
       className="pbs-login-screen"
       data-testid="login-screen"
-      style={{ "--pbs-navbar-height": `${navbarHeight}px` }}
     >
       <a href="#login-form" className="pbs-skip-link">
         Lewati ke form login
       </a>
 
+      {/* Stars overlay pattern */}
+      <div className="pbs-login-stars" aria-hidden="true" />
+
       {/* Floating decorative orbs on navy gradient backdrop */}
       <div className="pbs-login-orb pbs-login-orb-left" aria-hidden="true" />
       <div className="pbs-login-orb pbs-login-orb-right" aria-hidden="true" />
 
-      {/* Navbar fixed top */}
-        <Navbar
-          ref={navbarRef}
-          variant="dark"
-          expand="md"
-          fixed="top"
-        className="pbs-login-navbar shadow-sm border-bottom"
+      {/* Sticky top header (backdrop-blur, border-bottom) */}
+      <header
+        className="pbs-login-header sticky top-0 z-40"
         role="banner"
       >
-        <Container fluid>
-          <Navbar.Brand
-            as={Link}
+        <div className="container-fluid pbs-login-header-inner">
+          <Link
             to={`/${encodePageToken({ page: "landing" })}`}
             aria-label="Beranda Paguyuban Usaha Sukses"
-            className="pbs-navbar-brand d-flex align-items-center gap-2 text-decoration-none"
+            className="pbs-login-brand d-flex align-items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-white rounded-lg p-1 -ml-1"
           >
             <img
               src="/assets/icons/PUSlogo.png"
-              alt=""
-              height={36}
-              className="pbs-brand-logo"
+              alt="Logo Paguyuban Usaha Sukses"
+              className="pbs-login-brand-logo"
               aria-hidden="true"
             />
-            <span className="fw-semibold d-none d-md-block pbs-brand-title">
+            <span className="pbs-login-brand-title">
               Paguyuban Usaha Sukses
             </span>
-          </Navbar.Brand>
+          </Link>
 
-          <Nav className="ms-auto" role="navigation" aria-label="Navigasi utama">
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to={`/${encodePageToken({ page: "register" })}`}
-                className="d-flex align-items-center text-white pbs-nav-link"
-                aria-label="Daftar akun baru"
-              >
-                <FaSignInAlt className="me-1" aria-hidden="true" />
-                <span className="d-none d-sm-inline">Daftar</span>
-              </Nav.Link>
-            </Nav.Item>
-          </Nav>
-        </Container>
-      </Navbar>
+          <nav className="pbs-login-nav" aria-label="Navigasi utama">
+            <Link
+              to={`/${encodePageToken({ page: "register" })}`}
+              className="pbs-login-register-link"
+              aria-label="Daftar akun baru"
+            >
+              Daftar
+            </Link>
+          </nav>
+        </div>
+      </header>
 
       {/* Main: gradient background, fills remaining space */}
       <main
@@ -282,91 +237,69 @@ const LoginScreen = () => {
         role="main"
       >
         <Container fluid="lg">
-          <Row className="g-5 align-items-stretch justify-content-center">
+          <div className="row g-5 align-items-center justify-content-center">
             {/* Left column: Info / Benefits (desktop only) */}
-            <Col lg={6} className="d-none d-lg-flex">
-              <section
-                className="pbs-login-left h-100"
-                aria-label="Informasi produk"
-              >
-                <div className="mosque-overlay" aria-hidden="true" />
-                <div className="pbs-login-info-wrap">
-                  <div className="mb-4">
-                    <span className="badge rounded-pill bg-success text-white px-3 py-2 mb-3 pbs-login-badge">
-                      PAGUYUBAN USAHA
-                    </span>
-                    <h1 className="display-5 fw-bold text-white mb-3 pbs-login-title">
-                      Selamat Datang
-                      <br />
-                      di Panel
-                      <br />
-                      <span className="pbs-text-highlight">Backoffice</span>
-                    </h1>
-                      <p className="text-white pbs-login-desc">
-                      Panel administrasi untuk mengelola usaha, memantau
-                      simpanan, dan memproses layanan pembiayaan syariah.
-                      Bersama membangun ekonomi yang lebih berkah.
-                    </p>
-                  </div>
-
-                  <div className="d-flex flex-column gap-4 mb-5">
-                    {BENEFITS.map((item) => (
-                      <div
-                        key={item.title}
-                        className="d-flex align-items-start gap-3"
-                      >
-                        <div className="d-flex align-items-center justify-content-center rounded-3 pbs-benefit-icon-container">
-                          {item.icon}
-                        </div>
-                        <div>
-                          <h2 className="text-white fw-bold mb-1 fs-6">
-                            {item.title}
-                          </h2>
-                          <small className="text-white-50 d-block">
-                            {item.desc}
-                          </small>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="pbs-support-card d-flex align-items-center gap-3 p-4 rounded-4 border border-white border-opacity-10">
-                    <div className="bg-success bg-opacity-20 p-2 rounded-circle d-flex align-items-center justify-content-center pbs-support-icon-container">
-                      <FaHeadset
-                        className="pbs-support-icon text-success"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <div>
-                      <small className="d-block text-light">Dukungan Teknis?</small>
-                      <span className="text-white fw-bold small">
-                        Hubungi IT Support PUS
-                      </span>
-                    </div>
-                  </div>
+            <section
+              className="col-lg-6 col-md-12 pbs-login-left d-none d-lg-flex"
+              aria-label="Informasi Panel Backoffice"
+            >
+              <div className="d-flex flex-col space-y-8">
+                <div className="space-y-4">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-white/10 text-slate-300 border border-white/15 pbs-login-badge">
+                    PAGUYUBAN USAHA
+                  </span>
+                  <h1 className="font-extrabold tracking-tight text-white leading-tight pbs-login-title">
+                    Selamat Datang di Panel Backoffice
+                  </h1>
+                  <p className="font-body text-base text-slate-300 leading-relaxed pbs-login-desc">
+                    Kelola operasional koperasi, keanggotaan, dan pembiayaan syariah secara terpusat dengan sistem yang aman, cepat, dan terintegrasi.
+                  </p>
                 </div>
-              </section>
-            </Col>
+                <div className="space-y-5">
+                  {BENEFITS.map((item) => (
+                    <div
+                      key={item.title}
+                      className="flex items-start gap-4"
+                    >
+                      <div className="w-10 h-10 rounded-lg bg-white/10 border border-white/15 text-emerald-300 flex items-center justify-center shrink-0 pbs-benefit-icon-container">
+                        {item.icon}
+                      </div>
+                      <div>
+                        <h2 className="font-headline text-sm font-semibold text-white pbs-benefit-title">
+                          {item.title}
+                        </h2>
+                        <p className="font-body text-sm text-slate-300 mt-0.5 pbs-benefit-desc">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="p-4 rounded-lg bg-white/10 backdrop-blur-sm border border-slate-300/30 shadow-sm flex items-center gap-3.5 pbs-support-card">
+                  <div className="w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 pbs-support-icon-container">
+                    <FaHeadset className="pbs-support-icon text-emerald-300" aria-hidden="true" />
+                  </div>
+                  <p className="font-body text-sm text-slate-300 m-0">
+                    Dukungan Teknis?{" "}
+                    <a className="font-semibold text-white hover:text-slate-200 underline-offset-2 hover:underline focus:outline-none focus:ring-2 focus:ring-white rounded" href="#support">
+                      Hubungi IT Support PUS
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </section>
 
             {/* Right column: Login Form */}
-            <Col
-              lg={6}
-              md={10}
-              xs={12}
-              className="d-flex flex-column justify-content-center"
-            >
-              <div className="w-100 pbs-login-card-anim" data-testid="login-card-wrapper">
-                <Card
-                  className="pbs-login-card w-100 border-0 shadow-lg"
-                  data-testid="login-card"
-                >
-                  <div className="pbs-login-card-body p-4 p-md-5">
-                    <div className="text-center mb-4" data-testid="login-header">
-                      <div className="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle pbs-card-icon-container">
-                        <FaSignInAlt size={30} aria-hidden="true" />
+            <div className="col-lg-7 col-md-10 col-xs-12 d-flex justify-center md:justify-end">
+              <div className="w-full max-w-[440px] pbs-login-card-anim bg-white rounded-lg shadow-2xl border border-white/20 p-6 sm:p-8" data-testid="login-card-wrapper">
+                <Card className="pbs-login-card border-0 shadow-none w-100" data-testid="login-card">
+                  <div className="pbs-login-card-body p-0">
+                    <div className="text-center mb-7" data-testid="login-header">
+                      <div className="w-12 h-12 rounded-full bg-[#00896d]/20 text-[#00896d] flex items-center justify-center mb-4 mx-auto pbs-card-icon-container">
+                        <FaSignInAlt size={24} aria-hidden="true" />
                       </div>
-                      <h3 className="fw-bold mb-1 pbs-card-title">Masuk</h3>
-                      <p className="text-muted small pbs-card-subtitle">
+                      <h3 className="font-headline text-2xl font-bold text-[#1f2937] tracking-tight pbs-card-title">Masuk</h3>
+                      <p className="font-body text-sm text-[#4b5563] mt-1 pbs-card-subtitle">
                         Masukkan kredensial Anda
                       </p>
                     </div>
@@ -374,15 +307,15 @@ const LoginScreen = () => {
                     {error && (
                       <div
                         tabIndex={-1}
-                        className="alert alert-danger mb-4 p-3 d-flex align-items-center gap-3 border-0 rounded-4 pbs-login-error-alert pbs-error-anim"
+                        className="pbs-login-error-alert mb-4 p-3 d-flex align-items-center gap-3 border-0 rounded-lg"
                         role="alert"
                         aria-live="assertive"
                         data-testid="login-error"
                       >
-                        <div className="bg-danger bg-opacity-10 p-2 rounded-circle d-flex align-items-center justify-content-center pbs-login-error-icon-wrap">
-                          <FaExclamationCircle className="fw-bold" aria-hidden="true" />
+                        <div className="bg-[#fee2e2] p-2 rounded-circle d-flex align-items-center justify-content-center pbs-login-error-icon-wrap">
+                          <FaExclamationCircle className="text-red-600 fw-bold" aria-hidden="true" />
                         </div>
-                        <span className="small fw-semibold">{error}</span>
+                        <span className="small fw-semibold text-[#b91c1c]">{error}</span>
                       </div>
                     )}
 
@@ -390,229 +323,205 @@ const LoginScreen = () => {
                       onSubmit={handleSubmit}
                       noValidate
                       data-testid="login-form"
+                      className="space-y-5"
                     >
-                      <Row className="g-4">
-                        <Col md={12}>
+                      <div>
+                        <FormLabel
+                          htmlFor="login-email"
+                          className="pbs-form-label"
+                        >
+                          Email atau Nomor HP
+                        </FormLabel>
+                        <div className="relative pbs-input-wrapper">
+                          <span aria-hidden="true" className="material-symbols-outlined text-[#6b7280] text-xl absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none pbs-input-icon">
+                            person
+                          </span>
+                          <FormControl
+                            ref={emailRef}
+                            id="login-email"
+                            name="email"
+                            type="text"
+                            value={formData.email}
+                            onChange={handleChange}
+                            onBlur={handleEmailBlur}
+                            placeholder="pengguna@koperasi.com atau 0812xxxx"
+                            isInvalid={!!errors.email}
+                            disabled={loading}
+                            autoComplete="username"
+                            spellCheck={false}
+                            aria-invalid={!!errors.email}
+                            aria-describedby={
+                              errors.email ? "login-email-error" : undefined
+                            }
+                            data-testid="email-input"
+                            className="pbs-email-control"
+                          />
+                          <FormControl.Feedback
+                            type="invalid"
+                            id="login-email-error"
+                            className="pbs-form-feedback"
+                            data-testid="email-error"
+                          >
+                            {errors.email}
+                          </FormControl.Feedback>
+                        </div>
+                        <FormText className="pbs-form-text" id="login-email-help">
+                          Gunakan email atau nomor HP yang terdaftar.
+                        </FormText>
+                      </div>
+
+                      <div>
+                        <div className="d-flex justify-content-between align-items-center mb-2">
                           <FormLabel
-                            htmlFor="login-email"
-                            className="pbs-form-label"
+                            htmlFor="login-password"
+                            className="mb-0 pbs-form-label"
                           >
-                            Email atau Nomor HP
+                            Password
                           </FormLabel>
-                          <InputGroup className="pbs-input-group" data-testid="email-input-group">
-                            <InputGroup.Text
-                              className="pbs-input-group-text"
-                              aria-hidden="true"
-                            >
-                              <FaUser aria-hidden="true" />
-                            </InputGroup.Text>
-                            <FormControl
-                              ref={emailRef}
-                              id="login-email"
-                              name="email"
-                              type="text"
-                              value={formData.email}
-                              onChange={handleChange}
-                              onBlur={handleEmailBlur}
-                              placeholder="pengguna@koperasi.com atau 0812xxxx"
-                              isInvalid={!!errors.email}
-                              disabled={loading}
-                              autoComplete="username"
-                              spellCheck={false}
-                              aria-invalid={!!errors.email}
-                              aria-describedby={
-                                errors.email ? "login-email-error" : undefined
-                              }
-                              data-testid="email-input"
-                            />
-                            <FormControl.Feedback
-                              type="invalid"
-                              id="login-email-error"
-                              className="pbs-form-feedback"
-                              data-testid="email-error"
-                            >
-                              {errors.email}
-                            </FormControl.Feedback>
-                          </InputGroup>
-                          <FormText className="pbs-form-text" id="login-email-help">
-                            Gunakan email atau nomor HP yang terdaftar.
-                          </FormText>
-                        </Col>
-
-                        <Col md={12}>
-                          <div className="d-flex justify-content-between align-items-center mb-2">
-                            <FormLabel
-                              htmlFor="login-password"
-                              className="mb-0 pbs-form-label"
-                            >
-                              Password
-                            </FormLabel>
-                          </div>
-                          <InputGroup className="pbs-input-group" data-testid="password-input-group">
-                            <InputGroup.Text
-                              className="pbs-input-group-text"
-                              aria-hidden="true"
-                            >
-                              <FaLock aria-hidden="true" />
-                            </InputGroup.Text>
-                            <FormControl
-                              ref={passwordRef}
-                              id="login-password"
-                              name="password"
-                              value={formData.password}
-                              onChange={handleChange}
-                              onBlur={handlePasswordBlur}
-                              type={showPassword ? "text" : "password"}
-                              isInvalid={!!errors.password}
-                              disabled={loading}
-                              autoComplete="current-password"
-                              spellCheck={false}
-                              aria-invalid={!!errors.password}
-                              aria-describedby={
-                                errors.password
-                                  ? "login-password-error"
-                                  : undefined
-                              }
-                              data-testid="password-input"
-                            />
-                            <Button
-                              type="button"
-                              variant="light"
-                              className="pbs-password-eye-btn border border-start-0"
-                              onClick={() => setShowPassword((s) => !s)}
-                              disabled={loading}
-                              aria-label={
-                                showPassword
-                                  ? "Sembunyikan password"
-                                  : "Tampilkan password"
-                              }
-                              aria-pressed={showPassword}
-                              data-testid="password-toggle"
-                            >
-                              {showPassword ? (
-                                <FaEyeSlash size={20} aria-hidden="true" />
-                              ) : (
-                                <FaEye size={20} aria-hidden="true" />
-                              )}
-                            </Button>
-                            <FormControl.Feedback
-                              type="invalid"
-                              id="login-password-error"
-                              className="pbs-form-feedback"
-                              data-testid="password-error"
-                            >
-                              {errors.password}
-                            </FormControl.Feedback>
-                          </InputGroup>
-                          <FormText className="pbs-form-text" id="login-password-help">
-                            Jangan bagikan password Anda.
-                          </FormText>
-                        </Col>
-
-                        <Col md={12} className="mt-2 pt-2">
-                          <div className="d-flex flex-column flex-sm-row justify-content-between align-items-start gap-2 mb-3">
-                            <div className="d-flex align-items-center gap-2">
-                              <input
-                                type="checkbox"
-                                id="login-remember"
-                                name="remember"
-                                checked={formData.remember}
-                                onChange={handleChange}
-                                disabled={loading}
-                                className="form-check-input pbs-remember-checkbox"
-                                data-testid="remember-checkbox"
-                              />
-                              <label
-                                htmlFor="login-remember"
-                                className="form-check-label small mb-0 pbs-remember-label"
-                              >
-                                Ingat saya
-                              </label>
-                            </div>
-                            <div className="text-end text-sm-start">
-                              <Link
-                                to="/forgot"
-                                className="text-decoration-none small pbs-forgot-link"
-                                data-testid="forgot-link"
-                              >
-                                Lupa Sandi?
-                              </Link>
-                            </div>
-                          </div>
-
-                          <div className="mb-3 small text-center pbs-register-prompt">
-                            <span className="text-muted">Belum punya akun?</span>{" "}
-                            <Link
-                              to="/register"
-                              className="fw-bold text-decoration-none pbs-register-link"
-                              data-testid="register-link"
-                            >
-                              Daftar di sini
-                            </Link>
-                          </div>
-
+                        </div>
+                        <div className="relative pbs-input-wrapper">
+                          <span aria-hidden="true" className="material-symbols-outlined text-[#6b7280] text-xl absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none pbs-input-icon">
+                            lock
+                          </span>
+                          <FormControl
+                            ref={passwordRef}
+                            id="login-password"
+                            name="password"
+                            value={formData.password}
+                            onChange={handleChange}
+                            onBlur={handlePasswordBlur}
+                            type={showPassword ? "text" : "password"}
+                            isInvalid={!!errors.password}
+                            disabled={loading}
+                            autoComplete="current-password"
+                            spellCheck={false}
+                            aria-invalid={!!errors.password}
+                            aria-describedby={
+                              errors.password
+                                ? "login-password-error"
+                                : undefined
+                            }
+                            data-testid="password-input"
+                            className="pbs-password-control"
+                          />
                           <Button
-                            type="submit"
-                            disabled={loading || !isFormValid}
-                            aria-busy={loading}
-                            aria-disabled={loading || !isFormValid}
-                            className="pbs-submit-btn w-100 py-3 rounded-3"
-                            data-testid="submit-btn"
+                            type="button"
+                            variant="light"
+                            className="pbs-password-eye-btn border-0 bg-transparent p-0 w-10 h-10 absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center justify-center"
+                            onClick={() => setShowPassword((s) => !s)}
+                            disabled={loading}
+                            aria-label={
+                              showPassword
+                                ? "Sembunyikan password"
+                                : "Tampilkan password"
+                            }
+                            aria-pressed={showPassword}
+                            data-testid="password-toggle"
                           >
-                            {loading ? (
-                              <>
-                                <Spinner
-                                  as="span"
-                                  animation="border"
-                                  size="sm"
-                                  role="status"
-                                  aria-hidden="true"
-                                  className="me-2"
-                                />
-                                <span aria-live="polite">Masuk...</span>
-                              </>
+                            {showPassword ? (
+                              <FaEyeSlash size={20} aria-hidden="true" className="text-[#6b7280]" />
                             ) : (
-                              <>
-                                Masuk ke Dashboard{" "}
-                                <FaArrowRight
-                                  size={14}
-                                  className="ms-1"
-                                  aria-hidden="true"
-                                />
-                              </>
+                              <FaEye size={20} aria-hidden="true" className="text-[#6b7280]" />
                             )}
                           </Button>
-                        </Col>
-                      </Row>
+                          <FormControl.Feedback
+                            type="invalid"
+                            id="login-password-error"
+                            className="pbs-form-feedback"
+                            data-testid="password-error"
+                          >
+                            {errors.password}
+                          </FormControl.Feedback>
+                        </div>
+                        <FormText className="pbs-form-text" id="login-password-help">
+                          Jangan bagikan password Anda.
+                        </FormText>
+                      </div>
+
+                      <div className="flex items-center justify-between pt-0.5">
+                        <label className="inline-flex items-center gap-2.5 cursor-pointer min-h-[44px]">
+                          <input
+                            type="checkbox"
+                            id="login-remember"
+                            name="remember"
+                            checked={formData.remember}
+                            onChange={handleChange}
+                            disabled={loading}
+                            className="w-4 h-4 rounded border-[#747c80] text-[#00896d] focus:ring-2 focus:ring-[#006c56]/30 cursor-pointer pbs-remember-checkbox"
+                            data-testid="remember-checkbox"
+                          />
+                          <span className="text-sm text-[#4b5563] select-none pbs-remember-label">
+                            Ingat saya
+                          </span>
+                        </label>
+                        <Link
+                          to="/forgot"
+                          className="text-sm font-medium text-[#006c56] hover:text-[#0050d4] hover:underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-[#006c56]/30 rounded px-1 pbs-forgot-link"
+                          data-testid="forgot-link"
+                        >
+                          Lupa Sandi?
+                        </Link>
+                      </div>
+
+                      <div className="mb-3 small text-center pbs-register-prompt">
+                        <span className="text-[#6b7280]">Belum punya akun?</span>{" "}
+                        <Link
+                          to="/register"
+                          className="font-semibold text-[#00896d] hover:text-[#00755d] hover:underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-[#006c56]/30 rounded px-1 pbs-register-link"
+                          data-testid="register-link"
+                        >
+                          Daftar di sini
+                        </Link>
+                      </div>
+
+                      <Button
+                        type="submit"
+                        disabled={loading || !isFormValid}
+                        aria-busy={loading}
+                        aria-disabled={loading || !isFormValid}
+                        className="pbs-submit-btn w-full h-12 py-0 rounded-lg font-semibold text-sm flex items-center justify-center gap-2"
+                        data-testid="submit-btn"
+                      >
+                        {loading ? (
+                          <>
+                            <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" aria-hidden="true" />
+                            <span className="text-[#ffffff]">Masuk...</span>
+                          </>
+                        ) : (
+                          <>
+                            Masuk ke Dashboard
+                            <FaArrowRight size={14} className="ml-1" aria-hidden="true" />
+                          </>
+                        )}
+                      </Button>
+                      <div className="sr-only" aria-live="polite" id="form-status"></div>
                     </Form>
+                    <p className="text-center text-sm text-[#6b7280] pt-2">
+                      Belum punya akun?{" "}
+                      <Link
+                        to="/register"
+                        className="font-semibold text-[#00896d] hover:text-[#00755d] hover:underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-[#006c56]/30 rounded px-1"
+                      >
+                        Daftar di sini
+                      </Link>
+                    </p>
                   </div>
                 </Card>
               </div>
-            </Col>
-          </Row>
+            </div>
+          </div>
         </Container>
       </main>
 
       {/* Sticky footer */}
       <footer
-        className="pbs-login-footer mt-auto py-3"
+        className="pbs-login-footer mt-auto py-4 px-6 flex justify-center items-center relative z-10"
         role="contentinfo"
         data-testid="login-footer"
       >
-        <Container>
-          <Row className="align-items-center">
-            <Col xs={12} md={6} className="text-center text-md-start mb-2 mb-md-0">
-              <small className="fw-bold pbs-footer-brand">
-                Paguyuban Usaha Sukses © {new Date().getFullYear()}
-              </small>
-            </Col>
-            <Col xs={12} md={6} className="text-center text-md-end">
-              <small className="fw-bold pbs-footer-powered">
-                Powered by Manova
-              </small>
-            </Col>
-          </Row>
-        </Container>
+        <p className="text-xs text-slate-400 m-0 pbs-footer-text">
+          © {new Date().getFullYear()} kkpus.id — Paguyuban Usaha Sukses
+        </p>
       </footer>
     </div>
   );
