@@ -227,6 +227,10 @@ const LoginScreen = () => {
         Lewati ke form login
       </a>
 
+      {/* Floating decorative orbs on navy gradient backdrop */}
+      <div className="pbs-login-orb pbs-login-orb-left" aria-hidden="true" />
+      <div className="pbs-login-orb pbs-login-orb-right" aria-hidden="true" />
+
       {/* Navbar fixed top */}
         <Navbar
           ref={navbarRef}

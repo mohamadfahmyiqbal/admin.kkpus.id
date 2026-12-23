@@ -12,10 +12,52 @@
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-bg-body, #f8fafc);
-  color: var(--color-text-primary, #1e293b);
-  font-family: var(--font-family-base, system-ui, sans-serif);
+  background: linear-gradient(160deg, #02113d 0%, #0a2a6b 45%, #1d4ed8 100%);
+  color: #ffffff;
+  font-family: var(--font-family-base, 'Inter', system-ui, sans-serif);
 }
+
+/* ---- Floating Orbs (navy gradient backdrop) ---- */
+.pbs-login-orb {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(60px);
+  opacity: 0.35;
+}
+
+.pbs-login-orb-left {
+  top: -10%;
+  left: -8%;
+  width: 40vw;
+  height: 40vw;
+  max-width: 480px;
+  max-height: 480px;
+  background: radial-gradient(circle, rgba(0, 137, 109, 0.4) 0%, transparent 70%);
+  animation: pbs-orb-float 8s ease-in-out infinite;
+}
+
+.pbs-login-orb-right {
+  bottom: -12%;
+  right: -10%;
+  width: 45vw;
+  height: 45vw;
+  max-width: 520px;
+  max-height: 520px;
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.35) 0%, transparent 70%);
+  animation: pbs-orb-float 10s ease-in-out infinite reverse;
+}
+
+@keyframes pbs-orb-float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(20px, -20px);
+  }
+}
+
 
 /* ---- Skip Link (a11y) ---- */
 .pbs-skip-link {
@@ -89,17 +131,19 @@
   flex: 1;
   min-height: auto;
   overflow-y: visible;
-  background: linear-gradient(90deg, #02113d 0%, #031b5a 50%, #05246f 100%);
+  background: linear-gradient(160deg, #02113d 0%, #0a2a6b 45%, #1d4ed8 100%);
   position: relative;
+  z-index: 1;
 }
 
 .pbs-login-main::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 36v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 36v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.4;
   pointer-events: none;
+  z-index: 0;
 }
 
 /* ---- Left Column (Info) ---- */
