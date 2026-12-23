@@ -3,20 +3,28 @@
    Header, Sidebar, Navigation
    ============================================ */
 
-/* Fixed Header */
+/* Fixed Header — navy gradient band */
 .fixed-header {
   z-index: 1050;
   background: linear-gradient(
-    90deg,
-    var(--color-header-bg-start, #02113d) 0%,
-    var(--color-header-bg-mid, #031b5a) 50%,
-    var(--color-header-bg-end, #05246f) 100%
+    160deg,
+    #02113d 0%,
+    #0a2a6b 45%,
+    #1d4ed8 100%
   );
   border-bottom: 1px solid #ffffff14;
   height: 64px;
   transition: all 0.3s;
   position: relative;
   overflow: hidden;
+}
+
+/* Topbar header text on navy — white */
+.fixed-header .topbar-navbar-brand,
+.fixed-header .pbs-navbar-brand,
+.fixed-header .nav-link,
+.fixed-header [aria-label] {
+  color: #ffffff !important;
 }
 
 /* Topbar Stars (decorative) */
@@ -376,23 +384,23 @@
 .dashboard-layout-shell {
   min-height: 100vh;
   position: relative;
-  background: linear-gradient(160deg, #02113d 0%, #0a2a6b 45%, #1d4ed8 100%);
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #1e293b;
 }
 .dashboard-layout-shell a,
 .dashboard-layout-shell button,
 .dashboard-layout-shell [role="button"] {
-  color: #ffffff;
+  color: #1e293b;
 }
 .dashboard-layout-shell .text-muted,
 .dashboard-layout-shell .text-secondary {
-  color: #cbd5e1 !important;
+  color: #64748b !important;
 }
 .dashboard-page-wrapper {
   position: relative;
   z-index: 1;
   min-height: calc(100vh - 64px);
-  color: #ffffff;
+  color: #1e293b;
 }
 [data-inert="true"] {
   pointer-events: none;
