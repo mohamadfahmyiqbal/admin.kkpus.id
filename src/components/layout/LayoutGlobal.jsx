@@ -7,7 +7,6 @@ import { encodePageToken } from "../../utils/helpers";
 import { APP } from "../../constants/app";
 import api from "../../utils/api/common";
 
-const CURRENT_YEAR = new Date().getFullYear();
 
 /**
  * Peta halaman -> { group, title }. Dipakai untuk breadcrumb + judul dinamis.
@@ -83,7 +82,7 @@ const buildBreadcrumb = (pageName) => {
 const LayoutGlobal = ({ children, pageName }) => {
   const navigate = useNavigate();
   const triggerRef = useRef(null);
-  const [userData] = useState(() => {
+  const [userData, setUserData] = useState(() => {
     try {
       const parsed = JSON.parse(localStorage.getItem("userData") || "{}");
       return parsed && typeof parsed === "object" ? parsed : {};
@@ -91,6 +90,22 @@ const LayoutGlobal = ({ children, pageName }) => {
       return {};
     }
   });
+
+  // Refresh userData when localStorage changes in another tab/window
+  useEffect(() => {
+    const handleStorage = (e) => {
+      if (e.key === "userData") {
+        try {
+          const parsed = JSON.parse(e.newValue || "{}");
+          setUserData(parsed && typeof parsed === "object" ? parsed : {});
+        } catch {
+          setUserData({});
+        }
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  }, []);
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
@@ -145,15 +160,20 @@ const LayoutGlobal = ({ children, pageName }) => {
       paddingTop: isDesktop
         ? "calc(var(--header-height) + 48px)"
         : "var(--header-height-mobile)",
-      marginLeft: "0px",
+      marginLeft: isDesktop
+        ? isSidebarOpen
+          ? "calc(var(--sidebar-width, 260px) + 1rem)"
+          : "calc(var(--sidebar-width, 260px))"
+        : "0px",
       transition: "padding-top var(--transition-normal), margin-left var(--transition-normal)",
       minHeight: "100dvh",
     }),
-    [isDesktop],
+    [isDesktop, isSidebarOpen],
   );
 
   const currentPageMeta = useMemo(() => getPageMeta(pageName), [pageName]);
   const breadcrumbItems = useMemo(() => buildBreadcrumb(pageName), [pageName]);
+  const currentYear = new Date().getFullYear();
 
   return (
     <div id="main-wrapper" className={wrapperClassName}>
@@ -197,7 +217,8 @@ const LayoutGlobal = ({ children, pageName }) => {
       <div
         className="page-wrapper dashboard-page-wrapper d-flex flex-column"
         style={pageWrapperStyle}
-        inert={!isDesktop && isSidebarOpen}>
+        aria-hidden={!isDesktop && isSidebarOpen}
+        data-inert={!isDesktop && isSidebarOpen}>
         <div className="container-fluid px-3 px-md-4 pt-3">
           <Breadcrumb className="dashboard-breadcrumb mb-0" aria-label="Breadcrumb halaman">
             {breadcrumbItems.map((item, idx) =>
@@ -208,7 +229,7 @@ const LayoutGlobal = ({ children, pageName }) => {
               ) : item.page ? (
                 <Breadcrumb.Item
                   key={`${item.label}-${idx}`}
-                  href={`#/${encodePageToken({ page: item.page })}`}
+                  href={`/${encodePageToken({ page: item.page })}`}
                   onClick={(e) => {
                     e.preventDefault();
                     navigate(`/${encodePageToken({ page: item.page })}`);
@@ -237,7 +258,7 @@ const LayoutGlobal = ({ children, pageName }) => {
 
         <footer className="footer dashboard-footer text-center p-2">
           <div className="d-flex justify-content-between container-fluid">
-            <small>Paguyuban Usaha Sukses @{CURRENT_YEAR}</small>
+            <small>Paguyuban Usaha Sukses @{currentYear}</small>
             <small className="text-muted">Powered By Manova</small>
           </div>
         </footer>

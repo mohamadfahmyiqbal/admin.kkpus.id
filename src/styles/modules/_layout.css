@@ -376,12 +376,30 @@
 .dashboard-layout-shell {
   min-height: 100vh;
   position: relative;
-  background: var(--color-bg-body, #f8fafc);
+  background: linear-gradient(160deg, #02113d 0%, #0a2a6b 45%, #1d4ed8 100%);
+  color: #ffffff;
+}
+.dashboard-layout-shell a,
+.dashboard-layout-shell button,
+.dashboard-layout-shell [role="button"] {
+  color: #ffffff;
+}
+.dashboard-layout-shell .text-muted,
+.dashboard-layout-shell .text-secondary {
+  color: #cbd5e1 !important;
 }
 .dashboard-page-wrapper {
   position: relative;
   z-index: 1;
   min-height: calc(100vh - 64px);
+  color: #ffffff;
+}
+[data-inert="true"] {
+  pointer-events: none;
+  user-select: none;
+}
+[data-inert="true"] * {
+  pointer-events: none;
 }
 .dashboard-sidebar-backdrop {
   position: fixed;
@@ -399,6 +417,10 @@
 }
 
 /* Force mobile sidebar behavior at < 768px as safety net */
+:root {
+  --sidebar-width: 260px;
+}
+
 @media (max-width: 767px) {
   .app-sidebar.sidebar-horizontal {
     display: none !important;
