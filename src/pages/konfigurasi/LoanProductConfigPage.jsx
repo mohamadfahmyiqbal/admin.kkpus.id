@@ -117,7 +117,8 @@ const LoanProductConfigPage = () => {
       ) : (
         <div className="card border-0 shadow-sm rounded-4">
           <div className="card-body p-0">
-            <table className="table table-hover align-middle mb-0">
+            <div className="table-responsive">
+              <table className="table table-hover align-middle mb-0">
               <thead className="table-light">
                 <tr>
                   <th className="py-3 px-4 fw-semibold">Nama Produk</th>
@@ -138,6 +139,7 @@ const LoanProductConfigPage = () => {
                       <input
                         type="text"
                         className="form-control form-control-sm"
+                        aria-label="Akad"
                         value={item.akad_type || ""}
                         onChange={(e) => handleChange(item.product_id, "akad_type", e.target.value)}
                         style={{ maxWidth: "180px" }}
@@ -147,6 +149,7 @@ const LoanProductConfigPage = () => {
                       <input
                         type="number"
                         className="form-control form-control-sm"
+                        aria-label="Default Tenor (bln)"
                         value={item.default_term || ""}
                         onChange={(e) => handleChange(item.product_id, "default_term", e.target.value)}
                         style={{ maxWidth: "100px" }}
@@ -157,6 +160,7 @@ const LoanProductConfigPage = () => {
                       <input
                         type="text"
                         className="form-control form-control-sm"
+                        aria-label="Quick Nominals (JSON)"
                         value={JSON.stringify(item.quick_nominals || [500000, 1000000, 2000000, 3000000])}
                         onChange={(e) => handleArrayChange(item.product_id, "quick_nominals", e.target.value)}
                         style={{ maxWidth: "250px" }}
@@ -167,6 +171,7 @@ const LoanProductConfigPage = () => {
                       <input
                         type="text"
                         className="form-control form-control-sm"
+                        aria-label="Quick Tenors (JSON)"
                         value={JSON.stringify(item.quick_tenors || [1, 2, 3])}
                         onChange={(e) => handleArrayChange(item.product_id, "quick_tenors", e.target.value)}
                         style={{ maxWidth: "150px" }}
@@ -175,6 +180,7 @@ const LoanProductConfigPage = () => {
                     </td>
                     <td className="px-4 text-end">
                       <button
+                        type="button"
                         className="btn btn-sm btn-primary"
                         onClick={() => handleSave(item.product_id)}
                       >
@@ -183,8 +189,9 @@ const LoanProductConfigPage = () => {
                     </td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

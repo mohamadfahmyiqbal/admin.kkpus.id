@@ -380,10 +380,11 @@ const CooperativeBankConfigPage = () => {
           </Form>
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="secondary" onClick={() => { setShowModal(false); resetForm(); }}>
+          <Button variant="secondary" type="button" onClick={() => { setShowModal(false); resetForm(); }}>
             Batal
           </Button>
           <Button
+            type="button"
             variant="primary"
             onClick={handleSave}
             disabled={saving}

@@ -153,6 +153,7 @@ const SimpananConfigPage = () => {
                       <input
                         type="text"
                         className="form-control form-control-sm"
+                        aria-label="Nominal Default (Rp)"
                         value={formatInputRupiah(item.default_amount)}
                         onChange={(e) =>
                           handleAmountChange(item.bill_type_id, e.target.value)
@@ -164,6 +165,7 @@ const SimpananConfigPage = () => {
                       <input
                         type="text"
                         className="form-control form-control-sm"
+                        aria-label="Minimal (Rp)"
                         value={formatInputRupiah(item.minimal_amount || 0)}
                         onChange={(e) =>
                           handleMinimalChange(item.bill_type_id, e.target.value)
@@ -173,6 +175,7 @@ const SimpananConfigPage = () => {
                     </td>
                     <td>
                       <button
+                        type="button"
                         className="btn btn-sm btn-primary"
                         onClick={() =>
                           handleSave(item.bill_type_id, item.default_amount, item.minimal_amount)

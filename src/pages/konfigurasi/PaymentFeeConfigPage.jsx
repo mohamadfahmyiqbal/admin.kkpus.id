@@ -286,6 +286,7 @@ const PaymentFeeConfigPage = () => {
         </Card.Body>
         <Card.Footer className="bg-white border-top p-4 d-flex justify-content-end">
           <Button
+            type="button"
             variant="primary"
             className="px-4 rounded-pill d-flex align-items-center gap-2 shadow-sm"
             onClick={handleSaveAll}

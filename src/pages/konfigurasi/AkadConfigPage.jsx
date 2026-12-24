@@ -155,6 +155,7 @@ const AkadConfigPage = () => {
                       <td>
                         <select
                           className="form-select form-select-sm"
+                          aria-label="Akad Simpanan"
                           value={item.akad || ""}
                           onChange={(e) =>
                             handleProductAkadChange(
@@ -175,6 +176,7 @@ const AkadConfigPage = () => {
                       </td>
                       <td>
                         <button
+                          type="button"
                           className="btn btn-sm btn-primary"
                           onClick={() =>
                             handleSaveProductAkad(
@@ -196,6 +198,7 @@ const AkadConfigPage = () => {
                       <td>
                         <select
                           className="form-select form-select-sm"
+                          aria-label="Akad Fitur"
                           value={item.akad_type || ""}
                           onChange={(e) =>
                             handleFeatureAkadChange(item.id, e.target.value)
@@ -213,6 +216,7 @@ const AkadConfigPage = () => {
                       </td>
                       <td>
                         <button
+                          type="button"
                           className="btn btn-sm btn-primary"
                           onClick={() =>
                             handleSaveFeatureAkad(item.id, item.akad_type)

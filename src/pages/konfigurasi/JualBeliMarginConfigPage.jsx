@@ -81,6 +81,7 @@ const JualBeliMarginConfigPage = () => {
           Konfigurasi Margin Jual Beli per Tenor
         </h4>
         <button
+          type="button"
           className="btn btn-outline-primary"
           onClick={fetchTerms}
           disabled={loading}
@@ -103,7 +104,8 @@ const JualBeliMarginConfigPage = () => {
       ) : (
         <div className="card border-0 shadow-sm rounded-4">
           <div className="card-body p-0">
-            <table className="table table-hover align-middle mb-0">
+            <div className="table-responsive">
+              <table className="table table-hover align-middle mb-0">
               <thead className="table-light">
                 <tr>
                   <th className="py-3 px-4 fw-semibold">Tenor</th>
@@ -121,6 +123,7 @@ const JualBeliMarginConfigPage = () => {
                         type="number"
                         step="0.01"
                         className="form-control form-control-sm"
+                        aria-label="Margin Anggota (%)"
                         value={item.persentase_anggota || 0}
                         onChange={(e) =>
                           handleChange(item.term_id, "persentase_anggota", parseFloat(e.target.value) || 0)
@@ -134,6 +137,7 @@ const JualBeliMarginConfigPage = () => {
                         type="number"
                         step="0.01"
                         className="form-control form-control-sm"
+                        aria-label="Margin Reguler (%)"
                         value={item.persentase_reguler || 0}
                         onChange={(e) =>
                           handleChange(item.term_id, "persentase_reguler", parseFloat(e.target.value) || 0)
@@ -144,6 +148,7 @@ const JualBeliMarginConfigPage = () => {
                     </td>
                     <td className="px-4 text-end">
                       <button
+                        type="button"
                         className="btn btn-sm btn-primary"
                         onClick={() => handleSave(item.term_id)}
                       >
@@ -152,8 +157,9 @@ const JualBeliMarginConfigPage = () => {
                     </td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}
