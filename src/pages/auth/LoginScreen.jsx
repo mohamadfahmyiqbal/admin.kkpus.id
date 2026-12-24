@@ -241,16 +241,6 @@ const LoginScreen = () => {
               Paguyuban Usaha Sukses
             </span>
           </Link>
-
-          <nav className="pbs-login-nav" aria-label="Navigasi utama">
-            <Link
-              to={`/${encodePageToken({ page: "register" })}`}
-              className="pbs-login-register-link"
-              aria-label="Daftar akun baru"
-            >
-              Daftar
-            </Link>
-          </nav>
         </div>
       </header>
 
@@ -486,16 +476,6 @@ const LoginScreen = () => {
                         </Link>
                       </div>
 
-                      <div className="mb-3 pbs-register-prompt">
-                        <span className="text-[#6b7280]">Belum punya akun?</span>{" "}
-                        <Link
-                          to="/register"
-                          className="pbs-register-link"
-                          data-testid="register-link"
-                        >
-                          Daftar di sini
-                        </Link>
-                      </div>
 
                       <Button
                         type="submit"
