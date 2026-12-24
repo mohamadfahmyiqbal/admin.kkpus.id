@@ -90,6 +90,7 @@ const GlobalConfigPage = () => {
           Konfigurasi Global Aplikasi
         </h4>
         <button
+          type="button"
           className="btn btn-outline-primary"
           onClick={fetchConfigs}
           disabled={loading}
@@ -114,19 +115,20 @@ const GlobalConfigPage = () => {
       ) : (
         <div className="card border-0 shadow-sm rounded-4">
           <div className="card-body p-0">
-            <table className="table table-hover align-middle mb-0">
-              <thead className="table-light">
-                <tr>
+            <div className="table-responsive">
+              <table className="table table-hover align-middle mb-0">
+                <thead className="table-light">
+                  <tr>
                   <th className="py-3 px-4 fw-semibold">Modul</th>
                   <th className="py-3 px-4 fw-semibold">Kunci Konfigurasi</th>
                   <th className="py-3 px-4 fw-semibold">Tipe</th>
                   <th className="py-3 px-4 fw-semibold">Nilai</th>
                   <th className="py-3 px-4 fw-semibold">Deskripsi</th>
                   <th className="py-3 px-4 text-end fw-semibold">Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {configs.map((item) => (
+                  </tr>
+                </thead>
+                <tbody>
+                  {configs.map((item) => (
                   <tr key={item.config_key}>
                     <td className="px-4">{item.module}</td>
                     <td className="px-4 fw-semibold">{item.config_key}</td>
@@ -137,6 +139,7 @@ const GlobalConfigPage = () => {
                       <input
                         type="text"
                         className="form-control form-control-sm"
+                        aria-label={`Nilai konfigurasi ${item.config_key}`}
                         value={formatInputNumber(item.config_value)}
                         onChange={(e) =>
                           handleChange(item.config_key, "config_value", e.target.value)
@@ -147,6 +150,7 @@ const GlobalConfigPage = () => {
                     <td className="px-4 text-muted small">{item.description}</td>
                     <td className="px-4 text-end">
                       <button
+                        type="button"
                         className="btn btn-sm btn-primary"
                         onClick={() => {
                           const payload = configs.map((c) =>
@@ -176,11 +180,13 @@ const GlobalConfigPage = () => {
                     </td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </div>
           </div>
           <div className="card-footer bg-white border-top p-4 d-flex justify-content-end">
             <button
+              type="button"
               className="btn btn-primary px-4 rounded-pill"
               onClick={handleSaveAll}
               disabled={loading || saving || configs.length === 0}
