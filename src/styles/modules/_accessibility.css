@@ -46,7 +46,7 @@ button,
   align-items: center;
 }
 a,
-input,
+input:not([type="checkbox"]):not([type="radio"]),
 textarea,
 select {
   min-height: 44px;
