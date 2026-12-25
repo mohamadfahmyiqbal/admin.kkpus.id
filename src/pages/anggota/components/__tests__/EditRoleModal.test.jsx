@@ -98,7 +98,7 @@ describe("EditRoleModal", () => {
     const submitBtn = screen.getByRole("button", { name: /Simpan perubahan role/i });
     fireEvent.click(submitBtn);
     await waitFor(() => {
-      expect(api.put).toHaveBeenCalledWith("/anggota/m1/role", { role_id: ["r1", "r2"] });
+      expect(api.put).toHaveBeenCalledWith("/anggota/m1/role", { role_id: ["r2"] });
     });
   });
 

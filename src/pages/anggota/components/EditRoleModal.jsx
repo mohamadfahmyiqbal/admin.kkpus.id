@@ -31,22 +31,25 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
     }
   }, [show]);
 
-  // Set initial selected roles berdasarkan member yang dipilih
+    // Set initial selected roles berdasarkan member yang dipilih
   useEffect(() => {
     if (member && show) {
       const currentRoleIds = (member.roleAssignments || [])
         .map((ra) => ra.role_id || ra.role?.role_id)
         .filter(Boolean);
-      setSelectedRoleIds(currentRoleIds);
+      // Hanya izinkan 1 role per anggota (bagian ini akan divalidasi lagi saat submit).
+      // Jika member sekarang punya >1 role, ambil yang pertama saja agar UI konsisten.
+      if (currentRoleIds.length > 1) setSelectedRoleIds([currentRoleIds[0]]);
+      else setSelectedRoleIds(currentRoleIds);
     } else {
       setSelectedRoleIds([]);
     }
   }, [member, show]);
 
   const handleCheckboxChange = (roleId) => {
-    setSelectedRoleIds((prev) =>
-      prev.includes(roleId) ? prev.filter((id) => id !== roleId) : [...prev, roleId]
-    );
+    // Hanya izinkan 1 role per anggota: menggantikan pilihan sebelumnya
+    // daripada menambahkannya.
+    setSelectedRoleIds([roleId]);
   };
 
   const handleSubmit = async (e) => {
@@ -63,6 +66,12 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
         "Role hanya dapat diatur untuk jenis Anggota Reguler.",
         "warning"
       );
+      return;
+    }
+
+    // Validasi: maksimal 1 role per anggota
+    if (selectedRoleIds.length > 1) {
+      Swal.fire('Peringatan', 'Setiap anggota hanya boleh memiliki 1 role. Pilih satu role saja.', 'warning');
       return;
     }
 
