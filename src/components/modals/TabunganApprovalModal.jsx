@@ -67,9 +67,13 @@ const TabunganApprovalModal = ({
         ? currentUser.roleAssignments.map((r) => (r.role?.role_name || r.role_name || "").toLowerCase())
         : [];
 
-      // Pencocokan eksak (bukan contains) untuk mencegah false-positive role.
-      const allRoles = [userRole, ...userRoles, ...userRoleAssignments].filter(Boolean);
-      return allRoles.some((r) => r === target);
+    // Pencocokan role: eksak untuk role bersih (seperti "Pengawas"/"pengawas"),
+    // serta tangani fallback step_name (seperti "Review Pengawas" → "Pengawas").
+    // Ini mencegah butang hilang apabila currentRoleName turun ke step_name.
+    const allRoles = [userRole, ...userRoles, ...userRoleAssignments].filter(Boolean);
+    return allRoles.some((r) =>
+      r === target || target.includes(r) || r.includes(target),
+    );
     })();
 
   if (!transaction) return null;

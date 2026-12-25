@@ -99,11 +99,15 @@ export const WithdrawalApprovalModal = ({
         )
       : [];
 
-    // Pencocokan eksak (bukan contains) untuk mencegah false-positive role.
+    // Pencocokan role: eksak untuk role bersih (seperti "Pengawas"/"pengawas"),
+    // serta tangani fallback step_name (seperti "Review Pengawas" → "Pengawas").
+    // Ini mencegah butang hilang apabila currentRoleName turun ke step_name.
     const allRoles = [userRole, ...userRoles, ...userRoleAssignments].filter(
       Boolean,
     );
-    return allRoles.some((r) => r === target);
+    return allRoles.some((r) =>
+      r === target || target.includes(r) || r.includes(target),
+    );
   })();
 
   const isCurrentStepTreasurer =

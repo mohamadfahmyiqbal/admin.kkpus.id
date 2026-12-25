@@ -57,14 +57,22 @@ const ProgramApprovalModal = ({
     if (!userData || Object.keys(userData).length === 0) return false;
 
     const userRole = typeof userData.role === "string" ? userData.role.toLowerCase() : "";
+    const userRoles = Array.isArray(userData.roles)
+      ? userData.roles.map((r) => (typeof r === "string" ? r.toLowerCase() : (r.role_name || "").toLowerCase()))
+      : [];
     const roleAssignments = Array.isArray(userData.roleAssignments)
       ? userData.roleAssignments.map((ra) => ra.role?.role_name?.toLowerCase())
       : [];
     const targetRole = (currentStepRole || "").toLowerCase();
 
-    // Hanya EXACT match (case-insensitive) pada role, bukan substring nama
     if (!targetRole) return false;
-    return userRole === targetRole || roleAssignments.includes(targetRole);
+    // Pencocokan role: eksak untuk role bersih, serta tangani fallback step_name.
+    return userRole === targetRole
+      || userRoles.includes(targetRole)
+      || roleAssignments.includes(targetRole)
+      || userRole.split(" ").includes(targetRole)
+      || userRoles.some((r) => r === targetRole || targetRole.includes(r) || r.includes(targetRole))
+      || roleAssignments.some((r) => r === targetRole || targetRole.includes(r) || r.includes(targetRole));
   })();
 
   const itemString = (
