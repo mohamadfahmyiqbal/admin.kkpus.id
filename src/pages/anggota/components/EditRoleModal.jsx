@@ -75,6 +75,29 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
       );
       return;
     }
+    // DEF-012: Backend mengembalikan 409 ROLE_ASSIGNED jika semua role tujuan
+    // sudah aktif. Tangani di frontend agar tidak tampil sebagai error
+    // (no-op update / tidak ada perubahan).
+    const currentRoleIds = (member.roleAssignments || [])
+      .map((ra) => ra.role_id || ra.role?.role_id)
+      .filter(Boolean);
+    const sortedSelected = [...selectedRoleIds].sort();
+    const sortedCurrent = [...currentRoleIds].sort();
+    const isNoOp =
+      sortedSelected.length === sortedCurrent.length &&
+      sortedSelected.every((id, idx) => id === sortedCurrent[idx]);
+    if (isNoOp) {
+      Swal.fire({
+        icon: "info",
+        title: "Tidak Ada Perubahan",
+        text: `Role untuk ${member.full_name} sudah sesuai dengan pilihan Anda.`,
+        timer: 1500,
+        showConfirmButton: false,
+      });
+      onHide();
+      return;
+    }
+
     setSubmitting(true);
     try {
       const res = await api.put(`/anggota/${member.member_id}/role`, {
