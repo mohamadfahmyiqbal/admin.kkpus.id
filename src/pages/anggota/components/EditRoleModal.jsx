@@ -66,15 +66,6 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
       return;
     }
 
-    // Validasi role yang dipilih tidak boleh kosong
-    if (!Array.isArray(selectedRoleIds) || selectedRoleIds.length === 0) {
-      Swal.fire(
-        "Peringatan",
-        "Pilih paling sedikit satu role untuk anggota.",
-        "warning"
-      );
-      return;
-    }
     // DEF-012: Backend mengembalikan 409 ROLE_ASSIGNED jika semua role tujuan
     // sudah aktif. Tangani di frontend agar tidak tampil sebagai error
     // (no-op update / tidak ada perubahan).
