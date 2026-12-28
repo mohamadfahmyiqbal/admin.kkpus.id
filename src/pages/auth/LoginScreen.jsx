@@ -1,10 +1,11 @@
 import {
   Container,
 } from "react-bootstrap";
+import { Link } from "react-router-dom";
 import LoginHeader from "./components/LoginHeader";
+import LoginForm from "./components/LoginForm";
 import React, { Suspense, useEffect } from "react";
 const BenefitsList = React.lazy(() => import("./components/BenefitsList"));
-const LoginForm = React.lazy(() => import("./components/LoginForm"));
 import "./LoginScreen.css";
 
 /**
@@ -19,13 +20,20 @@ import "./LoginScreen.css";
  * - Component structure: LoginHeader | BenefitsList | LoginForm
  */
 const LoginScreen = () => {
-  // Force light mode on the login screen (Stitch design assumes light theme)
+  // Apply light theme for the Stitch login design on mount, then restore
+  // the previous theme on unmount so the choice never leaks to other pages.
   useEffect(() => {
     const root = document.documentElement;
-    if (root.getAttribute("data-theme") === "dark") {
-      root.setAttribute("data-theme", "light");
-      root.setAttribute("data-bs-theme", "light");
-    }
+    const prevTheme = root.getAttribute("data-theme");
+    const prevBsTheme = root.getAttribute("data-bs-theme");
+    root.setAttribute("data-theme", "light");
+    root.setAttribute("data-bs-theme", "light");
+    return () => {
+      if (prevTheme !== null) root.setAttribute("data-theme", prevTheme);
+      else root.removeAttribute("data-theme");
+      if (prevBsTheme !== null) root.setAttribute("data-bs-theme", prevBsTheme);
+      else root.removeAttribute("data-bs-theme");
+    };
   }, []);
   return (
   <div className="pbs-login-screen" data-testid="login-screen">
@@ -81,7 +89,7 @@ const LoginScreen = () => {
           <div className="row g-5 align-items-center justify-content-center">
             {/* Left column: info/benefits */}
             <section
-              className="col-12 col-md-7 col-lg-7 pbs-login-left d-flex flex-column"
+              className="col-12 col-md-7 col-lg-7 pbs-login-left d-flex flex-column order-2 order-md-1"
               aria-label="Informasi Panel Backoffice"
             >
               <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
@@ -90,7 +98,7 @@ const LoginScreen = () => {
             </section>
 
             {/* Right column: login form */}
-            <div className="col-12 col-md-5 col-lg-5 d-flex justify-content-center">
+            <div className="col-12 col-md-5 col-lg-5 d-flex justify-content-center order-1 order-md-2">
               <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
                 <LoginForm />
               </Suspense>
@@ -110,12 +118,12 @@ const LoginScreen = () => {
             © {new Date().getFullYear()} Paguyukan Usaha Sukses (kkpus.id). Koperasi &amp; Layanan Pembiayaan Usaha Syariah.
           </p>
           <nav aria-label="Tautan Footer" className="d-flex align-items-center gap-3">
-            <a href="#kebijakan-privasi" className="pbs-footer-link">
+            <Link to="/kebijakan-privasi" className="pbs-footer-link">
               Kebijakan Privasi
-            </a>
-            <a href="#syarat-ketentuan" className="pbs-footer-link">
+            </Link>
+            <Link to="/syarat-ketentuan" className="pbs-footer-link">
               Syarat &amp; Ketentuan
-            </a>
+            </Link>
           </nav>
         </div>
       </footer>

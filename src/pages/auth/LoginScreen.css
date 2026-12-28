@@ -763,16 +763,6 @@
   font-size: 22px;
 }
 
-.pbs-login-brand-title {
-  font-family: 'Inter', sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 26px;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  display: block;
-}
-
 .pbs-login-brand-subtitle {
   font-family: 'Inter', sans-serif;
   font-size: 12px;
@@ -806,40 +796,6 @@
   margin-bottom: 0.25rem;
 }
 
-.pbs-login-badge {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  border-radius: 0.5rem;
-  background-color: rgba(0, 83, 220, 0.1);
-  border: 1px solid rgba(0, 133, 93, 0.3);
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  letter-spacing: 0.01em;
-  color: #00855d;
-  margin-bottom: 0.5rem;
-}
-
-.pbs-login-title {
-  font-family: 'Inter', sans-serif;
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 40px;
-  letter-spacing: -0.015em;
-  color: #ffffff;
-  margin-bottom: 0.5rem;
-}
-
-.pbs-login-desc {
-  font-family: 'Inter', sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 880px;
-}
-
 .pbs-benefits-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -860,18 +816,6 @@
 
 .pbs-benefit-card:hover {
   transform: translateY(-4px);
-}
-
-.pbs-benefit-icon-container {
-  width: 40px;
-  height: 40px;
-  border-radius: 0.5rem;
-  background-color: rgba(0, 83, 220, 0.1);
-  color: #0053dc;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
 }
 
 .pbs-benefit-icon-container .material-symbols-outlined {
@@ -912,148 +856,3 @@
   color: #ffffff;
 }
 
-/* ---- Card Icon Container ---- */
-.pbs-card-icon-container {
-  width: 40px;
-  height: 40px;
-  border-radius: 0.5rem;
-  background-color: rgba(0, 83, 220, 0.1);
-  color: #0053dc;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-/* ---- Card Title/Subtitle ---- */
-.pbs-card-title {
-  font-family: 'Inter', sans-serif;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 32px;
-  letter-spacing: -0.01em;
-  color: #191c1e;
-}
-
-.pbs-card-subtitle {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  color: #3d4a42;
-}
-
-/* ---- Form Label ---- */
-.pbs-form-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  letter-spacing: 0.01em;
-  color: #191c1e;
-  margin-bottom: 0.375rem;
-}
-
-/* ---- Password Toggle Button ---- */
-.pbs-password-eye-btn {
-  position: absolute;
-  right: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 24px;
-  height: 24px;
-  padding: 0.25rem;
-  background: transparent;
-  border: none;
-  color: #6d7a72;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.5rem;
-}
-
-.pbs-password-eye-btn:hover:not(:disabled) {
-  color: #191c1e;
-}
-
-.pbs-password-eye-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-/* ---- Input Container ---- */
-.pbs-input-wrapper {
-  position: relative;
-}
-
-.pbs-input-icon {
-  position: absolute;
-  left: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 20px;
-  color: #6d7a72;
-  pointer-events: none;
-}
-
-.pbs-email-control::placeholder,
-.pbs-password-control::placeholder {
-  color: #6d7a72;
-}
-
-/* ---- Remember Row ---- */
-.pbs-remember-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.pbs-remember-checkbox {
-  width: 1rem;
-  height: 1rem;
-  cursor: pointer;
-}
-
-.pbs-remember-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  color: #191c1e;
-}
-
-.pbs-forgot-link {
-  font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  color: #0053dc;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.pbs-forgot-link:hover,
-.pbs-forgot-link:focus {
-  color: #005cbf;
-}
-
-/* ---- Submit Button Hover ---- */
-.pbs-submit-btn:hover:not(:disabled) {
-  background-color: #006c4a;
-}
-
-/* ---- Spinner ---- */
-.pbs-spinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #ffffff;
-  border-radius: 50%;
-  animation: pbs-spin 0.8s linear infinite;
-}
-
-@keyframes pbs-spin {
-  to { transform: rotate(360deg); }
-}

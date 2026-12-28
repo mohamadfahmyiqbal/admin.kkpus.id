@@ -39,6 +39,7 @@ const loginSchema = z.object({
       { message: "Format email atau nomor HP tidak valid" }
     ),
   password: z.string().min(1, "Password wajib diisi"),
+  remember: z.boolean().optional().default(false),
 });
 
 const LoginForm = () => {
@@ -47,11 +48,10 @@ const LoginForm = () => {
     handleSubmit,
     setFocus,
     formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(loginSchema) });
+  } = useForm({ resolver: zodResolver(loginSchema), mode: "onBlur" });
 
   const navigate = useNavigate();
   const alertRef = useRef(null);
-  const isMounted = useRef(true);
   const { success: notifySuccess, error: notifyError } = useNotification();
 
   const [showPassword, setShowPassword] = useState(false);
@@ -59,11 +59,7 @@ const LoginForm = () => {
 
   // Focus email on mount
   useEffect(() => {
-    isMounted.current = true;
     setFocus("email");
-    return () => {
-      isMounted.current = false;
-    };
   }, [setFocus]);
 
   const isFormValid = useMemo(
@@ -82,13 +78,20 @@ const LoginForm = () => {
         const res = await UAnggota.login({
           emailHp: data.email.trim(),
           password: data.password,
+          remember: data.remember,
         });
         if (res.data?.success) {
           // Simpan sesi: ProtectedRoute (EncryptedPage) butuh localStorage userData;
           // tanpa ini login langsung dipantulkan ke "/" -> splash.
           const user = res.data?.data?.user;
           if (user) {
-            localStorage.setItem("userData", JSON.stringify(user));
+            // Persist only the minimum UI-needed fields — never PII/roles.
+            const uiUser = {
+              id: user.id,
+              full_name: user.full_name ?? user.name ?? user.username,
+              email: user.email,
+            };
+            localStorage.setItem("userData", JSON.stringify(uiUser));
           }
           markLoginTime();
           window.dispatchEvent(new Event("storage_sync"));
@@ -108,7 +111,10 @@ const LoginForm = () => {
   );
 
   return (
-    <div className="pbs-login-card-wrapper w-100 pbs-login-card-anim" data-testid="login-card-wrapper">
+    <div
+      className="pbs-login-card-wrapper w-100 pbs-login-card-anim order-1 order-md-2"
+      data-testid="login-card-wrapper"
+    >
       <Card className="pbs-glass-card w-100" data-testid="login-card">
         <div className="pbs-login-card-body">
           <div className="text-center mb-4" data-testid="login-header">

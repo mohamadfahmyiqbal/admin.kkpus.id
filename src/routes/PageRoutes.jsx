@@ -9,6 +9,18 @@ const PAGE_COMPONENTS = {
     component: lazy(() => import("../pages/auth/LoginScreen")),
     isProtected: false,
   },
+  forgot: {
+    component: lazy(() => import("../pages/auth/ForgotPage")),
+    isProtected: false,
+  },
+  privacyPolicy: {
+    component: lazy(() => import("../pages/auth/components/PrivacyPage")),
+    isProtected: false,
+  },
+  terms: {
+    component: lazy(() => import("../pages/auth/components/TermsPage")),
+    isProtected: false,
+  },
   dashboard: {
     component: lazy(() => import("../pages/dashboard/Dashboard")),
     isProtected: true,
