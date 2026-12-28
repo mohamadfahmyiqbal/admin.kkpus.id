@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives",
     "lint:fix": "eslint . --ext js,jsx --fix",
+    "lint:css": "stylelint \"src/pages/auth/SplashPage.css\"",
     "test:ci": "npm run lint && npm run build && (npm audit --audit-level=high || true)",
     "test": "playwright test",
     "test:update-snapshots": "playwright test --update-snapshots",
@@ -58,6 +59,8 @@
     "jsdom": "^31.3.0",
     "playwright": "^1.66.1",
     "sharp": "^0.35.5",
+    "stylelint": "^18.3.0",
+    "stylelint-config-standard": "^41.1.0",
     "vite": "^8.0.14",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"

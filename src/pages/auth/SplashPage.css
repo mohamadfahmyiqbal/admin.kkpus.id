@@ -4,20 +4,21 @@
   --splash-navy-700: #1e3a5f;
   --splash-navy-600: #0053dc;
   --splash-emerald: #059669;
-  --splash-emerald-glow: rgba(5, 150, 105, 0.25);
-  --splash-glass-bg: rgba(15, 29, 53, 0.72);
-  --splash-glass-bg-btn: rgba(15, 29, 53, 0.56);
-  --splash-glass-border: rgba(255, 255, 255, 0.12);
-  --splash-glass-border-btn: rgba(255, 255, 255, 0.14);
-  --splash-surface: #071325;
-  --splash-surface-low: #030e20;
-  --splash-on-surface: #d7e3fc;
+  --splash-emerald-glow: rgb(5 150 105 / 18%);
+  --splash-glass-bg: rgb(255 255 255 / 82%);
+  --splash-glass-bg-btn: rgb(255 255 255 / 88%);
+  --splash-glass-border: rgb(0 0 0 / 10%);
+  --splash-glass-border-btn: rgb(0 0 0 / 12%);
+  --splash-surface: #fff;
+  --splash-surface-low: #f1f5f9;
+  --splash-on-surface: #0f172a;
   --splash-on-surface-variant: #c3c6d7;
-  --splash-primary: #b4c5ff;
+  --splash-primary: #1e3a5f;
   --splash-secondary: #059669;
-  --splash-outline-variant: #434655;
+  --splash-outline-variant: #cbd5e1;
+  --splash-z-screen: 9999;
 
-  z-index: 9999;
+  z-index: var(--splash-z-screen);
   background: linear-gradient(135deg, var(--splash-navy-900) 0%, var(--splash-navy-700) 50%, var(--splash-navy-600) 100%);
   width: 100%;
   height: 100vh;
@@ -28,7 +29,7 @@
   top: 0;
   left: 0;
   overflow: hidden;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
 }
 
 /* Islamic geometric 8-point star watermark (opacity 0.04) */
@@ -65,41 +66,45 @@
 .splashx-logo-card {
   padding: 0.5rem;
   border-radius: 0.75rem;
-  background: var(--splash-glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--splash-glass-border);
-  margin-bottom: 1.5rem;
-  box-shadow: 0 0 32px var(--splash-emerald-glow), 0 0 12px rgba(5, 150, 105, 0.15);
-  transition: transform 0.5s ease;
+  background: transparent;
+  border: none;
+  margin: 0 auto 1.5rem;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+
+.splashx-logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+
 
 .splashx-logo-inner {
   width: 5rem;
   height: 5rem;
   border-radius: 0.5rem;
   overflow: hidden;
-  background: var(--splash-surface-low);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .splashx-logo-inner {
     width: 7rem;
     height: 7rem;
   }
 }
 
-.splashx-logo-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 
 .splashx-logo-fallback {
-  color: var(--splash-on-surface-variant);
+  color: rgb(255 255 255 / 85%);
   font-size: 2rem;
 }
 
@@ -116,7 +121,7 @@
   margin-bottom: 0.5rem;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .splashx-title {
     font-size: 2.5rem;
     line-height: 3rem;
@@ -124,7 +129,7 @@
 }
 
 .splashx-title-white {
-  color: #ffffff;
+  color: #fff;
 }
 
 .splashx-title-emerald {
@@ -135,12 +140,12 @@
 .splashx-subtitle {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--splash-on-surface-variant);
+  color: rgb(255 255 255 / 85%);
   max-width: 28rem;
   margin-bottom: 2rem;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .splashx-subtitle {
     font-size: 1rem;
     line-height: 1.5rem;
@@ -150,14 +155,31 @@
 /* 4. Progress card (glassmorphic) */
 .splashx-progress-card {
   width: 100%;
-  background: var(--splash-glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--splash-glass-border);
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 25%);
   border-radius: 0.75rem;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
   text-align: left;
+  color: #fff;
+  box-shadow: none;
+}
+
+.splashx-progress-track {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 15%);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 25%);
+}
+
+.splashx-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--splash-secondary);
+  box-shadow: 0 0 14px rgb(5 150 105 / 35%);
+  transition: width 0.15s ease-out;
 }
 
 .splashx-progress-header {
@@ -184,14 +206,14 @@
 .splashx-progress-text {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--splash-on-surface);
+  color: rgb(255 255 255 / 90%);
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .splashx-progress-text {
     font-size: 1rem;
     line-height: 1.5rem;
@@ -206,32 +228,16 @@
   flex-shrink: 0;
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   .splashx-progress-pct {
     font-size: 1rem;
     line-height: 1.5rem;
   }
 }
 
-.splashx-progress-track {
-  width: 100%;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: rgba(3, 14, 32, 0.9);
-  overflow: hidden;
-  border: 1px solid rgba(67, 70, 85, 0.4);
-}
-
-.splashx-progress-fill {
-  height: 100%;
-  border-radius: 9999px;
-  background: var(--splash-secondary);
-  box-shadow: 0 0 14px rgba(5, 150, 105, 0.65);
-  transition: width 0.15s ease-out;
-}
 
 /* 5. Action buttons (glass) */
-.splashx-actions, .splashx-controls {
+.splashx-actions {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -240,10 +246,8 @@
 }
 
 .splashx-btn-glass {
-  background: var(--splash-glass-bg-btn);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--splash-glass-border-btn);
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 50%);
   border-radius: 0.5rem;
   padding: 0.5rem 1.5rem;
   display: inline-flex;
@@ -253,14 +257,38 @@
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: 500;
-  color: var(--splash-on-surface);
+  color: #fff;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
   min-height: 44px;
   min-width: 44px;
 }
 
-@media (min-width: 640px) {
+.splashx-btn-primary {
+  background: linear-gradient(135deg, #1e40af 0%, #0053dc 50%, #3b82f6 100%);
+  border: 1px solid #0053dc;
+  color: #fff;
+}
+
+.splashx-btn-primary:hover {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0047c5 50%, #2563eb 100%);
+  border-color: #0047c5;
+  color: #fff;
+}
+
+.splashx-btn-skip {
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 50%);
+  color: #fff;
+}
+
+.splashx-btn-skip:hover {
+  background: rgb(255 255 255 / 10%);
+  border-color: #fff;
+  color: #fff;
+}
+
+@media (width >= 640px) {
   .splashx-btn-glass {
     font-size: 1rem;
     line-height: 1.5rem;
@@ -268,8 +296,8 @@
 }
 
 .splashx-btn-glass:hover {
-  border-color: rgba(37, 99, 235, 0.5);
-  background: rgba(20, 32, 50, 0.78);
+  border-color: #fff;
+  background: rgb(255 255 255 / 10%);
 }
 
 .splashx-btn-glass:focus-visible {
@@ -292,14 +320,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  border-top: 1px solid var(--splash-outline-variant);
+  border-top: 1px solid rgb(255 255 255 / 20%);
   background: transparent;
 }
 
 .splashx-copyright {
   font-size: 0.875rem;
   line-height: 1.25rem;
-  color: var(--splash-on-surface-variant);
+  color: rgb(255 255 255 / 70%);
   margin: 0;
 }
 
@@ -321,7 +349,7 @@
 }
 
 /* Mobile responsive */
-@media (max-width: 640px) {
+@media (width <= 639.98px) {
   .splashx-content-wrapper {
     padding: 1rem;
   }
@@ -349,5 +377,31 @@
 
   .splashx-logo-card {
     transition: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .splashx-logo-card,
+  .splashx-progress-card,
+  .splashx-btn-glass {
+    background: transparent;
+    border-color: #fff;
+  }
+
+  .splashx-title-white,
+  .splashx-progress-text,
+  .splashx-subtitle,
+  .splashx-copyright,
+  .splashx-progress-pct {
+    color: #fff;
+  }
+
+  .splashx-logo-image {
+    border: 1px solid #fff;
+  }
+
+  .splashx-progress-track {
+    border-color: #fff;
+    background: rgb(255 255 255 / 15%);
   }
 }
