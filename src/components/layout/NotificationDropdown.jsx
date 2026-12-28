@@ -336,7 +336,9 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
         }}
         onClick={toggleDropdown}
         title={isPengawas ? "Notifikasi & Tugas Pengawas" : "Notifikasi"}
-        aria-label="Buka Notifikasi"
+        aria-label="Notifikasi sistem"
+        aria-controls="notif-dropdown"
+        aria-haspopup="true"
         aria-expanded={isOpen}
       >
         <Bell
@@ -442,6 +444,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
                   className="notif-btn-markall"
                   onClick={handleMarkAllAsRead}
                   title="Tandai semua notifikasi sudah dibaca"
+                  aria-label="Tandai semua notifikasi sudah dibaca"
                 >
                   <Checks size={14} weight="bold" aria-hidden="true" />
                   <span>Tandai semua dibaca</span>

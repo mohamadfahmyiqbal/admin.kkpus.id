@@ -7,7 +7,6 @@ import { encodePageToken } from "../../utils/helpers";
 import { APP } from "../../constants/app";
 import api from "../../utils/api/common";
 
-
 /**
  * Peta halaman -> { group, title }. Dipakai untuk breadcrumb + judul dinamis.
  * `group` adalah label kategori di menu sidebar; `null` berarti halaman tanpa grup.
@@ -79,9 +78,70 @@ const buildBreadcrumb = (pageName) => {
   return items;
 };
 
+/**
+ * Hook deteksi device type dari window.innerWidth.
+ * - Desktop: >= DESKTOP_WIDTH (1024px)
+ * - Tablet: >= 768px dan < DESKTOP_WIDTH
+ * - Mobile: < 768px
+ * 
+ * Resize handling menggunakan RAF debounce untuk mencegah layout thrash
+ * pada perubahan ukuran window yang cepat.
+ */
+const useAppDevice = () => {
+  const [device, setDevice] = useState(() => {
+    if (typeof window !== "undefined") {
+      const w = window.innerWidth;
+      if (w >= APP.DESKTOP_WIDTH) return "desktop";
+      if (w >= 768) return "tablet";
+      return "mobile";
+    }
+    return "desktop";
+  });
+
+  useEffect(() => {
+    // Inisialisasi device pada mount (hindari SSR)
+    if (typeof window !== "undefined") {
+      const w = window.innerWidth;
+      if (w >= APP.DESKTOP_WIDTH) setDevice("desktop");
+      else if (w >= 768) setDevice("tablet");
+      else setDevice("mobile");
+    }
+
+    // RAF-throttled resize handler untuk mencegah layout thrash
+    let rafId = null;
+    const handleResize = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const w = window.innerWidth;
+        if (w >= APP.DESKTOP_WIDTH) setDevice("desktop");
+        else if (w >= 768) setDevice("tablet");
+        else setDevice("mobile");
+      });
+    };
+
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return device;
+};
+
+/**
+ * Susunan halaman berdasarkan device type sesuai THEME_STITCH_GUIDE.md:
+ * - Desktop (≥1024px): horizontal top navbar, tidak ada vertical sidebar
+ * - Tablet (768–1023px): sidebar vertikal drawer dengan toggle + collapse
+ * - Mobile (<768px): sidebar vertikal drawer dengan toggle + collapse (overlay)
+ */
 const LayoutGlobal = ({ children, pageName }) => {
   const navigate = useNavigate();
+  const device = useAppDevice();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const triggerRef = useRef(null);
+
+  // User data state with localStorage sync
   const [userData, setUserData] = useState(() => {
     try {
       const parsed = JSON.parse(localStorage.getItem("userData") || "{}");
@@ -91,7 +151,7 @@ const LayoutGlobal = ({ children, pageName }) => {
     }
   });
 
-  // Refresh userData when localStorage changes in another tab/window
+  // Sync userData when localStorage changes in another tab/window
   useEffect(() => {
     const handleStorage = (e) => {
       if (e.key === "userData") {
@@ -107,25 +167,23 @@ const LayoutGlobal = ({ children, pageName }) => {
     return () => window.removeEventListener("storage", handleStorage);
   }, []);
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [isDesktop, setIsDesktop] = useState(false);
+  // Normalize device booleans
+  const isDesktop = device === "desktop";
+  const isTablet = device === "tablet";
+  const isMobile = device === "mobile";
 
+  // Body scroll lock when sidebar drawer is open on tablet/mobile
   useEffect(() => {
-    let rafId = 0;
-    const handleResize = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        setIsDesktop(window.innerWidth >= APP.DESKTOP_WIDTH);
-      });
-    };
-    // Check on mount so desktop/mobile is correct immediately, not only after resize
-    handleResize();
-    window.addEventListener("resize", handleResize);
+    if (typeof document === "undefined") return;
+    if (!isDesktop && isSidebarOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
     return () => {
-      window.removeEventListener("resize", handleResize);
-      if (rafId) cancelAnimationFrame(rafId);
+      document.body.style.overflow = "";
     };
-  }, []);
+  }, [isDesktop, isSidebarOpen]);
 
   const handleToggleSidebar = useCallback(() => {
     setIsSidebarOpen((prev) => !prev);
@@ -138,10 +196,9 @@ const LayoutGlobal = ({ children, pageName }) => {
 
   const handleLogout = useCallback(async () => {
     try {
-      // Revoke token + clear HttpOnly cookie di server (ISO A.9.4).
       await api.post("/auth/logout");
     } catch {
-      // Gagal logout di server tidak boleh menghalangi logout lokal.
+      // Gagal logout di server tidak menghalangi logout lokal.
     }
     localStorage.removeItem("userData");
     navigate(`/${encodePageToken({ page: "authLogin" })}`);
@@ -149,121 +206,133 @@ const LayoutGlobal = ({ children, pageName }) => {
 
   const wrapperClassName = useMemo(
     () =>
-      `dashboard-layout-shell fix-header card-no-border layout-font-family ${
-        isDesktop || isSidebarOpen ? "show-sidebar fix-sidebar" : ""
+      `dashboard-layout-shell fix-header card-no-border layout-font-family min-h-[calc(100vh-160px)]${
+        !isDesktop && isSidebarOpen ? " show-sidebar fix-sidebar" : ""
       }`,
     [isDesktop, isSidebarOpen],
   );
 
-  const pageWrapperStyle = useMemo(
-    () => ({
-      paddingTop: isDesktop
-        ? "calc(var(--header-height) + 48px)"
-        : "var(--header-height-mobile)",
-      marginLeft: isDesktop
-        ? isSidebarOpen
-          ? "calc(var(--sidebar-width, 260px) + 1rem)"
-          : "calc(var(--sidebar-width, 260px))"
-        : "0px",
-      transition: "padding-top var(--transition-normal), margin-left var(--transition-normal)",
-      minHeight: "100dvh",
-    }),
-    [isDesktop, isSidebarOpen],
-  );
+  // Page wrapper device class for responsive styling
+  // (padding, margin, background moved to CSS classes in _layout.css)
 
   const currentPageMeta = useMemo(() => getPageMeta(pageName), [pageName]);
   const breadcrumbItems = useMemo(() => buildBreadcrumb(pageName), [pageName]);
   const currentYear = new Date().getFullYear();
 
+  // Show backdrop only when sidebar is open on tablet/mobile (not desktop)
+  const showBackdrop = !isDesktop && isSidebarOpen;
+
   return (
-    <div id="main-wrapper" className={wrapperClassName}>
-      {/* WCAG 2.4.1: Skip Link for keyboard navigation */}
+    <>
+      {/* Skip link SR-only sebelum main wrapper */}
       <a
         href="#main-content"
-        className="skip-link"
-        onClick={() => {
-          const el = document.getElementById("main-content");
-          if (el) el.focus();
-        }}
+        className="sr-only focus:not-sr-only focus:outline-none focus:bg-primary-500 focus:text-darkantika"
+        aria-label="Skip to main content"
       >
-        Lewati ke konten utama
+        Skip to main content
       </a>
-
-      <Topbar
-        user={userData}
-        logout={handleLogout}
-        handleToggleSidebar={handleToggleSidebar}
-        setTriggerRef={(el) => (triggerRef.current = el)}
-        isSidebarShown={isSidebarOpen}
-        isDesktop={isDesktop}
-      />
-
-      <SidebarNav
-        user={userData}
-        currentPage={pageName}
-        onClose={handleCloseSidebar}
-        isDesktop={isDesktop}
-        isSidebarOpen={isSidebarOpen}
-      />
-
-      {!isDesktop && isSidebarOpen && (
-        <div
-          className="dashboard-sidebar-backdrop show"
-          onClick={handleCloseSidebar}
+      <div id="main-wrapper" className={wrapperClassName}>
+        {/* Islamic geometric watermark (decorative, opacity 0.04) */}
+        <svg
+          className="absolute top-0 left-0 w-full h-full opacity-[0.04]"
+          viewBox="0 0 200 200"
           aria-hidden="true"
-        />
-      )}
-
-      <div
-        className="page-wrapper dashboard-page-wrapper d-flex flex-column"
-        style={pageWrapperStyle}
-        aria-hidden={!isDesktop && isSidebarOpen}
-        data-inert={!isDesktop && isSidebarOpen}>
-        <div className="container-fluid px-3 px-md-4 pt-3">
-          <Breadcrumb className="dashboard-breadcrumb mb-0" aria-label="Breadcrumb halaman">
-            {breadcrumbItems.map((item, idx) =>
-              item.active ? (
-                <Breadcrumb.Item active key={`${item.label}-${idx}`} aria-current="page">
-                  {item.label}
-                </Breadcrumb.Item>
-              ) : item.page ? (
-                <Breadcrumb.Item
-                  key={`${item.label}-${idx}`}
-                  href={`/${encodePageToken({ page: item.page })}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    navigate(`/${encodePageToken({ page: item.page })}`);
-                  }}
-                >
-                  {item.label}
-                </Breadcrumb.Item>
-              ) : (
-                <Breadcrumb.Item key={`${item.label}-${idx}`}>{item.label}</Breadcrumb.Item>
-              ),
-            )}
-          </Breadcrumb>
-        </div>
-
-        <main
-          id="main-content"
-          className="container-fluid flex-grow-1 fade-in px-3 px-md-4 py-3"
-          role="main"
-          tabIndex={-1}
         >
-          <h1 className="dashboard-page-title h4 fw-bold text-dark mb-3">
-            {currentPageMeta.title || "Dashboard"}
-          </h1>
-          {children}
-        </main>
+          <defs>
+            <pattern id="rub-el-hizb-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M10 10 L10 0 L0 0 L0 10 Z M10 20 L0 10 L10 0 Z" fill="currentColor" />
+            </pattern>
+            <rect width="200" height="200" fill="url(#rub-el-hizb-pattern)" />
+          </defs>
+          <rect width="100%" height="100%" fill="url(#rub-el-hizb-pattern)" />
+        </svg>
 
-        <footer className="footer dashboard-footer text-center p-2">
-          <div className="d-flex justify-content-between container-fluid">
-            <small>Paguyuban Usaha Sukses @{currentYear}</small>
-            <small className="text-muted">Powered By Manova</small>
+        <header role="banner">
+          <Topbar
+            user={userData}
+            logout={handleLogout}
+            handleToggleSidebar={handleToggleSidebar}
+            setTriggerRef={(el) => (triggerRef.current = el)}
+            isSidebarShown={isSidebarOpen}
+            isDesktop={isDesktop}
+            isTablet={isTablet}
+            isMobile={isMobile}
+          />
+        </header>
+
+        <SidebarNav
+          user={userData}
+          currentPage={pageName}
+          onClose={handleCloseSidebar}
+          isDesktop={isDesktop}
+          isTablet={isTablet}
+          isMobile={isMobile}
+          isSidebarOpen={isSidebarOpen}
+        />
+
+        {showBackdrop && (
+          <div
+            className="dashboard-sidebar-backdrop show"
+            onClick={handleCloseSidebar}
+            aria-hidden="true"
+          />
+        )}
+
+        <div
+          className="page-wrapper dashboard-page-wrapper d-flex flex-column"
+          aria-hidden={!isDesktop && isSidebarOpen}
+          data-inert={!isDesktop && isSidebarOpen}>
+          <div className="container-fluid px-3 px-md-4 pt-3">
+            <Breadcrumb className="dashboard-breadcrumb mb-0 flex-wrap" aria-label="Breadcrumb halaman">
+              {breadcrumbItems.map((item, idx) =>
+                item.active ? (
+                  <Breadcrumb.Item active key={`${item.label}-${idx}`} aria-current="page">
+                    {item.label}
+                  </Breadcrumb.Item>
+                ) : item.page ? (
+                  <Breadcrumb.Item
+                    key={`${item.label}-${idx}`}
+                    href={`/${encodePageToken({ page: item.page })}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigate(`/${encodePageToken({ page: item.page })}`);
+                    }}
+                  >
+                    {item.label}
+                  </Breadcrumb.Item>
+                ) : (
+                  <Breadcrumb.Item key={`${item.label}-${idx}`}>{item.label}</Breadcrumb.Item>
+                ),
+              )}
+            </Breadcrumb>
           </div>
-        </footer>
+
+          <main
+            id="main-content"
+            className="max-w-7xl mx-auto container-fluid flex-grow-1 fade-in glass-main-card px-3 px-md-4 py-3"
+            role="main"
+            tabIndex={-1}
+          >
+            <h1 className="dashboard-page-title h4 fw-bold text-dark mb-3">
+              {currentPageMeta.title || "Dashboard"}
+            </h1>
+            {children}
+          </main>
+
+          <footer className="footer dashboard-footer text-center p-2 border-t">
+            <div className="d-flex flex-column flex-md-row justify-content-center justify-content-md-between align-items-center gap-2 container-fluid">
+              <small>© {currentYear} kkpus.id — Paguyuban Usaha Sukses</small>
+              <div className="d-flex gap-3">
+                <a href="#" className="small text-muted text-decoration-none">Bantuan</a>
+                <a href="#" className="small text-muted text-decoration-none">Kebijakan Privasi</a>
+                <a href="#" className="small text-muted text-decoration-none">Syarat & Ketentuan</a>
+              </div>
+            </div>
+          </footer>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

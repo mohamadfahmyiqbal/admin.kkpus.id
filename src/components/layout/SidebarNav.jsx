@@ -16,126 +16,91 @@ import {
 import { X } from "phosphor-react";
 import { encodePageToken } from "../../utils/helpers";
 
-const MenuItem = memo(function MenuItem({ item, currentPage, openKeys, onDropdownToggle, onNavigate }) {
+const Submenu = memo(function Submenu({ items, isOpen, currentPage, onNavigate }) {
+  return (
+    <ul className={`sidebar-submenu list-unstyled ${isOpen ? "show" : ""}`} role="group">
+      {items.map((child, idx) => (
+        <li key={child.href || idx} className={child.href === currentPage ? "active" : ""}>
+          <button
+            type="button"
+            className={`sidebar-link-btn ${child.href === currentPage ? "active" : ""}`}
+            aria-current={child.href === currentPage ? "page" : undefined}
+            aria-label={child.label}
+            onClick={() => onNavigate(child.href)}
+          >
+            {child.icon && <child.icon className="sidebar-icon" size={16} aria-hidden="true" />}
+            <span className="sidebar-text">{child.label}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+});
+
+const MenuItem = memo(function MenuItem({
+  item,
+  currentPage,
+  isOpen,
+  onDropdownToggle,
+  onNavigate,
+}) {
   const hasChildren = Boolean(item.children && item.children.length);
-  const key = item.key;
-  const isOpen = Boolean(openKeys[key]);
 
-  const isActive = useMemo(() => {
-    if (item.href === currentPage) return true;
-    if (hasChildren) {
-      return item.children.some((c) => c.href === currentPage || (c.children && c.children.some(cc => cc.href === currentPage)));
-    }
-    return false;
-  }, [item, currentPage, hasChildren]);
-
-  if (hasChildren) {
-    const activeClass = isActive || isOpen ? "active" : "";
-    const handleToggle = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      onDropdownToggle(key, e);
-    };
-    const handleKeyDown = (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        handleToggle(e);
-      }
-    };
+  if (!hasChildren) {
     return (
-      <li className={activeClass}>
+      <li className={item.href === currentPage ? "active" : ""}>
         <button
-          className={`sidebar-link-btn has-arrow ${activeClass}`}
-          aria-haspopup="menu"
-          aria-expanded={isOpen}
-          aria-controls={`submenu-${key}`}
           type="button"
-          onClick={handleToggle}
-          onKeyDown={handleKeyDown}
+          className={`sidebar-link-btn ${item.href === currentPage ? "active" : ""}`}
+          aria-current={item.href === currentPage ? "page" : undefined}
+          aria-label={item.label}
+          onClick={() => onNavigate(item.href)}
         >
-          {item.icon && <item.icon className="sidebar-icon" size={16} />}
+          {item.icon && <item.icon className="sidebar-icon" size={16} aria-hidden="true" />}
           <span className="sidebar-text">{item.label}</span>
         </button>
-        <ul id={`submenu-${key}`} className={`sidebar-submenu list-unstyled ${isOpen ? "show" : ""}`} role="group" aria-label={item.label}>
-          {item.children.map((child, idx) => (
-            <MenuItem
-              key={child.key || `${key}-${idx}`}
-              item={child}
-              currentPage={currentPage}
-              openKeys={openKeys}
-              onDropdownToggle={onDropdownToggle}
-              onNavigate={onNavigate}
-            />
-          ))}
-        </ul>
       </li>
     );
   }
 
   return (
-    <li className={isActive ? "active" : ""}>
+    <li className={isOpen ? "active" : ""}>
       <button
-        className={`sidebar-link-btn ${isActive ? "active" : ""}`}
-        onClick={() => onNavigate(item.href)}
         type="button"
-        aria-current={isActive ? "page" : undefined}
+        className="sidebar-link-btn has-arrow"
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        aria-controls={`submenu-${item.key}`}
+        onClick={(e) => onDropdownToggle(item.key, e)}
       >
-        {item.icon && <item.icon className="sidebar-icon" size={16} />}
+        {item.icon && <item.icon className="sidebar-icon" size={16} aria-hidden="true" />}
         <span className="sidebar-text">{item.label}</span>
       </button>
+      <Submenu
+        items={item.children}
+        isOpen={isOpen}
+        currentPage={currentPage}
+        onNavigate={onNavigate}
+      />
     </li>
   );
 });
 
-export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpen }) => {
+/** Submenu dianggap aktif bila salah satu anaknya adalah halaman saat ini. */
+const itemHasActiveChild = (item, currentPage) =>
+  Boolean(item.children && item.children.some((c) => c.href === currentPage));
+
+export const SidebarNav = ({
+  user,
+  currentPage,
+  onClose,
+  isDesktop,
+  isMobile,
+  isSidebarOpen,
+}) => {
   const navigate = useNavigate();
   const [openKeys, setOpenKeys] = useState({});
   const asideRef = useRef(null);
-
-  useEffect(() => {
-    if (isDesktop || !isSidebarOpen) return;
-
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        onClose();
-        return;
-      }
-      if (e.key !== "Tab") return;
-
-      const focusable = asideRef.current?.querySelectorAll(
-        'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      );
-      if (!focusable || focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isDesktop, isSidebarOpen, onClose]);
-
-  useEffect(() => {
-    setOpenKeys({});
-  }, [currentPage]);
-
-  useEffect(() => {
-    if (!isDesktop) return;
-    const handleClickOutside = (e) => {
-      if (asideRef.current && !asideRef.current.contains(e.target)) {
-        setOpenKeys({});
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isDesktop]);
 
   const menuItems = useMemo(
     () => [
@@ -226,68 +191,142 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
       },
       { label: "Pengaturan", href: "settingsPage", icon: FaCogs, key: "settings" },
     ],
-    []
+    [],
   );
+
+  // Halaman aktif menentukan submenu yang terbuka (desktop dropdown & drawer).
+  useEffect(() => {
+    setOpenKeys((prev) => {
+      const next = {};
+      for (const item of menuItems) {
+        if (!item.children) continue;
+        if (prev[item.key] || itemHasActiveChild(item, currentPage)) next[item.key] = true;
+      }
+      return next;
+    });
+  }, [currentPage, menuItems]);
+
+  // Focus trap + Escape untuk drawer tablet/mobile.
+  useEffect(() => {
+    if (isDesktop || !isSidebarOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        onClose?.();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const focusable = asideRef.current?.querySelectorAll(
+        'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable || focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isDesktop, isSidebarOpen, onClose]);
+
+  // Desktop horizontal: tutup dropdown saat klik di luar sidebar.
+  useEffect(() => {
+    if (!isDesktop) return;
+    const handleClickOutside = (e) => {
+      if (asideRef.current && !asideRef.current.contains(e.target)) setOpenKeys({});
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isDesktop]);
 
   const handleDropdownToggle = (key, e) => {
     e.preventDefault();
     e.stopPropagation();
-    setOpenKeys((prev) => {
-      if (prev[key]) return {};
-      return { [key]: true };
-    });
+    setOpenKeys((prev) => (prev[key] ? {} : { [key]: true }));
   };
 
   const handleNavigate = (page) => {
     if (!page) return;
     setOpenKeys({});
     navigate(`/${encodePageToken({ page })}`);
-    if (!isDesktop) onClose();
+    if (!isDesktop) onClose?.();
   };
 
+  // ---- Desktop (>=1024px): navbar HORIZONTAL di bawah topbar ----
+  if (isDesktop) {
+    return (
+      <nav
+        ref={asideRef}
+        className="hidden lg:block bg-surface-container-lowest/90 backdrop-blur-md shadow-sm"
+        role="navigation"
+        aria-label="Navigasi utama"
+      >
+        <div className="scroll-sidebar h-100 d-flex flex-column">
+          <nav className="sidebar-nav flex-grow-1 sidebar-nav-container">
+            <ul id="sidebarnav" role="menu" aria-label="Menu utama" className="list-none">
+              {menuItems.map((item, idx) => (
+                <MenuItem
+                  key={item.key || idx}
+                  item={item}
+                  currentPage={currentPage}
+                  isOpen={Boolean(openKeys[item.key])}
+                  onDropdownToggle={handleDropdownToggle}
+                  onNavigate={handleNavigate}
+                />
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </nav>
+    );
+  }
+
+  // ---- Tablet / Mobile (<1024px): drawer VERTICAL kiri ----
+  const drawerWidth = isSidebarOpen ? "w-64" : "w-20";
+
   return (
-    <aside
-      ref={asideRef}
-      className={`app-sidebar ${
-        isDesktop ? "sidebar-horizontal" : `sidebar-vertical ${isSidebarOpen ? "open" : ""}`
-      }`}
-      role={isDesktop ? undefined : "dialog"}
-      aria-modal={!isDesktop && isSidebarOpen ? "true" : undefined}
-      aria-label="Main menu"
-    >
+    <>
+      <div id="drawer-backdrop" className="fixed inset-0 bg-on-tertiary-fixed/50 backdrop-blur-sm" />
+      <aside
+        ref={asideRef}
+        id="sidebar-drawer"
+        className={`app-sidebar sidebar-vertical ${drawerWidth} ${isSidebarOpen ? "open" : ""}`}
+        role="dialog"
+        aria-modal={isSidebarOpen ? "true" : undefined}
+        aria-label="Menu utama"
+      >
       <div className="scroll-sidebar h-100 d-flex flex-column">
-        {!isDesktop && (
-          <div className="sidebar-brand-box-custom p-4">
-            <div className="d-flex align-items-center gap-3 sidebar-brand-logo-wrap">
-              <img
-                src="/assets/icons/PUSlogo.png"
-                alt="Logo KKPUS"
-                className="sidebar-brand-logo"
-              />
-              <div className="d-flex flex-column sidebar-brand-text">
-                <span className="fw-bold text-white fs-15">BACKOFFICE</span>
-                <span className="sidebar-brand-subtitle">PUS System</span>
-              </div>
+        <div className="sidebar-brand-box-custom p-4">
+          <div className="d-flex align-items-center gap-3 sidebar-brand-logo-wrap">
+            <img src="/assets/icons/PUSlogo.png" alt="Logo KKPUS" className="sidebar-brand-logo" />
+            <div className="d-flex flex-column sidebar-brand-text">
+              <span className="fw-bold text-white fs-15">BACKOFFICE</span>
+              <span className="sidebar-brand-subtitle">PUS System</span>
             </div>
-            <button
-              type="button"
-              className="btn btn-link p-0 text-white-50 sidebar-close-btn"
-              onClick={onClose}
-              aria-label="Close sidebar"
-            >
-              <X size={20} weight="bold" aria-hidden="true" />
-            </button>
           </div>
-        )}
+          <button
+            type="button"
+            className="sidebar-close-btn"
+            onClick={onClose}
+            aria-label="Tutup menu"
+            title="Tutup menu"
+          >
+            <X size={18} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
 
         <nav className="sidebar-nav flex-grow-1 sidebar-nav-container">
-          <ul id="sidebarnav" role="menu" className="list-unstyled">
+          <ul id="sidebarnav" role="menu" aria-label="Menu utama" className="list-unstyled">
             {menuItems.map((item, idx) => (
               <MenuItem
                 key={item.key || idx}
                 item={item}
                 currentPage={currentPage}
-                openKeys={openKeys}
+                isOpen={Boolean(openKeys[item.key])}
                 onDropdownToggle={handleDropdownToggle}
                 onNavigate={handleNavigate}
               />
@@ -295,18 +334,18 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
           </ul>
         </nav>
 
-        {!isDesktop && user && (
+        {!isMobile && user && (
           <div className="mt-auto p-4 border-top bg-light">
             <div className="d-flex align-items-center gap-3">
               <div className="rounded-circle bg-white border d-flex align-items-center justify-content-center shadow-sm sidebar-user-avatar">
-                <FaUserShield size={24} className="text-muted" />
+                <FaUserShield size={24} className="text-muted" aria-hidden="true" />
               </div>
               <div className="d-flex flex-column min-w-0">
                 <span className="fw-bold text-dark text-truncate sidebar-user-name">
                   {user.full_name || "Pengguna"}
                 </span>
                 <span className="text-muted text-truncate sidebar-user-role">
-                  {user.roles ? user.roles.join(", ") : "Pengguna"}
+                  {user.roles ? (Array.isArray(user.roles) ? user.roles.join(", ") : user.roles) : "Pengguna"}
                 </span>
               </div>
             </div>
@@ -314,6 +353,7 @@ export const SidebarNav = ({ user, currentPage, onClose, isDesktop, isSidebarOpe
         )}
       </div>
     </aside>
+    </>
   );
 };
 
