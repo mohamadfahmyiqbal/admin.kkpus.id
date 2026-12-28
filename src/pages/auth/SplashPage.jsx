@@ -1,16 +1,16 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Container, Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
-import { FaPlay, FaPause, FaArrowRight, FaBuilding } from "react-icons/fa";
+import { FaBuilding, FaSync, FaPlay, FaPause, FaArrowRight } from "react-icons/fa";
 import { encodePageToken } from "../../utils/helpers";
 import { APP } from "../../constants/app";
 import "./SplashPage.css";
 
 const LOADING_MESSAGES = [
-  "Memuat pengalaman terbaik...",
-  "Menyiapkan antarmuka syariah...",
-  "Menghubungkan ke layanan...",
-  "Hampir selesai...",
+  "Memuat sistem perbendaharaan syariah...",
+  "Memverifikasi protokol kepatuhan DSN-MUI...",
+  "Menyiapkan modul pembiayaan & akad...",
+  "Menghubungkan ke brankas likuiditas...",
+  "Sistem siap digunakan.",
 ];
 
 const MESSAGE_INTERVAL_MS = 1200;
@@ -45,7 +45,7 @@ const SplashPage = () => {
       }
       return next;
     });
-  }, [setTimerStartedAt, timerStartedAt]);
+  }, [timerStartedAt]);
 
   // Message rotation pauses when user pauses (WCAG 2.2.2).
   useEffect(() => {
@@ -75,7 +75,7 @@ const SplashPage = () => {
     return () => {
       clearTimeout(timerRef.current);
     };
-  }, [isPaused, timerStartedAt, elapsedOnPause, handleSkip, setTimerStartedAt]);
+  }, [isPaused, timerStartedAt, elapsedOnPause, handleSkip]);
 
   // Progress bar synced to the actual redirect timer (not an independent CSS loop).
   const now = Date.now();
@@ -83,126 +83,129 @@ const SplashPage = () => {
   const totalElapsed = elapsedOnPause + activeElapsed;
   const progressPct = Math.min(100, Math.floor((totalElapsed / APP.SPLASH_REDIRECT_MS) * 100));
 
-  // HAPUS: purgeCacheAndCookies - melanggar privasi pengguna
-  // Cookie dan localStorage tidak boleh dihapus tanpa izin eksplisit
-  // Pengguna sudah login harus tetap dalam sesi (session persistence)
-
   return (
-    <main
-      className="splashx-screen"
-      aria-label="Memuat aplikasi Paguyuban Usaha Sukses"
-    >
-      <div className="splashx-stars" aria-hidden="true" />
-      <div className="splashx-noise" aria-hidden="true" />
-      <div className="splashx-orb splashx-orb-left" aria-hidden="true" />
-      <div className="splashx-orb splashx-orb-right" aria-hidden="true" />
+    <main className="splashx-screen" aria-label="Memuat aplikasi Paguyuban Usaha Sukses">
+      {/* Islamic geometric 8-point star watermark pattern (opacity 0.04) */}
+      <div className="splashx-watermark" aria-hidden="true">
+        <svg className="splashx-watermark-svg" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="islamic-star-pattern" width="96" height="96" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="#ffffff" strokeWidth="1.2">
+                <rect x="24" y="24" width="48" height="48" />
+                <rect x="24" y="24" width="48" height="48" transform="rotate(45 48 48)" />
+                <circle cx="48" cy="48" r="10" />
+              </g>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#islamic-star-pattern)" />
+        </svg>
+      </div>
 
-      <Container className="splashx-wrap">
-        <section className="splashx-content text-center">
-          <h1 className="splashx-title">
-            <span className="splashx-title-white d-block">Paguyuban Usaha</span>
-            <span className="splashx-title-green d-block">Sukses</span>
-          </h1>
-          <p className="splashx-subtitle">
-            Koperasi & Layanan Pembiayaan
-            <br />
-            Usaha Syariah
-          </p>
-
-          <div className="splashx-mosque-illustration">
+      <div className="splashx-content-wrapper splashx-content">
+        {/* Logo card — brand block */}
+        <section className="splashx-logo-card">
+          <div className="splashx-logo-inner">
             {imageError ? (
-              <div className="splashx-mosque-fallback" aria-hidden="true">
-                <FaBuilding
-                  className="splashx-mosque-icon"
-                  aria-hidden="true"
-                />
-                <span className="visually-hidden">Logo PUS gagal dimuat</span>
+              <div className="splashx-logo-fallback" aria-hidden="true">
+                <FaBuilding className="splashx-logo-icon" aria-hidden="true" />
               </div>
             ) : (
               <img
                 src="/assets/icons/PUSlogo.png"
-                alt="Logo PUS"
-                className="splashx-mosque-image"
-                width="280"
-                height="280"
+                alt="Logo Paguyuban Usaha Sukses"
+                className="splashx-logo-image"
+                width="96"
+                height="96"
                 decoding="async"
                 data-testid="splash-logo"
                 onError={() => setImageError(true)}
               />
             )}
           </div>
-
-          <div className="splashx-loading-container">
-            <div
-              className="splashx-loading-bar"
-              role="progressbar"
-              aria-label="Memuat aplikasi"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={progressPct}
-              aria-valuetext={`Memuat ${progressPct}%`}
-              data-testid="splash-progress-bar"
-            >
-              <div
-                className="splashx-loading-progress"
-                aria-hidden="true"
-                style={{ width: `${progressPct}%` }}
-                data-testid="splash-progress-fill"
-              />
-            </div>
-            <p
-              className="splashx-loading-text"
-              aria-live="polite"
-              aria-atomic="true"
-              data-testid="splash-loading-text"
-            >
-              {LOADING_MESSAGES[msgIndex]}
+          <div className="splashx-brand">
+            <h1 className="splashx-title">
+              <span className="splashx-title-white">Paguyuban Usaha</span>
+              <span className="splashx-title-emerald"> Sukses</span>
+            </h1>
+            <p className="splashx-subtitle">
+              Koperasi &amp; Layanan Pembiayaan Usaha Syariah
             </p>
           </div>
-
-          <div className="splashx-controls d-flex gap-2 justify-content-center mb-3">
-            <Button
-              type="button"
-              variant="outline-light"
-              size="sm"
-              className="splashx-control-btn"
-              data-testid="splash-pause-btn"
-              onClick={handlePauseToggle}
-              aria-label={isPaused ? "Lanjutkan animasi" : "Jeda animasi"}
-              aria-pressed={isPaused}
-            >
-              {isPaused ? (
-                <>
-                  <FaPlay className="splashx-btn-icon" aria-hidden="true" />
-                  Lanjutkan
-                </>
-              ) : (
-                <>
-                  <FaPause className="splashx-btn-icon" aria-hidden="true" />
-                  Jeda
-                </>
-              )}
-            </Button>
-
-            <Button
-              type="button"
-              variant="outline-light"
-              size="sm"
-              className="splashx-skip-btn"
-              data-testid="splash-skip-btn"
-              onClick={handleSkip}
-              aria-label="Lewati halaman pembuka dan langsung ke login"
-            >
-              Lewati
-              <FaArrowRight className="splashx-btn-icon" aria-hidden="true" />
-            </Button>
-          </div>
-
-          <p className="splashx-copyright">
-            © {CURRENT_YEAR} Paguyuban Usaha Sukses. All rights reserved.
-          </p>
         </section>
-      </Container>
+
+        {/* Progress card (glassmorphic) */}
+        <section className="splashx-progress-card" aria-live="polite">
+          <div className="splashx-progress-header">
+            <div className="splashx-progress-label">
+              <FaSync className="splashx-progress-icon" aria-hidden="true" />
+              <span className="splashx-progress-text" data-testid="splash-loading-text">
+                {LOADING_MESSAGES[msgIndex]}
+              </span>
+            </div>
+            <span className="splashx-progress-pct tabular-nums">{progressPct}%</span>
+          </div>
+          <div
+            className="splashx-progress-track"
+            role="progressbar"
+            aria-label="Memuat aplikasi"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progressPct}
+            aria-valuetext={`Memuat ${progressPct}%`}
+            data-testid="splash-progress-bar"
+          >
+            <div
+              className="splashx-progress-fill"
+              aria-hidden="true"
+              style={{ width: `${progressPct}%` }}
+              data-testid="splash-progress-fill"
+            />
+          </div>
+        </section>
+
+        {/* Action buttons */}
+        <div className="splashx-actions splashx-controls">
+          <button
+            type="button"
+            className="splashx-btn-glass splashx-btn-primary"
+            data-testid="splash-pause-btn"
+            onClick={handlePauseToggle}
+            aria-label={isPaused ? "Lanjutkan animasi" : "Jeda animasi"}
+            aria-pressed={isPaused}
+          >
+            {isPaused ? (
+              <FaPlay className="splashx-btn-icon" aria-hidden="true" />
+            ) : (
+              <FaPause className="splashx-btn-icon" aria-hidden="true" />
+            )}
+            <span>{isPaused ? "Lanjutkan animasi" : "Jeda animasi"}</span>
+          </button>
+          <button
+            type="button"
+            className="splashx-btn-glass splashx-btn-skip"
+            data-testid="splash-skip-btn"
+            onClick={handleSkip}
+            aria-label="Lewati halaman pembuka dan langsung ke login"
+          >
+            <span>Lewati</span>
+            <FaArrowRight className="splashx-btn-icon" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <footer className="splashx-footer">
+        <p className="splashx-copyright">
+          © {CURRENT_YEAR} kkpus.id — Paguyukan Usaha Sukses
+        </p>
+        <nav className="splashx-legal" aria-label="Tautan hukum">
+          <a className="splashx-legal-link" href="#kebijakan-privasi">
+            Kebijakan Privasi
+          </a>
+          <a className="splashx-legal-link" href="#syarat-ketentuan">
+            Syarat &amp; Ketentuan
+          </a>
+        </nav>
+      </footer>
     </main>
   );
 };
