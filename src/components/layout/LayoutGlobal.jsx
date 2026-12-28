@@ -206,7 +206,7 @@ const LayoutGlobal = ({ children, pageName }) => {
 
   const wrapperClassName = useMemo(
     () =>
-      `dashboard-layout-shell fix-header card-no-border layout-font-family min-h-[calc(100vh-160px)]${
+      `dashboard-layout-shell fix-header card-no-border layout-font-family min-h-layout-shell${
         !isDesktop && isSidebarOpen ? " show-sidebar fix-sidebar" : ""
       }`,
     [isDesktop, isSidebarOpen],
@@ -227,8 +227,7 @@ const LayoutGlobal = ({ children, pageName }) => {
       {/* Skip link SR-only sebelum main wrapper */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:outline-none focus:bg-primary-500 focus:text-darkantika"
-        aria-label="Skip to main content"
+        className="skip-link"
       >
         Skip to main content
       </a>
@@ -248,7 +247,7 @@ const LayoutGlobal = ({ children, pageName }) => {
           <rect width="100%" height="100%" fill="url(#rub-el-hizb-pattern)" />
         </svg>
 
-        <header role="banner">
+        <header>
           <Topbar
             user={userData}
             logout={handleLogout}
@@ -324,9 +323,9 @@ const LayoutGlobal = ({ children, pageName }) => {
             <div className="d-flex flex-column flex-md-row justify-content-center justify-content-md-between align-items-center gap-2 container-fluid">
               <small>© {currentYear} kkpus.id — Paguyuban Usaha Sukses</small>
               <div className="d-flex gap-3">
-                <a href="#" className="small text-muted text-decoration-none">Bantuan</a>
-                <a href="#" className="small text-muted text-decoration-none">Kebijakan Privasi</a>
-                <a href="#" className="small text-muted text-decoration-none">Syarat & Ketentuan</a>
+                <button type="button" className="small text-muted p-0 text-decoration-none border-0 bg-transparent">Bantuan</button>
+                <button type="button" className="small text-muted p-0 text-decoration-none border-0 bg-transparent">Kebijakan Privasi</button>
+                <button type="button" className="small text-muted p-0 text-decoration-none border-0 bg-transparent">Syarat & Ketentuan</button>
               </div>
             </div>
           </footer>

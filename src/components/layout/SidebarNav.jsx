@@ -290,13 +290,14 @@ export const SidebarNav = ({
 
   return (
     <>
-      <div id="drawer-backdrop" className="fixed inset-0 bg-on-tertiary-fixed/50 backdrop-blur-sm" />
+      <div id="drawer-backdrop" className="fixed inset-0 bg-on-tertiary-fixed/50 backdrop-blur-sm" aria-hidden="true" />
       <aside
         ref={asideRef}
         id="sidebar-drawer"
         className={`app-sidebar sidebar-vertical ${drawerWidth} ${isSidebarOpen ? "open" : ""}`}
         role="dialog"
         aria-modal={isSidebarOpen ? "true" : undefined}
+        aria-hidden={!isSidebarOpen}
         aria-label="Menu utama"
       >
       <div className="scroll-sidebar h-100 d-flex flex-column">

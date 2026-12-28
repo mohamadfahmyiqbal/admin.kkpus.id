@@ -97,7 +97,7 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
               aria-label="Menu pengguna"
                   title="Menu pengguna"
                 >
-                  <div className="topbar-avatar rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0" style={{ width: "36px", height: "36px" }}>
+                  <div className="topbar-avatar rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0">
                     <UserCircle size={22} weight="bold" color="#ffffff" style={{ color: "#ffffff", display: "block" }} aria-hidden="true" />
                   </div>
                   <div className="d-none d-md-flex flex-column text-start" style={{ maxWidth: "160px" }}>
@@ -113,6 +113,7 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
                 {userMenuOpen && (
                   <div id="account-dropdown" className="topbar-user-menu shadow-lg rounded-3 border-0 bg-white mt-2"
                     role="menu"
+                  tabIndex={0}
                     style={{
                       position: "absolute",
                       top: "100%",
