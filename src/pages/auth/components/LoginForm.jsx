@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useMemo, useEffect } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import {
   Form,
   Button,
@@ -21,7 +21,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { encodePageToken } from "../../../utils/helpers";
 import UAnggota from "../../../utils/api/UAnggota";
 import { markLoginTime } from "../../../utils/api/common";
-import { useNotification } from "../../../context/NotificationContext";
+import Swal from "sweetalert2";
 import "../LoginScreen.css";
 
 /**
@@ -52,7 +52,6 @@ const LoginForm = () => {
 
   const navigate = useNavigate();
   const alertRef = useRef(null);
-  const { success: notifySuccess, error: notifyError } = useNotification();
 
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState(null);
@@ -62,10 +61,17 @@ const LoginForm = () => {
     setFocus("email");
   }, [setFocus]);
 
-  const isFormValid = useMemo(
-    () => !errors.email && !errors.password,
-    [errors.email, errors.password],
-  );
+  // Fokus otomatis ke field error pertama saat validasi gagal
+  useEffect(() => {
+    const firstError = Object.keys(errors).find((key) => errors[key]);
+    if (firstError) {
+      const input = document.getElementById(`login-${firstError}`);
+      if (input && !input.disabled && document.activeElement !== input) {
+        input.focus({ preventScroll: false });
+      }
+    }
+  }, [errors]);
+
 
   const togglePassword = useCallback(() => {
     setShowPassword((s) => !s);
@@ -95,19 +101,31 @@ const LoginForm = () => {
           }
           markLoginTime();
           window.dispatchEvent(new Event("storage_sync"));
-          notifySuccess("Berhasil login");
-          navigate(`/${encodePageToken({ page: "dashboard" })}`);
+          Swal.fire({
+            icon: "success",
+            title: "Berhasil login",
+            text: "Mengalihkan ke dashboard...",
+            timer: 1200,
+            showConfirmButton: false,
+            timerProgressBar: true,
+          }).then(() => {
+            navigate(`/${encodePageToken({ page: "dashboard" })}`);
+          });
         } else {
-          notifyError("Kredensial tidak valid");
+          Swal.fire({
+            icon: "error",
+            title: "Gagal login",
+            text: "Kredensial tidak valid",
+            confirmButtonColor: "#059669",
+          });
         }
       } catch (err) {
         const msg =
           err?.response?.data?.message || "Terjadi kesalahan jaringan";
         setServerError(msg);
-        notifyError(msg);
       }
     },
-    [navigate, notifySuccess, notifyError]
+    [navigate]
   );
 
   return (
@@ -121,7 +139,7 @@ const LoginForm = () => {
             <div className="pbs-card-icon-container">
               <FaSignInAlt size={24} aria-hidden="true" />
             </div>
-            <h3 className="pbs-card-title">Masuk</h3>
+            <h2 className="pbs-card-title">Masuk</h2>
             <p className="pbs-card-subtitle">Masukkan kredensial Anda</p>
           </div>
 
@@ -137,7 +155,7 @@ const LoginForm = () => {
               <div className="pbs-login-error-icon-wrap">
                 <FaExclamationCircle className="fw-bold" aria-hidden="true" />
               </div>
-              <span className="small fw-semibold" style={{ color: "#b91c1c" }}>
+              <span className="small fw-semibold">
                 {serverError}
               </span>
             </div>
@@ -181,6 +199,7 @@ const LoginForm = () => {
                   id="login-email-error"
                   className="pbs-form-feedback"
                   data-testid="email-error"
+                  aria-live="polite"
                 >
                   {errors.email?.message}
                 </FormControl.Feedback>
@@ -241,6 +260,7 @@ const LoginForm = () => {
                   id="login-password-error"
                   className="pbs-form-feedback"
                   data-testid="password-error"
+                  aria-live="polite"
                 >
                   {errors.password?.message}
                 </FormControl.Feedback>
@@ -273,9 +293,9 @@ const LoginForm = () => {
 
             <Button
               type="submit"
-              disabled={!isFormValid || isSubmitting}
+              disabled={isSubmitting}
               aria-busy={isSubmitting}
-              className="pbs-submit-btn w-full py-2.5 px-5 bg-primary text-on-primary font-body-md text-body-md rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary active:scale-[0.99]"
+              className="pbs-submit-btn"
               data-testid="submit-btn"
             >
               {isSubmitting ? (

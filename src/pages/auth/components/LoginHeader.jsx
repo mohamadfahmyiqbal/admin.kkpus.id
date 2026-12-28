@@ -15,17 +15,16 @@ const LoginHeader = () => {
           aria-label="Beranda Paguyuban Usaha Sukses"
           className="pbs-login-brand d-flex align-items-center gap-3"
         >
-          <div className="pbs-login-brand-logo-icon d-flex align-items-center justify-content-center">
-            <span className="material-symbols-outlined" aria-hidden="true">
-              account_balance
-            </span>
-          </div>
+          <img
+            src="/assets/icons/PUSlogo.png"
+            alt="Logo Paguyuban Usaha Sukses"
+            className="pbs-login-brand-logo-icon"
+            width={40}
+            height={40}
+          />
           <div>
             <span className="pbs-login-brand-title">
-              Paguyukan Usaha Sukses
-            </span>
-            <span className="pbs-login-brand-subtitle">
-              KKPU Admin Dashboard
+              Paguyuban Usaha Sukses
             </span>
           </div>
         </Link>

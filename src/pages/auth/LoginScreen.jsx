@@ -115,7 +115,7 @@ const LoginScreen = () => {
       >
         <div className="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
           <p className="pbs-footer-text">
-            © {new Date().getFullYear()} Paguyukan Usaha Sukses (kkpus.id). Koperasi &amp; Layanan Pembiayaan Usaha Syariah.
+            © {new Date().getFullYear()} Paguyuban Usaha Sukses (kkpus.id). Koperasi &amp; Layanan Pembiayaan Usaha Syariah.
           </p>
           <nav aria-label="Tautan Footer" className="d-flex align-items-center gap-3">
             <Link to="/kebijakan-privasi" className="pbs-footer-link">

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef, useId } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaBuilding, FaSync, FaPlay, FaPause, FaArrowRight } from "react-icons/fa";
 import { encodePageToken } from "../../utils/helpers";
@@ -22,9 +22,12 @@ const SplashPage = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [timerStartedAt, setTimerStartedAt] = useState(null);
   const [elapsedOnPause, setElapsedOnPause] = useState(0);
+  const [progressPct, setProgressPct] = useState(0);
   const navigate = useNavigate();
   const timerRef = useRef(null);
   const intervalRef = useRef(null);
+  const rafRef = useRef(null);
+  const patternId = `islamic-star-${useId().replace(/:/g, "")}`;
 
   const handleSkip = useCallback(() => {
     clearTimeout(timerRef.current);
@@ -77,11 +80,25 @@ const SplashPage = () => {
     };
   }, [isPaused, timerStartedAt, elapsedOnPause, handleSkip]);
 
-  // Progress bar synced to the actual redirect timer (not an independent CSS loop).
-  const now = Date.now();
-  const activeElapsed = timerStartedAt !== null ? now - timerStartedAt : 0;
-  const totalElapsed = elapsedOnPause + activeElapsed;
-  const progressPct = Math.min(100, Math.floor((totalElapsed / APP.SPLASH_REDIRECT_MS) * 100));
+  // Progress bar driven by requestAnimationFrame so the UI paints without a
+  // render pass per tick and pauses cleanly with the redirect timer.
+  useEffect(() => {
+    if (isPaused) return undefined;
+    const startedAt = timerStartedAt !== null ? timerStartedAt : Date.now();
+    const tick = () => {
+      const elapsed = elapsedOnPause + (Date.now() - startedAt);
+      const pct = Math.min(100, Math.floor((elapsed / APP.SPLASH_REDIRECT_MS) * 100));
+      setProgressPct((prev) => (prev === pct ? prev : pct));
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+  }, [isPaused, timerStartedAt, elapsedOnPause]);
 
   return (
     <main className="splashx-screen" aria-label="Memuat aplikasi Paguyuban Usaha Sukses">
@@ -89,7 +106,7 @@ const SplashPage = () => {
       <div className="splashx-watermark" aria-hidden="true">
         <svg className="splashx-watermark-svg" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <pattern id="islamic-star-pattern" width="96" height="96" patternUnits="userSpaceOnUse">
+            <pattern id={patternId} width="96" height="96" patternUnits="userSpaceOnUse">
               <g fill="none" stroke="#ffffff" strokeWidth="1.2">
                 <rect x="24" y="24" width="48" height="48" />
                 <rect x="24" y="24" width="48" height="48" transform="rotate(45 48 48)" />
@@ -97,7 +114,7 @@ const SplashPage = () => {
               </g>
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#islamic-star-pattern)" />
+          <rect width="100%" height="100%" fill={`url(#${patternId})`} />
         </svg>
       </div>
 
@@ -164,7 +181,7 @@ const SplashPage = () => {
         </section>
 
         {/* Action buttons */}
-        <div className="splashx-actions splashx-controls">
+        <div className="splashx-actions">
           <button
             type="button"
             className="splashx-btn-glass splashx-btn-primary"
@@ -195,16 +212,9 @@ const SplashPage = () => {
 
       <footer className="splashx-footer">
         <p className="splashx-copyright">
-          © {CURRENT_YEAR} kkpus.id — Paguyukan Usaha Sukses
+          © {CURRENT_YEAR} kkpus.id — Paguyuban Usaha Sukses
         </p>
-        <nav className="splashx-legal" aria-label="Tautan hukum">
-          <a className="splashx-legal-link" href="#kebijakan-privasi">
-            Kebijakan Privasi
-          </a>
-          <a className="splashx-legal-link" href="#syarat-ketentuan">
-            Syarat &amp; Ketentuan
-          </a>
-        </nav>
+        {/* Tautan hukum: rute halaman hukum belum tersedia di app ini. */}
       </footer>
     </main>
   );
