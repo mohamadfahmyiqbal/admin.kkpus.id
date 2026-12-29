@@ -14,6 +14,7 @@ import {
   FaSignInAlt,
   FaArrowRight,
 } from "react-icons/fa";
+import { Envelope, Lock } from "phosphor-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -172,9 +173,7 @@ const LoginForm = () => {
                 Email atau Nomor HP
               </FormLabel>
               <div className="pbs-input-wrapper">
-                <span className="material-symbols-outlined pbs-input-icon" aria-hidden="true">
-                  mail
-                </span>
+                <Envelope className="pbs-input-icon" weight="regular" size={20} aria-hidden="true" />
                 <FormControl
                   id="login-email"
                   type="text"
@@ -216,9 +215,7 @@ const LoginForm = () => {
                 </FormLabel>
               </div>
               <div className="pbs-input-wrapper">
-                <span className="material-symbols-outlined pbs-input-icon" aria-hidden="true">
-                  lock
-                </span>
+                <Lock className="pbs-input-icon" weight="regular" size={20} aria-hidden="true" />
                 <FormControl
                   id="login-password"
                   type={showPassword ? "text" : "password"}
