@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { encodePageToken } from "../../../utils/helpers";
 import "../LoginScreen.css";
+import { ShieldCheck } from "phosphor-react";
 
 /**
  * LoginHeader — sticky header with brand and logo
@@ -28,11 +29,9 @@ const LoginHeader = () => {
             </span>
           </div>
         </Link>
-        <div className="pbs-login-security-badge d-flex align-items-center gap-2">
-          <span className="material-symbols-outlined" aria-hidden="true">
-            verified_user
-          </span>
-          <span>Sistem Terenkripsi Syariah</span>
+        <div className="pbs-login-security-badge d-flex align-items-center gap-2" aria-label="Sistem Terenkripsi Syariah">
+          <ShieldCheck size={20} weight="regular" aria-hidden="true" />
+          <span className="pbs-login-security-badge-text">Sistem Terenkripsi Syariah</span>
         </div>
       </div>
     </header>

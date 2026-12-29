@@ -1,4 +1,5 @@
 import "../LoginScreen.css";
+import { Bank, ShieldCheck, ChartLine } from "phosphor-react";
 
 /**
  * BenefitsList — three benefit cards shown on the left column
@@ -8,27 +9,21 @@ const BenefitsList = () => {
   const BENEFITS = [
     {
       icon: (
-        <span className="material-symbols-outlined" aria-hidden="true">
-          account_balance
-        </span>
+        <Bank size={24} weight="regular" aria-hidden="true" />
       ),
       title: "Manajemen Koperasi Syariah Terpadu",
       desc: "Kelola simpanan, pembiayaan, dan anggota dalam satu sistem.",
     },
     {
       icon: (
-        <span className="material-symbols-outlined" aria-hidden="true">
-          verified_user
-        </span>
+        <ShieldCheck size={24} weight="regular" aria-hidden="true" />
       ),
       title: "Kepatuhan & Keamanan DSN-MUI",
       desc: "Protokol audit syariah dan enkripsi data berstandar tinggi.",
     },
     {
       icon: (
-        <span className="material-symbols-outlined" aria-hidden="true">
-          monitoring
-        </span>
+        <ChartLine size={24} weight="regular" aria-hidden="true" />
       ),
       title: "Laporan Keuangan Real-Time",
       desc: "Pantau arus kas, margin, dan portofolio usaha secara langsung.",
