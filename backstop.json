@@ -1,0 +1,74 @@
+{
+  "id": "admin-kkpus-login",
+  "viewports": [
+    { "label": "mobile", "width": 375, "height": 667 },
+    { "label": "tablet", "width": 768, "height": 1024 },
+    { "label": "desktop", "width": 1280, "height": 720 }
+  ],
+  "scenarios": [
+    {
+      "label": "LoginScreen - Light Mode - Desktop",
+      "url": "http://localhost:3001/authLogin",
+      "readyEvent": "load",
+      "delay": 10000,
+      "hideSelectors": [".swal2-container", ".pbs-skip-link"],
+      "removeSelectors": [],
+      "selectors": ["document"],
+      "misMatchThreshold": 0.1,
+      "requireSameDimensions": true
+    },
+    {
+      "label": "LoginScreen - Dark Mode - Desktop",
+      "url": "http://localhost:3001/authLogin",
+      "readyEvent": "load",
+      "delay": 10000,
+      "hideSelectors": [".swal2-container", ".pbs-skip-link"],
+      "removeSelectors": [],
+      "selectors": ["document"],
+      "misMatchThreshold": 0.1,
+      "requireSameDimensions": true,
+      "onBeforeScript": "dark-mode.js"
+    },
+    {
+      "label": "LoginScreen - Submit Button Hover",
+      "url": "http://localhost:3001/authLogin",
+      "readyEvent": "load",
+      "delay": 10000,
+      "hideSelectors": [".swal2-container", ".pbs-skip-link"],
+      "removeSelectors": [],
+      "hoverSelector": "[data-testid=submit-btn]",
+      "selectors": ["[data-testid=submit-btn]"],
+      "misMatchThreshold": 0.1,
+      "requireSameDimensions": true
+    },
+    {
+      "label": "LoginScreen - Form Card Focus",
+      "url": "http://localhost:3001/authLogin",
+      "readyEvent": "load",
+      "delay": 10000,
+      "hideSelectors": [".swal2-container", ".pbs-skip-link"],
+      "removeSelectors": [],
+      "clickSelector": "[data-testid=email-input]",
+      "selectors": ["[data-testid=login-card]"],
+      "misMatchThreshold": 0.1,
+      "requireSameDimensions": true
+    }
+  ],
+  "paths": {
+    "bitmaps_reference": "backstop_data/bitmaps_reference",
+    "bitmaps_test": "backstop_data/bitmaps_test",
+    "engine_scripts": "backstop_data/engine_scripts",
+    "html_report": "backstop_data/html_report",
+    "ci_report": "backstop_data/ci_report"
+  },
+  "engine": "playwright",
+  "engineOptions": {
+    "args": ["--no-sandbox", "--disable-setuid-sandbox"],
+    "headless": true
+  },
+  "report": ["browser", "CI"],
+  "debug": false,
+  "asyncCaptureLimit": 5,
+  "asyncCompareLimit": 50,
+  "debugWindow": false
+}

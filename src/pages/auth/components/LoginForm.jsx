@@ -296,6 +296,7 @@ const LoginForm = () => {
               disabled={isSubmitting}
               aria-busy={isSubmitting}
               className="pbs-submit-btn"
+              variant=""
               data-testid="submit-btn"
             >
               {isSubmitting ? (

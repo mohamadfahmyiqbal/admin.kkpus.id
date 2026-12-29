@@ -445,7 +445,7 @@
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
-  color: rgb(255 255 255 / 60%);
+  color: rgb(255 255 255 / 90%);
   font-size: 1.25rem;
   line-height: 1;
 }
@@ -483,6 +483,18 @@
 .pbs-password-control.is-invalid {
   border-color: #dc2626;
   box-shadow: 0 0 0 2px rgb(220 38 38 / 20%);
+}
+
+.pbs-input-icon {
+  color: rgb(255 255 255 / 90%);
+  transition: color 0.2s ease;
+}
+
+.pbs-email-control.is-invalid ~ .pbs-input-icon,
+.pbs-password-control.is-invalid ~ .pbs-input-icon,
+.pbs-input-wrapper:has(.pbs-email-control.is-invalid) .pbs-input-icon,
+.pbs-input-wrapper:has(.pbs-password-control.is-invalid) .pbs-input-icon {
+  color: #dc2626;
 }
 
 .pbs-form-feedback {
@@ -851,3 +863,131 @@
   color: #fff;
 }
 
+
+/* ---- Header responsive (mobile) ---- */
+@media (width <= 576px) {
+  .pbs-login-header-inner {
+    height: auto;
+    min-height: 3.5rem;
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .pbs-login-brand {
+    gap: 0.5rem;
+  }
+
+  .pbs-login-brand-title {
+    font-size: 1rem;
+  }
+
+  .pbs-login-brand-logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .pbs-login-security-badge {
+    padding: 0.25rem 0.5rem;
+  }
+
+  .pbs-login-security-badge-text {
+    display: none;
+  }
+}
+
+/* ---- Watermark, orbs & main content responsive (mobile) ---- */
+@media (width <= 576px) {
+  .pbs-login-orb-left,
+  .pbs-login-orb-right {
+    width: 12rem;
+    height: 12rem;
+    filter: blur(32px);
+  }
+
+  .pbs-login-orb-left {
+    top: -3rem;
+    left: -3rem;
+  }
+
+  .pbs-login-orb-right {
+    bottom: -3rem;
+    right: -3rem;
+  }
+
+  .pbs-login-main {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .pbs-login-left {
+    gap: 1.25rem;
+  }
+}
+
+/* ---- Form card & footer responsive (mobile) ---- */
+
+@media (width <= 576px) {
+  .pbs-login-card-body {
+    padding: 1.25rem;
+  }
+
+  .pbs-card-title {
+    font-size: 1.25rem;
+  }
+
+  .pbs-login-card-wrapper {
+    max-width: 100%;
+  }
+
+  .pbs-login-footer {
+    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .pbs-footer-text {
+    font-size: 0.6875rem;
+    text-align: center;
+  }
+
+  .pbs-login-footer nav {
+    gap: 0.5rem !important;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pbs-footer-link {
+    font-size: 0.75rem;
+  }
+}
+
+/* ---- Benefits list responsive (mobile) ---- */
+@media (width <= 576px) {
+  .pbs-benefits-grid {
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .pbs-benefit-card {
+    padding: 1rem;
+    border-left-width: 3px;
+  }
+
+  .pbs-benefit-card h2 {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .pbs-benefit-card p {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .pbs-benefit-icon-container {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .pbs-benefits-header {
+    margin-bottom: 0;
+  }
+}
