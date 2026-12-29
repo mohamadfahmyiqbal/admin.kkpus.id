@@ -6,6 +6,7 @@ import SidebarNav from "./SidebarNav";
 import { encodePageToken } from "../../utils/helpers";
 import { APP } from "../../constants/app";
 import api from "../../utils/api/common";
+import PropTypes from "prop-types";
 
 /**
  * Peta halaman -> { group, title }. Dipakai untuk breadcrumb + judul dinamis.
@@ -99,14 +100,6 @@ const useAppDevice = () => {
   });
 
   useEffect(() => {
-    // Inisialisasi device pada mount (hindari SSR)
-    if (typeof window !== "undefined") {
-      const w = window.innerWidth;
-      if (w >= APP.DESKTOP_WIDTH) setDevice("desktop");
-      else if (w >= 768) setDevice("tablet");
-      else setDevice("mobile");
-    }
-
     // RAF-throttled resize handler untuk mencegah layout thrash
     let rafId = null;
     const handleResize = () => {
@@ -197,7 +190,11 @@ const LayoutGlobal = ({ children, pageName }) => {
   const handleLogout = useCallback(async () => {
     try {
       await api.post("/auth/logout");
-    } catch {
+    } catch (err) {
+      if (process.env.NODE_ENV !== "production") {
+        // eslint-disable-next-line no-console
+        console.error("Gagal logout di server:", err);
+      }
       // Gagal logout di server tidak menghalangi logout lokal.
     }
     localStorage.removeItem("userData");
@@ -228,10 +225,15 @@ const LayoutGlobal = ({ children, pageName }) => {
       <a
         href="#main-content"
         className="skip-link"
+        data-testid="skip-link"
       >
         Skip to main content
       </a>
-      <div id="main-wrapper" className={wrapperClassName}>
+      <div
+        id="main-wrapper"
+        className={wrapperClassName}
+        data-testid="layout-wrapper"
+      >
         {/* Islamic geometric watermark (decorative, opacity 0.04) */}
         <svg
           className="absolute top-0 left-0 w-full h-full opacity-[0.04]"
@@ -247,7 +249,7 @@ const LayoutGlobal = ({ children, pageName }) => {
           <rect width="100%" height="100%" fill="url(#rub-el-hizb-pattern)" />
         </svg>
 
-        <header>
+        <header data-testid="layout-header">
           <Topbar
             user={userData}
             logout={handleLogout}
@@ -270,20 +272,34 @@ const LayoutGlobal = ({ children, pageName }) => {
           isSidebarOpen={isSidebarOpen}
         />
 
-        {showBackdrop && (
+          {showBackdrop && (
           <div
             className="dashboard-sidebar-backdrop show"
+            data-testid="sidebar-backdrop"
+            role="button"
+            tabIndex={0}
+            aria-label="Tutup sidebar"
             onClick={handleCloseSidebar}
-            aria-hidden="true"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                handleCloseSidebar(e);
+              }
+            }}
           />
         )}
 
-        <div
-          className="page-wrapper dashboard-page-wrapper d-flex flex-column"
-          aria-hidden={!isDesktop && isSidebarOpen}
-          data-inert={!isDesktop && isSidebarOpen}>
+          <div
+            className="page-wrapper dashboard-page-wrapper d-flex flex-column"
+            data-testid="page-wrapper"
+            aria-hidden={!isDesktop && isSidebarOpen}
+            data-inert={!isDesktop && isSidebarOpen}>
           <div className="container-fluid px-3 px-md-4 pt-3">
-            <Breadcrumb className="dashboard-breadcrumb mb-0 flex-wrap" aria-label="Breadcrumb halaman">
+            <Breadcrumb
+              className="dashboard-breadcrumb mb-0 flex-wrap"
+              aria-label="Breadcrumb halaman"
+              data-testid="breadcrumb"
+            >
               {breadcrumbItems.map((item, idx) =>
                 item.active ? (
                   <Breadcrumb.Item active key={`${item.label}-${idx}`} aria-current="page">
@@ -309,23 +325,42 @@ const LayoutGlobal = ({ children, pageName }) => {
 
           <main
             id="main-content"
+            data-testid="main-content"
             className="max-w-7xl mx-auto container-fluid flex-grow-1 fade-in glass-main-card px-3 px-md-4 py-3"
             role="main"
             tabIndex={-1}
           >
-            <h1 className="dashboard-page-title h4 fw-bold text-dark mb-3">
+            <h1 className="dashboard-page-title h4 fw-bold text-dark mb-3" data-testid="page-title">
               {currentPageMeta.title || "Dashboard"}
             </h1>
             {children}
           </main>
 
-          <footer className="footer dashboard-footer text-center p-2 border-t">
+          <footer className="footer dashboard-footer text-center p-2 border-t" data-testid="layout-footer">
             <div className="d-flex flex-column flex-md-row justify-content-center justify-content-md-between align-items-center gap-2 container-fluid">
               <small>© {currentYear} kkpus.id — Paguyuban Usaha Sukses</small>
               <div className="d-flex gap-3">
-                <button type="button" className="small text-muted p-0 text-decoration-none border-0 bg-transparent">Bantuan</button>
-                <button type="button" className="small text-muted p-0 text-decoration-none border-0 bg-transparent">Kebijakan Privasi</button>
-                <button type="button" className="small text-muted p-0 text-decoration-none border-0 bg-transparent">Syarat & Ketentuan</button>
+                <button
+                  type="button"
+                  className="small text-muted p-0 text-decoration-none border-0 bg-transparent"
+                  data-testid="footer-help"
+                >
+                  Bantuan
+                </button>
+                <button
+                  type="button"
+                  className="small text-muted p-0 text-decoration-none border-0 bg-transparent"
+                  data-testid="footer-privacy"
+                >
+                  Kebijakan Privasi
+                </button>
+                <button
+                  type="button"
+                  className="small text-muted p-0 text-decoration-none border-0 bg-transparent"
+                  data-testid="footer-terms"
+                >
+                  Syarat & Ketentuan
+                </button>
               </div>
             </div>
           </footer>
@@ -333,6 +368,13 @@ const LayoutGlobal = ({ children, pageName }) => {
       </div>
     </>
   );
+};
+
+LayoutGlobal.propTypes = {
+  /** Halaman aktif untuk breadcrumb + judul dinamis. */
+  pageName: PropTypes.string,
+  /** Konten halaman yang dirender dalam layout. */
+  children: PropTypes.node.isRequired,
 };
 
 export default LayoutGlobal;
