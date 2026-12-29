@@ -123,8 +123,9 @@ const SplashPage = () => {
         <section className="splashx-logo-card">
           <div className="splashx-logo-inner">
             {imageError ? (
-              <div className="splashx-logo-fallback" aria-hidden="true">
+              <div className="splashx-logo-fallback" aria-label="Logo Paguyuban Usaha Sukses gagal dimuat">
                 <FaBuilding className="splashx-logo-icon" aria-hidden="true" />
+                <span className="visually-hidden">Logo Paguyuban Usaha Sukses gagal dimuat</span>
               </div>
             ) : (
               <img

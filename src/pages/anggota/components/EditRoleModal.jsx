@@ -194,6 +194,18 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
                         isChecked ? "border-primary bg-primary bg-opacity-10" : "bg-light"
                       }`}
                       onClick={() => isReguler && handleCheckboxChange(r.role_id)}
+                      role="checkbox"
+                      aria-checked={isChecked}
+                      aria-disabled={!isReguler}
+                      tabIndex={isReguler ? 0 : -1}
+                      onKeyDown={(e) => {
+                        if (!isReguler) return;
+                        if (e.key === " " || e.key === "Enter") {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          handleCheckboxChange(r.role_id);
+                        }
+                      }}
                       style={{ cursor: isReguler ? "pointer" : "not-allowed" }}
                     >
                       <div className="d-flex align-items-center gap-2">

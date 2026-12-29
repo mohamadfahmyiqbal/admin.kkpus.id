@@ -38,9 +38,11 @@ describe("MembersHeader", () => {
     expect(onExport).toHaveBeenCalled();
   });
 
-  it("does not show batch delete button when no selection", () => {
+  it("shows disabled batch delete button when no selection", () => {
     render(<MembersHeader onImport={onImport} onExport={onExport} selectedCount={0} />);
-    expect(screen.queryByRole("button", { name: /Hapus permanen 0 anggota/i })).not.toBeInTheDocument();
+    const btn = screen.getByRole("button", { name: /Tidak ada anggota yang dipilih/i });
+    expect(btn).toBeInTheDocument();
+    expect(btn).toBeDisabled();
   });
 
   it("shows batch delete button and calls onDeleteBatch when selected", () => {

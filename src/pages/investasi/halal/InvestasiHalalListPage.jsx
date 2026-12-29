@@ -89,10 +89,13 @@ const InvestasiHalalListPage = () => {
       </div>
 
       <div className="bg-white p-2 rounded-pill shadow-sm mb-4 d-inline-flex border">
-        <div className="d-flex gap-1 flex-nowrap">
-          <div
+        <div className="d-flex gap-1 flex-nowrap" role="tablist" aria-label="Tab investasi halal">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "katalog"}
             onClick={() => setActiveTab("katalog")}
-            className={`rounded-pill px-4 py-2 fw-medium transition-all ${
+            className={`rounded-pill px-4 py-2 fw-medium transition-all border-0 ${
               activeTab === "katalog"
                 ? "bg-primary text-white shadow-sm"
                 : "text-muted bg-transparent"
@@ -100,10 +103,13 @@ const InvestasiHalalListPage = () => {
             style={{ cursor: "pointer", transition: "all 0.3s ease" }}
           >
             Katalog Produk
-          </div>
-          <div
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "manajemen"}
             onClick={() => setActiveTab("manajemen")}
-            className={`rounded-pill px-4 py-2 fw-medium transition-all ${
+            className={`rounded-pill px-4 py-2 fw-medium transition-all border-0 ${
               activeTab === "manajemen"
                 ? "bg-primary text-white shadow-sm"
                 : "text-muted bg-transparent"
@@ -111,7 +117,7 @@ const InvestasiHalalListPage = () => {
             style={{ cursor: "pointer", transition: "all 0.3s ease" }}
           >
             Manajemen
-          </div>
+          </button>
         </div>
       </div>
 

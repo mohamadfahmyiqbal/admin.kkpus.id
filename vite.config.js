@@ -143,6 +143,13 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: 'dist',
       chunkSizeWarningLimit: 2000,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'vendor-dayjs': ['dayjs'],
+          },
+        },
+      },
     },
     test: {
       environment: 'jsdom',

@@ -18,7 +18,7 @@ import { encodePageToken } from "../../utils/helpers";
 
 const Submenu = memo(function Submenu({ items, isOpen, currentPage, onNavigate }) {
   return (
-    <ul className={`sidebar-submenu list-unstyled ${isOpen ? "show" : ""}`} role="group">
+    <ul className={`sidebar-submenu list-unstyled ${isOpen ? "show" : ""}`} role="group" aria-label="Submenu">
       {items.map((child, idx) => (
         <li key={child.href || idx} className={child.href === currentPage ? "active" : ""}>
           <button

@@ -1,0 +1,8 @@
+lint test results for admin.kkpus.id:
+
+2 problems found (1 error, 1 warning):
+- Error: Adjacent JSX elements must be wrapped in an enclosing tag (src/pages/anggota/MembersPage.jsx:212:11)
+- Warning: 'kabupatenOptions' is assigned a value but never used (src/pages/dashboard/Dashboard.jsx:88:10)
+
+Lint command: eslint . --ext js,jsx --report-unused-disable-directives
+Exit code: 1

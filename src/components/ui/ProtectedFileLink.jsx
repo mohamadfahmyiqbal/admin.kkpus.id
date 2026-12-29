@@ -1,8 +1,9 @@
 // path: src/components/ui/ProtectedFileLink.jsx
 //
-// Tautan ke dokumen terproteksi. Dokumen diambil via axios dengan header
+// Tombol pembuka dokumen terproteksi. Dokumen diambil via axios dengan header
 // Bearer, lalu dibuka sebagai object URL. <a href> biasa tidak bisa dipakai
-// karena endpoint /api/files/* menolak permintaan tanpa Authorization.
+// karena endpoint /api/files/* menolak permintaan tanpa Authorization, dan
+// tautan tanpa tujuan navigasi yang valid lebih tepat sebagai <button>.
 
 import { useState } from "react";
 import api from "../../utils/api/common";
@@ -16,15 +17,13 @@ const ProtectedFileLink = ({
   className,
   style,
   target = "_blank",
-  rel = "noopener noreferrer",
   onOpenError,
-  ...anchorProps
+  ...buttonProps
 }) => {
   const [busy, setBusy] = useState(false);
   const requestPath = toProtectedFileRequestPath(path);
 
-  const handleClick = async (event) => {
-    event.preventDefault();
+  const handleClick = async () => {
     if (!requestPath) return;
 
     setBusy(true);
@@ -49,17 +48,16 @@ const ProtectedFileLink = ({
   };
 
   return (
-    <a
-      href="#"
+    <button
+      type="button"
       onClick={handleClick}
       className={className}
       style={style}
-      rel={rel}
       aria-busy={busy}
-      {...anchorProps}
+      {...buttonProps}
     >
       {children}
-    </a>
+    </button>
   );
 };
 

@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Card, Badge, Tab, Nav } from "react-bootstrap";
 import ApprovalTable from "./ApprovalTable";
 import { EmptyState } from "../../../components/ui/EmptyState";
@@ -11,7 +12,7 @@ const TABS = [
   { key: "investasi", label: "Investasi" },
 ];
 
-const DashboardApprovalQueue = ({
+const DashboardApprovalQueue = memo(function DashboardApprovalQueue({
   activeTab,
   setActiveTab,
   categorizedData,
@@ -24,7 +25,7 @@ const DashboardApprovalQueue = ({
   handleTabunganReviewClick,
   handleInvestasiReviewClick,
   onSeeAll,
-}) => {
+}) {
   const actionMap = {
     registration: handleReviewClick,
     simpanan: handleWithdrawalReviewClick,
@@ -53,7 +54,7 @@ const DashboardApprovalQueue = ({
           <div className="global-tabs-wrapper mb-3">
             <Nav
               variant="pills"
-              className="global-tabs tabs-sm flex-nowrap"
+              className="global-tabs tabs-sm flex-wrap"
               role="tablist"
               aria-label="Kategori antrian persetujuan"
               onKeyDown={(e) => {
@@ -73,6 +74,13 @@ const DashboardApprovalQueue = ({
                 if (nextIndex !== null) {
                   e.preventDefault();
                   tabs[nextIndex]?.focus();
+                } else if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  const focused = document.activeElement;
+                  const tabKey = tabs.indexOf(focused) >= 0
+                    ? visibleTabs[tabs.indexOf(focused)]?.key
+                    : null;
+                  if (tabKey) setActiveTab(tabKey);
                 }
               }}
             >
@@ -121,6 +129,5 @@ const DashboardApprovalQueue = ({
       </Card.Body>
     </Card>
   );
-};
-
+});
 export default DashboardApprovalQueue;

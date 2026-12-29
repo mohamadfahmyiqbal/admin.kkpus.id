@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const errs = [];
+page.on('pageerror', e => errs.push(e.message));
+await page.goto('http://127.0.0.1:5178/', { waitUntil: 'domcontentloaded', timeout: 20000 });
+await page.waitForTimeout(8000);
+const rootLen = await page.evaluate(() => document.getElementById('root')?.innerHTML?.length ?? 0);
+const mainCount = await page.locator('#main-content').count();
+console.log('PAGEERRORS:', JSON.stringify(errs));
+console.log('ROOT_INNERHTML_LEN:', rootLen);
+console.log('MAIN_COUNT:', mainCount);
+await browser.close();

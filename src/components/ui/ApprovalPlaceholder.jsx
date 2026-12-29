@@ -1,8 +1,9 @@
 
+import React from "react";
 import Swal from "sweetalert2";
 import { CheckCircle, XCircle, UserCircle, ShieldCheck } from "phosphor-react";
 
-export const ApprovalPlaceholder = ({
+export const ApprovalPlaceholder = React.memo(({
   role = "Pengawas",
   isApproved = false,
   isRejected = false,
@@ -143,6 +144,6 @@ export const ApprovalPlaceholder = ({
       )}
     </div>
   );
-};
+})
 
 export default ApprovalPlaceholder;

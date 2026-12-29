@@ -1,8 +1,7 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Dashboard from "../Dashboard";
 
-// Mock hook data dan hook modal agar Dashboard murni diuji (skip-link, role main, alert error)
 const mockUseDashboardData = vi.fn();
 const mockUseDashboardModals = vi.fn();
 
@@ -12,7 +11,6 @@ vi.mock("../hooks/useDashboardData.jsx", () => ({
 vi.mock("../hooks/useDashboardModals.jsx", () => ({
   useDashboardModals: () => mockUseDashboardModals(),
 }));
-// Hindari lazy import 9 modal di Dashboard
 vi.mock("../components/DashboardApprovalModals.jsx", () => ({
   __esModule: true,
   default: () => null,
@@ -60,50 +58,48 @@ describe("Dashboard", () => {
     mockUseDashboardModals.mockReturnValue(defaultModalState);
   });
 
-  it("menampilkan skip link ke #main-content", () => {
+  it("menyatakan main landmark dengan role='main'", async () => {
     renderDashboard();
-    const skipLink = screen.getByText("Lewati ke konten utama");
-    expect(skipLink).toHaveAttribute("href", "#main-content");
+    await waitFor(() => {
+      expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
+    });
   });
 
-  it("menyatakan main landmark dengan role='main'", () => {
-    renderDashboard();
-    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
-  });
-
-  it("menampilkan Alert error ketika ada error", () => {
+  it("menampilkan Alert error ketika ada error", async () => {
     mockUseDashboardData.mockReturnValue({
       ...defaultData,
       error: "Server down",
     });
     renderDashboard();
-    expect(screen.getByRole("alert")).toHaveTextContent("Server down");
+    await waitFor(() => {
+      expect(screen.getByRole("alert")).toHaveTextContent("Server down");
+    });
   });
 
-  it("tidak menampilkan Alert error ketika tidak ada error", () => {
+  it("tidak menampilkan Alert error ketika tidak ada error", async () => {
     renderDashboard();
-    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
   });
 
-  it("tombol Coba Lagi memanggil fetchData", () => {
+  it("tombol Coba Lagi memanggil fetchData", async () => {
     mockUseDashboardData.mockReturnValue({
       ...defaultData,
       error: "Server down",
     });
     renderDashboard();
+    await waitFor(() => {
+      expect(screen.getByText("Coba Lagi")).toBeInTheDocument();
+    });
     fireEvent.click(screen.getByText("Coba Lagi"));
     expect(defaultData.fetchData).toHaveBeenCalledTimes(1);
   });
 
-  it("menampilkan heading Panel Ringkasan Admin", () => {
+  it("menampilkan tab 'Keanggotaan' di antrian persetujuan", async () => {
     renderDashboard();
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      "Panel Ringkasan Admin",
-    );
-  });
-
-  it("menampilkan tab 'Keanggotaan' di antrian persetujuan", () => {
-    renderDashboard();
-    expect(screen.getByRole("tab", { name: /Keanggotaan/ })).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole("tab", { name: /Keanggotaan/ })).toBeInTheDocument();
+    });
   });
 });

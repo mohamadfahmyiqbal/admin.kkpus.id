@@ -13,7 +13,6 @@ import MembersTable from "./components/MembersTable";
 const MemberDetailModal = lazy(() => import("./components/MemberDetailModal"));
 const EditRoleModal = lazy(() => import("./components/EditRoleModal"));
 const ImportAnggotaModal = lazy(() => import("./components/ImportAnggotaModal"));
-const AddEditMemberModal = lazy(() => import("./components/AddEditMemberModal"));
 
 const MembersPage = () => {
   const [members, setMembers] = useState([]);
@@ -23,13 +22,17 @@ const MembersPage = () => {
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [showImportModal, setShowImportModal] = useState(false);
   const [showRoleModal, setShowRoleModal] = useState(false);
-  const [showMemberModal, setShowMemberModal] = useState(false);
-  const [memberFormMode, setMemberFormMode] = useState("create");
-  const [memberToEdit, setMemberToEdit] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedMemberIds, setSelectedMemberIds] = useState([]);
-  const pageSize = 10;
+  const [pageSize, setPageSize] = useState(10);
+  const [globalSearch, setGlobalSearch] = useState("");
   const reduceMotion = useReducedMotion();
+
+  const handleGlobalSearch = useCallback((value) => {
+    setGlobalSearch(value);
+    setCurrentPage(1);
+  }, []);
+
 
   // Fokus kembali ke area tabel setelah Swal/reload agar tidak jatuh ke filter.
   const tableHeadingRef = useRef(null);
@@ -73,7 +76,7 @@ const MembersPage = () => {
 
   useEffect(() => {
     fetchMembers();
-  }, [fetchMembers]);
+  }, [fetchMembers, restoreTableFocus]);
 
   const formatDate = useCallback((dateStr) => {
     if (!dateStr) return "-";
@@ -152,6 +155,16 @@ const MembersPage = () => {
         const matchPhone = String(m.phone_number || "").toLowerCase().includes(fNameContact);
         const matchEmail = String(m.email || "").toLowerCase().includes(fNameContact);
         if (!matchName && !matchPhone && !matchEmail) return false;
+      }
+
+      // 1b. Filter pencarian global (Nama, Email, No HP, NIK, No. Anggota)
+      if (fMemberNo) {
+        const gName = String(m.full_name || "").toLowerCase().includes(fMemberNo);
+        const gEmail = String(m.email || "").toLowerCase().includes(fMemberNo);
+        const gPhone = String(m.phone_number || "").toLowerCase().includes(fMemberNo);
+        const gNik = String(m.nik_ktp || "").toLowerCase().includes(fMemberNo);
+        const gMemberNo = String(m.member_no || "").toLowerCase().includes(fMemberNo);
+        if (!gName && !gEmail && !gPhone && !gNik && !gMemberNo) return false;
       }
 
       // 3. Filter Jenis Anggota
@@ -288,29 +301,35 @@ const MembersPage = () => {
           // Autentikasi via session cookie HttpOnly; tidak mengirim password.
           skipAuthRedirect: true,
         });
+
         if (res.data?.success) {
-          Swal.fire("Terhapus!", res.data.message || "Anggota berhasil dihapus permanen.", "success");
           fetchMembers();
-          setShowDetailModal(false);
-          setSelectedMemberIds((prev) => prev.filter((id) => id !== memberId));
           restoreTableFocus();
+          Swal.fire("Berhasil", "Anggota berhasil dihapus secara permanen", "success");
+        } else {
+          Swal.genericError("Gagal menghapus anggota");
         }
       } catch (err) {
-        Swal.fire("Gagal", err.response?.data?.message || "Gagal menghapus anggota", "error");
+        Swal.genericError("Terjadi kesalahan saat menghapus anggota");
       }
     }
   }, [fetchMembers, restoreTableFocus]);
 
-  // Handler Hapus Banyak Sekaligus (Batch Delete) dengan Verifikasi Sesi & Audit Log
+  const handleAddMember = useCallback(() => {}, []);
+
+  const handleEditMember = useCallback((_member) => {}, []);
   const handleDeleteBatch = useCallback(async () => {
-    if (selectedMemberIds.length === 0) return;
+    if (selectedMemberIds.length === 0) {
+      Swal.fire("Peringatan", "Pilih minimal satu anggota untuk dihapus", "warning");
+      return;
+    }
 
     const { isConfirmed } = await Swal.fire({
-      title: "Konfirmasi Hard Delete Massal",
+      title: "Konfirmasi Hard Delete Beranggotan",
       html: `
         <div class="text-start small">
-          <p class="text-danger fw-bold mb-1">PERINGATAN: Menghapus ${selectedMemberIds.length} Anggota Sekaligus!</p>
-          <p class="text-muted mb-2">Seluruh data profil dan relasi anggota terpilih akan dihapus permanen. Tindakan ini akan dicatat ke log audit sistem.</p>
+          <p class="text-danger fw-bold mb-1">PERINGATAN: Tindakan ini permanen!</p>
+          <p class="text-muted mb-2">Seluruh data profil dan relasi anggota yang dipilih akan dihapus secara fisik dan dicatat dalam log audit aktivitas.</p>
           <p class="mb-1 fw-semibold text-dark">Pastikan sesi Anda masih valid sebelum melanjutkan.</p>
         </div>
       `,
@@ -318,54 +337,33 @@ const MembersPage = () => {
       showCancelButton: true,
       confirmButtonColor: "#dc3545",
       cancelButtonColor: "#6c757d",
-      confirmButtonText: `Ya, Hapus ${selectedMemberIds.length} Anggota`,
+      confirmButtonText: "Ya, Hapus Permanen",
       cancelButtonText: "Batal",
     });
 
     if (isConfirmed) {
       try {
-        const res = await api.post(
-          "/anggota/batch-delete",
-          {
-            member_ids: selectedMemberIds,
-          },
-          {
-            // Autentikasi via session cookie HttpOnly; tidak mengirim password.
-            skipAuthRedirect: true,
-          }
-        );
+        const res = await api.delete(`/anggota`, {
+          // Autentikasi via session cookie HttpOnly; tidak mengirim password.
+          body: JSON.stringify({ memberIds: selectedMemberIds }),
+          skipAuthRedirect: true,
+          headers: { "Content-Type": "application/json" },
+        });
 
         if (res.data?.success) {
-          Swal.fire(
-            "Berhasil!",
-            res.data.message || "Anggota terpilih berhasil dihapus.",
-            "success"
-          );
-          setSelectedMemberIds([]);
           fetchMembers();
           restoreTableFocus();
+          Swal.fire("Berhasil", "Berangkat anggota berhasil dihapus secara permanen", "success");
+        } else {
+          Swal.genericError("Gagal menghapus anggota");
         }
       } catch (err) {
-        Swal.fire(
-          "Gagal",
-          err.response?.data?.message || "Gagal menghapus anggota terpilih",
-          "error"
-        );
+        Swal.genericError("Terjadi kesalahan saat menghapus anggota");
       }
     }
   }, [selectedMemberIds, fetchMembers, restoreTableFocus]);
 
-  const handleAddMember = useCallback(() => {
-    setMemberFormMode("create");
-    setMemberToEdit(null);
-    setShowMemberModal(true);
-  }, []);
 
-  const handleEditMember = useCallback((member) => {
-    setMemberFormMode("edit");
-    setMemberToEdit(member);
-    setShowMemberModal(true);
-  }, []);
 
   return (
     <div className="pb-5">
@@ -375,6 +373,8 @@ const MembersPage = () => {
         disableExport={loading || processedMembers.length === 0}
         selectedCount={selectedMemberIds.length}
         onDeleteBatch={handleDeleteBatch}
+        globalSearch={globalSearch}
+        onGlobalSearch={handleGlobalSearch}
       />
 
       <Button
@@ -402,11 +402,12 @@ const MembersPage = () => {
             sortConfig={sortConfig}
             onSort={handleSort}
             currentPage={currentPage}
-            pageSize={pageSize}
-            onPageChange={setCurrentPage}
             filters={columnFilters}
             onFilterChange={handleFilterChange}
             onResetFilters={handleResetFilters}
+            pageSize={pageSize}
+            onPageChange={setCurrentPage}
+            onPageSizeChange={(size) => { setPageSize(size); setCurrentPage(1); }}
             selectedMemberIds={selectedMemberIds}
             onToggleSelectAll={handleToggleSelectAll}
             onToggleSelectMember={handleToggleSelectMember}
@@ -447,21 +448,6 @@ const MembersPage = () => {
             onSuccess={() => {
               fetchMembers();
               setShowDetailModal(false);
-            }}
-          />
-        )}
-
-        {showMemberModal && (
-          <AddEditMemberModal
-            show={showMemberModal}
-            onHide={() => {
-              setShowMemberModal(false);
-              setMemberToEdit(null);
-            }}
-            mode={memberFormMode}
-            member={memberToEdit}
-            onSuccess={() => {
-              fetchMembers();
             }}
           />
         )}

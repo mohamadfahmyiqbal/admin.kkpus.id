@@ -35,6 +35,9 @@ jobs:
       - name: Run Playwright audit (structural & behavioral)
         run: npx playwright test tests/audit/LoginScreen.audit.spec.ts --config=playwright.audit.config.ts
 
+      - name: Run SplashPage e2e tests (functional + accessibility)
+        run: npx playwright test e2e/modules/admin-workflow/SplashPage.spec.mjs --config=playwright.config.mjs
+
       - name: Run visual regression (BackstopJS)
         run: npx backstop test
 
@@ -68,6 +71,14 @@ jobs:
         with:
           name: backstop-diffs
           path: backstop_data/bitmaps_test/
+          retention-days: 30
+
+      - name: Upload SplashPage test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: splashpage-e2e-results
+          path: test-results/
           retention-days: 30
 
       - name: Upload Lighthouse report

@@ -140,7 +140,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
   const fetchedRef = useRef(false);
 
   const fetchNotifications = useCallback(async () => {
-    if (!user) return;
+    if (!user || !user.id && !user.member_id && !user.email) return;
     try {
       setLoading(true);
       const res = await UNotification.getNotifications({ limit: 15, offset: 0 });
@@ -380,6 +380,7 @@ export const NotificationDropdown = memo(function NotificationDropdown({ user })
         <div
           className="notif-dropdown-menu"
           role="menu"
+          tabIndex={0}
           onKeyDown={(e) => {
             const items = Array.from(
               e.currentTarget.querySelectorAll('.notif-item, .notif-tab-btn, .notif-btn-markall, .notif-refresh-btn, .notif-dropdown-footer button'),

@@ -246,7 +246,7 @@ const ManualPaymentApprovalModal = ({ show, onHide, transaction, onSuccess }) =>
                     <div
                       className="w-100 rounded-3 overflow-hidden border bg-white position-relative"
                       style={{ height: "200px", cursor: "pointer" }}
-                      onClick={() => setShowFullProof(true)}
+                      onClick={() => setShowFullProof(true)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setShowFullProof(true); } }}
                       title="Klik untuk perbesar / lihat PDF penuh"
                     >
                       {blobUrl ? (
@@ -280,7 +280,7 @@ const ManualPaymentApprovalModal = ({ show, onHide, transaction, onSuccess }) =>
                           variant="outline-primary"
                           size="sm"
                           className="py-1 px-2 rounded-2 extra-small d-flex align-items-center gap-1"
-                          onClick={() => setShowFullProof(true)}
+                          onClick={() => setShowFullProof(true)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setShowFullProof(true); } }}
                         >
                           <Eye size={14} aria-hidden="true" /> Lihat
                         </Button>
@@ -304,7 +304,7 @@ const ManualPaymentApprovalModal = ({ show, onHide, transaction, onSuccess }) =>
                     <div
                       className="w-100 d-flex flex-column align-items-center justify-content-center"
                       style={{ cursor: "pointer" }}
-                      onClick={() => setShowFullProof(true)}
+                      onClick={() => setShowFullProof(true)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setShowFullProof(true); } }}
                       title="Klik untuk perbesar gambar"
                     >
                       {imageError ? (
@@ -335,7 +335,7 @@ const ManualPaymentApprovalModal = ({ show, onHide, transaction, onSuccess }) =>
                       <div
                         className="text-primary small fw-medium d-flex align-items-center gap-1"
                         style={{ cursor: "pointer" }}
-                        onClick={() => setShowFullProof(true)}
+                        onClick={() => setShowFullProof(true)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setShowFullProof(true); } }}
                       >
                         <FileImage size={16} aria-hidden="true" /> Klik untuk perbesar
                       </div>

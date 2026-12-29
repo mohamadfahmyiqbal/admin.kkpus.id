@@ -1,0 +1,786 @@
+
+Running 26 tests using 1 worker
+(node:47852) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:37160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:3944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:13200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:24588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:24152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:41444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:36552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:44492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:39876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:43976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:41468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:48028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:18388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:23072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:3944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:2652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:38856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:35660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:30580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:43804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×(node:8476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F(node:10692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+×°°°°°°°°°°°°°°(node:23608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+F°°°°°°°°°°°°°°
+
+  1) [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:72:3 › Admin Workflow E2E (Backoffice Koperasi) › A-1: Login UI → Dashboard 
+
+    TimeoutError: page.goto: Timeout 20000ms exceeded.
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-11d9b-si-A-1-Login-UI-→-Dashboard-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-11d9b-si-A-1-Login-UI-→-Dashboard-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-11d9b-si-A-1-Login-UI-→-Dashboard-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-11d9b-si-A-1-Login-UI-→-Dashboard-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-11d9b-si-A-1-Login-UI-→-Dashboard-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-11d9b-si-A-1-Login-UI-→-Dashboard-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\admin-workflow-admin-workf-11d9b-si-A-1-Login-UI-→-Dashboard-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:92:3 › Admin Workflow E2E (Backoffice Koperasi) › A-2: Dashboard → Antrian Persetujuan tampil 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-873cc--Antrian-Persetujuan-tampil-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-873cc--Antrian-Persetujuan-tampil-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-873cc--Antrian-Persetujuan-tampil-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-873cc--Antrian-Persetujuan-tampil-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-873cc--Antrian-Persetujuan-tampil-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-873cc--Antrian-Persetujuan-tampil-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-873cc--Antrian-Persetujuan-tampil-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\admin-workflow-admin-workf-873cc--Antrian-Persetujuan-tampil-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:121:3 › Admin Workflow E2E (Backoffice Koperasi) › A-3: Approval registration via UI (Review → Terima & Lanjutkan) 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-ed2be--Review-→-Terima-Lanjutkan--chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-ed2be--Review-→-Terima-Lanjutkan--chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-ed2be--Review-→-Terima-Lanjutkan--chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-ed2be--Review-→-Terima-Lanjutkan--chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-ed2be--Review-→-Terima-Lanjutkan--chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-ed2be--Review-→-Terima-Lanjutkan--chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-ed2be--Review-→-Terima-Lanjutkan--chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\admin-workflow-admin-workf-ed2be--Review-→-Terima-Lanjutkan--chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:216:3 › Admin Workflow E2E (Backoffice Koperasi) › A-4: Members page → tabel + filter + detail 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-cdfa0--page-→-tabel-filter-detail-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-cdfa0--page-→-tabel-filter-detail-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-cdfa0--page-→-tabel-filter-detail-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-cdfa0--page-→-tabel-filter-detail-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-cdfa0--page-→-tabel-filter-detail-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-cdfa0--page-→-tabel-filter-detail-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-cdfa0--page-→-tabel-filter-detail-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\admin-workflow-admin-workf-cdfa0--page-→-tabel-filter-detail-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:255:3 › Admin Workflow E2E (Backoffice Koperasi) › A-5: Config pages → Akad / Simpanan / Biaya Admin 
+
+    TimeoutError: page.goto: Timeout 20000ms exceeded.
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-7f42d-→-Akad-Simpanan-Biaya-Admin-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-7f42d-→-Akad-Simpanan-Biaya-Admin-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    TimeoutError: page.goto: Timeout 20000ms exceeded.
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-7f42d-→-Akad-Simpanan-Biaya-Admin-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-7f42d-→-Akad-Simpanan-Biaya-Admin-chromium-retry1\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-7f42d-→-Akad-Simpanan-Biaya-Admin-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\admin-workflow-admin-workf-7f42d-→-Akad-Simpanan-Biaya-Admin-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:286:3 › Admin Workflow E2E (Backoffice Koperasi) › A-6: Report pages → Jual Beli / Pinjaman / Tabungan / Investasi 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-beaf1-Pinjaman-Tabungan-Investasi-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-beaf1-Pinjaman-Tabungan-Investasi-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-beaf1-Pinjaman-Tabungan-Investasi-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'D:\pus\admin.kkpus.id\test-results\.playwright-artifacts-11\traces\0360dc4dcff9fbb6b7b7-786b9a1a89f569a0c066-retry1-recording1.network' -> 'D:\pus\admin.kkpus.id\test-results\.playwright-artifacts-11\traces\0360dc4dcff9fbb6b7b7-786b9a1a89f569a0c066-retry1-recording1-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'D:\pus\admin.kkpus.id\test-results\.playwright-artifacts-11\traces\0360dc4dcff9fbb6b7b7-786b9a1a89f569a0c066-retry1.network'
+
+    Error: ENOENT: no such file or directory, open 'D:\pus\admin.kkpus.id\test-results\.playwright-artifacts-11\ed837fd7af4029605353b0c0f4aa2ca1.zip'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-beaf1-Pinjaman-Tabungan-Investasi-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:313:3 › Admin Workflow E2E (Backoffice Koperasi) › A-7: Logout → cleared userData 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-f2aa4-7-Logout-→-cleared-userData-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-f2aa4-7-Logout-→-cleared-userData-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-f2aa4-7-Logout-→-cleared-userData-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "domcontentloaded"
+
+
+       at ..\helpers.mjs:204
+
+      202 |  */
+      203 | export async function clearAuth(page) {
+    > 204 |   await page.goto(BASE_URL, { waitUntil: "domcontentloaded" });
+          |              ^
+      205 |   await page.evaluate(() => {
+      206 |     localStorage.removeItem("token");
+      207 |     localStorage.removeItem("userData");
+        at clearAuth (D:\pus\admin.kkpus.id\e2e\helpers.mjs:204:14)
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\admin-workflow.spec.mjs:66:11
+
+    Error: ENOENT: no such file or directory, open 'D:\pus\admin.kkpus.id\test-results\.playwright-artifacts-13\ec89386c1f6406e1c80aec116f3f2952.zip'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-f2aa4-7-Logout-→-cleared-userData-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-admin-workf-f2aa4-7-Logout-→-cleared-userData-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-admin-workf-f2aa4-7-Logout-→-cleared-userData-chromium-retry1\error-context.md
+
+  8) [chromium] › e2e\modules\admin-workflow\SplashPage.spec.mjs:10:3 › SplashPage › shows initial loading message 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "load"
+
+
+      3 | test.describe('SplashPage', () => {
+      4 |   test.beforeEach(async ({ page }) => {
+    > 5 |     await page.goto('/');
+        |                ^
+      6 |     // Wait for the splash content container to be visible (indicates loading state)
+      7 |     await expect(page.locator('.splashx-loading-container')).toBeVisible({ timeout: 15000 });
+      8 |   });
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\SplashPage.spec.mjs:5:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--39a90-ows-initial-loading-message-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--39a90-ows-initial-loading-message-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-SplashPage--39a90-ows-initial-loading-message-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "load"
+
+
+      3 | test.describe('SplashPage', () => {
+      4 |   test.beforeEach(async ({ page }) => {
+    > 5 |     await page.goto('/');
+        |                ^
+      6 |     // Wait for the splash content container to be visible (indicates loading state)
+      7 |     await expect(page.locator('.splashx-loading-container')).toBeVisible({ timeout: 15000 });
+      8 |   });
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\SplashPage.spec.mjs:5:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--39a90-ows-initial-loading-message-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--39a90-ows-initial-loading-message-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-SplashPage--39a90-ows-initial-loading-message-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--39a90-ows-initial-loading-message-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\admin-workflow-SplashPage--39a90-ows-initial-loading-message-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium] › e2e\modules\admin-workflow\SplashPage.spec.mjs:15:3 › SplashPage › cycles through loading messages 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "load"
+
+
+      3 | test.describe('SplashPage', () => {
+      4 |   test.beforeEach(async ({ page }) => {
+    > 5 |     await page.goto('/');
+        |                ^
+      6 |     // Wait for the splash content container to be visible (indicates loading state)
+      7 |     await expect(page.locator('.splashx-loading-container')).toBeVisible({ timeout: 15000 });
+      8 |   });
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\SplashPage.spec.mjs:5:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--ca2af-es-through-loading-messages-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--ca2af-es-through-loading-messages-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-SplashPage--ca2af-es-through-loading-messages-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "load"
+
+
+      3 | test.describe('SplashPage', () => {
+      4 |   test.beforeEach(async ({ page }) => {
+    > 5 |     await page.goto('/');
+        |                ^
+      6 |     // Wait for the splash content container to be visible (indicates loading state)
+      7 |     await expect(page.locator('.splashx-loading-container')).toBeVisible({ timeout: 15000 });
+      8 |   });
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\SplashPage.spec.mjs:5:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--ca2af-es-through-loading-messages-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--ca2af-es-through-loading-messages-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-SplashPage--ca2af-es-through-loading-messages-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--ca2af-es-through-loading-messages-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\admin-workflow-SplashPage--ca2af-es-through-loading-messages-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium] › e2e\modules\admin-workflow\SplashPage.spec.mjs:22:3 › SplashPage › skip button navigates to login page 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "load"
+
+
+      3 | test.describe('SplashPage', () => {
+      4 |   test.beforeEach(async ({ page }) => {
+    > 5 |     await page.goto('/');
+        |                ^
+      6 |     // Wait for the splash content container to be visible (indicates loading state)
+      7 |     await expect(page.locator('.splashx-loading-container')).toBeVisible({ timeout: 15000 });
+      8 |   });
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\SplashPage.spec.mjs:5:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--6cd9c-ton-navigates-to-login-page-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--6cd9c-ton-navigates-to-login-page-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-SplashPage--6cd9c-ton-navigates-to-login-page-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "load"
+
+
+      3 | test.describe('SplashPage', () => {
+      4 |   test.beforeEach(async ({ page }) => {
+    > 5 |     await page.goto('/');
+        |                ^
+      6 |     // Wait for the splash content container to be visible (indicates loading state)
+      7 |     await expect(page.locator('.splashx-loading-container')).toBeVisible({ timeout: 15000 });
+      8 |   });
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\SplashPage.spec.mjs:5:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--6cd9c-ton-navigates-to-login-page-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--6cd9c-ton-navigates-to-login-page-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-SplashPage--6cd9c-ton-navigates-to-login-page-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--6cd9c-ton-navigates-to-login-page-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\admin-workflow-SplashPage--6cd9c-ton-navigates-to-login-page-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chromium] › e2e\modules\admin-workflow\SplashPage.spec.mjs:30:3 › SplashPage › pause button toggles aria-pressed 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "load"
+
+
+      3 | test.describe('SplashPage', () => {
+      4 |   test.beforeEach(async ({ page }) => {
+    > 5 |     await page.goto('/');
+        |                ^
+      6 |     // Wait for the splash content container to be visible (indicates loading state)
+      7 |     await expect(page.locator('.splashx-loading-container')).toBeVisible({ timeout: 15000 });
+      8 |   });
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\SplashPage.spec.mjs:5:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--28362-button-toggles-aria-pressed-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--28362-button-toggles-aria-pressed-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-SplashPage--28362-button-toggles-aria-pressed-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at https://localhost:3445/
+    Call log:
+      - navigating to "https://localhost:3445/", waiting until "load"
+
+
+      3 | test.describe('SplashPage', () => {
+      4 |   test.beforeEach(async ({ page }) => {
+    > 5 |     await page.goto('/');
+        |                ^
+      6 |     // Wait for the splash content container to be visible (indicates loading state)
+      7 |     await expect(page.locator('.splashx-loading-container')).toBeVisible({ timeout: 15000 });
+      8 |   });
+        at D:\pus\admin.kkpus.id\e2e\modules\admin-workflow\SplashPage.spec.mjs:5:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--28362-button-toggles-aria-pressed-chromium-retry1\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--28362-button-toggles-aria-pressed-chromium-retry1\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\admin-workflow-SplashPage--28362-button-toggles-aria-pressed-chromium-retry1\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\admin-workflow-SplashPage--28362-button-toggles-aria-pressed-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\admin-workflow-SplashPage--28362-button-toggles-aria-pressed-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [chromium] › e2e\modules\simpanan-anggota\simpanan-anggota.spec.mjs:66:3 › Simpanan & Anggota E2E (Backoffice Koperasi) › Anggota - page loads with table, stats, and header actions 
+
+    AggregateError: apiRequestContext.post: connect ECONNREFUSED ::1:3000
+    connect ECONNREFUSED 127.0.0.1:3000
+    Call log:
+      - → POST http://localhost:3000/api/auth/login
+        - user-agent: Playwright/1.66.1 (x64; windows 10.0) node/24.21 CI/1
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 53
+
+        at apiRequestContext.post: connect ECONNREFUSED ::1:3000
+        at loginAPI (D:\pus\admin.kkpus.id\e2e\modules\simpanan-anggota\simpanan-anggota.spec.mjs:32:29)
+        at D:\pus\admin.kkpus.id\e2e\modules\simpanan-anggota\simpanan-anggota.spec.mjs:47:22
+
+    Error Context: test-results\simpanan-anggota-simpanan--42125-le-stats-and-header-actions-chromium\error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    AggregateError: apiRequestContext.post: connect ECONNREFUSED ::1:3000
+    connect ECONNREFUSED 127.0.0.1:3000
+    Call log:
+      - → POST http://localhost:3000/api/auth/login
+        - user-agent: Playwright/1.66.1 (x64; windows 10.0) node/24.21 CI/1
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - content-type: application/json
+        - content-length: 53
+
+        at apiRequestContext.post: connect ECONNREFUSED ::1:3000
+        at loginAPI (D:\pus\admin.kkpus.id\e2e\modules\simpanan-anggota\simpanan-anggota.spec.mjs:32:29)
+        at D:\pus\admin.kkpus.id\e2e\modules\simpanan-anggota\simpanan-anggota.spec.mjs:47:22
+
+    Error Context: test-results\simpanan-anggota-simpanan--42125-le-stats-and-header-actions-chromium-retry1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\simpanan-anggota-simpanan--42125-le-stats-and-header-actions-chromium-retry1\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\simpanan-anggota-simpanan--42125-le-stats-and-header-actions-chromium-retry1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12 failed
+    [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:72:3 › Admin Workflow E2E (Backoffice Koperasi) › A-1: Login UI → Dashboard 
+    [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:92:3 › Admin Workflow E2E (Backoffice Koperasi) › A-2: Dashboard → Antrian Persetujuan tampil 
+    [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:121:3 › Admin Workflow E2E (Backoffice Koperasi) › A-3: Approval registration via UI (Review → Terima & Lanjutkan) 
+    [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:216:3 › Admin Workflow E2E (Backoffice Koperasi) › A-4: Members page → tabel + filter + detail 
+    [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:255:3 › Admin Workflow E2E (Backoffice Koperasi) › A-5: Config pages → Akad / Simpanan / Biaya Admin 
+    [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:286:3 › Admin Workflow E2E (Backoffice Koperasi) › A-6: Report pages → Jual Beli / Pinjaman / Tabungan / Investasi 
+    [chromium] › e2e\modules\admin-workflow\admin-workflow.spec.mjs:313:3 › Admin Workflow E2E (Backoffice Koperasi) › A-7: Logout → cleared userData 
+    [chromium] › e2e\modules\admin-workflow\SplashPage.spec.mjs:10:3 › SplashPage › shows initial loading message 
+    [chromium] › e2e\modules\admin-workflow\SplashPage.spec.mjs:15:3 › SplashPage › cycles through loading messages 
+    [chromium] › e2e\modules\admin-workflow\SplashPage.spec.mjs:22:3 › SplashPage › skip button navigates to login page 
+    [chromium] › e2e\modules\admin-workflow\SplashPage.spec.mjs:30:3 › SplashPage › pause button toggles aria-pressed 
+    [chromium] › e2e\modules\simpanan-anggota\simpanan-anggota.spec.mjs:66:3 › Simpanan & Anggota E2E (Backoffice Koperasi) › Anggota - page loads with table, stats, and header actions 
+  14 did not run

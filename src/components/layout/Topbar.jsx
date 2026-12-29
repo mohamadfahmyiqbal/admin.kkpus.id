@@ -35,7 +35,7 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
   }, [userMenuOpen]);
 
   return (
-    <header className="topbar fixed-header h-16 topbar-navy-gradient" role="banner" style={{ overflow: "visible" }}>
+    <header className="topbar fixed-header h-16 navy-gradient" role="banner" style={{ overflow: "visible", background: "linear-gradient(135deg, rgb(var(--color-primary)) 0%, #1e3a5f 50%, #0053dc 100%)" }}>
       <div className="topbar-stars" aria-hidden="true" style={{ overflow: "hidden" }} />
       <div className="header-masjid-bg" aria-hidden="true" />
       <div className="stitch-header-watermark" aria-hidden="true" />
@@ -61,10 +61,10 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
               title="Kembali ke Dashboard"
             >
               <div className="header-logo-container d-flex align-items-center justify-content-center" style={{ maxWidth: "160px" }}>
-                <span className="text-xl font-bold text-white text-truncate">KKPU Admin Portal</span>
+                <span className="text-xl font-bold text-truncate" style={{ color: "rgb(var(--color-on-primary, var(--color-primary-foreground)))" }}>KKPU Admin Portal</span>
               </div>
               <div className="d-flex flex-column ms-2 text-start header-logo-wrap">
-                <span className="text-sm text-white-700">Paguyuban Usaha Sukses</span>
+                <span className="text-sm" style={{ color: "rgb(var(--color-on-primary, var(--color-primary-foreground)))", opacity: 0.7 }}>Paguyuban Usaha Sukses</span>
               </div>
             </button>
           </div>
@@ -82,7 +82,8 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
               <li className="nav-item position-relative">
                 <button
                   type="button"
-                  className="btn btn-link p-0 border-0 d-flex align-items-center gap-2 text-white text-decoration-none shadow-none"
+                  className="btn btn-link p-0 border-0 d-flex align-items-center gap-2 text-decoration-none shadow-none"
+                  style={{ color: "rgb(var(--color-on-primary, var(--color-primary-foreground)))" }}
                   onClick={() => {
                     setUserMenuOpen((prev) => !prev);
                     if (!userMenuOpen) {
@@ -97,14 +98,14 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
               aria-label="Menu pengguna"
                   title="Menu pengguna"
                 >
-                  <div className="topbar-avatar rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0">
-                    <UserCircle size={22} weight="bold" color="#ffffff" style={{ color: "#ffffff", display: "block" }} aria-hidden="true" />
+                  <div className="topbar-avatar rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style={{ color: "rgb(var(--color-on-primary, var(--color-primary-foreground)))" }}>
+                    <UserCircle size={22} weight="bold" style={{ color: "rgb(var(--color-on-primary, var(--color-primary-foreground)))", display: "block" }} aria-hidden="true" />
                   </div>
                   <div className="d-none d-md-flex flex-column text-start" style={{ maxWidth: "160px" }}>
-                    <span className="small fw-bold text-white text-truncate leading-none">
+                    <span className="small fw-bold text-truncate leading-none" style={{ color: "rgb(var(--color-on-primary, var(--color-primary-foreground)))" }}>
                       {user?.full_name || "Pengguna"}
                     </span>
-                    <span className="text-white-50 small text-truncate mt-1">
+                    <span className="small text-truncate mt-1" style={{ color: "rgb(var(--color-on-primary, var(--color-primary-foreground)))", opacity: 0.5 }}>
                       {user?.roles ? (Array.isArray(user.roles) ? user.roles.join(", ") : user.roles) : "Pengguna"}
                     </span>
                   </div>
@@ -171,12 +172,13 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
   type="text"
   id="global-search"
   placeholder="Cari..."
-  className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+  className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+  style={{ color: "rgb(var(--color-on-primary, var(--color-primary-foreground)))" }}
   aria-label="Pencarian global"
 />
 
 <label htmlFor="global-search" className="sr-only">Pencarian global</label>
-                        <kbd className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-white/60 bg-white/10 px-1.5 py-0.5 rounded">Ctrl K</kbd>
+                        <kbd className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] bg-white/10 px-1.5 py-0.5 rounded" style={{ color: "rgb(var(--color-on-primary, var(--color-primary-foreground)))", opacity: 0.6 }}>Ctrl K</kbd>
                       </div>
                     </div>
                     <div className="dropdown-divider my-1" />

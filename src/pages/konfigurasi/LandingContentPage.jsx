@@ -117,10 +117,11 @@ const LandingContentPage = () => {
                 />
               </Form.Group>
               <div className="mb-3">
-                <label className="form-label">Fitur (3 item)</label>
+                <label className="form-label" htmlFor="feature-label-0">Fitur (3 item)</label>
                 {content.hero.features.map((feat, i) => (
                   <div key={i} className="input-group mb-2">
                     <input
+                      id={`feature-label-${i}`}
                       type="text"
                       className="form-control"
                       value={feat.label || ""}
@@ -173,12 +174,13 @@ const LandingContentPage = () => {
                 />
               </Form.Group>
               <div className="mb-3">
-                <label className="form-label">Langkah (4 item)</label>
+                <label className="form-label" htmlFor="step-label-0">Langkah (4 item)</label>
                 {content.howItWorks.steps.map((step, i) => (
                   <div key={i} className="card mb-2">
                     <Card.Body>
                       <div className="input-group mb-2">
                         <input
+                          id={`step-label-${i}`}
                           type="text"
                           className="form-control"
                           value={step.label || ""}
@@ -225,17 +227,18 @@ const LandingContentPage = () => {
                 />
               </Form.Group>
               <div className="mb-3">
-                <label className="form-label">Tombol CTA</label>
+                <label className="form-label" htmlFor="button-label-0">Tombol CTA</label>
                 {content.cta.buttons.map((btn, i) => (
                   <div key={i} className="row g-2 mb-2">
                     <div className="col-md-6">
-                      <input
-                        type="text"
-                        className="form-control"
-                        value={btn.label || ""}
-                        onChange={(e) => handleArrayChange("cta", "buttons", i, "label", e.target.value)}
-                        placeholder={`Label tombol ${i + 1}`}
-                      />
+                        <input
+                          id={`button-label-${i}`}
+                          type="text"
+                          className="form-control"
+                          value={btn.label || ""}
+                          onChange={(e) => handleArrayChange("cta", "buttons", i, "label", e.target.value)}
+                          placeholder={`Label tombol ${i + 1}`}
+                        />
                     </div>
                     <div className="col-md-6">
                       <input

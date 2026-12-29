@@ -10,7 +10,7 @@ export const APP = {
 
   // Timeout & Delay (milliseconds)
   SWAL_AUTO_CLOSE_MS: 4000,
-  SPLASH_REDIRECT_MS: 1500,
+  SPLASH_REDIRECT_MS: 6000,
   SOCKET_RECONNECT_MS: 5000,
   API_TIMEOUT_MS: 30000,
 
@@ -19,8 +19,8 @@ export const APP = {
   MAX_IMAGE_FILE_BYTES: 2 * 1024 * 1024, // 2 MB
 
   // UI
-  DESKTOP_WIDTH: 768,
-  TABLET_WIDTH: 992,
+  DESKTOP_WIDTH: 1024,
+  TABLET_WIDTH: 768,
   MOBILE_WIDTH: 576,
 
   // Pagination

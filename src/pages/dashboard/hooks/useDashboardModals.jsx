@@ -102,6 +102,27 @@ export const useDashboardModals = (fetchData) => {
     }
   }, []);
 
+  // Simpanan Review
+  const handleSimpananReviewClick = useCallback((item) => {
+    if (item.is_manual_payment) {
+      setSelectedManualPayment(item);
+      setShowManualModal(true);
+      return;
+    }
+    setSelectedWithdrawal(item);
+    setShowWithdrawalModal(true);
+  }, []);
+
+  // Pendanaan Syariah Review
+  const handlePendanaanReviewClick = useCallback((item) => {
+    if (item.is_manual_payment) {
+      setSelectedManualPayment(item);
+      setShowManualModal(true);
+      return;
+    }
+    setSelectedPendanaan(item);
+    setShowPendanaanModal(true);
+  }, []);
   const handleInvestasiReviewClick = useCallback((item) => {
     if (item.is_manual_payment) {
       setSelectedManualPayment(item);
@@ -248,10 +269,12 @@ export const useDashboardModals = (fetchData) => {
     // Handlers
     handleReviewClick,
     handleWithdrawalReviewClick,
+    handleSimpananReviewClick,
     handleJualBeliReviewClick,
     handleProgramReviewClick,
     handleTabunganReviewClick,
     handleInvestasiReviewClick,
+    handlePendanaanReviewClick,
     handleProcessRegistration,
     handleRejectRegistration,
   };

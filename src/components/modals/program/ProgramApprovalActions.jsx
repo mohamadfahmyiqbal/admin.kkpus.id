@@ -10,10 +10,11 @@ export const ProgramApprovalForm = ({
 }) => (
   <div className="animate-fade-in border-top pt-4 mt-2">
     <div className="mb-3">
-      <label className="small fw-bold text-muted mb-1 d-block">
+      <label htmlFor="approval-note" className="small fw-bold text-muted mb-1 d-block">
         Catatan (Opsional)
       </label>
       <textarea
+        id="approval-note"
         rows={2}
         placeholder="Tambahkan catatan persetujuan..."
         className="form-control rounded-3 border-light shadow-none small"
@@ -24,10 +25,11 @@ export const ProgramApprovalForm = ({
 
     {requiresProof && (
       <div className="mb-3">
-        <label className="small fw-bold text-danger mb-1 d-block">
+        <label htmlFor="approval-proof" className="small fw-bold text-danger mb-1 d-block">
           Bukti Transfer (Wajib)
         </label>
         <input
+          id="approval-proof"
           type="file"
           accept="image/jpeg,image/png,image/jpg,application/pdf"
           onChange={onFileChange}

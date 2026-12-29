@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="24" failures="0" errors="0" skipped="0">
+  <testsuite name="BackstopJS" tests="24" failures="0" errors="0" skipped="0">
+    <testcase classname="document" name=" ›› LoginScreen - Light Mode - Desktop"/>
+    <testcase classname="document" name=" ›› LoginScreen - Light Mode - Desktop"/>
+    <testcase classname="document" name=" ›› LoginScreen - Light Mode - Desktop"/>
+    <testcase classname="document" name=" ›› LoginScreen - Dark Mode - Desktop"/>
+    <testcase classname="document" name=" ›› LoginScreen - Dark Mode - Desktop"/>
+    <testcase classname="document" name=" ›› LoginScreen - Dark Mode - Desktop"/>
+    <testcase classname="[data-testid=submit-btn]" name=" ›› LoginScreen - Submit Button Hover"/>
+    <testcase classname="[data-testid=submit-btn]" name=" ›› LoginScreen - Submit Button Hover"/>
+    <testcase classname="[data-testid=submit-btn]" name=" ›› LoginScreen - Submit Button Hover"/>
+    <testcase classname="[data-testid=login-card]" name=" ›› LoginScreen - Form Card Focus"/>
+    <testcase classname="[data-testid=login-card]" name=" ›› LoginScreen - Form Card Focus"/>
+    <testcase classname="[data-testid=login-card]" name=" ›› LoginScreen - Form Card Focus"/>
+    <testcase classname="document" name=" ›› SplashPage - Mobile"/>
+    <testcase classname="document" name=" ›› SplashPage - Mobile"/>
+    <testcase classname="document" name=" ›› SplashPage - Mobile"/>
+    <testcase classname="document" name=" ›› SplashPage - Tablet"/>
+    <testcase classname="document" name=" ›› SplashPage - Tablet"/>
+    <testcase classname="document" name=" ›› SplashPage - Tablet"/>
+    <testcase classname="document" name=" ›› SplashPage - Desktop"/>
+    <testcase classname="document" name=" ›› SplashPage - Desktop"/>
+    <testcase classname="document" name=" ›› SplashPage - Desktop"/>
+    <testcase classname="document" name=" ›› SplashPage - Paused"/>
+    <testcase classname="document" name=" ›› SplashPage - Paused"/>
+    <testcase classname="document" name=" ›› SplashPage - Paused"/>
+  </testsuite>
+</testsuites>

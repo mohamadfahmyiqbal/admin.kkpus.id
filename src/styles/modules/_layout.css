@@ -48,6 +48,10 @@
 .fixed-header .pbs-navbar-brand,
 .fixed-header .nav-link,
 .fixed-header [aria-label] {
+/* Fixed header spacing - ensures content does not overlap fixed header */
+.fixed-header-spacing {
+  padding-top: 64px;
+}
   color: #ffffff !important;
 }
 
@@ -113,9 +117,9 @@
 .sidebar-horizontal .sidebar-nav {
   pointer-events: none;
   scrollbar-width: none;
-  margin-bottom: -150vh;
-  padding-bottom: 150vh;
-  overflow: auto hidden;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  overflow: hidden;
 }
 .sidebar-horizontal .sidebar-nav::-webkit-scrollbar {
   display: none;
@@ -364,8 +368,8 @@
   min-height: 0;
 }
 .sidebar-user-avatar {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   overflow: hidden;
 }
 .sidebar-user-name,
@@ -439,7 +443,7 @@
 
 /* WCAG 2.5.5: Wrapper min-height (replaces undefined min-h-[calc(...)] token) */
 .min-h-layout-shell {
-  min-height: calc(100vh - 160px);
+  min-height: calc(100vh - 64px);
 }
 
 /* WCAG 2.5.5: Topbar avatar touch target minimum 44x44 px */
@@ -462,6 +466,23 @@
 .dashboard-layout-shell .text-secondary {
   color: #64748b !important;
 }
+/* Skip link focus-visible styling for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1060;
+  background: var(--color-primary);
+  color: white;
+  padding: 8px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.skip-link:focus-visible {
+  opacity: 1;
+}
+
 .dashboard-page-wrapper {
   position: relative;
   z-index: 1;
@@ -502,6 +523,31 @@
   background-image:
     radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.6) 0%, transparent 40%),
     radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.6) 0%, transparent 40%);
+}
+
+/* Centered, non-repeating watermark text (replaces busy geometric pattern) */
+.watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.watermark-text {
+  font-family: var(--layout-font-family, Inter, sans-serif);
+  font-size: clamp(2rem, 8vw, 8rem);
+  font-weight: 900;
+  color: rgba(0, 31, 63, 0.03);
+  transform: translate(-50%, -50%) rotate(-15deg);
+  white-space: nowrap;
+  letter-spacing: -2px;
+  user-select: none;
 }
 
 .stitch-glass-card {
@@ -593,7 +639,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-sidebar.sidebar-vertical {
-    transition: none;
+  /* Reduce sidebar transitions */
+  .app-sidebar.sidebar-vertical,
+  .dashboard-sidebar-backdrop,
+  .stitch-glass-card,
+  .sidebar-link-btn,
+  .sidebar-submenu {
+    transition: none !important;
+    animation: none !important;
   }
+
+  /* Reduce watermark opacity */
+  .stitch-islamic-watermark {
+    opacity: 0.01 !important;
+}
 }

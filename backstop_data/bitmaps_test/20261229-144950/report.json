@@ -1,0 +1,525 @@
+{
+  "testSuite": "BackstopJS",
+  "tests": [
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_0_mobile.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_0_mobile.png",
+        "label": "LoginScreen - Light Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/authLogin\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/authLogin\", waiting until \"load\"\u001b[22m\n",
+        "diff": {
+          "isSameDimensions": false,
+          "dimensionDifference": {
+            "width": -143,
+            "height": -1260
+          },
+          "rawMisMatchPercentage": 7.731851851851852,
+          "misMatchPercentage": "7.73",
+          "analysisTime": 65
+        },
+        "diffImage": "..\\bitmaps_test\\20261229-144950\\failed_diff_admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_0_mobile.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_1_tablet.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_1_tablet.png",
+        "label": "LoginScreen - Light Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/authLogin\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/authLogin\", waiting until \"load\"\u001b[22m\n",
+        "diff": {
+          "isSameDimensions": false,
+          "dimensionDifference": {
+            "width": -536,
+            "height": -844
+          },
+          "rawMisMatchPercentage": 5.307133992513021,
+          "misMatchPercentage": "5.31",
+          "analysisTime": 66
+        },
+        "diffImage": "..\\bitmaps_test\\20261229-144950\\failed_diff_admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_1_tablet.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_2_desktop.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_2_desktop.png",
+        "label": "LoginScreen - Light Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/authLogin\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/authLogin\", waiting until \"load\"\u001b[22m\n",
+        "diff": {
+          "isSameDimensions": false,
+          "dimensionDifference": {
+            "width": -1048,
+            "height": -710
+          },
+          "rawMisMatchPercentage": 3.6652914325842696,
+          "misMatchPercentage": "3.67",
+          "analysisTime": 58
+        },
+        "diffImage": "..\\bitmaps_test\\20261229-144950\\failed_diff_admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_2_desktop.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_0_mobile.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_0_mobile.png",
+        "label": "LoginScreen - Dark Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "engineErrorMsg": "module is not defined in ES module scope\nThis file is being treated as an ES module because it has a '.js' file extension and '\\\\?\\D:\\pus\\admin.kkpus.id\\package.json' contains \"type\": \"module\". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "misMatchPercentage": "0.00"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_1_tablet.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_1_tablet.png",
+        "label": "LoginScreen - Dark Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "engineErrorMsg": "module is not defined in ES module scope\nThis file is being treated as an ES module because it has a '.js' file extension and '\\\\?\\D:\\pus\\admin.kkpus.id\\package.json' contains \"type\": \"module\". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "misMatchPercentage": "0.00"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_2_desktop.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_2_desktop.png",
+        "label": "LoginScreen - Dark Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "engineErrorMsg": "module is not defined in ES module scope\nThis file is being treated as an ES module because it has a '.js' file extension and '\\\\?\\D:\\pus\\admin.kkpus.id\\package.json' contains \"type\": \"module\". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "misMatchPercentage": "0.00"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_0_mobile.png",
+        "selector": "[data-testid=submit-btn]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_0_mobile.png",
+        "label": "LoginScreen - Submit Button Hover",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/authLogin\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/authLogin\", waiting until \"load\"\u001b[22m\n",
+        "diff": {
+          "isSameDimensions": false,
+          "dimensionDifference": {
+            "width": 53,
+            "height": -131
+          },
+          "rawMisMatchPercentage": 27.22222222222222,
+          "misMatchPercentage": "27.22",
+          "analysisTime": 36
+        },
+        "diffImage": "..\\bitmaps_test\\20261229-144950\\failed_diff_admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_0_mobile.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_1_tablet.png",
+        "selector": "[data-testid=submit-btn]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_1_tablet.png",
+        "label": "LoginScreen - Submit Button Hover",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/authLogin\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/authLogin\", waiting until \"load\"\u001b[22m\n",
+        "diff": {
+          "isSameDimensions": false,
+          "dimensionDifference": {
+            "width": -28,
+            "height": -131
+          },
+          "rawMisMatchPercentage": 23.92241379310345,
+          "misMatchPercentage": "23.92",
+          "analysisTime": 34
+        },
+        "diffImage": "..\\bitmaps_test\\20261229-144950\\failed_diff_admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_1_tablet.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_2_desktop.png",
+        "selector": "[data-testid=submit-btn]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_2_desktop.png",
+        "label": "LoginScreen - Submit Button Hover",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/authLogin\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/authLogin\", waiting until \"load\"\u001b[22m\n",
+        "diff": {
+          "isSameDimensions": false,
+          "dimensionDifference": {
+            "width": 139,
+            "height": -131
+          },
+          "rawMisMatchPercentage": 27.21772985923929,
+          "misMatchPercentage": "27.22",
+          "analysisTime": 44
+        },
+        "diffImage": "..\\bitmaps_test\\20261229-144950\\failed_diff_admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_2_desktop.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_0_mobile.png",
+        "selector": "[data-testid=login-card]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_0_mobile.png",
+        "label": "LoginScreen - Form Card Focus",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/authLogin\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/authLogin\", waiting until \"load\"\u001b[22m\n",
+        "diff": {
+          "isSameDimensions": false,
+          "dimensionDifference": {
+            "width": -95,
+            "height": -352
+          },
+          "rawMisMatchPercentage": 24.00266721850498,
+          "misMatchPercentage": "24.00",
+          "analysisTime": 45
+        },
+        "diffImage": "..\\bitmaps_test\\20261229-144950\\failed_diff_admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_0_mobile.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_1_tablet.png",
+        "selector": "[data-testid=login-card]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_1_tablet.png",
+        "label": "LoginScreen - Form Card Focus",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/authLogin\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/authLogin\", waiting until \"load\"\u001b[22m\n",
+        "diff": {
+          "isSameDimensions": false,
+          "dimensionDifference": {
+            "width": -30,
+            "height": -391
+          },
+          "rawMisMatchPercentage": 27.910723118674884,
+          "misMatchPercentage": "27.91",
+          "analysisTime": 40
+        },
+        "diffImage": "..\\bitmaps_test\\20261229-144950\\failed_diff_admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_1_tablet.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_2_desktop.png",
+        "selector": "[data-testid=login-card]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_2_desktop.png",
+        "label": "LoginScreen - Form Card Focus",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/authLogin\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/authLogin\", waiting until \"load\"\u001b[22m\n",
+        "diff": {
+          "isSameDimensions": false,
+          "dimensionDifference": {
+            "width": -205,
+            "height": -380
+          },
+          "rawMisMatchPercentage": 17.064400130761687,
+          "misMatchPercentage": "17.06",
+          "analysisTime": 54
+        },
+        "diffImage": "..\\bitmaps_test\\20261229-144950\\failed_diff_admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_2_desktop.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Mobile_0_document_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Mobile_0_document_0_mobile.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Mobile_0_document_0_mobile.png",
+        "label": "SplashPage - Mobile",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Mobile_0_document_0_mobile.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Mobile_0_document_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Mobile_0_document_1_tablet.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Mobile_0_document_1_tablet.png",
+        "label": "SplashPage - Mobile",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Mobile_0_document_1_tablet.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Mobile_0_document_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Mobile_0_document_2_desktop.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Mobile_0_document_2_desktop.png",
+        "label": "SplashPage - Mobile",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Mobile_0_document_2_desktop.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Tablet_0_document_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Tablet_0_document_0_mobile.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Tablet_0_document_0_mobile.png",
+        "label": "SplashPage - Tablet",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Tablet_0_document_0_mobile.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Tablet_0_document_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Tablet_0_document_1_tablet.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Tablet_0_document_1_tablet.png",
+        "label": "SplashPage - Tablet",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Tablet_0_document_1_tablet.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Tablet_0_document_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Tablet_0_document_2_desktop.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Tablet_0_document_2_desktop.png",
+        "label": "SplashPage - Tablet",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Tablet_0_document_2_desktop.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Desktop_0_document_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Desktop_0_document_0_mobile.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Desktop_0_document_0_mobile.png",
+        "label": "SplashPage - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Desktop_0_document_0_mobile.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Desktop_0_document_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Desktop_0_document_1_tablet.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Desktop_0_document_1_tablet.png",
+        "label": "SplashPage - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Desktop_0_document_1_tablet.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Desktop_0_document_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Desktop_0_document_2_desktop.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Desktop_0_document_2_desktop.png",
+        "label": "SplashPage - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Desktop_0_document_2_desktop.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Paused_0_document_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Paused_0_document_0_mobile.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Paused_0_document_0_mobile.png",
+        "label": "SplashPage - Paused",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Paused_0_document_0_mobile.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Paused_0_document_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Paused_0_document_1_tablet.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Paused_0_document_1_tablet.png",
+        "label": "SplashPage - Paused",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Paused_0_document_1_tablet.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Paused_0_document_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-144950\\admin-kkpus-login_SplashPage_-_Paused_0_document_2_desktop.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_SplashPage_-_Paused_0_document_2_desktop.png",
+        "label": "SplashPage - Paused",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "engineErrorMsg": "page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3001/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3001/\", waiting until \"load\"\u001b[22m\n",
+        "error": "Reference file not found D:\\pus\\admin.kkpus.id\\backstop_data\\bitmaps_reference\\admin-kkpus-login_SplashPage_-_Paused_0_document_2_desktop.png"
+      },
+      "status": "fail"
+    }
+  ],
+  "id": "admin-kkpus-login"
+}

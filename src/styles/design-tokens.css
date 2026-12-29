@@ -5,12 +5,36 @@
    ================================================================ */
 
 :root {
+  /* ---- Primary RGB Channel Token ---- */
+  /* Channel form of --color-brand-primary (#001f3f) for rgb()/rgba() composition */
+  --color-primary-rgb: 0, 31, 63;
+
   /* ---- Brand Colors ---- */
-  --color-brand-primary: #00896d;       /* WCAG 2.2 AA 4.51:1 on white */
-  --color-brand-primary-hover: #006b54; /* Darker for hover */
-  --color-brand-primary-light: #e6f7f2; /* Tint background */
-  --color-brand-secondary: #2563eb;     /* Bootstrap primary blue */
-  --color-brand-secondary-hover: #1d4ed8;
+  --color-brand-primary: #001f3f;		/* Primary navy */
+  --color-brand-primary-hover: #1e3a5f;		/* Navy hover */
+  --color-brand-primary-light: #dbeafe; /* Navy tint */
+  --color-brand-secondary: #059669;		/* Emerald accent */
+  --color-brand-secondary-hover: #10b981;		/* Emerald hover */
+
+  /* ---- Navy Shade Tokens ---- */
+  --color-navy-950: #020617;
+  --color-navy-900: #001f3f;
+  --color-navy-800: #0f2340;
+  --color-navy-700: #1e3a5f;
+  --color-navy-600: #1e40af;
+  --color-navy-500: #2563eb;
+  --color-navy-400: #3b82f6;
+  --color-navy-300: #60a5fa;
+  --color-navy-200: #93c5fd;
+  --color-navy-100: #dbeafe;
+  --color-navy-50: #eff6ff;
+
+  /* ---- Emerald Shade Tokens ---- */
+  --color-emerald-600: #059669;
+  --color-emerald-500: #10b981;
+  --color-emerald-400: #34d399;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-50: #ecfdf5;
 
   /* ---- Semantic Colors ---- */
   --color-success: #16a34a;
@@ -42,14 +66,14 @@
 
   --color-border-default: #e2e8f0;
   --color-border-subtle: #f1f5f9;
-  --color-border-focus: #2563eb;
+  --color-border-focus: #0053dc;
 
   /* ---- Header Colors (dark gradient) ---- */
-  --color-header-bg-start: #02113d;
-  --color-header-bg-mid: #031b5a;
-  --color-header-bg-end: #05246f;
+  --color-header-bg-start: #001f3f;
+  --color-header-bg-mid: #1e3a5f;
+  --color-header-bg-end: #0053dc;
   --color-header-text: #ffffff;
-  --color-header-accent: #00d9a6;       /* Decorative only on dark bg */
+  --color-header-accent: #059669;       /* Decorative only on dark bg */
 
   /* ---- Spacing Scale (4px base) ---- */
   --space-0: 0;
@@ -96,6 +120,14 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.3);
+  --shadow-glow: 0 0 24px rgba(37, 99, 235, 0.25);
+
+  /* ---- Gradient Recipes ---- */
+  --gradient-header: linear-gradient(135deg, #001f3f 0%, #1e3a5f 50%, #0053dc 100%);
+  --gradient-primary-cta: linear-gradient(135deg, #1e40af 0%, #0053dc 50%, #3b82f6 100%);
+  --gradient-syariah-accent: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+  --gradient-dark-surface: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  --gradient-card-glow: radial-gradient(circle at top right, rgba(37, 99, 235, 0.15), transparent 60%);
 
   /* ---- Transitions ---- */
   --transition-fast: 150ms ease;
@@ -199,8 +231,8 @@
   --color-border-focus: #60a5fa;
 
   /* Brand tetap, teks di atas brand pakai inverse gelap */
-  --color-brand-primary: #10b981;       /* emerald-500, kontras baik di latar gelap */
-  --color-brand-primary-hover: #34d399;
+  --color-brand-primary: #059669;       /* emerald accent tetap di dark */
+  --color-brand-primary-hover: #10b981;
 
   /* Semantic warna disesuaikan untuk latar gelap */
   --color-success: #4ade80;
@@ -222,4 +254,38 @@
   --bs-secondary-color: #94a3b8;
   --bs-tertiary-bg: #1e293b;
   --bs-emphasis-color: #f1f5f9;
+}
+/* ==== Stitch Design System extensions ==== */
+/* Glassmorphism card used for main content containers */
+.glass-card {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 32px rgba(0, 31, 63, 0.08);
+}
+
+/* Dark mode variant – matches Stitch dark glass card */
+[data-theme="dark"] .glass-card {
+  background: rgba(30, 41, 59, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Header/nav gradient – navy primary gradient */
+.navy-gradient {
+  background: linear-gradient(135deg, #001f3f 0%, #1e3a5f 50%, #0053dc 100%);
+}
+
+/* Active navigation item gradient with subtle shadow (emerald accent) */
+.nav-active-gradient {
+  background: linear-gradient(135deg, #001f3f 0%, #006948 100%);
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+}
+
+/* Islamic geometric watermark – very low opacity (0.04) */
+.watermark-star {
+  background-image: radial-gradient(circle at 50% 50%, rgba(0, 31, 63, 0.04) 2px, transparent 2px);
+  background-size: 48px 48px;
+  opacity: 0.04;
 }

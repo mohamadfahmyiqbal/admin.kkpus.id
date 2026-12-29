@@ -1,5 +1,5 @@
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Package } from "phosphor-react";
 
 export const EmptyState = ({
@@ -7,13 +7,17 @@ export const EmptyState = ({
   title = "Tidak Ada Data",
   message = "Saat ini tidak ada data yang tersedia untuk ditampilkan.",
   action,
-}) => (
-  <motion.div
-    initial={{ opacity: 0, y: 10 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.4 }}
-    className="d-flex flex-column align-items-center justify-content-center py-5 text-center"
-  >
+}) => {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={reduceMotion ? { duration: 0 } : { duration: 0.4 }}
+      className="d-flex flex-column align-items-center justify-content-center py-5 text-center"
+      role="status"
+      aria-live="polite"
+    >
     <div
       className="mb-3 d-flex align-items-center justify-content-center rounded-circle bg-subtle text-muted-foreground"
       style={{
@@ -29,6 +33,7 @@ export const EmptyState = ({
     </p>
     {action && <div className="mt-2">{action}</div>}
   </motion.div>
-);
+  );
+};
 
 export default EmptyState;

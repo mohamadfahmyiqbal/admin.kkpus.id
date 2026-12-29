@@ -34,9 +34,13 @@ const DashboardNotificationsCard = ({
       </Card.Header>
       <Card.Body className="p-0 d-flex flex-column h-100">
         {notifications.length === 0 ? (
-          <div className="flex-grow-1 d-flex flex-column align-items-center justify-content-center py-4">
+          <div
+            className="flex-grow-1 d-flex flex-column align-items-center justify-content-center py-4"
+            role="status"
+            aria-label="Tidak ada notifikasi"
+          >
             <div className="dashboard-notif-card-empty-icon" aria-hidden="true">
-              <Clock size={24} weight="regular" />
+              <Clock size={36} weight="bold" color="currentColor" />
             </div>
             <p className="dashboard-notif-card-empty-title mb-0">
               Tidak ada notifikasi
@@ -55,18 +59,16 @@ const DashboardNotificationsCard = ({
             {notifications.map((n) => (
               <ListGroup.Item
                 key={n.id}
-                className="border-0 border-bottom px-3 py-3 bg-transparent dashboard-notif-card-item"
+                className="border-0 border-bottom px-4 py-4 bg-transparent dashboard-notif-card-item"
+                role="listitem"
               >
                 <div
                   className={`dashboard-notif-card-badge bg-${badgeType(
                     n.type
-                  )} bg-opacity-10 text-${badgeType(
-                    n.type
-                  )}`}
-                  title={n.type}
+                  )} text-white`}
                   aria-label={typeLabels[n.type] || n.type}
                 >
-                  <Clock size={16} weight="bold" aria-hidden="true" />
+                  <Clock size={18} weight="bold" color="#fff" aria-hidden="true" />
                   <span className="visually-hidden">
                     {typeLabels[n.type] || n.type}
                   </span>
@@ -74,7 +76,7 @@ const DashboardNotificationsCard = ({
                 <div className="flex-grow-1 overflow-hidden">
                   <div className="d-flex justify-content-between align-items-start mb-1">
                     <h6
-                      className="mb-0 fw-bold small dashboard-notif-card-title text-truncate"
+                      className="mb-0 fw-bold small dashboard-notif-card-title"
                       title={n.title}
                     >
                       {n.title}
@@ -84,7 +86,7 @@ const DashboardNotificationsCard = ({
                     </small>
                   </div>
                   <p
-                    className="mb-0 dashboard-notif-card-body text-truncate"
+                    className="mb-0 dashboard-notif-card-body"
                     title={n.body}
                   >
                     {n.body}
@@ -94,12 +96,12 @@ const DashboardNotificationsCard = ({
             ))}
           </ListGroup>
         )}
-        <div className="p-2 text-center border-top">
+        <div className="p-2 border-top">
           <Button
             type="button"
-            variant="link"
+            variant="primary"
             size="sm"
-            className="w-100 fw-bold text-decoration-none py-2 dashboard-notif-card-footer-btn"
+            className="w-100 fw-bold dashboard-notif-card-footer-btn"
             style={{ minHeight: "44px" }}
             onClick={onOpenNotifications}
           >

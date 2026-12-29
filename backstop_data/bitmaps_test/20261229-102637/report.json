@@ -1,0 +1,297 @@
+{
+  "testSuite": "BackstopJS",
+  "tests": [
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_0_mobile.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_0_mobile.png",
+        "label": "LoginScreen - Light Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "rawMisMatchPercentage": 0,
+          "misMatchPercentage": "0.00",
+          "analysisTime": 82
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_1_tablet.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_1_tablet.png",
+        "label": "LoginScreen - Light Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "rawMisMatchPercentage": 0,
+          "misMatchPercentage": "0.00",
+          "analysisTime": 78
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_2_desktop.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Light_Mode_-_Desktop_0_document_2_desktop.png",
+        "label": "LoginScreen - Light Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "misMatchPercentage": "0.00"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_0_mobile.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_0_mobile.png",
+        "label": "LoginScreen - Dark Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "engineErrorMsg": "module is not defined in ES module scope\nThis file is being treated as an ES module because it has a '.js' file extension and '\\\\?\\d:\\pus\\admin.kkpus.id\\package.json' contains \"type\": \"module\". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "misMatchPercentage": "0.00"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_1_tablet.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_1_tablet.png",
+        "label": "LoginScreen - Dark Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "engineErrorMsg": "module is not defined in ES module scope\nThis file is being treated as an ES module because it has a '.js' file extension and '\\\\?\\d:\\pus\\admin.kkpus.id\\package.json' contains \"type\": \"module\". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "misMatchPercentage": "0.00"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_2_desktop.png",
+        "selector": "document",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Dark_Mode_-_Desktop_0_document_2_desktop.png",
+        "label": "LoginScreen - Dark Mode - Desktop",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "engineErrorMsg": "module is not defined in ES module scope\nThis file is being treated as an ES module because it has a '.js' file extension and '\\\\?\\d:\\pus\\admin.kkpus.id\\package.json' contains \"type\": \"module\". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "misMatchPercentage": "0.00"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_0_mobile.png",
+        "selector": "[data-testid=submit-btn]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_0_mobile.png",
+        "label": "LoginScreen - Submit Button Hover",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "misMatchPercentage": "0.00"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_1_tablet.png",
+        "selector": "[data-testid=submit-btn]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_1_tablet.png",
+        "label": "LoginScreen - Submit Button Hover",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "rawMisMatchPercentage": 0,
+          "misMatchPercentage": "0.00",
+          "analysisTime": 15
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_2_desktop.png",
+        "selector": "[data-testid=submit-btn]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Submit_Button_Hover_0_data-testidsubmit-btn_2_desktop.png",
+        "label": "LoginScreen - Submit Button Hover",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "misMatchPercentage": "0.00"
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_0_mobile.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_0_mobile.png",
+        "selector": "[data-testid=login-card]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_0_mobile.png",
+        "label": "LoginScreen - Form Card Focus",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "mobile",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "rawMisMatchPercentage": 0,
+          "misMatchPercentage": "0.00",
+          "analysisTime": 49
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_1_tablet.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_1_tablet.png",
+        "selector": "[data-testid=login-card]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_1_tablet.png",
+        "label": "LoginScreen - Form Card Focus",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "tablet",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "rawMisMatchPercentage": 0,
+          "misMatchPercentage": "0.00",
+          "analysisTime": 57
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_2_desktop.png",
+        "test": "..\\bitmaps_test\\20261229-102637\\admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_2_desktop.png",
+        "selector": "[data-testid=login-card]",
+        "fileName": "admin-kkpus-login_LoginScreen_-_Form_Card_Focus_0_data-testidlogin-card_2_desktop.png",
+        "label": "LoginScreen - Form Card Focus",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:3001/authLogin",
+        "expect": 0,
+        "viewportLabel": "desktop",
+        "diff": {
+          "isSameDimensions": true,
+          "dimensionDifference": {
+            "width": 0,
+            "height": 0
+          },
+          "rawMisMatchPercentage": 0,
+          "misMatchPercentage": "0.00",
+          "analysisTime": 57
+        }
+      },
+      "status": "pass"
+    }
+  ],
+  "id": "admin-kkpus-login"
+}

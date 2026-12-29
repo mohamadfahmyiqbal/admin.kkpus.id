@@ -1,9 +1,21 @@
 {
   "id": "admin-kkpus-login",
   "viewports": [
-    { "label": "mobile", "width": 375, "height": 667 },
-    { "label": "tablet", "width": 768, "height": 1024 },
-    { "label": "desktop", "width": 1280, "height": 720 }
+    {
+      "label": "mobile",
+      "width": 375,
+      "height": 667
+    },
+    {
+      "label": "tablet",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "label": "desktop",
+      "width": 1280,
+      "height": 720
+    }
   ],
   "scenarios": [
     {
@@ -11,9 +23,14 @@
       "url": "http://localhost:3001/authLogin",
       "readyEvent": "load",
       "delay": 10000,
-      "hideSelectors": [".swal2-container", ".pbs-skip-link"],
+      "hideSelectors": [
+        ".swal2-container",
+        ".pbs-skip-link"
+      ],
       "removeSelectors": [],
-      "selectors": ["document"],
+      "selectors": [
+        "document"
+      ],
       "misMatchThreshold": 0.1,
       "requireSameDimensions": true
     },
@@ -22,9 +39,14 @@
       "url": "http://localhost:3001/authLogin",
       "readyEvent": "load",
       "delay": 10000,
-      "hideSelectors": [".swal2-container", ".pbs-skip-link"],
+      "hideSelectors": [
+        ".swal2-container",
+        ".pbs-skip-link"
+      ],
       "removeSelectors": [],
-      "selectors": ["document"],
+      "selectors": [
+        "document"
+      ],
       "misMatchThreshold": 0.1,
       "requireSameDimensions": true,
       "onBeforeScript": "dark-mode.js"
@@ -34,10 +56,15 @@
       "url": "http://localhost:3001/authLogin",
       "readyEvent": "load",
       "delay": 10000,
-      "hideSelectors": [".swal2-container", ".pbs-skip-link"],
+      "hideSelectors": [
+        ".swal2-container",
+        ".pbs-skip-link"
+      ],
       "removeSelectors": [],
       "hoverSelector": "[data-testid=submit-btn]",
-      "selectors": ["[data-testid=submit-btn]"],
+      "selectors": [
+        "[data-testid=submit-btn]"
+      ],
       "misMatchThreshold": 0.1,
       "requireSameDimensions": true
     },
@@ -46,10 +73,68 @@
       "url": "http://localhost:3001/authLogin",
       "readyEvent": "load",
       "delay": 10000,
-      "hideSelectors": [".swal2-container", ".pbs-skip-link"],
+      "hideSelectors": [
+        ".swal2-container",
+        ".pbs-skip-link"
+      ],
       "removeSelectors": [],
       "clickSelector": "[data-testid=email-input]",
-      "selectors": ["[data-testid=login-card]"],
+      "selectors": [
+        "[data-testid=login-card]"
+      ],
+      "misMatchThreshold": 0.1,
+      "requireSameDimensions": true
+    },
+    {
+      "label": "SplashPage - Mobile",
+      "url": "http://localhost:3001/",
+      "readyEvent": "load",
+      "delay": 5000,
+      "hideSelectors": [],
+      "removeSelectors": [],
+      "selectors": [
+        "document"
+      ],
+      "misMatchThreshold": 0.1,
+      "requireSameDimensions": true
+    },
+    {
+      "label": "SplashPage - Tablet",
+      "url": "http://localhost:3001/",
+      "readyEvent": "load",
+      "delay": 5000,
+      "hideSelectors": [],
+      "removeSelectors": [],
+      "selectors": [
+        "document"
+      ],
+      "misMatchThreshold": 0.1,
+      "requireSameDimensions": true
+    },
+    {
+      "label": "SplashPage - Desktop",
+      "url": "http://localhost:3001/",
+      "readyEvent": "load",
+      "delay": 5000,
+      "hideSelectors": [],
+      "removeSelectors": [],
+      "selectors": [
+        "document"
+      ],
+      "misMatchThreshold": 0.1,
+      "requireSameDimensions": true
+    },
+    {
+      "label": "SplashPage - Paused",
+      "url": "http://localhost:3001/",
+      "readyEvent": "load",
+      "delay": 1500,
+      "hideSelectors": [],
+      "removeSelectors": [],
+      "clickSelector": "[data-testid=\"splash-pause-btn\"]",
+      "selectors": [
+        "document"
+      ],
       "misMatchThreshold": 0.1,
       "requireSameDimensions": true
     }
@@ -63,10 +148,16 @@
   },
   "engine": "playwright",
   "engineOptions": {
-    "args": ["--no-sandbox", "--disable-setuid-sandbox"],
+    "args": [
+      "--no-sandbox",
+      "--disable-setuid-sandbox"
+    ],
     "headless": true
   },
-  "report": ["browser", "CI"],
+  "report": [
+    "browser",
+    "CI"
+  ],
   "debug": false,
   "asyncCaptureLimit": 5,
   "asyncCompareLimit": 50,

@@ -1,7 +1,7 @@
 import { useCallback, memo } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
 import { Table, Badge, Button, Form } from "react-bootstrap";
-import { Eye, CaretUp, CaretDown, ArrowsDownUp, Phone, EnvelopeSimple, IdentificationCard, X, UserGear, Pencil } from "phosphor-react";
+import { Eye, CaretUp, CaretDown, ArrowsDownUp, Phone, IdentificationCard, X, UserGear, Pencil, Envelope } from "phosphor-react";
 import { maskSensitiveData } from "../../../utils/helpers";
 
 const COLUMNS = [
@@ -14,6 +14,14 @@ const COLUMNS = [
 ];
 
 const SKELETON_ROWS = 8;
+
+// Helper to generate avatar initials (fallback to first two letters of the name)
+const getInitials = (name) => {
+  if (!name) return "?";
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0][0].toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+};
 
 const FILTER_LABELS = {
   memberNo: "No. Anggota / NIK",
@@ -34,6 +42,7 @@ const MembersTable = ({
   currentPage = 1,
   pageSize = 10,
   onPageChange,
+  onPageSizeChange,
   filters = {},
   onFilterChange,
   onResetFilters,
@@ -343,6 +352,7 @@ const MembersTable = ({
                     <option value="">Semua</option>
                     <option value="aktif">Aktif</option>
                     <option value="nonaktif">Nonaktif</option>
+                    <option value="ditolak">Ditolak</option>
                   </Form.Select>
                 </>,
               )}
@@ -428,20 +438,17 @@ const MembersTable = ({
                       )}
                     </td>
                     <td>
-                      <div className="fw-semibold text-dark">{m.full_name}</div>
-                      <div className="d-flex flex-wrap align-items-center gap-2 text-muted small">
-                        {m.phone_number && (
-                          <span className="d-inline-flex align-items-center gap-1">
-                            <Phone size={13} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.phone_number, { visibleChars: 4 })}
-                          </span>
-                        )}
-                        {m.email && (
-                          <span
-                            className="d-inline-flex align-items-center gap-1 text-truncate members-email"
-                          >
-                            <EnvelopeSimple size={13} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.email, { visibleChars: 4 })}
-                          </span>
-                        )}
+                      <div className="d-flex align-items-center gap-3">
+                        {/* Avatar initials circle */}
+                        <div className="w-9 h-9 rounded-full bg-primary/15 text-primary flex items-center justify-center font-label-lg shrink-0">
+                          {getInitials(m.full_name)}
+                        </div>
+                        <div>
+                          <div className="fw-semibold text-dark">{m.full_name}</div>
+                          <div className="font-body-sm text-body-sm text-muted">
+                            {m.email} • {m.phone_number}
+                          </div>
+                        </div>
                       </div>
                     </td>
                     <td>
@@ -475,16 +482,22 @@ const MembersTable = ({
                         : (m.join_date || "-")}
                     </td>
                     <td>
-                      <Badge
-                        bg={
-                          String(m.status?.status_name || "").toUpperCase() === "AKTIF"
-                            ? "success"
-                            : "secondary"
-                        }
-                        className="px-3 py-1 rounded-pill members-status-badge"
-                      >
-                        {m.status?.status_name || "Aktif"}
-                      </Badge>
+                      {m.status?.status_name === "Aktif" ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-primary-fixed/40 text-on-primary-fixed-variant font-label-md">
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                          {m.status?.status_name || "Aktif"}
+                        </span>
+                      ) : m.status?.status_name === "Menunggu" ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md">
+                          <span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                          {m.status?.status_name || "Menunggu"}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-error-container text-on-error-container font-label-md">
+                          <span className="w-1.5 h-1.5 rounded-full bg-error"></span>
+                          {m.status?.status_name || "Non-Aktif"}
+                        </span>
+                      )}
                     </td>
                   </tr>
                 );
@@ -529,92 +542,135 @@ const MembersTable = ({
                 ? m.roleAssignments.map((ra) => ra.role?.role_name).filter(Boolean)
                 : [];
             const isSelected = selectedMemberIds.includes(m.member_id);
+            const statusColor =
+              String(m.status?.status_name || "").toUpperCase() === "AKTIF" ? "success" : "secondary";
 
             return (
               <div
                 key={m.member_id}
-                className={`members-card ${isSelected ? "members-card-selected" : ""}`}
+                className={`card members-card ${isSelected ? "members-card-selected" : ""} border-0 shadow-sm`}
               >
-                <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
-                  <div className="min-w-0">
-                    <div className="fw-semibold text-dark text-break">{m.full_name || "-"}</div>
-                    <div className="fw-bold text-primary font-monospace small">
-                      {m.member_no || `${m.member_id?.substring(0, 8)}...`}
+                <div className="card-body p-3">
+                  <div className="d-flex align-items-start gap-3">
+                    <div className="flex-shrink-0" style={{ width: 44, height: 44 }}>
+                      <span
+                        className="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+                        style={{
+                          width: 44,
+                          height: 44,
+                          fontSize: "1rem",
+                          lineHeight: 1,
+                          backgroundColor: "#0d6efd",
+                          color: "#fff",
+                        }}
+                      >
+                        {getInitials(m.full_name)}
+                      </span>
                     </div>
-                  </div>
-                  <Form.Check
-                    type="checkbox"
-                    checked={isSelected}
-                    onChange={() => onToggleSelectMember?.(m.member_id)}
-                    aria-label={`Pilih ${m.full_name || "anggota"}`}
-                  />
-                </div>
-
-                <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-                  <Badge
-                    bg={
-                      String(m.status?.status_name || "").toUpperCase() === "AKTIF"
-                        ? "success"
-                        : "secondary"
-                    }
-                    className="rounded-pill members-status-badge"
-                  >
-                    {m.status?.status_name || "Aktif"}
-                  </Badge>
-                  <Badge
-                    bg={
-                      String(m.member_type || "").toLowerCase().includes("reguler")
-                        ? "primary"
-                        : "warning"
-                    }
-                    className="rounded-pill members-type-badge"
-                  >
-                    {m.member_type || "Reguler"}
-                  </Badge>
-                  {roles.map((r, i) => (
-                    <Badge key={i} bg="light" text="dark" className="border">
-                      {r}
-                    </Badge>
-                  ))}
-                </div>
-
-                <div className="d-flex flex-wrap align-items-center gap-2 text-muted small mb-3">
-                  {m.phone_number && (
-                    <span className="d-inline-flex align-items-center gap-1">
-                      <Phone size={13} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.phone_number, { visibleChars: 4 })}
-                    </span>
-                  )}
-                  <span className="d-inline-flex align-items-center gap-1">
-                    <IdentificationCard size={13} weight="bold" aria-hidden="true" />
-                    {m.nik_ktp ? maskSensitiveData(m.nik_ktp, { visibleChars: 4 }) : "-"}
-                  </span>
-                </div>
-
-                <div className="d-flex justify-content-between align-items-center gap-2 pt-2 border-top">
-                  <small className="text-muted">
-                    Bergabung: {formatDate ? formatDate(m.join_date || m.created_at) : (m.join_date || "-")}
-                  </small>
-                  <div className="d-flex gap-2">
-                    <Button
-                      variant="light"
-                      size="sm"
-                      className="members-icon-btn text-primary border shadow-none"
-                      onClick={() => onSelectMember(m)}
-                      title="Lihat Detail Profil Lengkap"
-                      aria-label={`Lihat detail profil ${m.full_name || "anggota"}`}
-                    >
-                      <Eye size={20} weight="bold" aria-hidden="true" />
-                    </Button>
-                    <Button
-                      variant="light"
-                      size="sm"
-                      className="members-icon-btn text-warning-emphasis border shadow-none"
-                      onClick={() => onEditRole?.(m)}
-                      title="Ubah Role / Peran Anggota"
-                      aria-label={`Ubah role atau peran ${m.full_name || "anggota"}`}
-                    >
-                      <UserGear size={20} weight="bold" aria-hidden="true" />
-                    </Button>
+                    <div className="flex-grow-1 min-w-0">
+                      <div className="d-flex align-items-baseline gap-2">
+                        <div className="fw-semibold text-dark text-break">{m.full_name || "-"}</div>
+                        <Badge bg={statusColor}>
+                          {m.status?.status_name || "Aktif"}
+                        </Badge>
+                      </div>
+                      <div className="small text-truncate mt-1 text-muted d-flex align-items-center gap-1">
+                        <span
+                          className="text-nowrap"
+                          style={{ fontSize: "0.75rem", fontWeight: 600, color: "#6c757d" }}
+                        >
+                          No. KOP
+                        </span>{" "}
+                        <span className="fw-bold text-primary font-monospace">
+                          {m.member_no || `${m.member_id?.substring(0, 8)}...`}
+                        </span>
+                        {m.nik_ktp && (
+                          <>
+                            {" · "}
+                            <span className="text-nowrap" style={{ fontSize: "0.75rem", fontWeight: 600, color: "#6c757d" }}>
+                              NIK
+                            </span>{" "}
+                            {maskSensitiveData(m.nik_ktp, { visibleChars: 4 })}
+                          </>
+                        )}
+                      </div>
+                      {m.email && (
+                        <div className="small text-truncate mt-1 text-muted d-flex align-items-center gap-1">
+                          <Envelope size={13} weight="bold" aria-hidden="true" /> {m.email}
+                        </div>
+                      )}
+                      <div className="d-flex flex-wrap align-items-center gap-2 text-muted small mt-2">
+                        {m.phone_number && (
+                          <span className="d-inline-flex align-items-center gap-1">
+                            <Phone size={13} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.phone_number, { visibleChars: 4 })}
+                          </span>
+                        )}
+                        {m.nik_ktp ? (
+                          <span className="d-inline-flex align-items-center gap-1">
+                            <IdentificationCard size={13} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.nik_ktp, { visibleChars: 4 })}
+                          </span>
+                        ) : (
+                          <span className="d-inline-flex align-items-center gap-1">
+                            <IdentificationCard size={13} weight="bold" aria-hidden="true" />{"-"}
+                          </span>
+                        )}
+                      </div>
+                      <div className="d-flex flex-wrap align-items-center gap-2 mt-2">
+                        <Badge
+                          bg={
+                            String(m.member_type || "").toLowerCase().includes("reguler")
+                              ? "primary"
+                              : "warning"
+                          }
+                          className="rounded-pill members-type-badge"
+                        >
+                          {m.member_type || "Reguler"}
+                        </Badge>
+                        {roles.map((r, i) => (
+                          <Badge key={i} bg="light" text="dark" className="border">
+                            {r}
+                          </Badge>
+                        ))}
+                        <span className="text-muted small">
+                          Bergabung:{" "}
+                          {formatDate
+                            ? formatDate(m.join_date || m.created_at || m.createdAt)
+                            : (m.join_date || "-")}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="d-flex flex-column gap-2 align-items-end">
+                      <Button
+                        variant="light"
+                        size="sm"
+                        className="members-icon-btn text-primary border shadow-none"
+                        onClick={() => onSelectMember(m)}
+                        title="Lihat Detail Profil Lengkap"
+                        aria-label={`Lihat detail profil ${m.full_name || "anggota"}`}
+                      >
+                        <Eye size={20} weight="bold" aria-hidden="true" />
+                      </Button>
+                      <Button
+                        variant="light"
+                        size="sm"
+                        className="members-icon-btn text-warning-emphasis border shadow-none"
+                        onClick={() => onEditRole?.(m)}
+                        title="Ubah Role / Peran Anggota"
+                        aria-label={`Ubah role atau peran ${m.full_name || "anggota"}`}
+                      >
+                        <UserGear size={20} weight="bold" aria-hidden="true" />
+                      </Button>
+                      <Button
+                        variant="light"
+                        size="sm"
+                        className="members-icon-btn text-warning-emphasis border shadow-none"
+                        onClick={() => onEditMember?.(m)}
+                        title="Edit Data Anggota"
+                        aria-label={`Edit data ${m.full_name || "anggota"}`}
+                      >
+                        <Pencil size={20} weight="bold" aria-hidden="true" />
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -630,6 +686,8 @@ const MembersTable = ({
           totalItems={totalItems}
           pageSize={pageSize}
           onPageChange={onPageChange}
+          onPageSizeChange={onPageSizeChange}
+          pageSizeOptions={[10, 25, 50]}
           entityLabel="anggota"
           ariaLabel="Pagination anggota"
         />

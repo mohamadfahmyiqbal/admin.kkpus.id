@@ -160,6 +160,21 @@ const LayoutGlobal = ({ children, pageName }) => {
     return () => window.removeEventListener("storage", handleStorage);
   }, []);
 
+  // Persist sidebar state in localStorage
+  useEffect(() => {
+    const storedSidebar = localStorage.getItem("sidebarOpen");
+    if (storedSidebar !== null) {
+      setIsSidebarOpen(JSON.parse(storedSidebar));
+    }
+    const handleStorage = (e) => {
+      if (e.key === "sidebarOpen") {
+        setIsSidebarOpen(JSON.parse(e.newValue));
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  }, [isSidebarOpen]);
+
   // Normalize device booleans
   const isDesktop = device === "desktop";
   const isTablet = device === "tablet";
@@ -190,14 +205,15 @@ const LayoutGlobal = ({ children, pageName }) => {
   const handleLogout = useCallback(async () => {
     try {
       await api.post("/auth/logout");
+      localStorage.removeItem("userData");
     } catch (err) {
       if (process.env.NODE_ENV !== "production") {
         // eslint-disable-next-line no-console
         console.error("Gagal logout di server:", err);
       }
-      // Gagal logout di server tidak menghalangi logout lokal.
+      // Gagal logout di server tidak menghalangi logout Lokal.
+      // Jika gagal, localData tetap disimpan agar user tidak terlogout secara paksa.
     }
-    localStorage.removeItem("userData");
     navigate(`/${encodePageToken({ page: "authLogin" })}`);
   }, [navigate]);
 
@@ -234,20 +250,14 @@ const LayoutGlobal = ({ children, pageName }) => {
         className={wrapperClassName}
         data-testid="layout-wrapper"
       >
-        {/* Islamic geometric watermark (decorative, opacity 0.04) */}
-        <svg
-          className="absolute top-0 left-0 w-full h-full opacity-[0.04]"
-          viewBox="0 0 200 200"
+        {/* Subtle centered watermark (decorative, non-repeating) */}
+        <div
+          className="watermark"
           aria-hidden="true"
+          role="none"
         >
-          <defs>
-            <pattern id="rub-el-hizb-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M10 10 L10 0 L0 0 L0 10 Z M10 20 L0 10 L10 0 Z" fill="currentColor" />
-            </pattern>
-            <rect width="200" height="200" fill="url(#rub-el-hizb-pattern)" />
-          </defs>
-          <rect width="100%" height="100%" fill="url(#rub-el-hizb-pattern)" />
-        </svg>
+          <span className="watermark-text">kkpus.id</span>
+        </div>
 
         <header data-testid="layout-header">
           <Topbar
@@ -272,7 +282,7 @@ const LayoutGlobal = ({ children, pageName }) => {
           isSidebarOpen={isSidebarOpen}
         />
 
-          {showBackdrop && (
+        {showBackdrop && (
           <div
             className="dashboard-sidebar-backdrop show"
             data-testid="sidebar-backdrop"
@@ -289,12 +299,12 @@ const LayoutGlobal = ({ children, pageName }) => {
           />
         )}
 
-          <div
-            className="page-wrapper dashboard-page-wrapper d-flex flex-column"
-            data-testid="page-wrapper"
-            aria-hidden={!isDesktop && isSidebarOpen}
-            data-inert={!isDesktop && isSidebarOpen}>
-          <div className="container-fluid px-3 px-md-4 pt-3">
+        <div
+          className="page-wrapper dashboard-page-wrapper d-flex flex-column"
+          data-testid="page-wrapper"
+          aria-hidden={!isDesktop && isSidebarOpen}
+          data-inert={!isDesktop && isSidebarOpen}>
+          <div className="container-fluid px-3 px-md-4 pt-3 fixed-header-spacing">
             <Breadcrumb
               className="dashboard-breadcrumb mb-0 flex-wrap"
               aria-label="Breadcrumb halaman"
@@ -326,7 +336,7 @@ const LayoutGlobal = ({ children, pageName }) => {
           <main
             id="main-content"
             data-testid="main-content"
-            className="max-w-7xl mx-auto container-fluid flex-grow-1 fade-in glass-main-card px-3 px-md-4 py-3"
+            className="max-w-7xl mx-auto container-fluid flex-grow-1 fade-in glass-main-card px-3 px-md-4 py-3 fixed-header-spacing"
             role="main"
             tabIndex={-1}
           >

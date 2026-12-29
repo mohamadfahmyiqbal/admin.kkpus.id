@@ -19,7 +19,7 @@ export const WithdrawalTransferUpload = ({
             preview ? "border-success bg-success bg-opacity-5" : "border-light bg-light bg-opacity-50"
           }`}
           style={{ cursor: "pointer" }}
-          onClick={() => document.getElementById("withdrawalTransferFile").click()}
+          onClick={() => document.getElementById("withdrawalTransferFile").click()} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); document.getElementById("withdrawalTransferFile").click(); } }}
         >
           <input
             type="file"

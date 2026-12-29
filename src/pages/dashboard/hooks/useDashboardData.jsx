@@ -40,20 +40,58 @@ export const useDashboardData = () => {
   const [pendingCategorized, setPendingCategorized] = useState(initialDashboardState.pendingCategorized);
   const [notifications, setNotifications] = useState([]);
   const [pendingRegistrations, setPendingRegistrations] = useState([]);
+  // Extended section data (mock/placeholder fallbacks with TODO until API provides them)
+  const [memberStats, setMemberStats] = useState({ total: null, active: null, regular: null, luarBiasa: null });
+  const [memberDistribution, setMemberDistribution] = useState({
+    jenis: { reguler: 0, luarBiasa: 0 },
+    status: { aktif: 0, menunggu: 0, nonAktif: 0 },
+  });
+  const [simpananSummary, setSimpananSummary] = useState({ total: null, pokok: null, wajib: null, sukarela: null });
+  const [simpananDistribution, setSimpananDistribution] = useState({
+    byJenis: [],
+    byTipe: [],
+    byStatus: [],
+  });
+  const [jualBeliSummary, setJualBeliSummary] = useState({ totalPembiayaan: null, labaBerjalan: null, totalDP: null, pendingApproval: null });
+  const [pinjamanSummary, setPinjamanSummary] = useState({ total: null, pending: null, lunasRatio: null });
+  const [investasiSummary, setInvestasiSummary] = useState({ total: null, pembiayaanAktif: null, sukuk: null });
+  const [pendanaanSummary, setPendanaanSummary] = useState({ totalAktif: null, bagiHasilMargin: null, pending: null });
   const fetchDebounceRef = useRef(null);
   const fetchData = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const [dashRes, regRes] = await Promise.all([
+      const regionPromise = (typeof dashboardService.getMemberRegionStats === "function")
+        ? dashboardService.getMemberRegionStats().catch(() => null)
+        : Promise.resolve(null);
+      const [dashRes, regRes, regionRes] = await Promise.all([
         dashboardService.getAdminDashboardData(),
         approvalService.getPendingRegistrations(),
+        regionPromise,
       ]);
 
       if (dashRes.data?.success) {
-        setStats(dashRes.data.data.stats || initialDashboardState.stats);
-        setPendingCategorized(dashRes.data.data.pendingCategorized || initialDashboardState.pendingCategorized);
-        setNotifications(dashRes.data.data.notifications || []);
+        const d = dashRes.data.data || {};
+        setStats(d.stats || initialDashboardState.stats);
+        setPendingCategorized(d.pendingCategorized || initialDashboardState.pendingCategorized);
+        setNotifications(d.notifications || []);
+        // Extended sections: read from API if provided, else derive/placeholder (TODO)
+        setMemberStats(d.memberStats || { total: null, active: null, regular: null, luarBiasa: null });
+        setMemberDistribution(d.memberDistribution || {
+          jenis: { reguler: 0, luarBiasa: 0 },
+          status: { aktif: 0, menunggu: 0, nonAktif: 0 },
+        });
+        setSimpananSummary(d.simpananSummary || { total: null, pokok: null, wajib: null, sukarela: null });
+        setSimpananDistribution(d.simpananDistribution || { byJenis: [], byTipe: [], byStatus: [] });
+        setJualBeliSummary(d.jualBeliSummary || { totalPembiayaan: null, labaBerjalan: null, totalDP: null, pendingApproval: null });
+        setPinjamanSummary(d.pinjamanSummary || { total: null, pending: null, lunasRatio: null });
+        setInvestasiSummary(d.investasiSummary || { total: null, pembiayaanAktif: null, sukuk: null });
+        setPendanaanSummary(d.pendanaanSummary || { totalAktif: null, bagiHasilMargin: null, pending: null });
+      }
+      if (regionRes?.data?.success) {
+        const r = regionRes.data.data || {};
+        if (r.memberDistribution) setMemberDistribution(r.memberDistribution);
+        if (r.memberStats) setMemberStats(r.memberStats);
       }
       if (regRes.data?.success) {
         setPendingRegistrations(regRes.data.data);
@@ -192,6 +230,13 @@ export const useDashboardData = () => {
     );
   }, [categorizedData]);
 
+  // Derive member totals from existing stats when API does not provide memberStats
+  const memberStatsMemo = useMemo(() => {
+    if (memberStats && memberStats.total != null) return memberStats;
+    const totalStat = (stats || []).find((s) => String(s.title || "").toLowerCase().includes("total anggota"));
+    return { ...memberStats, total: totalStat ? totalStat.value : null };
+  }, [memberStats, stats]);
+
   return {
     loading,
     error,
@@ -200,6 +245,15 @@ export const useDashboardData = () => {
     totalPending,
     notifications,
     fetchData,
+    // Extended section data (TODO: wire to real API endpoints when available)
+    memberStats: memberStatsMemo,
+    memberDistribution,
+    simpananSummary,
+    simpananDistribution,
+    jualBeliSummary,
+    pinjamanSummary,
+    investasiSummary,
+    pendanaanSummary,
   };
 };
 

@@ -1,7 +1,7 @@
 /* ================================================================
    KKPUS Admin — Dashboard Page (Light Theme)
-   Tema: Light background (#f8fafc), navy + emas aksen, multi-warna komponen
-   WCAG 2.1 AA: kontras ≥4.5:1, fokus visible, touch target ≥44×44px,
+   Tema: Light background (#f8fafc), navy + emerald aksen, multi-warna komponen
+   WCAG 2.2 AA: kontras ≥4.5:1, fokus visible, touch target ≥44×44px,
    gerakan dihentikan saat prefers-reduced-motion.
    ================================================================ */
 
@@ -10,8 +10,8 @@
   --dashboard-surface: #ffffff;
   --dashboard-navy: #0f172a;
   --dashboard-navy-deep: #020c27;
-  --dashboard-gold: #d4af37;
-  --dashboard-gold-soft: #f59e0b;
+  --dashboard-emerald: #10b981;
+  --dashboard-emerald-soft: #34d399;
   --dashboard-border: rgba(15, 23, 42, 0.08);
   --dashboard-text-primary: #1e293b;
   --dashboard-text-muted: #64748b;
@@ -54,19 +54,19 @@
 
 .dashboard-btn-logs {
   background: #ffffff;
-  border: 1px solid #d4af37;
+  border: 1px solid #10b981;
   transition: all var(--transition-normal);
 }
 
 .dashboard-btn-logs:hover {
   background: rgba(212, 175, 55, 0.08);
-  border-color: #d4af37;
+  border-color: #10b981;
   color: #020c27;
   transform: translateY(-1px);
 }
 
 .dashboard-btn-logs:focus-visible {
-  outline: 2px solid #d4af37;
+  outline: 2px solid #10b981;
   outline-offset: 2px;
 }
 
@@ -84,7 +84,7 @@
 /* Focus visible global */
 .dashboard-page a:focus-visible,
 .dashboard-page button:focus-visible {
-  outline: 2px solid #d4af37;
+  outline: 2px solid #10b981;
   outline-offset: 2px;
 }
 
@@ -100,7 +100,7 @@
 }
 
 .dashboard-search-group:focus-within {
-  border-color: #d4af37;
+  border-color: #10b981;
   box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
   background: rgba(255, 255, 255, 0.15);
 }
@@ -134,7 +134,7 @@
 
 /* Badge notifikasi */
 .dashboard-notif-badge {
-  background: #d4af37;
+  background: #10b981;
   color: #020c27;
   font-size: 0.625rem;
   font-weight: 700;
@@ -208,7 +208,7 @@
 }
 
 .dropdown-notif-item:focus-visible {
-  outline: 2px solid #d4af37;
+  outline: 2px solid #10b981;
   outline-offset: -2px;
   background: rgba(212, 175, 55, 0.08);
 }
@@ -216,7 +216,7 @@
 .dropdown-notif-dot {
   width: 8px;
   height: 8px;
-  background: #d4af37;
+  background: #10b981;
   border-radius: 50%;
 }
 
@@ -229,7 +229,7 @@
 }
 
 .dropdown-notif-footer .btn-link {
-  color: #d4af37 !important;
+  color: #047857 !important;
   font-weight: 700;
 }
 
@@ -298,7 +298,7 @@
 }
 
 .trend-up {
-  color: #10b981;
+  color: #059669;
 }
 
 .trend-down {
@@ -324,7 +324,7 @@
 }
 
 .dashboard-breadcrumb-link:hover {
-  color: #d4af37;
+  color: #10b981;
 }
 
 /* Quick Actions */
@@ -352,7 +352,7 @@
 }
 
 .dashboard-quick-action:focus-visible {
-  outline: 2px solid #d4af37;
+  outline: 2px solid #10b981;
   outline-offset: 2px;
 }
 
@@ -393,13 +393,74 @@
 }
 
 .dashboard-btn-hamburger:focus-visible {
-  outline: 2px solid #d4af37;
+  outline: 2px solid #10b981;
   outline-offset: 2px;
 }
 
 /* Stats card adjustments for mobile */
 .dashboard-stat-card {
   min-height: 100px;
+}
+/* DashboardBottomNav — mobile only */
+.dashboard-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1030;
+  display: none;
+  justify-content: space-around;
+  align-items: center;
+  background: var(--dashboard-surface, #ffffff);
+  border-top: 1px solid var(--dashboard-border, rgba(15, 23, 42, 0.08));
+  padding: 0.25rem 0;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: none;
+  background: transparent;
+  color: var(--dashboard-text-muted, #64748b);
+  font-size: 0.65rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dashboard-bottom-nav-item i {
+  font-size: 1.25rem;
+}
+
+.dashboard-bottom-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.dashboard-bottom-nav-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dashboard-bottom-nav-item:focus-visible {
+  outline: 2px solid var(--dashboard-emerald, #10b981);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (max-width: 767px) {
+  .dashboard-bottom-nav {
+    display: flex;
+  }
 }
 
 /* Reduced motion */
@@ -420,6 +481,7 @@
 @media (max-width: 767px) {
   .dashboard-main {
     padding: var(--space-4) 1rem;
+    padding-bottom: 6rem;
   }
 }
 
@@ -427,7 +489,7 @@
    Kartu Notifikasi Dashboard — UI/UX & Visual Polish (WCAG 2.2 AA)
    ================================================================ */
 
-/* Badge tipe notifikasi — lingkaran proporsional, kontras non-teks ≥3:1 */
+/* Badge tipe notifikasi — lingkaran proporsional, teks putih (≥4.5:1) */
 .dashboard-notif-card-badge {
   width: 32px;
   height: 32px;
@@ -440,11 +502,12 @@
   flex-shrink: 0;
   font-size: 0.65rem;
   font-weight: 700;
-  border: 1px solid currentColor;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 
-/* Item notifikasi — touch target, hover/focus feedback */
+/* Item notifikasi — touch target ≥44×44px, hover/focus feedback */
 .dashboard-notif-card-item {
   transition: background-color var(--transition-fast), border-color var(--transition-fast);
   cursor: pointer;
@@ -455,7 +518,7 @@
 }
 
 .dashboard-notif-card-item:focus-visible {
-  outline: 2px solid #d4af37;
+  outline: 2px solid #10b981;
   outline-offset: -2px;
   background: rgba(212, 175, 55, 0.08);
   border-radius: var(--radius-md);
@@ -465,14 +528,18 @@
   background: rgba(212, 175, 55, 0.12);
 }
 
-/* Konten teks — judul dan body */
+/* Judul — satu baris, ellipsis */
 .dashboard-notif-card-title {
   font-size: 0.875rem;
   line-height: 1.4;
   font-weight: 600;
   letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+/* Body — maksimal 2 baris, tidak bentrok dengan judul */
 .dashboard-notif-card-body {
   font-size: 0.8125rem;
   line-height: 1.5;
@@ -484,71 +551,73 @@
   -webkit-line-clamp: 2;
 }
 
-/* Waktu — kecil, netral */
+/* Waktu — kecil, netral, tidak mepet tepi */
 .dashboard-notif-card-time {
   font-size: 0.75rem;
   font-weight: 500;
   white-space: nowrap;
+  padding-left: 0.25rem;
 }
 
-/* Empty state — ikon + teks terpusat */
+/* Empty state — ikon lebih besar, teks terpusat, kontras tebal */
 .dashboard-notif-card-empty-icon {
-  width: 48px;
-  height: 48px;
-  min-width: 48px;
-  min-height: 48px;
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
   border-radius: 50%;
   background: rgba(100, 116, 139, 0.1);
   color: var(--dashboard-text-muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
-  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .dashboard-notif-card-empty-title {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--dashboard-text-primary);
   margin-bottom: 0.25rem;
 }
 
 .dashboard-notif-card-empty-sub {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--dashboard-text-muted);
 }
 
-/* Footer tombol — link style sesuai design system */
+/* Footer tombol — filled primary untuk kontras ≥4.5:1 */
 .dashboard-notif-card-footer-btn {
-  color: #d4af37 !important;
+  background-color: #047857;
+  color: #fff !important;
   font-weight: 700;
   font-size: 0.875rem;
   text-decoration: none;
   border-radius: var(--radius-md);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
 }
 
 .dashboard-notif-card-footer-btn:hover {
-  color: #020c27 !important;
-  background: rgba(212, 175, 55, 0.08);
+  background-color: #b45309 !important;
+  color: #fff !important;
 }
 
 .dashboard-notif-card-footer-btn:focus-visible {
-  outline: 2px solid #d4af37;
+  outline: 2px solid #047857;
   outline-offset: 2px;
 }
 
-/* List container — tinggi fleksibel, scroll halus */
+/* List container — tinggi fleksibel, scrollbar terlihat */
 .dashboard-notif-card-list {
   max-height: 340px;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(212, 175, 55, 0.3) transparent;
+  scrollbar-color: rgba(212, 175, 55, 0.5) transparent;
 }
 
 .dashboard-notif-card-list::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 .dashboard-notif-card-list::-webkit-scrollbar-track {
@@ -556,8 +625,8 @@
 }
 
 .dashboard-notif-card-list::-webkit-scrollbar-thumb {
-  background: rgba(212, 175, 55, 0.3);
-  border-radius: 3px;
+  background: rgba(212, 175, 55, 0.5);
+  border-radius: 4px;
 }
 
 /* Reduced motion — nonaktifkan transisi & animasi */
@@ -574,5 +643,178 @@
   .dashboard-notif-card-item:active,
   .dashboard-notif-card-footer-btn:hover {
     background: transparent !important;
+  }
+}
+
+/* ================================================================
+   Bagian Statistik & Ringkasan Dashboard (WCAG 2.2 AA)
+   ================================================================ */
+.dashboard-section-card {
+  background: var(--dashboard-surface);
+  border: 1px solid var(--dashboard-border) !important;
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--dashboard-shadow);
+}
+
+.dashboard-section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--dashboard-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.dashboard-section-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.stat-mini-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+}
+
+.stat-mini-card.primary {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+.stat-mini-card .stat-label {
+  font-size: 0.8125rem;
+  color: var(--dashboard-text-muted);
+}
+
+.stat-mini-card .stat-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--dashboard-text-primary);
+}
+
+.stat-mini-card.primary .stat-label,
+.stat-mini-card.primary .stat-value {
+  color: var(--dashboard-navy);
+}
+
+.dashboard-distribusi-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 2rem;
+}
+
+.dashboard-progress {
+  height: 0.5rem;
+  border-radius: 2rem;
+  background-color: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.dashboard-progress-bar {
+  border-radius: 2rem;
+}
+
+.distribusi-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.distribusi-row .label {
+  color: var(--dashboard-text-primary);
+}
+.distribusi-row .value {
+  color: var(--dashboard-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-section-card .table th,
+.dashboard-section-card .table td {
+  border-color: rgba(15, 23, 42, 0.06);
+}
+
+@media (min-width: 992px) {
+  .dashboard-stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .dashboard-distribusi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* ================================================================
+   Tablet breakpoints (768-1023px) - responsive layout per mockup
+   Single-column main (max-w-5xl), section padding reduced,
+   stats grids 4->2 and 3->2 cols, horizontal approval tabs,
+   touch targets >=44px
+   ================================================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Single-column main content, centered with max width */
+  main#main-content {
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Section cards - reduced padding (p-6) */
+  .dashboard-page section {
+    padding: 1.5rem;
+  }
+
+  /* Stats grids: 4->2 and 3->2 columns */
+  .dashboard-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dashboard-page .row > .col-md-3,
+  .dashboard-page .row > .col-md-4 {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  /* Distribution grid: 2 columns at tablet */
+  .dashboard-distribusi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  /* Approval queue - horizontal tabs with flex-wrap */
+  .dashboard-page .global-tabs {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    overflow-x: auto;
+  }
+  .dashboard-page .global-tabs .nav-link {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Touch targets >=44x44px for interactive elements */
+  .dashboard-page button,
+  .dashboard-page .btn,
+  .dashboard-page [role="tab"],
+  .dashboard-page [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
   }
 }

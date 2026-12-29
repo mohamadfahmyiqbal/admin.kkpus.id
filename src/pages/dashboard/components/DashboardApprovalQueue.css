@@ -1,7 +1,7 @@
 /* ================================================================
    KKPUS Admin — Dashboard Approval Queue (Light Theme)
-   Multi-warna komponen + aksen emas (#d4af37)
-   WCAG 2.1 AA: kontras ≥4.5:1, fokus visible, touch target ≥44×44px
+   Multi-warna komponen + aksen emas (#10b981)
+   WCAG 2.2 AA: kontras ≥4.5:1, fokus visible, touch target ≥44×44px
    ================================================================ */
 
 .dashboard-card {
@@ -18,7 +18,7 @@
 }
 
 /* Tabs multi-warna — aksen per kategori */
-.dashboard-tabs .nav-link {
+.global-tabs .nav-link {
   color: #64748b;
   font-weight: 600;
   font-size: 0.875rem;
@@ -33,21 +33,21 @@
   align-items: center;
 }
 
-.dashboard-tabs .nav-link:hover {
+.global-tabs .nav-link:hover {
   color: #0f172a;
   background: rgba(15, 23, 42, 0.04);
   border-color: transparent;
 }
 
-.dashboard-tabs .nav-link.active {
+.global-tabs .nav-link.active {
   color: #020c27;
   background: rgba(212, 175, 55, 0.10);
-  border-bottom: 2px solid var(--tab-accent, #d4af37);
+  border-bottom: 2px solid var(--tab-accent, #10b981);
   border-radius: var(--radius-md) var(--radius-md) 0 0;
   box-shadow: 0 -2px 8px rgba(212, 175, 55, 0.15);
 }
 
-.dashboard-tabs .nav-link.active:hover {
+.global-tabs .nav-link.active:hover {
   background: rgba(212, 175, 55, 0.16);
 }
 
@@ -59,14 +59,14 @@
 
 /* Responsive tabs */
 @media (max-width: 767px) {
-  .dashboard-tabs {
+  .global-tabs {
     overflow-x: auto;
     scrollbar-width: none;
   }
-  .dashboard-tabs::-webkit-scrollbar {
+  .global-tabs::-webkit-scrollbar {
     display: none;
   }
-  .dashboard-tabs .nav-link {
+  .global-tabs .nav-link {
     padding: 0.5rem 0.75rem;
     font-size: 0.8rem;
     white-space: nowrap;

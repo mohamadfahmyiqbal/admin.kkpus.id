@@ -10,7 +10,7 @@ Gunakan skill ini untuk pekerjaan fullstack kkpus: frontend React, backend Node/
 ## 1. Frontend (React)
 - Best practices React (render, state, hooks, performance).
 - Component design, accessibility, responsive.
-- Referensi: `vercel-react-best-practices`, `generic-react-design-system`, `ui-ux-pro-max`, `impeccable`.
+- Referensi: `vercel-react-best-practices`, `generic-react-design-system`, `ui-ux-pro-max`, `ui-ux-design`, `impeccable`. `ui-ux-design` menggabungkan `impeccable` dan `ui-ux-pro-max` dan mencakup checklist WCAG lengkap; gunakan untuk review UI/UX dan standar visual.
 
 ## 2. Backend (Node.js / Express)
 - Struktur Express, middleware, validation, error handling.
@@ -38,7 +38,7 @@ Gunakan skill ini untuk pekerjaan fullstack kkpus: frontend React, backend Node/
 
 ## 7. Accessibility (WCAG)
 - Keyboard, screen reader, contrast, focus, ARIA.
-- Referensi: `accessibility-audit`, `ui-ux-audit`.
+- Referensi: `accessibility-audit`, `ui-ux-audit`, `ui-ux-design`. Gunakan `ui-ux-design` untuk standar dan checklist aksesibilitas; `accessibility-audit` / `ui-ux-audit` untuk eksekusi audit.
 
 ## 8. Performance
 - Bundle size, render performance, query cost, profiling.

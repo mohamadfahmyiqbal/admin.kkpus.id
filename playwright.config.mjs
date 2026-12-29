@@ -1,23 +1,16 @@
 import { defineConfig } from "@playwright/test";
 
-// ── Environment ──
 const BASE_URL = process.env.BASE_URL || "http://localhost:3001";
 const API_BASE_URL = process.env.VITE_API_BASE_URL || "http://localhost:3000/api";
-
-// ── Test Credentials (admin roles) ──
 const TEST_EMAIL = process.env.TEST_EMAIL || "pengawas@kkpus.id";
 const TEST_PASSWORD = process.env.TEST_PASSWORD || "KKPUS2026!";
-
-// ── Screenshot Output ──
 const SCREENSHOT_DIR = "e2e/screenshots";
 
-// ── Public Pages (No Auth Required) ──
 const PUBLIC_PAGES = [
   { name: "globalSplash", label: "Splash Screen", wait: 1200 },
   { name: "authLogin", label: "Login Page", wait: 1500 },
 ];
 
-// ── Protected Pages (Auth Required) ──
 const PROTECTED_PAGES = [
   { name: "dashboard", label: "Dashboard", wait: 2500 },
   { name: "membersPage", label: "Anggota", wait: 2000 },
@@ -42,8 +35,8 @@ const PROTECTED_PAGES = [
 ];
 
 export default defineConfig({
-  testDir: "./e2e/modules",
-  testMatch: ["admin-workflow/**/*.spec.mjs", "simpanan-anggota/**/*.spec.mjs"],
+  testDir: "./e2e",
+  testMatch: ["./e2e/**/*.spec.mjs"],
   timeout: 120000,
   expect: {
     timeout: 7000,
@@ -57,7 +50,7 @@ export default defineConfig({
   use: {
     baseURL: BASE_URL,
     trace: "on-first-retry",
-    screenshot: "only-on-failure",
+    screenshot: "on",
     video: "retain-on-failure",
     actionTimeout: 10000,
     navigationTimeout: 20000,
@@ -74,13 +67,3 @@ export default defineConfig({
     },
   ],
 });
-
-export {
-  BASE_URL,
-  API_BASE_URL,
-  TEST_EMAIL,
-  TEST_PASSWORD,
-  SCREENSHOT_DIR,
-  PUBLIC_PAGES,
-  PROTECTED_PAGES,
-};

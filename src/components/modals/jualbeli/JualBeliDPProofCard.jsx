@@ -60,7 +60,7 @@ const JualBeliDPProofCard = ({
             <div
               className="position-relative border rounded-3 overflow-hidden d-flex justify-content-center align-items-center bg-light mt-2"
               style={{ maxHeight: "160px", cursor: "pointer" }}
-              onClick={() => setShowImageModal(true)}
+              onClick={() => setShowImageModal(true)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setShowImageModal(true); } }}
               title="Klik untuk memperbesar gambar"
             >
               <ProtectedImage
