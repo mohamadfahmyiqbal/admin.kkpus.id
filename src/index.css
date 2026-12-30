@@ -1,19 +1,46 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: #f8fafc;
+/* Tailwind base styles */
+@tailwind base;
+
+/* Tailwind components */
+@tailwind components;
+
+/* Tailwind utilities */
+@tailwind utilities;
+
+/* Custom overrides */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.glass-main-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 31, 63, 0.08);
 }
 
-.custom-table-admin th,
-.custom-table-admin td {
-  vertical-align: middle;
+.topbar-gradient {
+  background: linear-gradient(135deg, #001f3f 0%, #1e3a5f 50%, #0053dc 100%);
+}
+
+.nav-active-gradient {
+  background: linear-gradient(135deg, #006948 0%, #00855d 100%);
+  box-shadow: 0 4px 14px rgba(0, 105, 72, 0.25);
+}
+
+.nav-item-hover {
+  transition: all 0.2s ease;
+}
+
+.nav-item-hover:hover {
+  box-shadow: 0 0 0 2px rgba(0, 105, 72, 0.16), 0 4px 12px rgba(0, 105, 72, 0.12);
 }
