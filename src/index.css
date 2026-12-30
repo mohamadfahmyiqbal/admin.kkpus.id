@@ -1,46 +1,19 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* Custom overrides */
-@layer base {
-  body {
-    font-family: Inter, sans-serif;
-    background-color: #f8fafc;
-  }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8fafc;
 }
 
-@layer components {
-  .glass-main-card {
-    @apply bg-white/85 backdrop-filter-blur rounded-lg border border-white/40 shadow-glowsy;
-  }
-  
-  .topbar-gradient {
-    @apply bg-gradient-to-r from-[#001f3f] via-[#1e3a5f] to-[#0053dc];
-  }
-  
-  .nav-active-gradient {
-    @apply bg-gradient-to-r from-[#006948] to-[#00855d] shadow-sm;
-  }
-  
-  .nav-item-hover {
-    @apply hover:text-primary hover:shadow-sm transition-all;
-  }
-}</layer>
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
 
-@layer utilities {
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-  
-  .animate-fade-in {
-    animation: fadeIn 200ms ease-out;
-  }
-}</layer>
+.custom-table-admin th,
+.custom-table-admin td {
+  vertical-align: middle;
+}
