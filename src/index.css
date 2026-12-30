@@ -1,46 +1,46 @@
-/* Tailwind base styles */
 @tailwind base;
-
-/* Tailwind components */
 @tailwind components;
-
-/* Tailwind utilities */
 @tailwind utilities;
 
 /* Custom overrides */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+@layer base {
+  body {
+    font-family: Inter, sans-serif;
+    background-color: #f8fafc;
+  }
 }
 
-.glass-main-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 31, 63, 0.08);
-}
+@layer components {
+  .glass-main-card {
+    @apply bg-white/85 backdrop-filter-blur rounded-lg border border-white/40 shadow-glowsy;
+  }
+  
+  .topbar-gradient {
+    @apply bg-gradient-to-r from-[#001f3f] via-[#1e3a5f] to-[#0053dc];
+  }
+  
+  .nav-active-gradient {
+    @apply bg-gradient-to-r from-[#006948] to-[#00855d] shadow-sm;
+  }
+  
+  .nav-item-hover {
+    @apply hover:text-primary hover:shadow-sm transition-all;
+  }
+}</layer>
 
-.topbar-gradient {
-  background: linear-gradient(135deg, #001f3f 0%, #1e3a5f 50%, #0053dc 100%);
-}
-
-.nav-active-gradient {
-  background: linear-gradient(135deg, #006948 0%, #00855d 100%);
-  box-shadow: 0 4px 14px rgba(0, 105, 72, 0.25);
-}
-
-.nav-item-hover {
-  transition: all 0.2s ease;
-}
-
-.nav-item-hover:hover {
-  box-shadow: 0 0 0 2px rgba(0, 105, 72, 0.16), 0 4px 12px rgba(0, 105, 72, 0.12);
-}
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 200ms ease-out;
+  }
+}</layer>

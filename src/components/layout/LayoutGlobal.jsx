@@ -201,11 +201,6 @@ const LayoutGlobal = ({ children, pageName }) => {
     navigate(`/${encodePageToken({ page: "authLogin" })}`);
   }, [navigate]);
 
-  const wrapperClassName = useMemo(
-    () =>
-      `dashboard-layout-shell fix-header card-no-border layout-font-family min-h-layout-shell${
-        !isDesktop && isSidebarOpen ? " show-sidebar fix-sidebar" : ""
-      }`,
     [isDesktop, isSidebarOpen],
   );
 
@@ -296,7 +291,7 @@ const LayoutGlobal = ({ children, pageName }) => {
             data-inert={!isDesktop && isSidebarOpen}>
           <div className="container-fluid px-3 px-md-4 pt-3">
             <Breadcrumb
-              className="dashboard-breadcrumb mb-0 flex-wrap"
+              className="dashboard-breadcrumb mb-0 flex flex-wrap"
               aria-label="Breadcrumb halaman"
               data-testid="breadcrumb"
             >
@@ -326,7 +321,7 @@ const LayoutGlobal = ({ children, pageName }) => {
           <main
             id="main-content"
             data-testid="main-content"
-            className="max-w-7xl mx-auto container-fluid flex-grow-1 fade-in glass-main-card px-3 px-md-4 py-3"
+            className="max-w-7xl mx-auto px-3 px-md-4 py-3 glass-main-card animate-fade-in"
             role="main"
             tabIndex={-1}
           >
