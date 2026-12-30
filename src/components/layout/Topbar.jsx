@@ -69,6 +69,78 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
             </button>
           </div>
 
+          <nav className="hidden lg:block">
+            <div className="container-fluid">
+              <ul className="d-flex align-items-center flex-row">
+                <li className="nav-item">
+                  <button
+                    type="button"
+                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm active"
+                    onClick={() => handleNav("dashboard")}
+                    aria-current="page">
+                    Dashboard
+                  </button>
+                </li>
+                <li className="nav-item">
+                  <button
+                    type="button"
+                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
+                    onClick={() => handleNav("anggota")}>
+                    Anggota
+                  </button>
+                </li>
+                <li className="nav-item">
+                  <button
+                    type="button"
+                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
+                    onClick={() => handleNav("simpanan")}>
+                    Simpanan
+                  </button>
+                </li>
+                <li className="nav-item">
+                  <button
+                    type="button"
+                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
+                    onClick={() => handleNav("jual-beli")}>
+                    Jual Beli
+                  </button>
+                </li>
+                <li className="nav-item">
+                  <button
+                    type="button"
+                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
+                    onClick={() => handleNav("pinjaman-lunak")}>
+                    Pinjaman Lunak
+                  </button>
+                </li>
+                <li className="nav-item">
+                  <button
+                    type="button"
+                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
+                    onClick={() => handleNav("tabungan")}>
+                    Tabungan
+                  </button>
+                </li>
+                <li className="nav-item">
+                  <button
+                    type="button"
+                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
+                    onClick={() => handleNav("investasi-halal")}>
+                    Investasi Halal
+                  </button>
+                </li>
+                <li className="nav-item">
+                  <button
+                    type="button"
+                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
+                    onClick={() => handleNav("konfigurasi")}>
+                    Konfigurasi
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </nav>
+
           <div className="d-flex justify-content-end align-items-center gap-2 gap-sm-3 ms-auto" style={{ zIndex: 10 }}>
             <ul className="d-flex align-items-center flex-row list-unstyled mb-0 gap-2 gap-sm-3">
               <li className="nav-item">
