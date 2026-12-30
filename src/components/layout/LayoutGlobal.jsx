@@ -224,7 +224,7 @@ const LayoutGlobal = ({ children, pageName }) => {
       {/* Skip link SR-only sebelum main wrapper */}
       <a
         href="#main-content"
-        className="skip-link"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-space-sm focus:left-space-sm focus:z-50 focus:px-space-md focus:py-space-sm focus:bg-primary focus:text-on-primary focus:rounded-lg font-label-lg text-label-lg focus:outline-none focus:ring-2 focus:ring-primary-fixed"
         data-testid="skip-link"
       >
         Skip to main content
@@ -236,7 +236,7 @@ const LayoutGlobal = ({ children, pageName }) => {
       >
         {/* Islamic geometric watermark (decorative, opacity 0.04) */}
         <svg
-          className="absolute top-0 left-0 w-full h-full opacity-[0.04]"
+          className="absolute top-0 left-0 w-[820px] h-[820px] opacity-[0.04]"
           viewBox="0 0 200 200"
           aria-hidden="true"
         >
