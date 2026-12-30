@@ -286,7 +286,7 @@ export const SidebarNav = ({
   }
 
   // ---- Tablet / Mobile (<1024px): drawer VERTICAL kiri ----
-  const drawerWidth = isSidebarOpen ? "w-64" : "w-20";
+  const drawerWidth = isSidebarOpen ? "var(--sidebar-width)" : "var(--sidebar-collapsed-width)";
 
   return (
     <>
