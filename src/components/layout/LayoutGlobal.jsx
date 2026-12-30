@@ -274,7 +274,7 @@ const LayoutGlobal = ({ children, pageName }) => {
 
           {showBackdrop && (
           <div
-            className="dashboard-sidebar-backdrop show"
+            className="fixed inset-0 bg-black/30 backdrop-blur-sm opacity-0 hover:opacity-75 md:opacity-100 transition-opacity pointer-events-auto"
             data-testid="sidebar-backdrop"
             role="button"
             tabIndex={0}
@@ -296,7 +296,7 @@ const LayoutGlobal = ({ children, pageName }) => {
             data-inert={!isDesktop && isSidebarOpen}>
           <div className="container-fluid px-3 px-md-4 pt-3">
             <Breadcrumb
-              className="dashboard-breadcrumb mb-0 flex-wrap"
+              className="mb-0 flex flex-wrap"
               aria-label="Breadcrumb halaman"
               data-testid="breadcrumb"
             >
@@ -323,13 +323,13 @@ const LayoutGlobal = ({ children, pageName }) => {
             </Breadcrumb>
           </div>
 
-          <main
-            id="main-content"
-            data-testid="main-content"
-            className="max-w-7xl mx-auto container-fluid flex-grow-1 fade-in glass-main-card px-3 px-md-4 py-3"
-            role="main"
-            tabIndex={-1}
-          >
+            <main
+              id="main-content"
+              data-testid="main-content"
+              className="max-w-7xl mx-auto px-3 px-md-4 py-3 glass-main-card animate-fade-in"
+              role="main"
+              tabIndex={-1}
+            >
             <h1 className="dashboard-page-title h4 fw-bold text-dark mb-3" data-testid="page-title">
               {currentPageMeta.title || "Dashboard"}
             </h1>
@@ -337,7 +337,7 @@ const LayoutGlobal = ({ children, pageName }) => {
           </main>
 
           <footer className="footer dashboard-footer text-center p-2 border-t" data-testid="layout-footer">
-            <div className="d-flex flex-column flex-md-row justify-content-center justify-content-md-between align-items-center gap-2 container-fluid">
+            <div className="flex flex-col md:flex row items-center justify-center gap-2 px-3 px-md-4 py-2">
               <small>© {currentYear} kkpus.id — Paguyuban Usaha Sukses</small>
               <div className="d-flex gap-3">
                 <button
