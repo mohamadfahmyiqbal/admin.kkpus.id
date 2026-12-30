@@ -38,7 +38,6 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
     <header className="topbar fixed-header h-16 topbar-navy-gradient" role="banner" style={{ overflow: "visible" }}>
       <div className="topbar-stars" aria-hidden="true" style={{ overflow: "hidden" }} />
       <div className="header-masjid-bg" aria-hidden="true" />
-      <div className="stitch-header-watermark" aria-hidden="true" />
       <nav
         className="navbar top-navbar navbar-expand-md navbar-dark px-2 px-sm-3 px-md-4 h-100"
         role="navigation"
