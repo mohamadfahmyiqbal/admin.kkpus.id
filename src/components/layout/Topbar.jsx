@@ -68,77 +68,63 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
             </button>
           </div>
 
-          <nav className="hidden lg:block">
-            <div className="container-fluid">
-              <ul className="d-flex align-items-center flex-row">
-                <li className="nav-item">
-                  <button
-                    type="button"
-                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm active"
-                    onClick={() => handleNav("dashboard")}
-                    aria-current="page">
-                    Dashboard
-                  </button>
-                </li>
-                <li className="nav-item">
-                  <button
-                    type="button"
-                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
-                    onClick={() => handleNav("anggota")}>
-                    Anggota
-                  </button>
-                </li>
-                <li className="nav-item">
-                  <button
-                    type="button"
-                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
-                    onClick={() => handleNav("simpanan")}>
-                    Simpanan
-                  </button>
-                </li>
-                <li className="nav-item">
-                  <button
-                    type="button"
-                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
-                    onClick={() => handleNav("jual-beli")}>
-                    Jual Beli
-                  </button>
-                </li>
-                <li className="nav-item">
-                  <button
-                    type="button"
-                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
-                    onClick={() => handleNav("pinjaman-lunak")}>
-                    Pinjaman Lunak
-                  </button>
-                </li>
-                <li className="nav-item">
-                  <button
-                    type="button"
-                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
-                    onClick={() => handleNav("tabungan")}>
-                    Tabungan
-                  </button>
-                </li>
-                <li className="nav-item">
-                  <button
-                    type="button"
-                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
-                    onClick={() => handleNav("investasi-halal")}>
-                    Investasi Halal
-                  </button>
-                </li>
-                <li className="nav-item">
-                  <button
-                    type="button"
-                    className="nav-link px-3 py-2 text-white text-decoration-none border-radius-sm"
-                    onClick={() => handleNav("konfigurasi")}>
-                    Konfigurasi
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </nav>
+          {/* Horizontal Navbar for Desktop (lg: >= 1024px) */}
+          {isDesktop && (
+            <nav aria-label="Navigasi Utama" className="hidden lg:block relative z-30 bg-surface-container-lowest/90 backdrop-blur-md shadow-sm">
+              <div className="w-full max-w-7xl mx-auto px-margin-desktop py-space-sm">
+                <ul className="flex items-center gap-space-xs overflow-x-auto">
+                  <li>
+                    <a aria-current="page" className="nav-active-gradient text-on-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[18px]">dashboard</span>
+                      Dashboard
+                    </a>
+                  </li>
+                  <li>
+                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[18px]">groups</span>
+                      Anggota
+                    </a>
+                  </li>
+                  <li>
+                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[18px]">savings</span>
+                      Simpanan
+                    </a>
+                  </li>
+                  <li>
+                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[18px]">storefront</span>
+                      Jual Beli
+                    </a>
+                  </li>
+                  <li>
+                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[18px]">handshake</span>
+                      Pinjaman Lunak
+                    </a>
+                  </li>
+                  <li>
+                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+                      Tabungan
+                    </a>
+                  </li>
+                  <li>
+                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[18px]">trending_up</span>
+                      Investasi Halal
+                    </a>
+                  </li>
+                  <li>
+                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[18px]">settings</span>
+                      Konfigurasi
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+          )}
 
           <div className="d-flex justify-content-end align-items-center gap-2 gap-sm-3 ms-auto" style={{ zIndex: 10 }}>
             <ul className="d-flex align-items-center flex-row list-unstyled mb-0 gap-2 gap-sm-3">
