@@ -20,13 +20,15 @@ const SplashPage = () => {
   const [imageError, setImageError] = useState(false);
   const [msgIndex, setMsgIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [timerStartedAt, setTimerStartedAt] = useState(null);
   const [elapsedOnPause, setElapsedOnPause] = useState(0);
   const [progressPct, setProgressPct] = useState(0);
+  const [ariaTextPct, setAriaTextPct] = useState(0);
   const navigate = useNavigate();
   const timerRef = useRef(null);
+  const timerStartedRef = useRef(null);
   const intervalRef = useRef(null);
   const rafRef = useRef(null);
+  const lastAriaUpdateRef = useRef(0);
   const patternId = `islamic-star-${useId().replace(/:/g, "")}`;
 
   const handleSkip = useCallback(() => {
@@ -41,14 +43,14 @@ const SplashPage = () => {
       const next = !prev;
       if (next) {
         // Pausing: capture elapsed time so the countdown can resume correctly.
-        if (timerStartedAt !== null) {
-          setElapsedOnPause((prev) => prev + (Date.now() - timerStartedAt));
-          setTimerStartedAt(null);
+        if (timerStartedRef.current !== null) {
+          setElapsedOnPause((prev) => prev + (Date.now() - timerStartedRef.current));
+          timerStartedRef.current = null;
         }
       }
       return next;
     });
-  }, [timerStartedAt]);
+  }, []);
 
   // Message rotation pauses when user pauses (WCAG 2.2.2).
   useEffect(() => {
@@ -68,8 +70,8 @@ const SplashPage = () => {
     if (isPaused) return undefined;
 
     const now = Date.now();
-    const startedAt = timerStartedAt !== null ? timerStartedAt : now;
-    setTimerStartedAt(startedAt);
+    const startedAt = timerStartedRef.current !== null ? timerStartedRef.current : now;
+    timerStartedRef.current = startedAt;
 
     const elapsed = elapsedOnPause + (now - startedAt);
     const remaining = Math.max(0, APP.SPLASH_REDIRECT_MS - elapsed);
@@ -78,17 +80,22 @@ const SplashPage = () => {
     return () => {
       clearTimeout(timerRef.current);
     };
-  }, [isPaused, timerStartedAt, elapsedOnPause, handleSkip]);
+  }, [isPaused, elapsedOnPause, handleSkip]);
 
   // Progress bar driven by requestAnimationFrame so the UI paints without a
   // render pass per tick and pauses cleanly with the redirect timer.
   useEffect(() => {
     if (isPaused) return undefined;
-    const startedAt = timerStartedAt !== null ? timerStartedAt : Date.now();
+    const startedAt = timerStartedRef.current !== null ? timerStartedRef.current : Date.now();
     const tick = () => {
       const elapsed = elapsedOnPause + (Date.now() - startedAt);
       const pct = Math.min(100, Math.floor((elapsed / APP.SPLASH_REDIRECT_MS) * 100));
       setProgressPct((prev) => (prev === pct ? prev : pct));
+      const now = Date.now();
+      if (pct === 100 || now - lastAriaUpdateRef.current >= 250) {
+        setAriaTextPct((prev) => (prev === pct ? prev : pct));
+        lastAriaUpdateRef.current = now;
+      }
       rafRef.current = requestAnimationFrame(tick);
     };
     tick();
@@ -98,7 +105,7 @@ const SplashPage = () => {
         rafRef.current = null;
       }
     };
-  }, [isPaused, timerStartedAt, elapsedOnPause]);
+  }, [isPaused, elapsedOnPause]);
 
   return (
     <main className="splashx-screen" aria-label="Memuat aplikasi Paguyuban Usaha Sukses">
@@ -168,7 +175,7 @@ const SplashPage = () => {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progressPct}
-            aria-valuetext={`Memuat ${progressPct}%`}
+            aria-valuetext={`Memuat ${ariaTextPct}%`}
             data-testid="splash-progress-bar"
           >
             <div
