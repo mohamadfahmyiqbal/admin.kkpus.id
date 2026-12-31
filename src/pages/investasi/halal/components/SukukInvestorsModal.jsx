@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useRef, useMemo } from "react";
+import TailwindModal from "../../../../components/ui/TailwindModal";
 import Swal from "sweetalert2";
-import { Modal } from "react-bootstrap";
 import api from "../../../../utils/api/common";
 import SukukScheduleModal from "./SukukScheduleModal";
 import {
@@ -121,17 +121,10 @@ const SukukInvestorsModal = ({ show, onHide, transaction }) => {
 
   return (
     <>
-      <Modal
-        show={show}
-        onHide={onHide}
-        size="xl"
-        centered
-        backdrop="static"
-        contentClassName="border-0 rounded-4 shadow-xl"
-      >
+      <TailwindModal show={show} onHide={onHide} size="xl" centered className="shadow-xl border-none">
         <SukukInvestorsModalHeader issueName={transaction?.issue_name} />
 
-        <Modal.Body className="pt-0 px-4 pb-4">
+        <div className="pt-0 px-4 pb-4 flex-1 overflow-y-auto">
           <SukukInvestorsTable
             members={members}
             filteredMembers={filteredMembers}
@@ -142,18 +135,18 @@ const SukukInvestorsModal = ({ show, onHide, transaction }) => {
             onTriggerUpload={triggerUpload}
             uploadingId={uploadingId}
           />
-        </Modal.Body>
+        </div>
 
         <SukukInvestorsModalFooter
           totalCount={filteredMembers.length}
           onHide={onHide}
         />
-      </Modal>
+      </TailwindModal>
 
       <input
         type="file"
         ref={fileInputRef}
-        style={{ display: "none" }}
+        className="hidden"
         accept="image/jpeg,image/png,image/jpg,application/pdf"
         onChange={handleProofChange}
       />

@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { Card, Tab, Nav } from "react-bootstrap";
 import tabunganService from "../../utils/api/UTabungan";
 import exportToExcel from "../../utils/helpers/exportToExcel";
 import TabunganReportHeader from "./report/TabunganReportHeader";
@@ -179,41 +178,49 @@ const TabunganReportPage = () => {
   };
 
   return (
-    <div
-      className="simpanan-dashboard py-4 px-3 px-md-4"
-      style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}
-    >
+    <div className="simpanan-dashboard py-4 md:px-4" style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}>
       <TabunganReportHeader
         onExportExcel={handleExportExcel}
         exportDisabled={loading || reportData.length === 0}
       />
 
       <div className="animate-fade-in">
-        <Card className="border-0 shadow-sm rounded-4 overflow-hidden">
-          <Card.Body className="p-0">
-            <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
-              <div className="global-tabs-wrapper px-4 pt-3 mb-0">
-                <Nav
-                  variant="pills"
-                  className="global-tabs tabs-sm border-0 mb-3"
-                  role="tablist"
-                  aria-label="Kategori laporan tabungan"
-                >
-                  <Nav.Item role="presentation">
-                    <Nav.Link eventKey="list" role="tab" className="fw-medium">
-                      List Report
-                    </Nav.Link>
-                  </Nav.Item>
-                  <Nav.Item role="presentation">
-                    <Nav.Link eventKey="jurnal" role="tab" className="fw-medium">
-                      Jurnal Report
-                    </Nav.Link>
-                  </Nav.Item>
-                </Nav>
+        <div className="shadow-sm border border-neutral-200 rounded-xl overflow-hidden border-separate">
+          <div className="p-0">
+            <div className="flex justify-center items-center gap-4 text-neutral-900">
+              <div className="global-tabs-wrapper px-4 pt-3 mb-0 border-b border-neutral-200">
+                <div className="global-tabs tabs-sm border-none flex-nowrap" role="tablist" aria-label="Kategori laporan tabungan">
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("list")}
+                    role="tab"
+                    aria-selected={activeTab === "list"}
+                    className={`px-3 py-2 rounded-lg font-medium text-sm transition-colors ${
+                      activeTab === "list"
+                        ? "bg-white text-emerald-600 shadow-sm border-b-2 border-emerald-600"
+                        : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-50 border-b-2 border-transparent"
+                    }`}
+                  >
+                    List Report
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("jurnal")}
+                    role="tab"
+                    aria-selected={activeTab === "jurnal"}
+                    className={`px-3 py-2 rounded-lg font-medium text-sm transition-colors ${
+                      activeTab === "jurnal"
+                        ? "bg-white text-emerald-600 shadow-sm border-b-2 border-emerald-600"
+                        : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-50 border-b-2 border-transparent"
+                    }`}
+                  >
+                    Jurnal Report
+                  </button>
+                </div>
               </div>
 
-              <Tab.Content>
-                <Tab.Pane eventKey="list">
+              <div className="p-4 px-4 pb-4">
+                {activeTab === "list" && (
                   <TabunganListReportTab
                     filteredData={filteredData}
                     reportData={reportData}
@@ -224,19 +231,19 @@ const TabunganReportPage = () => {
                     formatRupiah={formatCurrency}
                     tableCaption="Laporan daftar tabungan anggota — filter per kolom"
                   />
-                </Tab.Pane>
-                <Tab.Pane eventKey="jurnal">
+                )}
+                {activeTab === "jurnal" && (
                   <TabunganJurnalTab
                     summaryData={summaryData}
                     loading={loading}
                     formatRupiah={formatCurrency}
                     tableCaption="Jurnal akuntansi tabungan (Debet/Kredit)"
                   />
-                </Tab.Pane>
-              </Tab.Content>
-            </Tab.Container>
-          </Card.Body>
-        </Card>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

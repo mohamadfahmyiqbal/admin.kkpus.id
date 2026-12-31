@@ -1,7 +1,7 @@
 import React from "react";
 // PATH: src/components/modals/JualBeliApprovalModal.jsx
 
-import { Modal } from "react-bootstrap";
+import TailwindModal from "../ui/TailwindModal";
 import JualBeliModalHeader from "./jualbeli/JualBeliModalHeader";
 import JualBeliNominalHeader from "./jualbeli/JualBeliNominalHeader";
 import JualBeliInfoCard from "./jualbeli/JualBeliInfoCard";
@@ -29,16 +29,10 @@ const JualBeliApprovalModal = ({
   if (!transaction) return null;
 
   return (
-    <Modal
-      show={show}
-      onHide={onHide}
-      centered
-      size="md"
-      contentClassName="border-0 rounded-4 shadow-xl"
-    >
+    <TailwindModal show={show} onHide={onHide} size="md" className="rounded-2xl shadow-xl border-none">
       <JualBeliModalHeader />
 
-      <Modal.Body className="pt-3 px-4 pb-4">
+      <div className="pt-3 px-4 pb-4 flex-1 overflow-y-auto">
         {/* Nominal Card */}
         <JualBeliNominalHeader
           totalDisplay={approval.totalDisplay}
@@ -84,7 +78,7 @@ const JualBeliApprovalModal = ({
             setNotes={approval.setNotes}
           />
         )}
-      </Modal.Body>
+      </div>
 
       <JualBeliModalFooter
         isBendaharaStep={approval.isBendaharaStep}
@@ -99,7 +93,7 @@ const JualBeliApprovalModal = ({
         handleApprove={approval.handleApprove}
         onHide={onHide}
       />
-    </Modal>
+    </TailwindModal>
   );
 };
 

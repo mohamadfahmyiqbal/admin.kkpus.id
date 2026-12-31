@@ -1,39 +1,24 @@
-
-import { Badge } from "react-bootstrap";
-
-const InvestasiStatusBadge = ({ status }) => {
+const statusVariant = (status) => {
   switch (status) {
     case "PENDING":
-      return (
-        <Badge bg="warning" text="dark" className="rounded-pill fw-medium shadow-sm">
-          Pending
-        </Badge>
-      );
+      return "bg-warning text-neutral-900";
     case "APPROVED":
-      return (
-        <Badge bg="primary" className="rounded-pill fw-medium shadow-sm">
-          Disetujui
-        </Badge>
-      );
+      return "bg-navy-600 text-white";
     case "PAID":
-      return (
-        <Badge bg="success" className="rounded-pill fw-medium shadow-sm">
-          Lunas
-        </Badge>
-      );
+      return "bg-emerald-600 text-white";
     case "REJECTED":
-      return (
-        <Badge bg="danger" className="rounded-pill fw-medium shadow-sm">
-          Ditolak
-        </Badge>
-      );
+      return "bg-danger text-white";
     default:
-      return (
-        <Badge bg="secondary" className="rounded-pill fw-medium shadow-sm">
-          {status}
-        </Badge>
-      );
+      return "bg-neutral-200 text-neutral-800";
   }
 };
+
+const InvestasiStatusBadge = ({ status }) => (
+  <span
+    className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium shadow-sm ${statusVariant(status)}`}
+  >
+    {status}
+  </span>
+);
 
 export default InvestasiStatusBadge;

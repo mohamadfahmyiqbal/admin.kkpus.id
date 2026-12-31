@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { Modal, Button, Spinner } from "react-bootstrap";
-import Swal from "sweetalert2";
 import { Handshake, X, Check } from "phosphor-react";
+import TailwindModal from "../ui/TailwindModal";
+import Swal from "sweetalert2";
 import api from "../../utils/api/common";
 import approvalService from "../../utils/api/UApproval";
 
@@ -224,23 +224,24 @@ const PendanaanSyariahApprovalModal = ({
   };
 
   return (
-    <Modal
-      show={show}
-      onHide={onHide}
-      centered
-      size="xl"
-      contentClassName="border-0 rounded-4 shadow-xl"
-    >
-      <Modal.Header closeButton className="border-0 px-4 pt-4 pb-2">
-        <Modal.Title className="fw-bold text-dark d-flex align-items-center gap-3">
-          <div className="bg-primary bg-opacity-10 p-2 rounded-3 d-flex">
-            <Handshake size={24} className="text-primary" weight="fill" aria-hidden="true" />
+    <TailwindModal show={show} onHide={onHide} size="2xl" className="shadow-2xl border-none">
+      <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-3 px-4">
+        <h2 className="font-bold text-neutral-900 text-lg flex items-center gap-3">
+          <div className="bg-blue-500/10 p-2 rounded-lg flex">
+            <Handshake size={24} className="text-blue-600" weight="fill" aria-hidden="true" />
           </div>
           Persetujuan Pendanaan Syariah
-        </Modal.Title>
-      </Modal.Header>
-
-      <Modal.Body className="pt-3 px-4 pb-4">
+        </h2>
+        <button
+          type="button"
+          onClick={onHide}
+          className="text-neutral-400 hover:text-neutral-600 transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+      <div className="flex-1 overflow-y-auto px-4 pb-4">
         {/* Nominal Card */}
         <PendanaanNominalHeader
           amount={transaction.amount_requested}
@@ -271,54 +272,48 @@ const PendanaanSyariahApprovalModal = ({
             setNotes={setNotes}
           />
         )}
-      </Modal.Body>
-
-      <Modal.Footer className="border-0 px-4 pb-4 pt-1">
-        <div className="w-100 d-flex flex-column flex-md-row gap-2">
+      </div>
+      <div className="border-t border-neutral-200 px-4 pb-4 pt-3">
+        <div className="w-full flex flex-col md:flex-row gap-2">
           {canApprove ? (
             <>
-              <Button
-                variant="outline-danger"
-                className="flex-grow-1 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center"
+              <button
+                type="button"
                 onClick={handleReject}
                 disabled={loading}
+                className="flex-1 flex items-center justify-center gap-2 border border-danger text-danger font-bold py-2 rounded-xl hover:bg-danger/10 disabled:opacity-60 transition-colors"
               >
-                {loading ? (
-                  <Spinner size="sm" />
-                ) : (
+                {loading ? "Memproses..." : (
                   <>
-                    <X className="me-2" aria-hidden="true" /> Tolak
+                    <X className="mr-2" aria-hidden="true" /> Tolak
                   </>
                 )}
-              </Button>
-              <Button
-                variant="success"
-                className="flex-grow-1 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center border-0 shadow-sm text-white"
+              </button>
+              <button
+                type="button"
                 onClick={handleApprove}
                 disabled={loading}
-                style={{ backgroundColor: "#10b981" }}
+                className="flex-1 flex items-center justify-center gap-2 bg-emerald-500 text-white font-bold py-2 rounded-xl shadow-sm hover:bg-emerald-600 disabled:opacity-60 transition-colors"
               >
-                {loading ? (
-                  <Spinner size="sm" />
-                ) : (
+                {loading ? "Memproses..." : (
                   <>
-                    <Check className="me-2" aria-hidden="true" /> Terima & Lanjutkan
+                    <Check className="mr-2" aria-hidden="true" /> Terima & Lanjutkan
                   </>
                 )}
-              </Button>
+              </button>
             </>
           ) : (
-            <Button
-              variant="light"
-              className="w-100 fw-bold py-2 rounded-3 border text-muted transition-all bg-white"
+            <button
+              type="button"
               onClick={onHide}
+              className="flex-1 flex items-center justify-center gap-2 border border-neutral-300 text-neutral-700 font-bold py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-60 transition-colors"
             >
               Tutup
-            </Button>
+            </button>
           )}
         </div>
-      </Modal.Footer>
-    </Modal>
+      </div>
+    </TailwindModal>
   );
 };
 

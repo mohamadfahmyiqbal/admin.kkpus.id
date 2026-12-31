@@ -1,7 +1,7 @@
 import { useRef } from "react";
-import { Modal, Button, Badge } from "react-bootstrap";
 import { Printer, DownloadSimple } from "phosphor-react";
 import DOMPurify from "dompurify";
+import TailwindModal from "../ui/TailwindModal";
 
 export const TransactionDetailModal = ({
   show,
@@ -171,29 +171,39 @@ const handleDownloadPdf = () => {
 };
 
   return (
-    <Modal show={show} onHide={onHide} centered size="md" backdrop="static">
-      <Modal.Body className="p-0 position-relative">
+    <TailwindModal show={show} onHide={onHide} size="md" className="shadow-lg">
+      <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-4 px-4">
+        <div>
+          <h2 className="font-bold text-neutral-900 text-lg">INVOICE TRANSAKSI</h2>
+          <p className="text-neutral-500 text-sm">Koperasi PUS</p>
+        </div>
         <button
+          type="button"
           onClick={onHide}
-          className="btn-close position-absolute top-0 end-0 m-3"
-          style={{ zIndex: 10 }}
-          aria-label="Close"
-        />
+          className="text-neutral-400 hover:text-neutral-600 transition-colors p-1 rounded-full hover:bg-neutral-100"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+      <div className="flex-1 overflow-y-auto px-4 pb-4">
         <div
-          className="invoice-container p-4 p-md-5 bg-white rounded-3 shadow-sm"
+          className="invoice-container p-4 md:p-5 bg-white rounded-xl shadow-sm border border-neutral-200"
           ref={printRef}
         >
           <div className="text-center mb-4">
-            <h4 className="fw-bold text-dark mb-1">INVOICE TRANSAKSI</h4>
-            <p className="text-muted small mb-0">Koperasi PUS</p>
+            <h2 className="font-bold text-neutral-900 mb-1">INVOICE TRANSAKSI</h2>
+            <p className="text-neutral-500 text-sm mb-0">Koperasi PUS</p>
           </div>
 
-          <div className="d-flex justify-content-center mb-4">
-            <Badge
-              bg={isCompleted ? "success" : "warning"}
-              className="bg-opacity-10 px-3 py-2 rounded-2 text-uppercase fw-bold border border-1"
+          <div className="flex justify-center mb-4">
+            <span
+              className={`inline-block px-3 py-1.5 rounded-md text-xs font-bold uppercase border tracking-widest ${
+                isCompleted
+                  ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                  : "bg-amber-50 text-amber-700 border-amber-200"
+              }`}
               style={{
-                color: isCompleted ? "#047857" : "#b45309",
                 borderColor: isCompleted
                   ? "rgba(4, 120, 87, 0.3)"
                   : "rgba(180, 83, 9, 0.3)",
@@ -201,60 +211,60 @@ const handleDownloadPdf = () => {
               }}
             >
               {isCompleted ? "LUNAS" : "PENDING"}
-            </Badge>
+            </span>
           </div>
 
-          <hr className="border-secondary opacity-25" />
+          <hr className="border-t border-neutral-300/25 my-4" />
 
           <div className="mb-4 mt-4">
-            <div className="d-flex justify-content-between mb-2">
-              <span className="text-muted small">No. Invoice</span>
-              <span className="fw-semibold text-dark small">
+            <div className="flex justify-between mb-2">
+              <span className="text-neutral-500 text-sm">No. Invoice</span>
+              <span className="font-semibold text-neutral-900 text-sm">
                 {transaction.id?.toUpperCase() || transaction.transaction_id?.toUpperCase() || "-"}
               </span>
             </div>
-            <div className="d-flex justify-content-between mb-2">
-              <span className="text-muted small">Waktu</span>
-              <span className="fw-semibold text-dark small">
+            <div className="flex justify-between mb-2">
+              <span className="text-neutral-500 text-sm">Waktu</span>
+              <span className="font-semibold text-neutral-900 text-sm">
                 {formatDate(transaction.date || transaction.created_at)}
               </span>
             </div>
-            <div className="d-flex justify-content-between mb-2">
-              <span className="text-muted small">Anggota</span>
-              <span className="fw-semibold text-dark small">
+            <div className="flex justify-between mb-2">
+              <span className="text-neutral-500 text-sm">Anggota</span>
+              <span className="font-semibold text-neutral-900 text-sm">
                 {transaction.member || transaction.full_name || "-"}
               </span>
             </div>
-            <div className="d-flex justify-content-between mb-2">
-              <span className="text-muted small">ID Anggota</span>
-              <span className="fw-semibold text-dark small">
+            <div className="flex justify-between mb-2">
+              <span className="text-neutral-500 text-sm">ID Anggota</span>
+              <span className="font-semibold text-neutral-900 text-sm">
                 {transaction.member_id?.substring(0, 8) || "-"}
               </span>
             </div>
-            <div className="d-flex justify-content-between mb-2">
-              <span className="text-muted small">Kasir / Teller</span>
-              <span className="fw-semibold text-dark small">Sistem</span>
+            <div className="flex justify-between mb-2">
+              <span className="text-neutral-500 text-sm">Kasir / Teller</span>
+              <span className="font-semibold text-neutral-900 text-sm">Sistem</span>
             </div>
           </div>
 
           <hr
-            className="border-secondary opacity-25 border-dashed"
+            className="border-t border-neutral-300/25 border-dashed my-4"
             style={{ borderStyle: "dashed" }}
           />
 
           <div className="mt-4 mb-4">
-            <h6 className="fw-bold text-muted small text-uppercase mb-3">
+            <h3 className="font-bold text-neutral-500 text-sm uppercase mb-3">
               Rincian Transaksi
-            </h6>
-            <div className="d-flex justify-content-between align-items-center mb-3">
+            </h3>
+            <div className="flex justify-between items-center mb-3">
               <div>
-                <p className="fw-bold text-dark mb-0">
+                <p className="font-bold text-neutral-900 mb-0">
                   {transaction.product_name || transaction.type || "Simpanan"}
                 </p>
-                <small className="text-muted">Kategori: {transaction.type}</small>
+                <p className="text-sm text-neutral-500">Kategori: {transaction.type}</p>
               </div>
-              <div className="text-end">
-                <span className="fw-bold text-dark">
+              <div className="text-right">
+                <span className="font-bold text-neutral-900">
                   {formatRupiah(transaction.amount || 0)}
                 </span>
               </div>
@@ -262,63 +272,67 @@ const handleDownloadPdf = () => {
           </div>
 
           <hr
-            className="border-secondary opacity-25 border-dashed"
+            className="border-t border-neutral-300/25 border-dashed my-4"
             style={{ borderStyle: "dashed" }}
           />
 
           <div className="mt-4">
-            <div className="d-flex justify-content-between align-items-center mb-2">
-              <span className="text-muted small">Subtotal</span>
-              <span className="fw-semibold text-dark small">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-neutral-500 text-sm">Subtotal</span>
+              <span className="font-semibold text-neutral-900 text-sm">
                 {formatRupiah(transaction.amount || 0)}
               </span>
             </div>
-            <div className="d-flex justify-content-between align-items-center mb-3">
-              <span className="text-muted small">Biaya Admin</span>
-              <span className="fw-semibold text-dark small">Rp 0</span>
+            <div className="flex justify-between items-center mb-3">
+              <span className="text-neutral-500 text-sm">Biaya Admin</span>
+              <span className="font-semibold text-neutral-900 text-sm">Rp 0</span>
             </div>
-            <div className="d-flex justify-content-between align-items-center bg-light p-3 rounded-3 mt-3">
-              <span className="fw-bold text-dark">Total Pembayaran</span>
-              <span className="fw-bold text-primary fs-5">
+            <div className="flex justify-between items-center bg-neutral-50 p-3 rounded-xl mt-3">
+              <span className="font-bold text-neutral-900">Total Pembayaran</span>
+              <span className="font-bold text-xl text-blue-600">
                 {formatRupiah(transaction.amount || 0)}
               </span>
             </div>
           </div>
 
           <div className="text-center mt-5">
-            <p className="text-muted small">
+            <p className="text-neutral-500 text-sm">
               Terima kasih telah bertransaksi.
               <br />
               Simpan struk ini sebagai bukti transaksi yang sah.
             </p>
           </div>
         </div>
-      </Modal.Body>
-
-      <Modal.Footer className="border-0 bg-light d-flex justify-content-between rounded-bottom">
-        <Button variant="outline-secondary" onClick={onHide} className="fw-medium px-4">
+      </div>
+      <div className="border-t border-neutral-200 bg-neutral-50 px-4 py-3 flex flex-col sm:flex-row gap-2 justify-between items-center rounded-b-xl">
+        <button
+          type="button"
+          onClick={onHide}
+          className="flex-none border border-neutral-300 text-neutral-700 font-medium rounded-xl px-4 py-2 hover:bg-neutral-100 transition-colors"
+        >
           Tutup
-        </Button>
-        <div className="d-flex gap-2">
-          <Button
-            variant="outline-primary"
+        </button>
+        <div className="flex gap-2">
+          <button
+            type="button"
             onClick={handleDownloadPdf}
-            className="fw-medium px-3 d-flex align-items-center gap-2"
+            className="border border-blue-600 text-blue-600 font-medium rounded-xl px-3 py-2 hover:bg-blue-600 hover:text-white transition-colors flex items-center gap-2"
             title="Download / Simpan sebagai PDF"
           >
             <DownloadSimple size={18} aria-hidden="true" />
             <span>PDF</span>
-          </Button>
-          <Button
-            variant="primary"
+          </button>
+          <button
+            type="button"
             onClick={handlePrint}
-            className="fw-medium px-4 d-flex align-items-center gap-2"
+            className="bg-blue-600 text-white font-medium rounded-xl px-4 py-2 hover:bg-blue-700 transition-colors flex items-center gap-2"
           >
-            <Printer size={18} aria-hidden="true" /> Cetak Invoice
-          </Button>
+            <Printer size={18} aria-hidden="true" />
+            <span>Cetak Invoice</span>
+          </button>
         </div>
-      </Modal.Footer>
-    </Modal>
+      </div>
+    </TailwindModal>
   );
 };
 

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Modal, Row, Col } from "react-bootstrap";
+import TailwindModal from "../../components/ui/TailwindModal";
 import { UserMinus } from "phosphor-react";
 import Swal from "sweetalert2";
 import TerminationMemberInfoSection from "./components/TerminationMemberInfoSection";
@@ -110,40 +110,42 @@ function TerminationReviewModal({
   };
 
   return (
-    <Modal show={show} onHide={onHide} size="xl" centered scrollable>
-      <Modal.Header closeButton className="border-0 bg-light pb-0 pt-4 px-4">
-        <Modal.Title className="fw-bold fs-5 d-flex align-items-center text-dark">
-          <div
-            className="icon-box bg-soft-danger text-danger me-3 d-flex align-items-center justify-content-center"
-            style={{
-              width: "42px",
-              height: "42px",
-              borderRadius: "10px",
-              backgroundColor: "#fee2e2",
-            }}
-          >
+    <TailwindModal show={show} onHide={onHide} size="xl">
+      <div className="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 rounded-t-xl">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-red-100 text-red-500">
             <UserMinus size={18} aria-hidden="true" />
           </div>
           <div>
-            <div>Review Berhenti Keanggotaan</div>
-            <div className="text-muted fw-normal">ID: {termination_id?.substring(0, 8)}...</div>
+            <h2 className="font-bold text-neutral-900 text-sm leading-tight">Review Berhenti Keanggotaan</h2>
+            <div className="text-neutral-500 font-normal text-xs">
+              ID: {termination_id?.substring(0, 8)}...
+            </div>
           </div>
-        </Modal.Title>
-      </Modal.Header>
+        </div>
+        <button
+          type="button"
+          onClick={onHide}
+          className="text-neutral-400 hover:text-neutral-600 transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
 
-      <Modal.Body className="bg-light p-4">
-        <Row>
+      <div className="pt-4 px-4 pb-4 flex-1 overflow-y-auto">
+        <div className="flex flex-col lg:flex-row gap-6">
           {/* Kolom Kiri: Informasi Anggota & Alasan Berhenti */}
-          <Col lg={7}>
+          <div className="w-full lg:w-7/12">
             <TerminationMemberInfoSection data={data} />
             <TerminationReasonSection
               reason={reason}
               supportingDocumentPath={supporting_document_path}
             />
-          </Col>
+          </div>
 
           {/* Kolom Kanan: Ringkasan Hak & Kewajiban Finansial & Timeline Approval */}
-          <Col lg={5}>
+          <div className="w-full lg:w-5/12">
             <TerminationFinancialSummarySection
               financialSummary={financialSummary}
               formatRp={formatRp}
@@ -164,10 +166,10 @@ function TerminationReviewModal({
               processing={processing}
               terminationId={termination_id}
             />
-          </Col>
-        </Row>
-      </Modal.Body>
-    </Modal>
+          </div>
+        </div>
+      </div>
+    </TailwindModal>
   );
 }
 

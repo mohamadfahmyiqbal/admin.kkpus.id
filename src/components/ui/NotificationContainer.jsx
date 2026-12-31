@@ -1,6 +1,11 @@
 import { useNotification } from "../../context/NotificationContext";
-import { Alert, Stack } from "react-bootstrap";
-import { FaCheckCircle, FaExclamationCircle, FaExclamationTriangle, FaInfoCircle, FaTimes } from "react-icons/fa";
+import {
+  FaCheckCircle,
+  FaExclamationCircle,
+  FaExclamationTriangle,
+  FaInfoCircle,
+  FaTimes,
+} from "react-icons/fa";
 import "./NotificationContainer.css";
 
 /**
@@ -16,14 +21,14 @@ const NotificationContainer = () => {
   const getVariantClass = (variant) => {
     switch (variant) {
       case "success":
-        return "alert-success";
+        return "bg-emerald-50 text-emerald-700 border border-emerald-200";
       case "error":
-        return "alert-danger";
+        return "bg-danger/10 text-danger border border-danger/20";
       case "warning":
-        return "alert-warning";
+        return "bg-warning/10 text-warning border border-warning/20";
       case "info":
       default:
-        return "alert-info";
+        return "bg-info/10 text-info border border-info/20";
     }
   };
 
@@ -41,26 +46,26 @@ const NotificationContainer = () => {
     }
   };
 
+  const baseClassName =
+    "notification-alert notification-slide-in border rounded-lg p-3 min-w-[300px] max-w-[420px] shrink-0";
+
   return (
-    <Stack
-      className="notification-container"
-      direction="horizontal"
-      gap={3}
+    <div
+      className="flex flex-wrap gap-4 notification-container"
       role="region"
       aria-live="polite"
       aria-label="Notifikasi"
     >
       {notifications.map((notification) => (
-        <Alert
+        <div
           key={notification.id}
-          variant={getVariantClass(notification.variant)}
-          className="notification-alert notification-slide-in"
-          dismissible={notification.dismissible}
-          onClose={() => removeNotification(notification.id)}
+          className={
+            baseClassName + " " + getVariantClass(notification.variant)
+          }
           style={{ minWidth: "300px", maxWidth: "420px", flexShrink: 0 }}
         >
-          <div className="d-flex align-items-start gap-2">
-            <div className="notification-icon flex-shrink-0 mt-1">
+          <div className="flex items-start gap-2">
+            <div className="notification-icon shrink-0 mt-1">
               {getIcon(notification.variant)}
             </div>
             <div className="notification-message flex-grow-1">
@@ -69,7 +74,7 @@ const NotificationContainer = () => {
             {notification.dismissible && (
               <button
                 type="button"
-                className="btn-close notification-close-btn flex-shrink-0"
+                className="notification-close-btn shrink-0 p-1.5 rounded text-danger hover:bg-danger/10 focus:outline-none focus:ring-2 focus:ring-danger"
                 onClick={() => removeNotification(notification.id)}
                 aria-label="Tutup notifikasi"
               >
@@ -77,9 +82,9 @@ const NotificationContainer = () => {
               </button>
             )}
           </div>
-        </Alert>
+        </div>
       ))}
-    </Stack>
+    </div>
   );
 };
 

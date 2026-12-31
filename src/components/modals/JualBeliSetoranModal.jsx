@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useMemo, memo } from "react";
-import { Modal, Button } from "react-bootstrap";
+import TailwindModal from "../ui/TailwindModal";
 import { Coins } from "phosphor-react";
 import jualBeliService from "../../utils/api/UJualBeli";
 import ManualPaymentApprovalModal from "./ManualPaymentApprovalModal";
@@ -88,29 +88,35 @@ const JualBeliSetoranModal = memo(function JualBeliSetoranModal(
         <style>{`
           .modal-90w { max-width: 90% !important; }
         `}</style>
-        <Modal
+        <TailwindModal
           show={show}
           onHide={onHide}
-          centered
-          dialogClassName="modal-90w"
-          className="border-0 shadow-lg"
+          size="full"
+          className="shadow-lg max-w-[90%]"
         >
-          <Modal.Header closeButton className="border-0 pb-0">
-            <Modal.Title className="fw-bold text-dark d-flex align-items-center gap-2">
-              <Coins size={28} className="text-success" weight="fill" aria-hidden="true" />
+          <div className="border-b border-neutral-200 px-4 pt-4 pb-2 flex items-center justify-between">
+            <h2 className="font-bold text-neutral-900 flex items-center gap-2">
+              <Coins size={28} className="text-green-600" weight="fill" aria-hidden="true" />
               Tabel Setoran
-            </Modal.Title>
-          </Modal.Header>
-
-          <Modal.Body className="pt-4 px-4 pb-4">
+            </h2>
+            <button
+              type="button"
+              onClick={onHide}
+              className="text-neutral-400 hover:text-neutral-600 transition-colors"
+              aria-label="Tutup"
+            >
+              &times;
+            </button>
+          </div>
+          <div className="pt-4 px-4 pb-4 flex-1 overflow-y-auto">
             <div className="mb-3">
-              <h6 className="fw-bold text-dark mb-1">
+              <h6 className="font-bold text-neutral-900 mb-1">
                 {transaction.nama_nasabah ||
                   transaction.member_name ||
                   transaction.user_id ||
                   "Anggota"}
               </h6>
-              <p className="text-muted small mb-0">
+              <p className="text-neutral-500 text-xs mb-0">
                 {transaction.item_name || transaction.item || "-"} •{" "}
                 {transaction.category || "-"}
               </p>
@@ -128,18 +134,18 @@ const JualBeliSetoranModal = memo(function JualBeliSetoranModal(
                 setSelectedVerificationTx(verificationTx)
               }
             />
-          </Modal.Body>
+          </div>
 
-          <Modal.Footer className="border-0 pt-0 pb-4 px-4">
-            <Button
-              variant="light"
-              className="w-100 fw-bold py-2 rounded-3 border text-muted"
+          <div className="border-t border-neutral-200 px-4 pb-4 pt-0">
+            <button
+              type="button"
+              className="w-full font-bold py-2 rounded-xl border text-neutral-500 bg-white hover:bg-neutral-100 transition-colors"
               onClick={onHide}
             >
               Tutup
-            </Button>
-          </Modal.Footer>
-        </Modal>
+            </button>
+          </div>
+        </TailwindModal>
 
         {/* Modal Invoice Detail */}
         <SetoranInvoiceModal

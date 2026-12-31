@@ -1,4 +1,4 @@
-import { Card, Table } from "react-bootstrap";
+
 import { useMemo } from "react";
 import { useDashboardData } from "./hooks/useDashboardData.jsx";
 import { useDashboardModals } from "./hooks/useDashboardModals.jsx";
@@ -12,14 +12,6 @@ const categoryLabel = {
   investasi: "Investasi Halal",
 };
 
-const badgeColor = {
-  registration: "primary",
-  simpanan: "success",
-  jualBeli: "info",
-  program: "danger",
-  tabungan: "warning",
-  investasi: "dark",
-};
 
 const getRowFields = (item, category) => {
   const fields = {
@@ -69,78 +61,95 @@ const ApprovalCenter = () => {
     return result;
   }, [categorizedData]);
 
+  const badgeColors = {
+    registration: "bg-emerald-100 text-emerald-700",
+    simpanan: "bg-emerald-100 text-emerald-700",
+    jualBeli: "bg-blue-100 text-blue-700",
+    program: "bg-red-100 text-red-700",
+    tabungan: "bg-amber-100 text-amber-700",
+    investasi: "bg-neutral-100 text-neutral-700",
+  };
+
   return (
-    <Card className="border-0 shadow-sm h-100">
-      <Card.Header className="bg-white py-3 border-0 d-flex justify-content-between align-items-center">
-        <h5 className="mb-0 fw-bold">Approval Center</h5>
-        <span className="badge bg-secondary rounded-pill px-3 py-2">
+    <div className="border border-neutral-200 shadow-sm rounded-xl bg-white h-100">
+      <div className="bg-white py-4 px-4 border-b border-neutral-200 flex justify-between items-center rounded-t-xl">
+        <h5 className="mb-0 font-bold text-lg">Approval Center</h5>
+        <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-neutral-100 text-neutral-700 text-xs font-semibold">
           {totalPending} Menunggu
         </span>
-      </Card.Header>
-      <Card.Body className="pt-0">
+      </div>
+      <div className="pt-0">
         {loading ? (
-          <div className="text-center py-5 text-muted">
+          <div className="text-center py-5 text-neutral-500">
             Memuat antrian persetujuan...
           </div>
         ) : allItems.length === 0 ? (
-          <div className="text-center py-5 text-muted">
+          <div className="text-center py-5 text-neutral-500">
             <p className="mb-0">Tidak ada antrian persetujuan</p>
           </div>
         ) : (
-          <Table responsive hover className="align-middle small mb-0">
-            <thead className="text-muted text-uppercase">
-              <tr>
-                <th scope="col" className="px-3 py-2 border-0 bg-light rounded-start">
-                  Kategori
-                </th>
-                <th scope="col" className="px-3 py-2 border-0 bg-light">Rincian</th>
-                <th scope="col" className="px-3 py-2 border-0 bg-light">Nominal</th>
-                <th scope="col" className="px-3 py-2 border-0 bg-light">Waktu</th>
-                <th scope="col" className="px-3 py-2 text-end border-0 bg-light rounded-end">
-                  Aksi
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {allItems.map((item) => {
-                const category = item._category;
-                const fields = getRowFields(item, category);
-                const handler = actionHandlers[category];
-                return (
-                  <tr key={item.id || item._category + "-" + item.full_name}>
-                    <td className="px-3 py-3 text-muted border-bottom-0">
-                      <span
-                        className={`badge bg-${badgeColor[category] || "secondary"} rounded-pill`}
-                      >
-                        {categoryLabel[category] || category}
-                      </span>
-                    </td>
-                    <td className="px-3 py-3 fw-semibold text-dark border-bottom-0">
-                      {fields.title}
-                    </td>
-                    <td className="px-3 py-3 fw-semibold text-dark border-bottom-0">
-                      {fields.nominal}
-                    </td>
-                    <td className="px-3 py-3 text-muted border-bottom-0">
-                      {fields.time}
-                    </td>
-                    <td className="px-3 py-3 text-end border-bottom-0">
-                      <button
-                        type="button"
-                        className="btn btn-light btn-sm rounded-pill px-3 py-2 shadow-sm border text-primary"
-                        onClick={() => handler && handler(item)}
-                      >
-                        {fields.actionLabel}
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </Table>
+          <div className="overflow-x-auto">
+            <table className="min-w-full align-middle text-sm mb-0 border-collapse">
+              <thead className="text-neutral-500 uppercase text-xs">
+                <tr>
+                  <th scope="col" className="px-4 py-3 text-left bg-neutral-50 border-b border-neutral-200 rounded-tl-lg">
+                    Kategori
+                  </th>
+                  <th scope="col" className="px-4 py-3 text-left bg-neutral-50 border-b border-neutral-200">
+                    Rincian
+                  </th>
+                  <th scope="col" className="px-4 py-3 text-left bg-neutral-50 border-b border-neutral-200">
+                    Nominal
+                  </th>
+                  <th scope="col" className="px-4 py-3 text-left bg-neutral-50 border-b border-neutral-200">
+                    Waktu
+                  </th>
+                  <th scope="col" className="px-4 py-3 text-right bg-neutral-50 border-b border-neutral-200 rounded-tr-lg">
+                    Aksi
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {allItems.map((item) => {
+                  const category = item._category;
+                  const fields = getRowFields(item, category);
+                  const handler = actionHandlers[category];
+                  return (
+                    <tr key={item.id || item._category + "-" + item.full_name}>
+                      <td className="px-4 py-4 text-neutral-600 border-b border-neutral-100">
+                        <span
+                          className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold ${badgeColors[category] || "bg-neutral-100 text-neutral-700"}`}
+                        >
+                          {categoryLabel[category] || category}
+                        </span>
+                      </td>
+                      <td className="px-4 py-4 font-semibold text-neutral-900 border-b border-neutral-100">
+                        {fields.title}
+                      </td>
+                      <td className="px-4 py-4 font-semibold text-neutral-900 border-b border-neutral-100">
+                        {fields.nominal}
+                      </td>
+                      <td className="px-4 py-4 text-neutral-500 border-b border-neutral-100">
+                        {fields.time}
+                      </td>
+                      <td className="px-4 py-4 text-right border-b border-neutral-100">
+                        <button
+                          type="button"
+                          className="inline-flex items-center gap-1 px-3 py-2 rounded-full border border-neutral-300 bg-white text-emerald-600 font-semibold text-xs shadow-sm hover:bg-neutral-50 transition-colors"
+                          onClick={() => handler && handler(item)}
+                        >
+                          {fields.actionLabel}
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
-      </Card.Body>
-    </Card>
+      </div>
+    </div>
   );
 };
 

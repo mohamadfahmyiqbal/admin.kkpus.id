@@ -1,9 +1,8 @@
 import { useState, useEffect, useMemo, useCallback, useDeferredValue, Suspense, lazy, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
-import { Card, Button } from "react-bootstrap";
-import { Plus } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../utils/api/common";
+import { Plus } from "phosphor-react";
 import exportToExcel from "../../utils/helpers/exportToExcel";
 import MembersHeader from "./components/MembersHeader";
 import MembersStats from "./components/MembersStats";
@@ -251,7 +250,6 @@ const MembersPage = () => {
         "Hubungan": ec.relation || "-",
         "Nama Bank": bank.bank_name || "-",
         "Nomor Rekening": bank.bank_account_no || "-",
-        "Nama Pemilik Rekening": bank.account_holder || "-",
       };
     });
 
@@ -269,9 +267,9 @@ const MembersPage = () => {
       title: "Konfirmasi Hard Delete Anggota",
       html: `
         <div class="text-start small">
-          <p class="text-danger fw-bold mb-1">PERINGATAN: Tindakan ini permanen!</p>
-          <p class="text-muted mb-2">Seluruh data profil dan relasi anggota akan dihapus secara fisik dan dicatat dalam log audit aktivitas.</p>
-          <p class="mb-1 fw-semibold text-dark">Pastikan sesi Anda masih valid sebelum melanjutkan.</p>
+          <p class="text-red-500 font-bold mb-1">PERINGATAN: Tindakan ini permanen!</p>
+          <p class="text-neutral-500 mb-2">Seluruh data profil dan relasi anggota akan dihapus secara fisik dan dicatat dalam log audit aktivitas.</p>
+          <p class="mb-1 font-semibold text-neutral-900">Pastikan sesi Anda masih valid sebelum melanjutkan.</p>
         </div>
       `,
       icon: "warning",
@@ -309,9 +307,9 @@ const MembersPage = () => {
       title: "Konfirmasi Hard Delete Massal",
       html: `
         <div class="text-start small">
-          <p class="text-danger fw-bold mb-1">PERINGATAN: Menghapus ${selectedMemberIds.length} Anggota Sekaligus!</p>
-          <p class="text-muted mb-2">Seluruh data profil dan relasi anggota terpilih akan dihapus permanen. Tindakan ini akan dicatat ke log audit sistem.</p>
-          <p class="mb-1 fw-semibold text-dark">Pastikan sesi Anda masih valid sebelum melanjutkan.</p>
+          <p class="text-red-500 font-bold mb-1">PERINGATAN: Menghapus ${selectedMemberIds.length} Anggota Sekaligus!</p>
+          <p class="text-neutral-500 mb-2">Seluruh data profil dan relasi anggota terpilih akan dihapus permanen. Tindakan ini akan dicatat ke log audit sistem.</p>
+          <p class="mb-1 font-semibold text-neutral-900">Pastikan sesi Anda masih valid sebelum melanjutkan.</p>
         </div>
       `,
       icon: "warning",
@@ -377,20 +375,20 @@ const MembersPage = () => {
         onDeleteBatch={handleDeleteBatch}
       />
 
-      <Button
-        variant="primary"
-        className="mb-3"
+      <button
+        type="button"
+        className="bg-navy-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-navy-600 transition-colors mb-3 flex items-center gap-2"
         onClick={handleAddMember}
         aria-label="Tambah anggota baru"
       >
         <Plus size={18} weight="bold" aria-hidden="true" />
         Tambah Anggota
-      </Button>
+      </button>
 
       <MembersStats members={members} loading={loading} />
 
-      <Card className="border-0 shadow-sm rounded-4">
-        <Card.Body className="p-3 p-md-4">
+      <div className="border rounded-xl shadow-sm mb-4 bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700">
+        <div className="p-3 p-md-4">
           <MembersTable
             loading={loading}
             members={processedMembers}
@@ -417,10 +415,19 @@ const MembersPage = () => {
             onEditMember={handleEditMember}
             tableHeadingRef={tableHeadingRef}
           />
-        </Card.Body>
-      </Card>
+        </div>
+      </div>
 
-      <Suspense fallback={<div className="text-center py-4"><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Memuat...</span></div></div>}>
+      <Suspense fallback={
+        <div className="text-center py-4">
+          <div
+            className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin mr-2 text-navy-500 opacity-75"
+            role="status"
+            aria-hidden="true"
+          />{" "}
+          <span className="visually-hidden">Memuat...</span>
+        </div>
+      }>
         {showDetailModal && (
           <MemberDetailModal
             show={showDetailModal}

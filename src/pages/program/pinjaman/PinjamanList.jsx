@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useMemo } from "react";
-import { Card, Tab, Nav, Button } from "react-bootstrap";
 import Swal from "sweetalert2";
 import dashboardService from "../../../utils/api/UDashboard";
 import jualBeliService from "../../../utils/api/UJualBeli";
@@ -264,89 +263,74 @@ const PinjamanList = () => {
   };
 
   return (
-    <div className="simpanan-dashboard py-4 px-3 px-md-4">
-      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
+    <div className="simpanan-dashboard py-4 px-3 md:px-4">
+      <div className="flex flex-col md:flex-row justify-between md:items-center mb-4 gap-3 animate-fade-in">
         <div>
-          <p className="text-muted small mb-0">
+          <p className="text-neutral-500 text-xs mb-0">
             Kelola dan pantau transaksi pinjaman lunak anggota.
           </p>
         </div>
       </div>
 
-      <Card className="border-0 shadow-sm rounded-4 overflow-hidden animate-fade-in h-100" aria-busy={loading}>
-        <Card.Body className="p-0">
-          <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
-            <div className="global-tabs-wrapper mb-3 px-4 pt-3">
-              <Nav
-                variant="pills"
-                className="global-tabs border-0 flex-nowrap"
-                activeKey={activeTab}
-                role="tablist"
-                aria-label="Tab Pinjaman"
-              >
-                <Nav.Link
-                  as={Button}
-                  eventKey="list"
-                  className="fw-medium"
-                  role="tab"
-                  aria-selected={activeTab === "list"}
+      <div className="border shadow-sm rounded-xl overflow-hidden animate-fade-in h-full" aria-busy={loading}>
+        <div className="p-0">
+          <div role="tablist" aria-label="Tab Pinjaman" className="global-tabs border-0 flex-nowrap overflow-x-auto mb-3 px-4 pt-3">
+            <button
+              role="tab"
+              aria-selected={activeTab === "list"}
+              onClick={() => setActiveTab("list")}
+              className={`font-medium inline-flex items-center px-3 py-2 rounded-lg transition-colors ${activeTab === "list" ? "bg-navy-600 text-white shadow-sm" : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"}`}
+            >
+              Daftar Pinjaman
+            </button>
+            <button
+              role="tab"
+              aria-selected={activeTab === "approval"}
+              onClick={() => setActiveTab("approval")}
+              className={`font-medium inline-flex items-center gap-2 px-3 py-2 rounded-lg transition-colors ${activeTab === "approval" ? "bg-navy-600 text-white shadow-sm" : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"}`}
+            >
+              <span>Approval</span>
+              {pendingApprovals.length > 0 && (
+                <span
+                  className="badge rounded-full bg-danger text-white text-[10px] px-2 py-0.5"
+                  aria-label={`${pendingApprovals.length} persetujuan menunggu`}
                 >
-                  Daftar Pinjaman
-                </Nav.Link>
-                <Nav.Link
-                  as={Button}
-                  eventKey="approval"
-                  className="fw-medium d-flex align-items-center gap-2"
-                  role="tab"
-                  aria-selected={activeTab === "approval"}
-                >
-                  <span>Approval</span>
-                  {pendingApprovals.length > 0 && (
-                    <span
-                      className="badge rounded-pill bg-danger"
-                      style={{ fontSize: "11px" }}
-                      aria-label={`${pendingApprovals.length} persetujuan menunggu`}
-                    >
-                      {pendingApprovals.length}
-                    </span>
-                  )}
-                </Nav.Link>
-              </Nav>
-            </div>
+                  {pendingApprovals.length}
+                </span>
+              )}
+            </button>
+          </div>
 
-            <Tab.Content>
-              {/* Tab 1: Daftar Pinjaman */}
-              <Tab.Pane eventKey="list">
-                <PinjamanListHeader
-                  onRefresh={fetchData}
-                  loading={loading}
-                  onOpenImport={() => setShowImportModal(true)}
-                  onExport={handleExportPinjaman}
-                  hasData={transactions && transactions.length > 0}
-                />
-                <PinjamanTable
-                  loading={loading}
-                  filteredTransactions={transactions}
-                  filters={filters}
-                  setFilters={setFilters}
-                  formatCurrency={formatCurrency}
-                  onViewInvoice={handleViewInvoice}
-                  onViewTransaksi={handleViewTransaksi}
-                />
-              </Tab.Pane>
-
-              {/* Tab 2: Approval */}
-              <Tab.Pane eventKey="approval">
-                <PinjamanApprovalTable
-                  loading={loading}
-                  pendingApprovals={pendingApprovals}
-                  onProcessApproval={handleProcessApproval}
-                />
-              </Tab.Pane>
-            </Tab.Content>
-          </Tab.Container>
-        </Card.Body>
-      </Card>
+          {/* Tab panels */}
+          {activeTab === "list" && (
+            <>
+              <PinjamanListHeader
+                onRefresh={fetchData}
+                loading={loading}
+                onOpenImport={() => setShowImportModal(true)}
+                onExport={handleExportPinjaman}
+                hasData={transactions && transactions.length > 0}
+              />
+              <PinjamanTable
+                loading={loading}
+                filteredTransactions={transactions}
+                filters={filters}
+                setFilters={setFilters}
+                formatCurrency={formatCurrency}
+                onViewInvoice={handleViewInvoice}
+                onViewTransaksi={handleViewTransaksi}
+              />
+            </>
+          )}
+          {activeTab === "approval" && (
+            <PinjamanApprovalTable
+              loading={loading}
+              pendingApprovals={pendingApprovals}
+              onProcessApproval={handleProcessApproval}
+            />
+          )}
+        </div>
+      </div>
 
       {/* Program Approval Modal */}
       <ProgramApprovalModal

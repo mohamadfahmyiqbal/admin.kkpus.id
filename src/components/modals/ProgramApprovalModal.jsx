@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { Modal } from "react-bootstrap";
 import { CheckCircle } from "phosphor-react";
+import TailwindModal from "../ui/TailwindModal";
 import Swal from "sweetalert2";
 import approvalService from "../../utils/api/UApproval";
 import ProgramNominalCard from "./program/ProgramNominalCard";
@@ -205,15 +205,22 @@ const ProgramApprovalModal = ({
       : defaultSteps;
 
   return (
-    <Modal show={show} onHide={onHide} centered size="md" className="border-0 shadow-lg">
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fw-bold text-dark d-flex align-items-center gap-2">
-          <CheckCircle size={28} className="text-primary" weight="fill" aria-hidden="true" />
+    <TailwindModal show={show} onHide={onHide} size="md" className="shadow-lg">
+      <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-3 px-4">
+        <h2 className="font-bold text-neutral-900 text-lg flex items-center gap-2">
+          <CheckCircle size={28} className="text-blue-600" weight="fill" aria-hidden="true" />
           Detail & Approval Program
-        </Modal.Title>
-      </Modal.Header>
-
-      <Modal.Body className="pt-4 px-4">
+        </h2>
+        <button
+          type="button"
+          onClick={onHide}
+          className="text-neutral-400 hover:text-neutral-600 transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+      <div className="flex-1 overflow-y-auto px-4 pb-4">
         <ProgramNominalCard
           amount={transaction.amount_requested || transaction.principal_amount}
           formatCurrency={formatCurrency}
@@ -239,7 +246,7 @@ const ProgramApprovalModal = ({
             onFileChange={handleFileChange}
           />
         )}
-      </Modal.Body>
+      </div>
 
       <ProgramApprovalFooter
         isMyStep={isMyStep}
@@ -248,7 +255,7 @@ const ProgramApprovalModal = ({
         onReject={handleReject}
         onHide={onHide}
       />
-    </Modal>
+    </TailwindModal>
   );
 };
 

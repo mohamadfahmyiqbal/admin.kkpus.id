@@ -1,9 +1,5 @@
-import { Card, Button, ListGroup } from "react-bootstrap";
 import { Clock } from "phosphor-react";
 import "../Dashboard.css";
-
-const validTypes = ["primary", "success", "warning", "danger", "info", "dark"];
-const badgeType = (type) => (validTypes.includes(type) ? type : "primary");
 
 const typeLabels = {
   primary: "Utama",
@@ -14,55 +10,62 @@ const typeLabels = {
   dark: "Lainnya",
 };
 
+const typeBadgeClasses = {
+  primary: "bg-emerald-100 text-emerald-700",
+  success: "bg-emerald-100 text-emerald-700",
+  warning: "bg-amber-100 text-amber-700",
+  danger: "bg-red-100 text-red-700",
+  info: "bg-blue-100 text-blue-700",
+  dark: "bg-neutral-100 text-neutral-700",
+};
+
 const DashboardNotificationsCard = ({
   notifications = [],
   onOpenNotifications = () => {},
 }) => {
   return (
-    <Card
-      className="border-0 shadow-sm h-100 d-flex flex-column"
+    <div
+      className="shadow-sm rounded-lg bg-white h-100 flex flex-col"
       role="region"
       aria-label="Notifikasi Sistem"
     >
-      <Card.Header
-        className="bg-white py-3 border-0 d-flex align-items-center justify-content-between"
+      <div
+        className="bg-white py-3 px-4 border-b border-neutral-200 flex items-center justify-between rounded-t-lg"
       >
-        <h5 className="mb-0 fw-bold small">Notifikasi Sistem</h5>
+        <h5 className="mb-0 font-semibold small text-neutral-800">
+          Notifikasi Sistem
+        </h5>
         <span className="visually-hidden">
           {notifications.length} notifikasi
         </span>
-      </Card.Header>
-      <Card.Body className="p-0 d-flex flex-column h-100">
+      </div>
+      <div className="p-0 flex-1 flex flex-col h-100">
         {notifications.length === 0 ? (
-          <div className="flex-grow-1 d-flex flex-column align-items-center justify-content-center py-4">
+          <div className="flex-grow-1 flex flex-col items-center justify-center py-4">
             <div className="dashboard-notif-card-empty-icon" aria-hidden="true">
               <Clock size={24} weight="regular" />
             </div>
-            <p className="dashboard-notif-card-empty-title mb-0">
+            <p className="dashboard-notif-card-empty-title mb-0 text-lg font-semibold text-neutral-600">
               Tidak ada notifikasi
             </p>
-            <p className="dashboard-notif-card-empty-sub mb-0 mt-1">
+            <p className="dashboard-notif-card-empty-sub mb-0 mt-1 text-sm text-neutral-500">
               Semua notifikasi Anda telah dibaca
             </p>
           </div>
         ) : (
-          <ListGroup
-            variant="flush"
+          <ul
+            role="list"
             className="flex-grow-1 overflow-auto dashboard-notif-card-list"
             aria-label="Daftar notifikasi sistem"
             aria-live="polite"
           >
             {notifications.map((n) => (
-              <ListGroup.Item
+              <li
                 key={n.id}
-                className="border-0 border-bottom px-3 py-3 bg-transparent dashboard-notif-card-item"
+                className="border-b border-neutral-100 px-3 py-3 bg-transparent"
               >
                 <div
-                  className={`dashboard-notif-card-badge bg-${badgeType(
-                    n.type
-                  )} bg-opacity-10 text-${badgeType(
-                    n.type
-                  )}`}
+                  className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs font-semibold ${typeBadgeClasses[n.type] || typeBadgeClasses.primary}`}
                   title={n.type}
                   aria-label={typeLabels[n.type] || n.type}
                 >
@@ -72,42 +75,36 @@ const DashboardNotificationsCard = ({
                   </span>
                 </div>
                 <div className="flex-grow-1 overflow-hidden">
-                  <div className="d-flex justify-content-between align-items-start mb-1">
+                  <div className="flex justify-between items-start mb-1">
                     <h6
-                      className="mb-0 fw-bold small dashboard-notif-card-title text-truncate"
+                      className="mb-0 font-semibold text-sm dashboard-notif-card-title truncate"
                       title={n.title}
                     >
                       {n.title}
                     </h6>
-                    <small className="text-muted small ms-2 flex-shrink-0 dashboard-notif-card-time">
+                    <small className="text-neutral-500 text-xs ml-2 flex-shrink-0">
                       {n.time}
                     </small>
                   </div>
-                  <p
-                    className="mb-0 dashboard-notif-card-body text-truncate"
-                    title={n.body}
-                  >
+                  <p className="mb-0 text-neutral-600 truncate" title={n.body}>
                     {n.body}
                   </p>
                 </div>
-              </ListGroup.Item>
+              </li>
             ))}
-          </ListGroup>
+          </ul>
         )}
-        <div className="p-2 text-center border-top">
-          <Button
+        <div className="p-2 text-center border-t border-neutral-200">
+          <button
             type="button"
-            variant="link"
-            size="sm"
-            className="w-100 fw-bold text-decoration-none py-2 dashboard-notif-card-footer-btn"
-            style={{ minHeight: "44px" }}
+            className="w-full py-2 text-xs font-semibold text-emerald-600 hover:underline min-h-[44px]"
             onClick={onOpenNotifications}
           >
             Buka Semua Notifikasi
-          </Button>
+          </button>
         </div>
-      </Card.Body>
-    </Card>
+      </div>
+    </div>
   );
 };
 

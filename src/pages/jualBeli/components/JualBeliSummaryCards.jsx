@@ -1,121 +1,114 @@
-
-import { Row, Col, Card } from "react-bootstrap";
 import { Handshake, TrendUp, Bank, Clock } from "phosphor-react";
 
 const JualBeliSummaryCards = ({ summary, formatRp }) => {
   return (
-    <Row className="g-3 mb-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-4">
       {/* 1. Total Pembiayaan */}
-      <Col md={3} sm={6}>
-        <Card className="border-0 shadow-sm rounded-4 h-100 summary-card bg-white position-relative overflow-hidden transition-all">
-          <Card.Body className="p-3 d-flex flex-column justify-content-between">
+      <div>
+        <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm h-full overflow-hidden transition-all duration-150 summary-card">
+          <div className="p-4 flex flex-col justify-between">
             <div className="d-flex align-items-center justify-content-between mb-2">
-              <span className="text-muted fw-bold text-uppercase" style={{ fontSize: "11px", letterSpacing: "0.5px" }}>
+              <span className="text-neutral-500 font-bold uppercase text-[11px] tracking-wider">
                 Total Pembiayaan
               </span>
-              <div 
-                className="d-flex align-items-center justify-content-center rounded-3 bg-primary bg-opacity-10 text-primary"
-                style={{ width: "36px", height: "36px" }}
-              >
+              <div className="flex items-center justify-center rounded-lg bg-navy-600/10 text-navy-600" style={{ width: "36px", height: "36px" }}>
                 <Handshake size={20} weight="fill" aria-hidden="true" />
               </div>
             </div>
             <div>
-              <h4 className="fw-bold text-dark mb-1 font-outfit" style={{ letterSpacing: "-0.5px" }}>
+              <h3 className="font-bold text-neutral-900 mb-1 font-inter" style={{ letterSpacing: "-0.5px" }}>
                 {formatRp(summary.pembiayaanAktif)}
-              </h4>
-              <span className="text-muted small" style={{ fontSize: "11px" }}>
+              </h3>
+              <span className="text-neutral-500 text-xs" style={{ fontSize: "11px" }}>
                 Akumulasi pembiayaan aktif & lunas
               </span>
             </div>
-          </Card.Body>
-        </Card>
-      </Col>
+          </div>
+        </div>
+      </div>
 
       {/* 2. Laba Berjalan */}
-      <Col md={3} sm={6}>
-        <Card className="border-0 shadow-sm rounded-4 h-100 summary-card bg-white position-relative overflow-hidden transition-all">
-          <Card.Body className="p-3 d-flex flex-column justify-content-between">
-            <div className="d-flex align-items-center justify-content-between mb-2">
-              <span className="text-muted fw-bold text-uppercase" style={{ fontSize: "11px", letterSpacing: "0.5px" }}>
+      <div>
+        <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm h-full overflow-hidden transition-all duration-150 summary-card">
+          <div className="p-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-neutral-500 font-bold uppercase text-[11px] tracking-wider">
                 Laba Berjalan
               </span>
-              <div 
-                className="d-flex align-items-center justify-content-center rounded-3 bg-success bg-opacity-10 text-success"
-                style={{ width: "36px", height: "36px" }}
-              >
+              <div className="flex items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600" style={{ width: "36px", height: "36px" }}>
                 <TrendUp size={20} weight="bold" aria-hidden="true" />
               </div>
             </div>
             <div>
-              <h4 className="fw-bold text-success mb-1 font-outfit" style={{ letterSpacing: "-0.5px" }}>
+              <h3 className="font-bold text-emerald-600 mb-1 font-inter" style={{ letterSpacing: "-0.5px" }}>
                 {formatRp(summary.labaBerjalan)}
-              </h4>
-              <span className="text-muted small" style={{ fontSize: "11px" }}>
+              </h3>
+              <span className="text-neutral-500 text-xs" style={{ fontSize: "11px" }}>
                 Total keuntungan margin
               </span>
             </div>
-          </Card.Body>
-        </Card>
-      </Col>
+          </div>
+        </div>
+      </div>
 
       {/* 3. Total DP */}
-      <Col md={3} sm={6}>
-        <Card className="border-0 shadow-sm rounded-4 h-100 summary-card bg-white position-relative overflow-hidden transition-all">
-          <Card.Body className="p-3 d-flex flex-column justify-content-between">
-            <div className="d-flex align-items-center justify-content-between mb-2">
-              <span className="text-muted fw-bold text-uppercase" style={{ fontSize: "11px", letterSpacing: "0.5px" }}>
+      <div>
+        <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm h-full overflow-hidden transition-all duration-150 summary-card">
+          <div className="p-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-neutral-500 font-bold uppercase text-[11px] tracking-wider">
                 Total DP Diterima
               </span>
-              <div 
-                className="d-flex align-items-center justify-content-center rounded-3 bg-info bg-opacity-10 text-info"
-                style={{ width: "36px", height: "36px" }}
-              >
+              <div className="flex items-center justify-center rounded-lg bg-[#0ea5e9]/10 text-[#0ea5e9]" style={{ width: "36px", height: "36px" }}>
                 <Bank size={20} weight="fill" aria-hidden="true" />
               </div>
             </div>
             <div>
-              <h4 className="fw-bold text-info mb-1 font-outfit" style={{ letterSpacing: "-0.5px" }}>
+              <h3 className="font-bold text-[#0ea5e9] mb-1 font-inter" style={{ letterSpacing: "-0.5px" }}>
                 {formatRp(summary.dpDiterima)}
-              </h4>
-              <span className="text-muted small" style={{ fontSize: "11px" }}>
+              </h3>
+              <span className="text-neutral-500 text-xs" style={{ fontSize: "11px" }}>
                 Uang muka masuk terverifikasi
               </span>
             </div>
-          </Card.Body>
-        </Card>
-      </Col>
+          </div>
+        </div>
+      </div>
 
       {/* 4. Menunggu Persetujuan */}
-      <Col md={3} sm={6}>
-        <Card className={`border-0 shadow-sm rounded-4 h-100 summary-card position-relative overflow-hidden transition-all ${
-          summary.pendingCount > 0 ? "bg-warning bg-opacity-10 border border-warning border-opacity-25" : "bg-white"
-        }`}>
-          <Card.Body className="p-3 d-flex flex-column justify-content-between">
-            <div className="d-flex align-items-center justify-content-between mb-2">
-              <span className={`fw-bold text-uppercase ${summary.pendingCount > 0 ? "text-warning" : "text-muted"}`} style={{ fontSize: "11px", letterSpacing: "0.5px" }}>
+      <div>
+        <div
+          className={`bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm h-full overflow-hidden transition-all duration-150 summary-card ${
+            summary.pendingCount > 0
+              ? "bg-[#f59e0b]/10 border border-[#f59e0b]/25"
+              : ""
+          }`}
+        >
+          <div className="p-4 flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-2">
+              <span
+                className={`font-bold uppercase text-[11px] tracking-wider ${
+                  summary.pendingCount > 0 ? "text-[#f59e0b]" : "text-neutral-500"
+                }`}
+              >
                 Menunggu Persetujuan
               </span>
-              <div 
-                className="d-flex align-items-center justify-content-center rounded-3 bg-warning bg-opacity-20 text-warning"
-                style={{ width: "36px", height: "36px" }}
-              >
+              <div className="flex items-center justify-center rounded-lg bg-[#f59e0b]/20 text-[#f59e0b]" style={{ width: "36px", height: "36px" }}>
                 <Clock size={20} weight="bold" aria-hidden="true" />
               </div>
             </div>
             <div>
-              <h4 className="fw-bold text-warning mb-1 font-outfit" style={{ letterSpacing: "-0.5px" }}>
-                {summary.pendingCount}{" "}
-                <span className="fs-6 fw-normal text-muted">Pengajuan</span>
-              </h4>
-              <span className="text-muted small" style={{ fontSize: "11px" }}>
+              <h3 className="font-bold text-[#f59e0b] mb-1 font-inter" style={{ letterSpacing: "-0.5px" }}>
+                {summary.pendingCount} <span className="text-sm font-normal text-neutral-500">Pengajuan</span>
+              </h3>
+              <span className="text-neutral-500 text-xs" style={{ fontSize: "11px" }}>
                 {summary.pendingCount > 0 ? "Perlu ditinjau segera" : "Semua pengajuan telah diproses"}
               </span>
             </div>
-          </Card.Body>
-        </Card>
-      </Col>
-    </Row>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 

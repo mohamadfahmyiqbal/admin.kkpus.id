@@ -1,7 +1,13 @@
-
-import { Row, Col, Card, Form, Button, Spinner } from "react-bootstrap";
 import { Check, X } from "phosphor-react";
 import ApprovalPlaceholder from "../../../components/ui/ApprovalPlaceholder";
+
+const Spinner = ({ className = "" }) => (
+  <div
+    className={`w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin ${className}`}
+    role="status"
+    aria-hidden="true"
+  />
+);
 
 const MemberApprovalWorkflowSection = ({
   data,
@@ -58,21 +64,20 @@ const MemberApprovalWorkflowSection = ({
 
   return (
     <>
-      <h6 className="fw-bold mb-3 text-dark mt-4">6. Tindakan Persetujuan (Step Approval)</h6>
-      <Card className="border-0 shadow-sm rounded-4 p-4 mb-2" style={{ borderColor: "#f1f5f9" }}>
+      <h6 className="font-bold mb-3 mt-4 text-neutral-900">
+        6. Tindakan Persetujuan (Step Approval)
+      </h6>
+      <div className="border rounded-xl shadow-sm p-4 mb-2 bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700">
         <div className="text-center mb-4">
-          <h6
-            className="fw-bold small text-uppercase text-secondary tracking-wider mb-1"
-            style={{ letterSpacing: "2px" }}
-          >
+          <h6 className="font-bold text-xs uppercase tracking-wider mb-1 text-neutral-500" style={{ letterSpacing: "2px" }}>
             Alur Persetujuan
           </h6>
-          <div className="mx-auto" style={{ width: "30px", height: "2px", background: "#cbd5e1" }} />
+          <div className="mx-auto w-8 h-[2px] bg-neutral-300 dark:bg-neutral-600" />
         </div>
 
-        <div className="position-relative mb-5 mt-2">
+        <div className="relative mb-5 mt-2">
           <div
-            className="position-absolute d-none d-md-block"
+            className="absolute hidden md:block"
             style={{
               top: "32px",
               left: "15%",
@@ -82,10 +87,7 @@ const MemberApprovalWorkflowSection = ({
               zIndex: 0,
             }}
           />
-          <div
-            className="d-flex justify-content-between align-items-start position-relative"
-            style={{ zIndex: 1, width: "100%" }}
-          >
+          <div className="flex justify-between items-start relative z-10 w-full">
             {steps.map((step, idx) => {
               const roleName = step.verifierRole?.role_name || `Langkah ${step.step_order}`;
               const status = parseBool(getApprovedStatus(roleName));
@@ -131,69 +133,86 @@ const MemberApprovalWorkflowSection = ({
         </div>
 
         <div className="mt-3">
-          <Form.Group>
-            <Form.Label htmlFor="member-note" className="small fw-bold text-dark">Catatan / Pesan</Form.Label>
-            <Form.Control aria-label="Filter Tambahkan catatan untuk anggota, pengawas, ketua, atau bendahara"
-              as="textarea"
+          <div className="mb-2">
+            <label htmlFor="member-note" className="text-xs font-bold text-neutral-900 block mb-1">
+              Catatan / Pesan
+            </label>
+            <textarea
+              id="member-note"
+              aria-label="Tambahkan catatan untuk anggota, pengawas, ketua, atau bendahara"
               rows={3}
               placeholder="Tambahkan catatan untuk anggota, pengawas, ketua, atau bendahara..."
               value={note}
               onChange={(e) => setNote(e.target.value)}
+              className="w-full px-3 py-2 text-sm border border-neutral-300 dark:border-neutral-600 rounded-lg bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-navy-500 outline-none transition-colors"
             />
-          </Form.Group>
+          </div>
         </div>
 
-        <div className="mt-4 border-top pt-4">
-          <span className="text-muted small fw-medium d-block mb-3 text-center">
+        <div className="mt-4 border-t pt-4 border-neutral-200 dark:border-neutral-700">
+          <span className="text-neutral-500 text-xs font-medium block mb-3 text-center">
             Tahap Verifikasi Saat Ini:{" "}
-            <span className="fw-bold text-primary">
+            <span className="font-bold text-navy-500">
               {currentStep?.step_name || "Menunggu Persetujuan"}
             </span>
             {isBendaharaStep && !hasUploadedPayment && (
-              <div className="alert alert-warning py-2 px-3 small mt-2 mb-0 rounded-3 text-center">
+              <div className="mt-2 p-2 px-3 text-xs rounded-lg bg-amber-50 border border-amber-200 text-amber-700 text-center">
                 ⚠️ Anggota belum melakukan konfirmasi & upload bukti pembayaran simpanan pokok/wajib. Tombol persetujuan Bendahara akan aktif setelah bukti transfer diunggah.
               </div>
             )}
           </span>
-          <Row className="w-100 m-0">
+          <div className="w-full flex flex-col md:flex-row">
             {canApprove ? (
               <>
-                <Col md={6} className="ps-0 pe-2 mb-2 mb-md-0">
-                  <Button
-                    variant="outline-danger"
-                    className="w-100 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center"
+                <div className="w-full md:w-1/2 md:pr-1 mb-2 md:mb-0">
+                  <button
+                    type="button"
+                    className="w-full font-bold py-2 rounded-lg flex items-center justify-center border border-red-500 text-red-500 hover:bg-red-50 hover:text-red-700 transition-colors disabled:opacity-50 disabled:pointer-events-none"
                     onClick={() => onReject(data?.registration_id, currentStep?.approval_step_id, note)}
                     disabled={processing}
                   >
-                    {processing ? <Spinner size="sm" /> : <><X className="me-2" aria-hidden="true" /> Tolak</>}
-                  </Button>
-                </Col>
-                <Col md={6} className="pe-0 ps-2">
-                  <Button
-                    variant="success"
-                    className="w-100 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center border-0 shadow-sm"
+                    {processing ? (
+                      <Spinner />
+                    ) : (
+                      <>
+                        <X className="me-2 w-4 h-4" aria-hidden="true" />
+                        Tolak
+                      </>
+                    )}
+                  </button>
+                </div>
+                <div className="w-full md:w-1/2 md:pl-1">
+                  <button
+                    type="button"
+                    className="w-full font-bold py-2 rounded-lg flex items-center justify-center bg-emerald-500 text-white hover:bg-emerald-600 shadow-sm disabled:opacity-50 disabled:pointer-events-none transition-colors"
                     onClick={() => onApprove(data?.registration_id, currentStep?.approval_step_id, note)}
                     disabled={processing}
-                    style={{ backgroundColor: "#10b981" }}
                   >
-                    {processing ? <Spinner size="sm" /> : <><Check className="me-2" aria-hidden="true" /> Terima & Lanjutkan</>}
-                  </Button>
-                </Col>
+                    {processing ? (
+                      <Spinner />
+                    ) : (
+                      <>
+                        <Check className="me-2 w-4 h-4" aria-hidden="true" />
+                        Terima & Lanjutkan
+                      </>
+                    )}
+                  </button>
+                </div>
               </>
             ) : (
-              <Col md={12} className="px-0">
-                <Button
-                  variant="light"
-                  className="w-100 fw-bold py-2 rounded-3 border text-muted transition-all"
+              <div className="w-full">
+                <button
+                  type="button"
+                  className="w-full font-bold py-2 rounded-lg border text-neutral-500 transition-all disabled:opacity-50 disabled:pointer-events-none"
                   onClick={onHide}
                 >
                   Tutup
-                </Button>
-              </Col>
+                </button>
+              </div>
             )}
-          </Row>
+          </div>
         </div>
-      </Card>
+      </div>
     </>
   );
 };

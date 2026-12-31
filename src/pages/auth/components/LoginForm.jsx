@@ -1,12 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import {
-  Form,
-  Button,
-  FormControl,
-  FormLabel,
-  FormText,
-  Card,
-} from "react-bootstrap";
+
 import {
   FaEye,
   FaEyeSlash,
@@ -134,7 +127,7 @@ const LoginForm = () => {
       className="pbs-login-card-wrapper w-100 pbs-login-card-anim order-1 order-md-2"
       data-testid="login-card-wrapper"
     >
-      <Card className="pbs-glass-card w-100" data-testid="login-card">
+      <div className="pbs-glass-card w-100 rounded-xl bg-white border border-neutral-200 shadow-sm" data-testid="login-card">
         <div className="pbs-login-card-body">
           <div className="text-center mb-4" data-testid="login-header">
             <div className="pbs-card-icon-container">
@@ -153,32 +146,31 @@ const LoginForm = () => {
               aria-live="assertive"
               data-testid="login-error"
             >
-              <div className="pbs-login-error-icon-wrap">
-                <FaExclamationCircle className="fw-bold" aria-hidden="true" />
-              </div>
-              <span className="small fw-semibold">
-                {serverError}
-              </span>
+                <div className="pbs-login-error-icon-wrap">
+                  <FaExclamationCircle className="font-bold" aria-hidden="true" />
+                </div>
+                <span className="text-sm font-semibold">
+                  {serverError}
+                </span>
             </div>
           )}
 
-          <Form
+          <form
             onSubmit={handleSubmit(onLogin)}
             noValidate
             data-testid="login-form"
-            className="d-flex flex-column gap-4"
+            className="flex flex-col gap-4"
           >
             <div>
-              <FormLabel htmlFor="login-email" className="pbs-form-label">
+              <label htmlFor="login-email" className="pbs-form-label block">
                 Email atau Nomor HP
-              </FormLabel>
+              </label>
               <div className="pbs-input-wrapper">
                 <Envelope className="pbs-input-icon" weight="regular" size={20} aria-hidden="true" />
-                <FormControl
+                <input
                   id="login-email"
                   type="text"
                   placeholder="pengguna@koperasi.com atau 0812xxxx"
-                  isInvalid={!!errors.email}
                   disabled={isSubmitting}
                   autoComplete="username"
                   autoCapitalize="none"
@@ -190,36 +182,41 @@ const LoginForm = () => {
                       : "login-email-help"
                   }
                   data-testid="email-input"
-                  className="pbs-email-control"
+                  className={`pbs-email-control w-full px-3 py-2.5 rounded-md border focus:ring-2 ${
+                    errors.email
+                      ? "border-red-500 focus:ring-red-500"
+                      : "border-neutral-300 focus:ring-emerald-500 focus:border-emerald-500"
+                  }`}
                   {...register("email")}
                 />
-                <FormControl.Feedback
-                  type="invalid"
-                  id="login-email-error"
-                  className="pbs-form-feedback"
-                  data-testid="email-error"
-                  aria-live="polite"
-                >
-                  {errors.email?.message}
-                </FormControl.Feedback>
+                {errors.email ? (
+                  <div
+                    id="login-email-error"
+                    className="pbs-form-feedback mt-1 text-xs text-red-600"
+                    data-testid="email-error"
+                    role="alert"
+                    aria-live="polite"
+                  >
+                    {errors.email?.message}
+                  </div>
+                ) : null}
               </div>
-              <FormText className="pbs-form-text" id="login-email-help">
+              <p className="pbs-form-text text-xs text-neutral-500" id="login-email-help">
                 Gunakan email atau nomor HP yang terdaftar.
-              </FormText>
+              </p>
             </div>
 
             <div>
-              <div className="d-flex justify-content-between align-items-center mb-2">
-                <FormLabel htmlFor="login-password" className="mb-0 pbs-form-label">
-                  Password
-                </FormLabel>
-              </div>
+                <div className="flex justify-between items-center mb-2">
+                  <label htmlFor="login-password" className="pbs-form-label block">
+                    Password
+                  </label>
+                </div>
               <div className="pbs-input-wrapper">
                 <Lock className="pbs-input-icon" weight="regular" size={20} aria-hidden="true" />
-                <FormControl
+                <input
                   id="login-password"
                   type={showPassword ? "text" : "password"}
-                  isInvalid={!!errors.password}
                   disabled={isSubmitting}
                   autoComplete="current-password"
                   spellCheck={false}
@@ -230,12 +227,16 @@ const LoginForm = () => {
                       : "login-password-help"
                   }
                   data-testid="password-input"
-                  className="pbs-password-control"
+                  className={`pbs-password-control w-full px-3 py-2.5 rounded-md border focus:ring-2 pr-10 ${
+                    errors.password
+                      ? "border-red-500 focus:ring-red-500"
+                      : "border-neutral-300 focus:ring-emerald-500 focus:border-emerald-500"
+                  }`}
                   {...register("password")}
                 />
-                <Button
+                <button
                   type="button"
-                  className="pbs-password-eye-btn"
+                  className="pbs-password-eye-btn absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-neutral-500 hover:text-neutral-700 rounded-md focus:outline-none"
                   onClick={togglePassword}
                   disabled={isSubmitting}
                   aria-label={
@@ -251,49 +252,50 @@ const LoginForm = () => {
                   ) : (
                     <FaEye size={20} aria-hidden="true" />
                   )}
-                </Button>
-                <FormControl.Feedback
-                  type="invalid"
-                  id="login-password-error"
-                  className="pbs-form-feedback"
-                  data-testid="password-error"
-                  aria-live="polite"
-                >
-                  {errors.password?.message}
-                </FormControl.Feedback>
+                </button>
+                {errors.password ? (
+                  <div
+                    id="login-password-error"
+                    className="pbs-form-feedback mt-1 text-xs text-red-600"
+                    data-testid="password-error"
+                    role="alert"
+                    aria-live="polite"
+                  >
+                    {errors.password?.message}
+                  </div>
+                ) : null}
               </div>
-              <FormText className="pbs-form-text" id="login-password-help">
+              <p className="pbs-form-text text-xs text-neutral-500" id="login-password-help">
                 Jangan bagikan password Anda.
-              </FormText>
+              </p>
             </div>
 
-            <div className="pbs-remember-row">
-              <input
-                type="checkbox"
-                id="login-remember"
-                className="pbs-remember-checkbox"
-                data-testid="remember-checkbox"
-                disabled={isSubmitting}
-                {...register("remember")}
-              />
-              <label className="pbs-remember-label" htmlFor="login-remember">
-                Ingat saya
-              </label>
-              <Link
-                to="/forgot"
-                className="pbs-forgot-link ms-auto"
-                data-testid="forgot-link"
-              >
-                Lupa Sandi?
-              </Link>
-            </div>
+              <div className="pbs-remember-row">
+                <input
+                  type="checkbox"
+                  id="login-remember"
+                  className="pbs-remember-checkbox h-4 w-4 rounded border-neutral-300 text-emerald-600 focus:ring-emerald-500"
+                  data-testid="remember-checkbox"
+                  disabled={isSubmitting}
+                  {...register("remember")}
+                />
+                <label className="pbs-remember-label" htmlFor="login-remember">
+                  Ingat saya
+                </label>
+                <Link
+                  to="/forgot"
+                  className="pbs-forgot-link ml-auto"
+                  data-testid="forgot-link"
+                >
+                  Lupa Sandi?
+                </Link>
+              </div>
 
-            <Button
+            <button
               type="submit"
               disabled={isSubmitting}
               aria-busy={isSubmitting}
-              className="pbs-submit-btn"
-              variant=""
+              className="pbs-submit-btn w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold bg-emerald-600 text-white rounded-md hover:bg-emerald-700 disabled:opacity-70 disabled:cursor-not-allowed transition-colors"
               data-testid="submit-btn"
             >
               {isSubmitting ? (
@@ -304,13 +306,13 @@ const LoginForm = () => {
               ) : (
                 <>
                   Masuk ke Dashboard
-                  <FaArrowRight size={14} className="ms-1" aria-hidden="true" />
+                  <FaArrowRight size={14} className="ml-1" aria-hidden="true" />
                 </>
               )}
-            </Button>
-          </Form>
+            </button>
+          </form>
         </div>
-      </Card>
+      </div>
     </div>
   );
 };

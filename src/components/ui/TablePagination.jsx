@@ -1,5 +1,13 @@
-import { Pagination, Form } from "react-bootstrap";
 import { useMemo } from "react";
+
+const PAGE_LINK =
+  "flex items-center justify-center w-8 h-8 rounded border border-neutral-300 bg-white text-neutral-700 text-sm disabled:opacity-50 disabled:pointer-events-none hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-blue-600";
+
+const PAGE_LINK_ACTIVE =
+  "flex items-center justify-center w-8 h-8 rounded border border-blue-600 bg-blue-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/50";
+
+const ELLIPSIS =
+  "rounded border border-neutral-300 bg-neutral-100 px-1.5 text-xs text-neutral-500";
 
 /**
  * Reusable table pagination component
@@ -45,18 +53,31 @@ export const TablePagination = ({
   const startIndex = (currentPage - 1) * pageSize + 1;
   const endIndex = Math.min(currentPage * pageSize, totalItems);
 
+  const pageButton = (label, onClick, disabled, aria) => (
+    <button
+      type="button"
+      className={disabled ? `${PAGE_LINK} disabled` : PAGE_LINK}
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={aria}
+    >
+      <span className="sr-only">{aria}</span>
+      {label}
+    </button>
+  );
+
   return (
-    <div className="d-flex flex-column flex-sm-row flex-wrap justify-content-between align-items-center gap-2 mt-3 px-3">
-      <div className="d-flex align-items-center gap-2 flex-wrap">
-        <span className="text-muted small">
+    <div className="flex flex-col flex-sm-row flex-wrap justify-between items-center gap-2 mt-3 px-3">
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-xs text-neutral-500">
           {totalItems > 0 ? (
             <>
               Menampilkan{" "}
-              <strong className="text-dark">{startIndex}</strong>{" "}
+              <strong className="text-neutral-900 font-semibold">{startIndex}</strong>{" "}
               -{" "}
-              <strong className="text-dark">{endIndex}</strong>{" "}
+              <strong className="text-neutral-900 font-semibold">{endIndex}</strong>{" "}
               dari{" "}
-              <strong className="text-dark">{totalItems}</strong>{" "}
+              <strong className="text-neutral-900 font-semibold">{totalItems}</strong>{" "}
               {entityLabel}
             </>
           ) : (
@@ -65,12 +86,10 @@ export const TablePagination = ({
         </span>
 
         {onPageSizeChange && (
-          <div className="d-flex align-items-center gap-2 ms-sm-3">
-            <span className="text-muted extra-small">Baris:</span>
-            <Form.Select
-              size="sm"
-              className="rounded-3 shadow-none py-0.5 px-2"
-              style={{ width: "70px", fontSize: "0.775rem" }}
+          <div className="flex items-center gap-2 ml-3">
+            <span className="text-xs text-neutral-500">Baris:</span>
+            <select
+              className="block w-[70px] text-[0.775rem] border border-neutral-300 rounded-md bg-white py-1.5 px-3 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
               aria-label={`Pilih jumlah baris per halaman (${pageSizeOptions.join(", ")})`}
@@ -80,50 +99,61 @@ export const TablePagination = ({
                   {size}
                 </option>
               ))}
-            </Form.Select>
+            </select>
           </div>
         )}
       </div>
 
       {totalPages > 1 && (
         <nav aria-label={ariaLabel}>
-          <Pagination className="mb-0 custom-pagination" style={{ gap: "4px", flexWrap: "wrap", justifyContent: "center" }}>
-            <Pagination.First
-              disabled={currentPage === 1}
-              onClick={() => onPageChange?.(1)}
-              aria-label="Halaman pertama"
-            />
-            <Pagination.Prev
-              disabled={currentPage === 1}
-              onClick={() => onPageChange?.(currentPage - 1)}
-              aria-label="Halaman sebelumnya"
-            />
+          <div className="mb-0 custom-pagination flex flex-wrap justify-center gap-1">
+            {pageButton(
+              "«",
+              () => onPageChange?.(1),
+              currentPage === 1,
+              "Halaman pertama"
+            )}
+            {pageButton(
+              "‹",
+              () => onPageChange?.(currentPage - 1),
+              currentPage === 1,
+              "Halaman sebelumnya"
+            )}
             {getPaginationRange.map((p, idx) =>
               p === "..." ? (
-                <Pagination.Ellipsis key={`ellipsis-${idx}`} disabled />
+                <span key={`ellipsis-${idx}`} className={ELLIPSIS}>
+                  …
+                </span>
               ) : (
-                <Pagination.Item
+                <button
+                  type="button"
                   key={p}
-                  active={p === currentPage}
+                  className={
+                    p === currentPage
+                      ? PAGE_LINK_ACTIVE
+                      : PAGE_LINK
+                  }
                   onClick={() => onPageChange?.(p)}
                   aria-label={`Halaman ${p}`}
                   aria-current={p === currentPage ? "page" : undefined}
                 >
                   {p}
-                </Pagination.Item>
+                </button>
               )
             )}
-            <Pagination.Next
-              disabled={currentPage === totalPages}
-              onClick={() => onPageChange?.(currentPage + 1)}
-              aria-label="Halaman berikutnya"
-            />
-            <Pagination.Last
-              disabled={currentPage === totalPages}
-              onClick={() => onPageChange?.(totalPages)}
-              aria-label="Halaman terakhir"
-            />
-          </Pagination>
+            {pageButton(
+              "›",
+              () => onPageChange?.(currentPage + 1),
+              currentPage === totalPages,
+              "Halaman berikutnya"
+            )}
+            {pageButton(
+              "»",
+              () => onPageChange?.(totalPages),
+              currentPage === totalPages,
+              "Halaman terakhir"
+            )}
+          </div>
         </nav>
       )}
     </div>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { Modal } from "react-bootstrap";
 import Swal from "sweetalert2";
+import TailwindModal from "../ui/TailwindModal";
 import { ShieldCheck } from "phosphor-react";
 import approvalService from "../../utils/api/UApproval";
 import InvestasiNominalHeader from "./investasi/InvestasiNominalHeader";
@@ -190,23 +190,24 @@ const InvestasiHalalApprovalModal = ({
         ];
 
   return (
-    <Modal
-      show={show}
-      onHide={onHide}
-      centered
-      size="md"
-      contentClassName="border-0 rounded-4 shadow-xl"
-    >
-      <Modal.Header closeButton className="border-0 px-4 pt-4 pb-2">
-        <Modal.Title className="fw-bold text-dark d-flex align-items-center gap-3">
-          <div className="bg-success bg-opacity-10 p-2 rounded-3 d-flex">
-            <ShieldCheck size={24} className="text-success" weight="fill" aria-hidden="true" />
+    <TailwindModal show={show} onHide={onHide} size="md" className="rounded-2xl shadow-xl border-none">
+      <div className="border-b border-neutral-200 px-4 pt-4 pb-2 flex items-center justify-between">
+        <h2 className="font-bold text-neutral-900 flex items-center gap-3">
+          <div className="bg-green-100 p-2 rounded-xl flex">
+            <ShieldCheck size={24} className="text-green-600" weight="fill" aria-hidden="true" />
           </div>
           Persetujuan Investasi
-        </Modal.Title>
-      </Modal.Header>
-
-      <Modal.Body className="pt-3 px-4 pb-4">
+        </h2>
+        <button
+          type="button"
+          onClick={onHide}
+          className="text-neutral-400 hover:text-neutral-600 transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+      <div className="pt-3 px-4 pb-4 flex-1 overflow-y-auto">
         <InvestasiNominalHeader
           amount={transaction.amount}
           formatCurrency={formatCurrency}
@@ -227,9 +228,9 @@ const InvestasiHalalApprovalModal = ({
         {canApprove && (
           <InvestasiApprovalNotes notes={notes} setNotes={setNotes} />
         )}
-      </Modal.Body>
+      </div>
 
-      <Modal.Footer className="border-0 px-4 pb-4 pt-1">
+      <div className="border-t border-neutral-200 px-4 pb-4 pt-1 flex gap-2">
         <InvestasiApprovalActions
           canApprove={canApprove}
           loading={loading}
@@ -237,8 +238,8 @@ const InvestasiHalalApprovalModal = ({
           onReject={handleReject}
           onHide={onHide}
         />
-      </Modal.Footer>
-    </Modal>
+      </div>
+    </TailwindModal>
   );
 };
 

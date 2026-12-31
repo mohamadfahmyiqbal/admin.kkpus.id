@@ -1,6 +1,3 @@
-
-import { Badge } from "react-bootstrap";
-
 export const formatCurrency = (val) =>
   new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -8,49 +5,29 @@ export const formatCurrency = (val) =>
     minimumFractionDigits: 0,
   }).format(val || 0);
 
-export const SukukInvestorStatusBadge = ({ status }) => {
+const statusVariant = (status) => {
   switch (status) {
     case "PENDING":
-      return (
-        <Badge bg="warning" text="dark" className="px-3 py-2 rounded-pill fw-medium">
-          Pending
-        </Badge>
-      );
+      return "bg-warning text-neutral-900";
     case "APPROVED":
-      return (
-        <Badge bg="primary" className="px-3 py-2 rounded-pill fw-medium shadow-sm">
-          Disetujui
-        </Badge>
-      );
+      return "bg-navy-600 text-white shadow-sm";
     case "PAID":
-      return (
-        <Badge bg="success" className="px-3 py-2 rounded-pill fw-medium shadow-sm">
-          Lunas
-        </Badge>
-      );
+      return "bg-emerald-600 text-white shadow-sm";
     case "REJECTED":
-      return (
-        <Badge bg="danger" className="px-3 py-2 rounded-pill fw-medium shadow-sm">
-          Ditolak
-        </Badge>
-      );
+      return "bg-danger text-white shadow-sm";
     case "WITHDRAWAL_REQUESTED":
-      return (
-        <Badge bg="info" className="px-3 py-2 rounded-pill fw-medium shadow-sm">
-          Pencairan Diproses
-        </Badge>
-      );
+      return "bg-info text-white shadow-sm";
     case "WITHDRAWN":
-      return (
-        <Badge bg="success" className="px-3 py-2 rounded-pill fw-medium shadow-sm">
-          Sudah Dicairkan
-        </Badge>
-      );
+      return "bg-emerald-600 text-white shadow-sm";
     default:
-      return (
-        <Badge bg="secondary" className="px-3 py-2 rounded-pill fw-medium">
-          {status}
-        </Badge>
-      );
+      return "bg-neutral-200 text-neutral-800";
   }
 };
+
+export const SukukInvestorStatusBadge = ({ status }) => (
+  <span
+    className={`inline-flex items-center px-3 py-2 rounded-full text-xs font-medium shadow-sm ${statusVariant(status)}`}
+  >
+    {status}
+  </span>
+);

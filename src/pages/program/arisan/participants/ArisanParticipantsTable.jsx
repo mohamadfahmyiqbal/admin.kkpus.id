@@ -1,6 +1,33 @@
-
-import { Table, Button, Badge, Spinner } from "react-bootstrap";
 import { Info, Receipt } from "phosphor-react";
+
+const iconButton = ({ children, onClick, title, color }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    title={title}
+    className={`p-1 rounded-full border shadow-sm text-xs ${color}`}
+    aria-label={title}
+  >
+    {children}
+  </button>
+);
+
+const statusBadge = (status) => {
+  const variants = {
+    APPROVED: "bg-emerald-100 text-emerald-700",
+    REJECTED: "bg-rose-100 text-rose-700",
+    PAID: "bg-blue-100 text-blue-700",
+  };
+  return (
+    <span
+      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-normal tracking-widest small ${
+        variants[status] || "bg-amber-100 text-amber-700"
+      }`}
+    >
+      {status}
+    </span>
+  );
+};
 
 const ArisanParticipantsTable = ({
   loading,
@@ -12,19 +39,15 @@ const ArisanParticipantsTable = ({
   onOpenInstallments,
 }) => {
   return (
-    <div className="table-responsive">
-      <Table
-        hover
-        responsive
-        borderless
-        className="align-middle mb-0 custom-table-admin"
-        style={{ minWidth: "800px", whiteSpace: "nowrap" }}
-      >
-        <caption className="visually-hidden">Daftar peserta arisan meliputi arisan, anggota, saldo, piutang cicilan, target, dan status</caption>
-        <thead className="table-light">
+    <div className="overflow-x-auto">
+      <table className="w-full text-left align-middle border-collapse whitespace-nowrap min-w-[800px]">
+        <caption className="sr-only">
+          Daftar peserta arisan meliputi arisan, anggota, saldo, piutang cicilan, target, dan status
+        </caption>
+        <thead className="bg-neutral-50 text-neutral-500 text-xs uppercase sticky-top z-20">
           <tr>
             <th
-              className="px-4 py-3 font-medium text-muted small text-center"
+              className="px-3 py-3 text-center sticky left-0 z-20 bg-neutral-50 border-r border-neutral-200 w-24"
               style={{
                 position: "sticky",
                 left: 0,
@@ -36,27 +59,17 @@ const ArisanParticipantsTable = ({
             >
               Aksi
             </th>
-            <th className="px-4 py-3 font-medium text-muted small">Arisan</th>
-            <th className="px-4 py-3 font-medium text-muted small">Anggota</th>
-            <th className="px-4 py-3 font-medium text-muted small">
-              Nama Anggota 2
-            </th>
-            <th className="px-4 py-3 font-medium text-muted small text-end">
-              Saldo
-            </th>
-            <th className="px-4 py-3 font-medium text-muted small text-end">
-              Piutang Cicilan
-            </th>
-            <th className="px-4 py-3 font-medium text-muted small text-end">
-              Target
-            </th>
-            <th className="px-4 py-3 font-medium text-muted small text-center">
-              Status
-            </th>
+            <th className="px-4 py-3">Arisan</th>
+            <th className="px-4 py-3">Anggota</th>
+            <th className="px-4 py-3">Nama Anggota 2</th>
+            <th className="px-4 py-3 text-end">Saldo</th>
+            <th className="px-4 py-3 text-end">Piutang Cicilan</th>
+            <th className="px-4 py-3 text-end">Target</th>
+            <th className="px-4 py-3 text-center">Status</th>
           </tr>
-          <tr className="bg-light border-bottom">
+          <tr className="bg-neutral-100 border-b border-neutral-200">
             <th
-              className="px-2 py-2"
+              className="px-2 py-2 sticky left-0 z-20 bg-neutral-50 border-r border-neutral-200"
               style={{
                 position: "sticky",
                 left: 0,
@@ -68,7 +81,7 @@ const ArisanParticipantsTable = ({
             <th className="px-2 py-2">
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-1 text-xs"
                 aria-label="Filter arisan"
                 placeholder="Cari..."
                 value={filter.arisan}
@@ -78,7 +91,7 @@ const ArisanParticipantsTable = ({
             <th className="px-2 py-2">
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-1 text-xs"
                 aria-label="Filter anggota"
                 placeholder="Cari..."
                 value={filter.anggota}
@@ -88,7 +101,7 @@ const ArisanParticipantsTable = ({
             <th className="px-2 py-2">
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-1 text-xs"
                 aria-label="Filter nama anggota 2"
                 placeholder="Cari..."
                 value={filter.anggota2}
@@ -98,7 +111,7 @@ const ArisanParticipantsTable = ({
             <th className="px-2 py-2">
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-1 text-xs"
                 aria-label="Filter saldo"
                 placeholder="Cari..."
                 value={filter.saldo}
@@ -108,7 +121,7 @@ const ArisanParticipantsTable = ({
             <th className="px-2 py-2">
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-1 text-xs"
                 aria-label="Filter piutang cicilan"
                 placeholder="Cari..."
                 value={filter.piutang}
@@ -118,7 +131,7 @@ const ArisanParticipantsTable = ({
             <th className="px-2 py-2">
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-1 text-xs"
                 aria-label="Filter target"
                 placeholder="Cari..."
                 value={filter.target}
@@ -128,7 +141,7 @@ const ArisanParticipantsTable = ({
             <th className="px-2 py-2">
               <input
                 type="text"
-                className="form-control form-control-sm"
+                className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-1 text-xs"
                 aria-label="Filter status"
                 placeholder="Cari..."
                 value={filter.status}
@@ -137,16 +150,18 @@ const ArisanParticipantsTable = ({
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-neutral-200">
           {loading ? (
             <tr>
-              <td colSpan="8" className="text-center py-5">
-                <Spinner animation="border" variant="primary" />
+              <td colSpan="8" className="text-center py-12">
+                <div className="inline-flex items-center gap-2">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
+                </div>
               </td>
             </tr>
           ) : filtered.length === 0 ? (
             <tr>
-              <td colSpan="8" className="text-center py-5 text-muted">
+              <td colSpan="8" className="text-center py-12 text-neutral-500">
                 Data tidak ditemukan atau belum ada peserta.
               </td>
             </tr>
@@ -161,11 +176,11 @@ const ArisanParticipantsTable = ({
               return (
                 <tr
                   key={item.id || item.financing_id}
-                  className="border-bottom"
+                  className="border-b"
                   style={{ borderColor: "#f8fafc" }}
                 >
                   <td
-                    className="px-3 py-3 text-center"
+                    className="px-3 py-3 text-center sticky left-0 z-10 bg-white border-r border-neutral-200"
                     style={{
                       position: "sticky",
                       left: 0,
@@ -174,67 +189,50 @@ const ArisanParticipantsTable = ({
                       borderRight: "1px solid #e2e8f0",
                     }}
                   >
-                    <div className="d-flex justify-content-center gap-1">
-                      <Button
-                        variant="light"
-                        size="sm"
-                        className="btn-icon text-info rounded-circle border shadow-sm p-1"
+                    <div className="flex justify-center gap-1">
+                      <iconButton
+                        color="text-blue-600 border-blue-600/20 bg-blue-600/5 hover:bg-blue-600/10"
                         title="Informasi Pendaftaran"
                         onClick={() => onOpenApproval(item)}
                       >
                         <Info size={18} aria-hidden="true" />
-                      </Button>
-                      <Button
-                        variant="light"
-                        size="sm"
-                        className="btn-icon text-success rounded-circle border shadow-sm p-1"
+                      </iconButton>
+                      <iconButton
+                        color="text-emerald-600 border-emerald-600/20 bg-emerald-600/5 hover:bg-emerald-600/10"
                         title="Daftar Setoran"
                         onClick={() => onOpenInstallments(item)}
                       >
                         <Receipt size={18} aria-hidden="true" />
-                      </Button>
+                      </iconButton>
                     </div>
                   </td>
-                  <td className="px-4 py-3 fw-bold text-dark">
+                  <td className="px-4 py-3 font-bold text-neutral-900">
                     {item.purpose || item.category || "-"}
                   </td>
-                  <td className="px-4 py-3 text-dark">
+                  <td className="px-4 py-3 text-neutral-900">
                     {item.member_name || "-"}
                   </td>
-                  <td className="px-4 py-3 text-muted">
+                  <td className="px-4 py-3 text-neutral-500">
                     {item.nama_peserta_2 || "-"}
                   </td>
-                  <td className="px-4 py-3 text-end fw-bold text-success">
+                  <td className="px-4 py-3 text-end font-bold text-emerald-600">
                     {formatCurrency(saldoVal)}
                   </td>
-                  <td className="px-4 py-3 text-end fw-bold text-danger">
+                  <td className="px-4 py-3 text-end font-bold text-rose-500">
                     {formatCurrency(piutangVal)}
                   </td>
-                  <td className="px-4 py-3 text-end fw-medium">
+                  <td className="px-4 py-3 text-end font-medium">
                     {formatCurrency(targetVal)}
                   </td>
                   <td className="px-4 py-3 text-center">
-                    <Badge
-                      bg={
-                        item.status === "APPROVED"
-                          ? "success"
-                          : item.status === "REJECTED"
-                          ? "danger"
-                          : item.status === "PAID"
-                          ? "info"
-                          : "warning"
-                      }
-                      className="px-3 py-2 rounded-pill fw-normal letter-spacing-1 small"
-                    >
-                      {item.status}
-                    </Badge>
+                    {statusBadge(item.status)}
                   </td>
                 </tr>
               );
             })
           )}
         </tbody>
-      </Table>
+      </table>
     </div>
   );
 };

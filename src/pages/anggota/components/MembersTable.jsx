@@ -1,7 +1,17 @@
 import { useCallback, memo } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
-import { Table, Badge, Button, Form } from "react-bootstrap";
-import { Eye, CaretUp, CaretDown, ArrowsDownUp, Phone, EnvelopeSimple, IdentificationCard, X, UserGear, Pencil } from "phosphor-react";
+import {
+  Eye,
+  CaretUp,
+  CaretDown,
+  ArrowsDownUp,
+  Phone,
+  EnvelopeSimple,
+  IdentificationCard,
+  X,
+  UserGear,
+  Pencil,
+} from "phosphor-react";
 import { maskSensitiveData } from "../../../utils/helpers";
 
 const COLUMNS = [
@@ -22,6 +32,21 @@ const FILTER_LABELS = {
   role: "Peran",
   joinDate: "Bergabung",
   status: "Status",
+};
+
+const badgeVariant = (kind) => {
+  switch (kind) {
+    case "primary":
+      return "bg-navy-500 text-white px-3 py-1 rounded-full font-bold";
+    case "success":
+      return "bg-emerald-500 text-white px-3 py-1 rounded-full font-bold";
+    case "secondary":
+      return "bg-neutral-500 text-white px-3 py-1 rounded-full font-bold";
+    case "light":
+      return "bg-neutral-200 border border-neutral-300 text-neutral-900 px-3 py-1 rounded-full font-bold";
+    default:
+      return "bg-neutral-200 text-neutral-900 px-3 py-1 rounded-full font-bold";
+  }
 };
 
 const MembersTable = ({
@@ -53,9 +78,6 @@ const MembersTable = ({
     paginatedMembers.length > 0 &&
     paginatedMembers.every((m) => selectedMemberIds.includes(m.member_id));
 
-  const isSomeSelected =
-    paginatedMembers.some((m) => selectedMemberIds.includes(m.member_id)) &&
-    !isCurrentPageAllSelected;
 
   const renderSortIcon = useCallback((key) => {
     const isSorted = sortConfig && sortConfig.key === key;
@@ -65,16 +87,16 @@ const MembersTable = ({
       return (
         <ArrowsDownUp
           size={16}
-          className="text-muted ms-1 opacity-50"
+          className="text-neutral-400 ml-1 opacity-50"
           weight="bold"
           aria-hidden="true"
         />
       );
     }
     return direction === "asc" ? (
-      <CaretUp size={16} className="text-primary ms-1" weight="bold" aria-hidden="true" />
+      <CaretUp size={16} className="text-navy-500 ml-1" weight="bold" aria-hidden="true" />
     ) : (
-      <CaretDown size={16} className="text-primary ms-1" weight="bold" aria-hidden="true" />
+      <CaretDown size={16} className="text-navy-500 ml-1" weight="bold" aria-hidden="true" />
     );
   }, [sortConfig]);
 
@@ -85,45 +107,72 @@ const MembersTable = ({
     .map(([key, value]) => `${FILTER_LABELS[key] || key}: "${value}"`)
     .join(" · ");
 
-  const renderFilterCell = (key, control) => (
-    <th key={`filter-${key}`} className="py-2 px-2 members-filter-cell" scope="col">
-      {control}
-    </th>
+  const filterInput = (id, name, placeholder, ariaLabel, value, onChange) => (
+    <input
+      id={id}
+      name={name}
+      autoComplete="off"
+      data-lpignore="true"
+      data-1p-ignore="true"
+      type="text"
+      placeholder={placeholder}
+      aria-label={ariaLabel}
+      value={value || ""}
+      onChange={onChange}
+      className="w-full px-2 py-1.5 text-xs border border-neutral-300 dark:border-neutral-600 rounded-lg bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-navy-500 outline-none transition-colors"
+    />
+  );
+
+  const filterSelect = (id, name, options, value, onChange) => (
+    <select
+      id={id}
+      name={name}
+      autoComplete="off"
+      data-lpignore="true"
+      data-1p-ignore="true"
+      value={value || ""}
+      aria-label={id}
+      onChange={onChange}
+      className="w-full px-2 py-1.5 text-xs border border-neutral-300 dark:border-neutral-600 rounded-lg bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-navy-500 outline-none transition-colors"
+    >
+      {options.map((o) => (
+        <option key={o} value={o}>
+          {o}
+        </option>
+      ))}
+    </select>
   );
 
   const renderRowActions = (m) => (
-    <td className="text-center members-actions-cell">
-      <div className="d-flex align-items-center justify-content-center gap-2">
-        <Button
-          variant="light"
-          size="sm"
-          className="members-icon-btn text-primary border shadow-none"
+    <td className="w-32 text-center members-actions-cell">
+      <div className="flex items-center justify-center gap-2">
+        <button
+          type="button"
+          className="members-icon-btn text-navy-500 border rounded-lg p-1.5 shadow-none transition-colors"
           onClick={() => onSelectMember(m)}
           title="Lihat Detail Profil Lengkap"
           aria-label={`Lihat detail profil ${m.full_name || "anggota"}`}
         >
           <Eye size={20} weight="bold" aria-hidden="true" />
-        </Button>
-        <Button
-          variant="light"
-          size="sm"
-          className="members-icon-btn text-warning-emphasis border shadow-none"
+        </button>
+        <button
+          type="button"
+          className="members-icon-btn text-amber-600 border rounded-lg p-1.5 shadow-none transition-colors"
           onClick={() => onEditRole?.(m)}
           title="Ubah Role / Peran Anggota"
           aria-label={`Ubah role atau peran ${m.full_name || "anggota"}`}
         >
           <UserGear size={20} weight="bold" aria-hidden="true" />
-        </Button>
-        <Button
-          variant="light"
-          size="sm"
-          className="members-icon-btn text-warning-emphasis border shadow-none"
+        </button>
+        <button
+          type="button"
+          className="members-icon-btn text-amber-600 border rounded-lg p-1.5 shadow-none transition-colors"
           onClick={() => onEditMember?.(m)}
           title="Edit Data Anggota"
           aria-label={`Edit data ${m.full_name || "anggota"}`}
         >
           <Pencil size={20} weight="bold" aria-hidden="true" />
-        </Button>
+        </button>
       </div>
     </td>
   );
@@ -133,27 +182,24 @@ const MembersTable = ({
       <span
         ref={tableHeadingRef}
         tabIndex={-1}
-        className="visually-hidden members-table-heading"
+        className="sr-only members-table-heading"
         aria-label="Daftar anggota koperasi"
       >
         Daftar anggota koperasi
       </span>
 
       {/* Desktop / tablet: tabel 8 kolom */}
-      <div className="table-responsive members-table-desktop">
-        <Table hover className="align-middle mb-0" aria-label="Daftar anggota koperasi">
-          <caption className="visually-hidden">
+      <div className="overflow-x-auto members-table-desktop">
+        <table className="w-full text-sm mb-0" aria-label="Daftar anggota koperasi">
+          <caption className="sr-only">
             Tabel daftar anggota koperasi dengan filter per kolom, pengurutan, dan aksi detail serta ubah role per baris.
           </caption>
-          <thead className="table-light">
+          <thead className="bg-neutral-100 dark:bg-neutral-800">
             <tr>
-              <th className="text-center members-check-cell" scope="col">
-                <Form.Check
+              <th className="text-center py-2 w-12" scope="col">
+                <input
                   type="checkbox"
                   checked={isCurrentPageAllSelected}
-                  ref={(input) => {
-                    if (input) input.indeterminate = isSomeSelected;
-                  }}
                   onChange={(e) =>
                     onToggleSelectAll?.(
                       paginatedMembers.map((m) => m.member_id),
@@ -162,9 +208,10 @@ const MembersTable = ({
                   }
                   title="Pilih semua di halaman ini"
                   aria-label="Pilih semua anggota di halaman ini"
+                  className="rounded border-neutral-300 text-navy-500 focus:ring-navy-500"
                 />
               </th>
-              <th className="text-center text-nowrap members-action-head" scope="col">
+              <th className="py-2 text-right w-24" scope="col">
                 Aksi
               </th>
               {COLUMNS.map((col) =>
@@ -179,12 +226,12 @@ const MembersTable = ({
                           : "descending"
                         : "none"
                     }
-                    className="user-select-none text-nowrap members-sort-head"
+                    className={`select-none text-nowrap members-sort-head`}
                     style={{ width: col.width }}
                   >
                     <button
                       type="button"
-                      className="members-sort-btn"
+                      className="members-sort-btn flex items-center gap-1 text-left py-2 px-2 text-sm font-medium text-neutral-700 hover:text-navy-600 transition-colors"
                       onClick={() => onSort?.(col.key)}
                       aria-label={`Urutkan berdasarkan ${col.label}`}
                     >
@@ -195,7 +242,7 @@ const MembersTable = ({
                   <th
                     key={col.key}
                     scope="col"
-                    className="text-nowrap members-sort-head"
+                    className={`text-nowrap members-sort-head py-2 px-2 text-sm font-medium text-neutral-700`}
                     style={{ width: col.width }}
                   >
                     {col.label}
@@ -204,148 +251,104 @@ const MembersTable = ({
               )}
             </tr>
 
-            <tr className="bg-light bg-opacity-75">
+            <tr className="bg-neutral-100/50 dark:bg-neutral-800/50">
               <th className="text-center py-2" scope="col">
                 {/* spacer kolom checkbox */}
               </th>
               <th className="py-2 px-1 text-center" scope="col">
                 {hasAnyFilter && (
-                  <Button
-                    variant="outline-danger"
-                    size="sm"
-                    className="border-0 members-icon-btn"
+                  <button
+                    type="button"
+                    className="border border-red-500 text-red-500 hover:bg-red-50 text-xs px-2 py-1 rounded transition-colors members-icon-btn"
                     onClick={onResetFilters}
                     title="Reset Semua Pencarian Kolom"
                     aria-label="Reset semua filter pencarian"
                   >
                     <X size={20} weight="bold" aria-hidden="true" />
-                  </Button>
+                  </button>
                 )}
               </th>
-              {renderFilterCell(
-                "member_no",
-                <>
-                  <label htmlFor="filter-member-no" className="visually-hidden">Filter nomor anggota atau NIK</label>
-                  <Form.Control
-                    id="filter-member-no"
-                    size="sm"
-                    type="text"
-                    name="anggota-search"
-                    autoComplete="off"
-                    data-lpignore="true"
-                    data-1p-ignore="true"
-                    placeholder="Cari No/NIK..."
-                    aria-label="Filter nomor anggota atau NIK"
-                    value={filters.memberNo || ""}
-                    onChange={(e) => onFilterChange?.("memberNo", e.target.value)}
-                    className="bg-white border-1"
-                  />
-                </>,
-              )}
-              {renderFilterCell(
-                "full_name",
-                <>
-                  <label htmlFor="filter-name-contact" className="visually-hidden">Filter nama, nomor telepon, atau email</label>
-                  <Form.Control
-                    id="filter-name-contact"
-                    size="sm"
-                    type="text"
-                    name="anggota-search"
-                    autoComplete="off"
-                    data-lpignore="true"
-                    data-1p-ignore="true"
-                    placeholder="Cari Nama/HP/Email..."
-                    aria-label="Filter nama, nomor telepon, atau email anggota"
-                    value={filters.nameOrContact || ""}
-                    onChange={(e) => onFilterChange?.("nameOrContact", e.target.value)}
-                    className="bg-white border-1"
-                  />
-                </>,
-              )}
-              {renderFilterCell(
-                "member_type",
-                <>
-                  <label htmlFor="filter-type" className="visually-hidden">Filter jenis anggota</label>
-                  <Form.Select
-                    id="filter-type"
-                    size="sm"
-                    name="anggota-search"
-                    autoComplete="off"
-                    data-lpignore="true"
-                    data-1p-ignore="true"
-                    value={filters.type || ""}
-                    aria-label="Filter jenis anggota"
-                    onChange={(e) => onFilterChange?.("type", e.target.value)}
-                    className="bg-white border-1"
+              {COLUMNS.map((col) => {
+                const filterProps = {
+                  member_no: {
+                    id: "filter-member-no",
+                    label: "Filter nomor anggota atau NIK",
+                    placeholder: "Cari No/NIK...",
+                    aria: "Filter nomor anggota atau NIK",
+                    key: "memberNo",
+                    type: "input",
+                  },
+                  full_name: {
+                    id: "filter-name-contact",
+                    label: "Filter nama, nomor telepon, atau email",
+                    placeholder: "Cari Nama/HP/Email...",
+                    aria: "Filter nama, nomor telepon, atau email anggota",
+                    key: "nameOrContact",
+                    type: "input",
+                  },
+                  member_type: {
+                    id: "filter-type",
+                    label: "Filter jenis anggota",
+                    placeholder: null,
+                    aria: "Filter jenis anggota",
+                    key: "type",
+                    type: "select",
+                    options: ["Semua", "Reguler", "Luar Biasa"],
+                  },
+                  roles: {
+                    id: "filter-role",
+                    label: "Filter peran atau role anggota",
+                    placeholder: "Filter Peran...",
+                    aria: "Filter peran atau role anggota",
+                    key: "role",
+                    type: "input",
+                  },
+                  join_date: {
+                    id: "filter-join-date",
+                    label: "Filter tahun atau bulan bergabung",
+                    placeholder: "Cari Thn/Bln...",
+                    aria: "Filter tahun atau bulan bergabung",
+                    key: "joinDate",
+                    type: "input",
+                  },
+                  status: {
+                    id: "filter-status",
+                    label: "Filter status anggota",
+                    placeholder: null,
+                    aria: "Filter status anggota",
+                    key: "status",
+                    type: "select",
+                    options: ["Semua", "Aktif", "Nonaktif"],
+                  },
+                }[col.key];
+                return (
+                  <th
+                    key={`filter-${col.key}`}
+                    scope="col"
+                    className={`py-2 px-1 members-filter-cell`}
+                    style={{ width: col.width }}
                   >
-                    <option value="">Semua</option>
-                    <option value="reguler">Reguler</option>
-                    <option value="luar biasa">Luar Biasa</option>
-                  </Form.Select>
-                </>,
-              )}
-              {renderFilterCell(
-                "roles",
-                <>
-                  <label htmlFor="filter-role" className="visually-hidden">Filter peran atau role anggota</label>
-                  <Form.Control
-                    id="filter-role"
-                    size="sm"
-                    type="text"
-                    name="anggota-search"
-                    autoComplete="off"
-                    data-lpignore="true"
-                    data-1p-ignore="true"
-                    placeholder="Filter Peran..."
-                    aria-label="Filter peran atau role anggota"
-                    value={filters.role || ""}
-                    onChange={(e) => onFilterChange?.("role", e.target.value)}
-                    className="bg-white border-1"
-                  />
-                </>,
-              )}
-              {renderFilterCell(
-                "join_date",
-                <>
-                  <label htmlFor="filter-join-date" className="visually-hidden">Filter tahun atau bulan bergabung</label>
-                  <Form.Control
-                    id="filter-join-date"
-                    size="sm"
-                    type="text"
-                    name="anggota-search"
-                    autoComplete="off"
-                    data-lpignore="true"
-                    data-1p-ignore="true"
-                    placeholder="Cari Thn/Bln..."
-                    aria-label="Filter tahun atau bulan bergabung"
-                    value={filters.joinDate || ""}
-                    onChange={(e) => onFilterChange?.("joinDate", e.target.value)}
-                    className="bg-white border-1"
-                  />
-                </>,
-              )}
-              {renderFilterCell(
-                "status",
-                <>
-                  <label htmlFor="filter-status" className="visually-hidden">Filter status anggota</label>
-                  <Form.Select
-                    id="filter-status"
-                    size="sm"
-                    name="anggota-search"
-                    autoComplete="off"
-                    data-lpignore="true"
-                    data-1p-ignore="true"
-                    value={filters.status || ""}
-                    aria-label="Filter status anggota"
-                    onChange={(e) => onFilterChange?.("status", e.target.value)}
-                    className="bg-white border-1"
-                  >
-                    <option value="">Semua</option>
-                    <option value="aktif">Aktif</option>
-                    <option value="nonaktif">Nonaktif</option>
-                  </Form.Select>
-                </>,
-              )}
+                    {filterProps.type === "select" ? (
+                      filterSelect(
+                        filterProps.id,
+                        "anggota-search",
+                        filterProps.options,
+                        filters[filterProps.key] || "",
+                        (e) => onFilterChange?.(filterProps.key, e.target.value)
+                      )
+                    ) : (
+                      filterInput(
+                        filterProps.id,
+                        "anggota-search",
+                        filterProps.placeholder,
+                        filterProps.aria,
+                        filters[filterProps.key] || "",
+                        (e) => onFilterChange?.(filterProps.key, e.target.value)
+                      )
+                    )}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           <tbody>
@@ -367,32 +370,33 @@ const MembersTable = ({
               ))
             ) : totalItems === 0 ? (
               <tr>
-                <td colSpan="8" className="text-center py-5 text-muted">
+                <td colSpan="8" className="text-center py-5 text-neutral-500">
                   <div className="py-3">
-                    <p className="mb-1 fw-medium text-dark">Tidak ada data anggota yang cocok.</p>
+                    <p className="mb-1 font-medium text-neutral-900">
+                      Tidak ada data anggota yang cocok.
+                    </p>
                     {hasAnyFilter ? (
                       <>
-                        <small className="text-muted d-block mb-1">
+                        <small className="text-neutral-500 block mb-1">
                           Filter aktif:
                         </small>
-                        <p className="small text-dark fw-semibold mb-2 px-3">
+                        <p className="small text-neutral-900 font-medium mb-2 px-3">
                           {filterSummary}
                         </p>
                       </>
                     ) : (
-                      <small className="text-muted d-block mb-2">
+                      <small className="text-neutral-500 block mb-2">
                         Belum ada anggota terdaftar di sistem.
                       </small>
                     )}
                     {hasAnyFilter && (
-                      <Button
-                        variant="link"
-                        size="sm"
-                        className="p-0 text-decoration-none"
+                      <button
+                        type="button"
+                        className="text-navy-600 text-xs p-0 underline underline-offset-4 hover:text-navy-800"
                         onClick={onResetFilters}
                       >
                         Reset Semua Pencarian
-                      </Button>
+                      </button>
                     )}
                   </div>
                 </td>
@@ -407,99 +411,101 @@ const MembersTable = ({
                 const isSelected = selectedMemberIds.includes(m.member_id);
 
                 return (
-                  <tr key={m.member_id} className={isSelected ? "table-primary bg-opacity-10" : ""}>
+                  <tr
+                    key={m.member_id}
+                    className={isSelected ? "bg-navy-500/10" : ""}
+                  >
                     <td className="text-center">
-                      <Form.Check
+                      <input
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => onToggleSelectMember?.(m.member_id)}
                         aria-label={`Pilih ${m.full_name || "anggota"}`}
+                        className="rounded border-neutral-300 text-navy-500 focus:ring-navy-500"
                       />
                     </td>
                     {renderRowActions(m)}
                     <td>
-                      <div className="fw-bold text-primary font-monospace">
+                      <div className="font-bold text-navy-500 font-monospace">
                         {m.member_no || `${m.member_id?.substring(0, 8)}...`}
                       </div>
                       {m.nik_ktp && (
-                        <small className="text-muted d-flex align-items-center gap-1">
-                          <IdentificationCard size={14} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.nik_ktp, { visibleChars: 4 })}
+                        <small className="text-neutral-500 flex items-center gap-1">
+                          <IdentificationCard size={14} weight="bold" aria-hidden="true" />
+                          {maskSensitiveData(m.nik_ktp, { visibleChars: 4 })}
                         </small>
                       )}
                     </td>
                     <td>
-                      <div className="fw-semibold text-dark">{m.full_name}</div>
-                      <div className="d-flex flex-wrap align-items-center gap-2 text-muted small">
+                      <div className="font-semibold text-neutral-900">{m.full_name}</div>
+                      <div className="flex flex-wrap items-center gap-2 text-neutral-500 text-xs">
                         {m.phone_number && (
-                          <span className="d-inline-flex align-items-center gap-1">
-                            <Phone size={13} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.phone_number, { visibleChars: 4 })}
+                          <span className="inline-flex items-center gap-1">
+                            <Phone size={13} weight="bold" aria-hidden="true" />
+                            {maskSensitiveData(m.phone_number, { visibleChars: 4 })}
                           </span>
                         )}
                         {m.email && (
-                          <span
-                            className="d-inline-flex align-items-center gap-1 text-truncate members-email"
-                          >
-                            <EnvelopeSimple size={13} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.email, { visibleChars: 4 })}
+                          <span className="inline-flex items-center gap-1 text-neutral-500 text-xs members-email">
+                            <EnvelopeSimple size={13} weight="bold" aria-hidden="true" />
+                            {maskSensitiveData(m.email, { visibleChars: 4 })}
                           </span>
                         )}
                       </div>
                     </td>
                     <td>
-                      <Badge
-                        bg={
-                          String(m.member_type || "").toLowerCase().includes("reguler")
-                            ? "primary"
-                            : "warning"
-                        }
-                        className="px-3 py-1 rounded-pill members-type-badge"
-                      >
+                      <span className={`px-3 py-1 rounded-full font-bold ${badgeVariant(
+                        String(m.member_type || "").toLowerCase().includes("reguler")
+                          ? "primary"
+                          : "warning"
+                      )}`}>
                         {m.member_type || "Reguler"}
-                      </Badge>
+                      </span>
                     </td>
                     <td>
                       {roles.length > 0 ? (
-                        <div className="d-flex flex-wrap gap-1">
+                        <div className="flex flex-wrap gap-1">
                           {roles.map((r, i) => (
-                            <Badge key={i} bg="light" text="dark" className="border">
+                            <span
+                              key={i}
+                              className="bg-neutral-200 border border-neutral-300 text-neutral-900 px-2 py-0.5 rounded text-xs font-medium"
+                            >
                               {r}
-                            </Badge>
+                            </span>
                           ))}
                         </div>
                       ) : (
-                        <span className="text-muted small">Anggota</span>
+                        <span className="text-neutral-500 text-xs">Anggota</span>
                       )}
                     </td>
-                    <td className="text-muted small">
+                    <td className="text-neutral-500 text-xs">
                       {formatDate
                         ? formatDate(m.join_date || m.created_at || m.createdAt)
                         : (m.join_date || "-")}
                     </td>
                     <td>
-                      <Badge
-                        bg={
-                          String(m.status?.status_name || "").toUpperCase() === "AKTIF"
-                            ? "success"
-                            : "secondary"
-                        }
-                        className="px-3 py-1 rounded-pill members-status-badge"
-                      >
+                      <span className={`px-3 py-1 rounded-full font-bold ${badgeVariant(
+                        String(m.status?.status_name || "").toUpperCase() === "AKTIF"
+                          ? "success"
+                          : "secondary"
+                      )}`}>
                         {m.status?.status_name || "Aktif"}
-                      </Badge>
+                      </span>
                     </td>
                   </tr>
                 );
               })
             )}
           </tbody>
-        </Table>
+        </table>
       </div>
 
       {/* Mobile: kartu per anggota (< 768px) */}
-      <div className="members-card-list d-md-none">
+      <div className="members-card-list block md:hidden">
         {loading ? (
           Array.from({ length: 4 }, (_, i) => (
             <div key={`card-skeleton-${i}`} aria-hidden="true" className="members-card members-skeleton-row">
-              <div className="d-flex justify-content-between align-items-center mb-2">
+              <div className="flex justify-between items-center mb-2">
                 <div className="skeleton skeleton-line w-40" />
                 <div className="skeleton skeleton-pill w-20" />
               </div>
@@ -508,15 +514,23 @@ const MembersTable = ({
             </div>
           ))
         ) : totalItems === 0 ? (
-          <div className="members-card text-center py-4 text-muted">
-            <p className="mb-1 fw-medium text-dark">Tidak ada data anggota yang cocok.</p>
+          <div className="members-card text-center py-4 text-neutral-500">
+            <p className="mb-1 font-medium text-neutral-900">
+              Tidak ada data anggota yang cocok.
+            </p>
             {hasAnyFilter ? (
               <>
-                <small className="d-block mb-1">Filter aktif:</small>
-                <p className="small text-dark fw-semibold mb-2">{filterSummary}</p>
-                <Button variant="link" size="sm" className="p-0 text-decoration-none" onClick={onResetFilters}>
+                <small className="text-neutral-500 block mb-1">Filter aktif:</small>
+                <p className="small text-neutral-900 font-medium mb-2">
+                  {filterSummary}
+                </p>
+                <button
+                  type="button"
+                  className="text-navy-600 text-xs p-0 underline underline-offset-4 hover:text-navy-800"
+                  onClick={onResetFilters}
+                >
                   Reset Semua Pencarian
-                </Button>
+                </button>
               </>
             ) : (
               <small>Belum ada anggota terdaftar di sistem.</small>
@@ -535,86 +549,85 @@ const MembersTable = ({
                 key={m.member_id}
                 className={`members-card ${isSelected ? "members-card-selected" : ""}`}
               >
-                <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <div className="flex justify-between items-start gap-2 mb-2">
                   <div className="min-w-0">
-                    <div className="fw-semibold text-dark text-break">{m.full_name || "-"}</div>
-                    <div className="fw-bold text-primary font-monospace small">
+                    <div className="font-semibold text-neutral-900 break-words">
+                      {m.full_name || "-"}
+                    </div>
+                    <div className="font-bold text-navy-500 font-monospace text-xs">
                       {m.member_no || `${m.member_id?.substring(0, 8)}...`}
                     </div>
                   </div>
-                  <Form.Check
+                  <input
                     type="checkbox"
                     checked={isSelected}
                     onChange={() => onToggleSelectMember?.(m.member_id)}
                     aria-label={`Pilih ${m.full_name || "anggota"}`}
+                    className="rounded border-neutral-300 text-navy-500 focus:ring-navy-500"
                   />
                 </div>
 
-                <div className="d-flex flex-wrap align-items-center gap-2 mb-2">
-                  <Badge
-                    bg={
-                      String(m.status?.status_name || "").toUpperCase() === "AKTIF"
-                        ? "success"
-                        : "secondary"
-                    }
-                    className="rounded-pill members-status-badge"
-                  >
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className={`rounded-full font-bold ${badgeVariant(
+                    String(m.status?.status_name || "").toUpperCase() === "AKTIF"
+                      ? "success"
+                      : "secondary"
+                  )}`}>
                     {m.status?.status_name || "Aktif"}
-                  </Badge>
-                  <Badge
-                    bg={
-                      String(m.member_type || "").toLowerCase().includes("reguler")
-                        ? "primary"
-                        : "warning"
-                    }
-                    className="rounded-pill members-type-badge"
-                  >
+                  </span>
+                  <span className={`rounded-full font-bold ${badgeVariant(
+                    String(m.member_type || "").toLowerCase().includes("reguler")
+                      ? "primary"
+                      : "warning"
+                  )}`}>
                     {m.member_type || "Reguler"}
-                  </Badge>
+                  </span>
                   {roles.map((r, i) => (
-                    <Badge key={i} bg="light" text="dark" className="border">
+                    <span
+                      key={i}
+                      className="bg-neutral-200 border border-neutral-300 text-neutral-900 px-2 py-0.5 rounded text-xs font-medium"
+                    >
                       {r}
-                    </Badge>
+                    </span>
                   ))}
                 </div>
 
-                <div className="d-flex flex-wrap align-items-center gap-2 text-muted small mb-3">
+                <div className="flex flex-wrap items-center gap-2 text-neutral-500 text-xs mb-3">
                   {m.phone_number && (
-                    <span className="d-inline-flex align-items-center gap-1">
-                      <Phone size={13} weight="bold" aria-hidden="true" /> {maskSensitiveData(m.phone_number, { visibleChars: 4 })}
+                    <span className="inline-flex items-center gap-1">
+                      <Phone size={13} weight="bold" aria-hidden="true" />
+                      {maskSensitiveData(m.phone_number, { visibleChars: 4 })}
                     </span>
                   )}
-                  <span className="d-inline-flex align-items-center gap-1">
+                  <span className="inline-flex items-center gap-1">
                     <IdentificationCard size={13} weight="bold" aria-hidden="true" />
                     {m.nik_ktp ? maskSensitiveData(m.nik_ktp, { visibleChars: 4 }) : "-"}
                   </span>
                 </div>
 
-                <div className="d-flex justify-content-between align-items-center gap-2 pt-2 border-top">
-                  <small className="text-muted">
+                <div className="flex justify-between items-center gap-2 pt-2 border-t border-neutral-200 dark:border-neutral-700">
+                  <small className="text-neutral-500">
                     Bergabung: {formatDate ? formatDate(m.join_date || m.created_at) : (m.join_date || "-")}
                   </small>
-                  <div className="d-flex gap-2">
-                    <Button
-                      variant="light"
-                      size="sm"
-                      className="members-icon-btn text-primary border shadow-none"
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      className="members-icon-btn text-navy-500 border rounded-lg p-1.5 shadow-none transition-colors"
                       onClick={() => onSelectMember(m)}
                       title="Lihat Detail Profil Lengkap"
                       aria-label={`Lihat detail profil ${m.full_name || "anggota"}`}
                     >
                       <Eye size={20} weight="bold" aria-hidden="true" />
-                    </Button>
-                    <Button
-                      variant="light"
-                      size="sm"
-                      className="members-icon-btn text-warning-emphasis border shadow-none"
+                    </button>
+                    <button
+                      type="button"
+                      className="members-icon-btn text-amber-600 border rounded-lg p-1.5 shadow-none transition-colors"
                       onClick={() => onEditRole?.(m)}
                       title="Ubah Role / Peran Anggota"
                       aria-label={`Ubah role atau peran ${m.full_name || "anggota"}`}
                     >
                       <UserGear size={20} weight="bold" aria-hidden="true" />
-                    </Button>
+                    </button>
                   </div>
                 </div>
               </div>

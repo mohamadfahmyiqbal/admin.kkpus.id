@@ -1,11 +1,30 @@
 import { useState, useEffect, useCallback } from "react";
-import { Card, Spinner } from "react-bootstrap";
 import Swal from "sweetalert2";
 import commonApi from "../../utils/api/common";
+
+const SpinnerIcon = ({ size = "w-5 h-5", className = "" }) => (
+  <svg
+    className={`${size} text-current animate-spin ${className}`}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+  </svg>
+);
 
 const TabunganSummaryCards = ({ onRefresh }) => {
   const [summaryCards, setSummaryCards] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const formatCurrency = (val) =>
+    new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      minimumFractionDigits: 0,
+    }).format(val || 0);
 
   const fetchSummary = useCallback(async () => {
     setLoading(true);
@@ -14,13 +33,6 @@ const TabunganSummaryCards = ({ onRefresh }) => {
       if (res.data?.data?.summary) {
         const cards = [];
         let idCounter = 1;
-
-        const formatCurrency = (val) =>
-          new Intl.NumberFormat("id-ID", {
-            style: "currency",
-            currency: "IDR",
-            minimumFractionDigits: 0,
-          }).format(val || 0);
 
         Object.keys(res.data.data.summary)
           .sort((a, b) => b - a)
@@ -52,29 +64,22 @@ const TabunganSummaryCards = ({ onRefresh }) => {
 
   if (loading) {
     return (
-      <div
-        className="d-flex justify-content-center align-items-center"
-        style={{ minHeight: "40vh" }}
-      >
-        <Spinner animation="border" variant="primary" />
+      <div className="flex justify-center items-center min-h-[40vh]">
+        <SpinnerIcon className="text-primary" />
       </div>
     );
   }
 
   return (
-    <div className="row g-3">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
       {summaryCards.map((card) => (
-        <Card key={card.id} className="shadow-sm h-100">
-          <Card.Body>
-            <Card.Title className="fw-bold text-primary">
-              {card.title}
-            </Card.Title>
-            <Card.Text className="text-end text-lg fw-medium">
-              {card.total}
-            </Card.Text>
-            <small className="text-muted">{card.year}</small>
-          </Card.Body>
-        </Card>
+        <div key={card.id} className="shadow-sm border border-neutral-200 rounded-xl p-3 h-full bg-white">
+          <div className="overflow-hidden">
+            <h3 className="font-bold text-emerald-600 text-sm">{card.title}</h3>
+            <p className="text-end font-medium text-lg text-neutral-900">{card.total}</p>
+            <p className="text-neutral-500 text-xs mt-1">{card.year}</p>
+          </div>
+        </div>
       ))}
     </div>
   );

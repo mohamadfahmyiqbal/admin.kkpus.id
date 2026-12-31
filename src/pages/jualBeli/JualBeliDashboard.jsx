@@ -1,5 +1,4 @@
 import { useState, useEffect, useMemo } from "react";
-import { Card, Tab, Nav, Spinner } from "react-bootstrap";
 import { MagnifyingGlass } from "phosphor-react";
 import * as XLSX from "xlsx";
 import jualBeliService from "../../utils/api/UJualBeli";
@@ -12,6 +11,13 @@ import JualBeliSummaryCards from "./components/JualBeliSummaryCards";
 import JualBeliTable from "./components/JualBeliTable";
 import ImportExcelModal from "./components/ImportExcelModal";
 
+const tabBtn = (active) =>
+  `rounded-full px-3 px-md-4 py-2 font-medium text-nowrap transition-colors ${
+    active
+      ? "bg-white border border-navy-600 text-navy-600 shadow-sm"
+      : "border border-transparent text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700"
+  }`;
+
 const JualBeliDashboard = () => {
   const [loading, setLoading] = useState(false);
   const [transactions, setTransactions] = useState([]);
@@ -22,6 +28,7 @@ const JualBeliDashboard = () => {
   const [selectedTx, setSelectedTx] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedIds, setSelectedIds] = useState([]);
+  const [activeTab, setActiveTab] = useState("transaksi");
 
   const fetchTransactions = async (signal) => {
     setLoading(true);
@@ -37,7 +44,7 @@ const JualBeliDashboard = () => {
       }
     } catch (err) {
       if (signal?.aborted) return;
-      Swal.fire({ icon: 'error', title: 'Error', text: "Gagal memuat data transaksi" });
+      Swal.fire({ icon: "error", title: "Error", text: "Gagal memuat data transaksi" });
     } finally {
       setLoading(false);
     }
@@ -81,7 +88,7 @@ const JualBeliDashboard = () => {
       XLSX.utils.book_append_sheet(wb, ws, "Data Jual Beli");
       XLSX.writeFile(wb, "Laporan_Jual_Beli.xlsx");
     } catch (err) {
-      Swal.fire({ icon: 'error', title: 'Error', text: "Gagal export data" });
+      Swal.fire({ icon: "error", title: "Error", text: "Gagal export data" });
     }
   };
 
@@ -180,7 +187,11 @@ const JualBeliDashboard = () => {
           fetchTransactions();
         }
       } catch (err) {
-        Swal.fire("Gagal", err.response?.data?.message || "Gagal menghapus transaksi", "error");
+        Swal.fire(
+          "Gagal",
+          err.response?.data?.message || "Gagal menghapus transaksi",
+          "error"
+        );
       }
     }
   };
@@ -203,12 +214,20 @@ const JualBeliDashboard = () => {
       try {
         const res = await jualBeliService.deleteBatchJualBeli(selectedIds);
         if (res.data?.success) {
-          Swal.fire("Berhasil", res.data.message || "Data transaksi berhasil dihapus.", "success");
+          Swal.fire(
+            "Berhasil",
+            res.data.message || "Data transaksi berhasil dihapus.",
+            "success"
+          );
           setSelectedIds([]);
           fetchTransactions();
         }
       } catch (err) {
-        Swal.fire("Gagal", err.response?.data?.message || "Gagal menghapus data transaksi", "error");
+        Swal.fire(
+          "Gagal",
+          err.response?.data?.message || "Gagal menghapus data transaksi",
+          "error"
+        );
       }
     }
   };
@@ -226,9 +245,11 @@ const JualBeliDashboard = () => {
       />
 
       {loading ? (
-        <div className="bg-white rounded p-4 shadow-sm border border-light mt-3 text-center py-5">
-          <Spinner animation="border" variant="primary" />
-          <div className="mt-2 text-muted">Memuat data...</div>
+        <div className="bg-white rounded-xl p-4 shadow-sm border border-neutral-200 mt-3 text-center py-10">
+          <div className="relative h-8 w-8 mx-auto mb-2">
+            <div className="animate-spin absolute h-8 w-8 rounded-full border-b-2 border-navy-600"></div>
+          </div>
+          <div className="text-neutral-500">Memuat data...</div>
         </div>
       ) : (
         <div className="animate-fade-in">
@@ -236,86 +257,101 @@ const JualBeliDashboard = () => {
           <JualBeliSummaryCards summary={summary} formatRp={formatRp} />
 
           {/* Daftar Tab Transaksi & Approval */}
-          <Card
-            className="border-0 shadow-sm rounded-4"
-            style={{ overflow: "hidden", minWidth: 0 }}
+          <div
+            className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm overflow-hidden"
+            style={{ minWidth: 0 }}
           >
-            <Card.Body className="p-0">
-              <Tab.Container defaultActiveKey="transaksi">
-                <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center px-3 px-md-4 pt-3 mb-3 border-bottom pb-2 gap-3">
-                  <div className="global-tabs-wrapper mb-0 w-100 w-md-auto" style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
-                    <Nav
-                      variant="pills"
-                      className="global-tabs border-0 flex-nowrap"
-                      role="tablist"
-                      aria-label="Kategori Transaksi Jual Beli"
-                    >
-                      <Nav.Item role="presentation">
-                        <Nav.Link eventKey="transaksi" className="text-nowrap" role="tab" aria-controls="pane-transaksi">Daftar Transaksi</Nav.Link>
-                      </Nav.Item>
-                      <Nav.Item role="presentation">
-                        <Nav.Link eventKey="approval" className="text-nowrap" role="tab" aria-controls="pane-approval">
-                          Approval Pengajuan
-                        </Nav.Link>
-                      </Nav.Item>
-                    </Nav>
-                  </div>
+            <div className="p-0">
+              <div className="flex flex-col sm:flex-row justify-between items-center sm:items-center px-3 px-md-4 pt-3 mb-3 border-b border-neutral-200 gap-3">
+                <div
+                  className="global-tabs-wrapper mb-0 w-full sm:w-auto"
+                  style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}
+                >
                   <div
-                    className="search-box position-relative w-100"
-                    style={{ maxWidth: "300px" }}
+                    role="tablist"
+                    aria-label="Kategori Transaksi Jual Beli"
+                    className="inline-flex border-0 min-w-[max-content]"
                   >
-                    <MagnifyingGlass
-                      size={18}
-                      className="position-absolute top-50 translate-middle-y text-muted"
-                      style={{ left: "12px" }} aria-hidden="true" />
-                    <input
-                      type="text"
-                      className="form-control ps-5 py-2 rounded-pill bg-light border-0"
-                      placeholder="Cari anggota atau barang..."
-                      aria-label="Filter cari anggota atau barang"
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                    />
+                    <div role="presentation">
+                      <button
+                        onClick={() => setActiveTab("transaksi")}
+                        role="tab"
+                        aria-selected={activeTab === "transaksi"}
+                        aria-controls="pane-transaksi"
+                        className={tabBtn(activeTab === "transaksi")}
+                      >
+                        Daftar Transaksi
+                      </button>
+                    </div>
+                    <div role="presentation">
+                      <button
+                        onClick={() => setActiveTab("approval")}
+                        role="tab"
+                        aria-selected={activeTab === "approval"}
+                        aria-controls="pane-approval"
+                        className={tabBtn(activeTab === "approval")}
+                      >
+                        Approval Pengajuan
+                      </button>
+                    </div>
                   </div>
                 </div>
+                <div
+                  className="relative w-full"
+                  style={{ maxWidth: "300px" }}
+                >
+                  <MagnifyingGlass
+                    size={18}
+                    className="absolute top-1/2 -translate-y-1/2 left-3 text-neutral-500"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="text"
+                    className="block w-full pl-9 py-2 rounded-full bg-neutral-100 border-none text-neutral-900 placeholder-neutral-400 focus:ring-1 focus:ring-navy-600 sm:text-sm"
+                    placeholder="Cari anggota atau barang..."
+                    aria-label="Filter cari anggota atau barang"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                </div>
+              </div>
 
-                <Tab.Content>
-                  <Tab.Pane eventKey="transaksi">
-                    <JualBeliTable
-                      list={filteredTransactions.filter(
-                        (t) => t.status !== "PENDING"
-                      )}
-                      isApprovalTab={false}
-                      formatRp={formatRp}
-                      onViewDetail={handleViewDetail}
-                      onViewSetoran={handleViewSetoran}
-                      onApprove={handleApprove}
-                      onDelete={handleDeleteSingle}
-                      selectedIds={selectedIds}
-                      onToggleSelect={handleToggleSelect}
-                      onToggleSelectAll={handleToggleSelectAll}
-                    />
-                  </Tab.Pane>
-                  <Tab.Pane eventKey="approval">
-                    <JualBeliTable
-                      list={filteredTransactions.filter(
-                        (t) => t.status === "PENDING"
-                      )}
-                      isApprovalTab={true}
-                      formatRp={formatRp}
-                      onViewDetail={handleViewDetail}
-                      onViewSetoran={handleViewSetoran}
-                      onApprove={handleApprove}
-                      onDelete={handleDeleteSingle}
-                      selectedIds={selectedIds}
-                      onToggleSelect={handleToggleSelect}
-                      onToggleSelectAll={handleToggleSelectAll}
-                    />
-                  </Tab.Pane>
-                </Tab.Content>
-              </Tab.Container>
-            </Card.Body>
-          </Card>
+              <div className="tab-panels">
+                {activeTab === "transaksi" && (
+                  <JualBeliTable
+                    list={filteredTransactions.filter(
+                      (t) => t.status !== "PENDING"
+                    )}
+                    isApprovalTab={false}
+                    formatRp={formatRp}
+                    onViewDetail={handleViewDetail}
+                    onViewSetoran={handleViewSetoran}
+                    onApprove={handleApprove}
+                    onDelete={handleDeleteSingle}
+                    selectedIds={selectedIds}
+                    onToggleSelect={handleToggleSelect}
+                    onToggleSelectAll={handleToggleSelectAll}
+                  />
+                )}
+                {activeTab === "approval" && (
+                  <JualBeliTable
+                    list={filteredTransactions.filter(
+                      (t) => t.status === "PENDING"
+                    )}
+                    isApprovalTab={true}
+                    formatRp={formatRp}
+                    onViewDetail={handleViewDetail}
+                    onViewSetoran={handleViewSetoran}
+                    onApprove={handleApprove}
+                    onDelete={handleDeleteSingle}
+                    selectedIds={selectedIds}
+                    onToggleSelect={handleToggleSelect}
+                    onToggleSelectAll={handleToggleSelectAll}
+                  />
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       )}
 

@@ -1,14 +1,5 @@
 import { useState, useEffect } from "react";
-import {
-  Tab,
-  Nav,
-  Table,
-  Button,
-  Badge,
-  Modal,
-  Form,
-  Spinner,
-} from "react-bootstrap";
+import TailwindModal from "../../components/ui/TailwindModal";
 import Swal from "sweetalert2";
 import { Plus, PencilSimple, Trash } from "phosphor-react";
 import api from "../../utils/api/common";
@@ -28,7 +19,8 @@ const trainingService = {
 
   getEvaluations: () => api.get(`${BASE_URL}/evaluations`),
   createEvaluation: (data) => api.post(`${BASE_URL}/evaluations`, data),
-  updateEvaluation: (id, data) => api.put(`${BASE_URL}/evaluations/${id}`, data),
+  updateEvaluation: (id, data) =>
+    api.put(`${BASE_URL}/evaluations/${id}`, data),
   deleteEvaluation: (id) => api.delete(`${BASE_URL}/evaluations/${id}`),
 
   getRankings: () => api.get(`${BASE_URL}/rankings`),
@@ -78,90 +70,110 @@ const CurriculumTab = ({ onEdit }) => {
     }
   };
 
+  const typeBadge = (type) =>
+    type === "WAJIB"
+      ? "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium border border-red-100 dark:border-red-900/30 bg-red-50 text-red-600 dark:bg-red-900/20 dark:text-red-400"
+      : "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium border border-blue-100 dark:border-blue-900/30 bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400";
+
+  const statusBadge = (isActive) =>
+    isActive
+      ? "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium border border-emerald-100 dark:border-emerald-900/30 bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400"
+      : "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium border border-neutral-200 dark:border-neutral-600 bg-neutral-100 text-neutral-600 dark:bg-neutral-700 dark:text-neutral-400";
+
   if (loading) {
     return (
-      <div className="text-center p-5">
-        <Spinner animation="border" variant="primary" />
+      <div className="flex items-center justify-center py-8">
+        <div
+          className="w-5 h-5 border-2 border-neutral-300 border-t-navy-700 rounded-full animate-spin"
+          role="status"
+          aria-label="Memuat..."
+        />
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-4 shadow-sm p-4">
-      <Table responsive hover className="align-middle border-top-0 mb-0">
-        <caption className="visually-hidden">Daftar kurikulum yang tersedia meliputi nama, tipe, status, dan aksi pengelolaan</caption>
-        <thead className="table-light">
-          <tr>
-            <th className="text-secondary fw-semibold border-0 rounded-start-2">
-              No
-            </th>
-            <th className="text-secondary fw-semibold border-0">
-              Nama Kurikulum
-            </th>
-            <th className="text-secondary fw-semibold border-0">Tipe</th>
-            <th className="text-secondary fw-semibold border-0">Status</th>
-            <th className="text-secondary fw-semibold border-0 text-center rounded-end-2">
-              Aksi
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.length > 0 ? (
-            data.map((item, idx) => (
-              <tr key={item.curriculum_id}>
-                <td>{idx + 1}</td>
-                <td className="fw-medium text-dark">{item.curriculum_name}</td>
-                <td>
-                  <Badge
-                    bg={item.curriculum_type === "WAJIB" ? "danger" : "info"}
-                    className="rounded-pill px-3 py-2"
-                  >
-                    {item.curriculum_type}
-                  </Badge>
-                </td>
-                <td>
-                  <Badge
-                    bg={item.is_active ? "success" : "secondary"}
-                    className="rounded-pill px-3 py-2"
-                  >
-                    {item.is_active ? "Aktif" : "Non-Aktif"}
-                  </Badge>
-                </td>
-                <td className="text-center">
-                  <div className="d-flex gap-2 justify-content-center">
-                    <Button
-                      variant="light"
-                      size="sm"
-                      onClick={() => onEdit(item)}
-                      className="text-primary rounded-circle"
-                      style={{ width: "32px", height: "32px", padding: 0 }}
-                      aria-label="Edit kurikulum"
-                    >
-                      <PencilSimple size={16} aria-hidden="true" />
-                    </Button>
-                    <Button
-                      variant="light"
-                      size="sm"
-                      onClick={() => handleDelete(item.curriculum_id)}
-                      className="text-danger rounded-circle"
-                      style={{ width: "32px", height: "32px", padding: 0 }}
-                      aria-label="Hapus kurikulum"
-                    >
-                      <Trash size={16} aria-hidden="true" />
-                    </Button>
-                  </div>
+    <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm p-4">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse border-neutral-200 dark:border-neutral-700 rounded-xl overflow-hidden">
+          <caption className="visually-hidden">
+            Daftar kurikulum yang tersedia meliputi nama, tipe, status, dan
+            aksi pengelolaan
+          </caption>
+          <thead className="bg-neutral-50 dark:bg-neutral-900/50">
+            <tr>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                No
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Nama Kurikulum
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Tipe
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Status
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700 text-center">
+                Aksi
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-neutral-100 dark:divide-neutral-700/50">
+            {data.length > 0 ? (
+              data.map((item, idx) => (
+                <tr
+                  key={item.curriculum_id}
+                  className="border-b border-neutral-100 dark:border-neutral-700/50 hover:bg-neutral-50/50 dark:hover:bg-neutral-800/50 transition-colors"
+                >
+                  <td className="px-4 py-3 text-neutral-600 dark:text-neutral-400">
+                    {idx + 1}
+                  </td>
+                  <td className="px-4 py-3 font-medium text-neutral-800 dark:text-neutral-100">
+                    {item.curriculum_name}
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className={typeBadge(item.curriculum_type)}>
+                      {item.curriculum_type}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className={statusBadge(item.is_active)}>
+                      {item.is_active ? "Aktif" : "Non-Aktif"}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    <div className="flex gap-2 justify-center text-sm">
+                      <button
+                        type="button"
+                        onClick={() => onEdit(item)}
+                        className="flex items-center justify-center w-8 h-8 rounded-lg text-navy-700 hover:bg-navy-50 transition-colors"
+                        aria-label="Edit kurikulum"
+                      >
+                        <PencilSimple size={16} aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(item.curriculum_id)}
+                        className="flex items-center justify-center w-8 h-8 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
+                        aria-label="Hapus kurikulum"
+                      >
+                        <Trash size={16} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={5} className="px-4 py-4 text-center text-neutral-500">
+                  Belum ada data kurikulum.
                 </td>
               </tr>
-            ))
-          ) : (
-            <tr>
-              <td colSpan={5} className="text-center py-4 text-muted">
-                Belum ada data kurikulum.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </Table>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
@@ -212,70 +224,88 @@ const MaterialTab = ({ onEdit }) => {
 
   if (loading) {
     return (
-      <div className="text-center p-5">
-        <Spinner animation="border" variant="primary" />
+      <div className="flex items-center justify-center py-8">
+        <div
+          className="w-5 h-5 border-2 border-neutral-300 border-t-navy-700 rounded-full animate-spin"
+          role="status"
+          aria-label="Memuat..."
+        />
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-4 shadow-sm p-4">
-      <Table responsive hover className="align-middle border-top-0 mb-0">
-        <caption className="visually-hidden">Daftar materi pelatihan meliputi urutan, judul, tipe, dan aksi pengelolaan</caption>
-        <thead className="table-light">
-          <tr>
-            <th className="text-secondary fw-semibold border-0 rounded-start-2">
-              Urutan
-            </th>
-            <th className="text-secondary fw-semibold border-0">Judul Materi</th>
-            <th className="text-secondary fw-semibold border-0">Tipe</th>
-            <th className="text-secondary fw-semibold border-0 text-center rounded-end-2">
-              Aksi
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.length > 0 ? (
-            data.map((item) => (
-              <tr key={item.material_id}>
-                <td>{item.sequence_no}</td>
-                <td className="fw-medium text-dark">{item.material_name}</td>
-                <td>{item.material_type}</td>
-                <td className="text-center">
-                  <div className="d-flex gap-2 justify-content-center">
-                    <Button
-                      variant="light"
-                      size="sm"
-                      onClick={() => onEdit(item)}
-                      className="text-primary rounded-circle"
-                      style={{ width: "32px", height: "32px", padding: 0 }}
-                      aria-label="Edit materi"
-                    >
-                      <PencilSimple size={16} aria-hidden="true" />
-                    </Button>
-                    <Button
-                      variant="light"
-                      size="sm"
-                      onClick={() => handleDelete(item.material_id)}
-                      className="text-danger rounded-circle"
-                      style={{ width: "32px", height: "32px", padding: 0 }}
-                      aria-label="Hapus materi"
-                    >
-                      <Trash size={16} aria-hidden="true" />
-                    </Button>
-                  </div>
+    <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm p-4">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse border-neutral-200 dark:border-neutral-700 rounded-xl overflow-hidden">
+          <caption className="visually-hidden">
+            Daftar materi pelatihan meliputi urutan, judul, tipe, dan aksi
+            pengelolaan
+          </caption>
+          <thead className="bg-neutral-50 dark:bg-neutral-900/50">
+            <tr>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Urutan
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Judul Materi
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Tipe
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700 text-center">
+                Aksi
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-neutral-100 dark:divide-neutral-700/50">
+            {data.length > 0 ? (
+              data.map((item) => (
+                <tr
+                  key={item.material_id}
+                  className="border-b border-neutral-100 dark:border-neutral-700/50 hover:bg-neutral-50/50 dark:hover:bg-neutral-800/50 transition-colors"
+                >
+                  <td className="px-4 py-3 text-neutral-600 dark:text-neutral-400">
+                    {item.sequence_no}
+                  </td>
+                  <td className="px-4 py-3 font-medium text-neutral-800 dark:text-neutral-100">
+                    {item.material_name}
+                  </td>
+                  <td className="px-4 py-3 text-neutral-700 dark:text-neutral-300">
+                    {item.material_type}
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    <div className="flex gap-2 justify-center text-sm">
+                      <button
+                        type="button"
+                        onClick={() => onEdit(item)}
+                        className="flex items-center justify-center w-8 h-8 rounded-lg text-navy-700 hover:bg-navy-50 transition-colors"
+                        aria-label="Edit materi"
+                      >
+                        <PencilSimple size={16} aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(item.material_id)}
+                        className="flex items-center justify-center w-8 h-8 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
+                        aria-label="Hapus materi"
+                      >
+                        <Trash size={16} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={4} className="px-4 py-4 text-center text-neutral-500">
+                  Belum ada data materi.
                 </td>
               </tr>
-            ))
-          ) : (
-            <tr>
-              <td colSpan={4} className="text-center py-4 text-muted">
-                Belum ada data materi.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </Table>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
@@ -299,97 +329,103 @@ const EvaluationTab = ({ onEdit }) => {
     }
   };
 
+  const handleDelete = async (id) => {
+    try {
+      await trainingService.deleteEvaluation(id);
+      fetchEvaluations();
+    } catch (err) {
+      Swal.error("Gagal menghapus", err.message);
+    }
+  };
+
   useEffect(() => {
     fetchEvaluations();
   }, []);
 
-  const handleDelete = async (id) => {
-    const result = await Swal.fire({
-      title: "Hapus Evaluasi?",
-      text: "Data yang dihapus tidak dapat dikembalikan.",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonText: "Ya, Hapus",
-      cancelButtonText: "Batal",
-    });
-
-    if (result.isConfirmed) {
-      try {
-        await trainingService.deleteEvaluation(id);
-        Swal.fire("Terhapus", "Soal evaluasi berhasil dihapus", "success");
-        fetchEvaluations();
-      } catch {
-        Swal.fire("Gagal", "Tidak dapat menghapus soal evaluasi", "error");
-      }
-    }
-  };
-
   if (loading) {
     return (
-      <div className="text-center p-5">
-        <Spinner animation="border" variant="primary" />
+      <div className="flex items-center justify-center py-8">
+        <div
+          className="w-5 h-5 border-2 border-neutral-300 border-t-navy-700 rounded-full animate-spin"
+          role="status"
+          aria-label="Memuat..."
+        />
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-4 shadow-sm p-4">
-      <Table responsive hover className="align-middle border-top-0 mb-0">
-        <caption className="visually-hidden">Daftar soal evaluasi meliputi pertanyaan, kunci jawaban, poin, dan aksi pengelolaan</caption>
-        <thead className="table-light">
-          <tr>
-            <th className="text-secondary fw-semibold border-0 rounded-start-2">
-              Pertanyaan
-            </th>
-            <th className="text-secondary fw-semibold border-0">Kunci Jawaban</th>
-            <th className="text-secondary fw-semibold border-0">Poin</th>
-            <th className="text-secondary fw-semibold border-0 text-center rounded-end-2">
-              Aksi
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.length > 0 ? (
-            data.map((item) => (
-              <tr key={item.evaluation_id}>
-                <td className="fw-medium text-dark">{item.question}</td>
-                <td>{item.correct_answer}</td>
-                <td>{item.points}</td>
-                <td className="text-center">
-                  <div className="d-flex gap-2 justify-content-center">
-                    <Button
-                      variant="light"
-                      size="sm"
-                      onClick={() => onEdit(item)}
-                      className="text-primary rounded-circle"
-                      style={{ width: "32px", height: "32px", padding: 0 }}
-                      aria-label="Edit evaluasi"
-                    >
-                      <PencilSimple size={16} aria-hidden="true" />
-                    </Button>
-                    <Button
-                      variant="light"
-                      size="sm"
-                      onClick={() => handleDelete(item.evaluation_id)}
-                      className="text-danger rounded-circle"
-                      style={{ width: "32px", height: "32px", padding: 0 }}
-                      aria-label="Hapus evaluasi"
-                    >
-                      <Trash size={16} aria-hidden="true" />
-                    </Button>
-                  </div>
+    <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm p-4">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse border-neutral-200 dark:border-neutral-700 rounded-xl overflow-hidden">
+          <caption className="visually-hidden">
+            Daftar soal evaluasi meliputi pertanyaan, kunci jawaban, poin, dan
+            aksi pengelolaan
+          </caption>
+          <thead className="bg-neutral-50 dark:bg-neutral-900/50">
+            <tr>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Pertanyaan
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Kunci Jawaban
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Poin
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700 text-center">
+                Aksi
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-neutral-100 dark:divide-neutral-700/50">
+            {data.length > 0 ? (
+              data.map((item) => (
+                <tr
+                  key={item.evaluation_id}
+                  className="border-b border-neutral-100 dark:border-neutral-700/50 hover:bg-neutral-50/50 dark:hover:bg-neutral-800/50 transition-colors"
+                >
+                  <td className="px-4 py-3 font-medium text-neutral-800 dark:text-neutral-100">
+                    {item.question}
+                  </td>
+                  <td className="px-4 py-3 text-neutral-700 dark:text-neutral-300">
+                    {item.correct_answer}
+                  </td>
+                  <td className="px-4 py-3 text-neutral-700 dark:text-neutral-300">
+                    {item.points}
+                  </td>
+                  <td className="px-4 py-3 text-center">
+                    <div className="flex gap-2 justify-center text-sm">
+                      <button
+                        type="button"
+                        onClick={() => onEdit(item)}
+                        className="flex items-center justify-center w-8 h-8 rounded-lg text-navy-700 hover:bg-navy-50 transition-colors"
+                        aria-label="Edit evaluasi"
+                      >
+                        <PencilSimple size={16} aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(item.evaluation_id)}
+                        className="flex items-center justify-center w-8 h-8 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
+                        aria-label="Hapus evaluasi"
+                      >
+                        <Trash size={16} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={4} className="px-4 py-4 text-center text-neutral-500">
+                  Belum ada data evaluasi.
                 </td>
               </tr>
-            ))
-          ) : (
-            <tr>
-              <td colSpan={4} className="text-center py-4 text-muted">
-                Belum ada data evaluasi.
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </Table>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
@@ -413,70 +449,84 @@ const RankingTab = () => {
     }
   };
 
+  const rankBadge = (idx) => {
+    if (idx === 0) return "inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-500 text-white text-xs font-bold";
+    if (idx === 1) return "inline-flex items-center justify-center w-8 h-8 rounded-full bg-neutral-500 text-white text-xs font-bold";
+    if (idx === 2) return "inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-500 text-white text-xs font-bold";
+    return "inline-flex items-center justify-center w-8 h-8 rounded-full bg-neutral-100 text-neutral-500 text-xs font-bold";
+  };
+
   useEffect(() => {
     fetchRankings();
   }, []);
 
   if (loading) {
     return (
-      <div className="text-center p-5">
-        <Spinner animation="border" variant="primary" />
+      <div className="flex items-center justify-center py-8">
+        <div
+          className="w-5 h-5 border-2 border-neutral-300 border-t-navy-700 rounded-full animate-spin"
+          role="status"
+          aria-label="Memuat..."
+        />
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-4 shadow-sm p-4">
-      <Table responsive hover className="align-middle border-top-0 mb-0">
-        <caption className="visually-hidden">Peringkat peserta training berdasarkan total skor dan jumlah materi yang telah diselesaikan</caption>
-        <thead className="table-light">
-          <tr>
-            <th className="text-secondary fw-semibold border-0 rounded-start-2">
-              Peringkat
-            </th>
-            <th className="text-secondary fw-semibold border-0">Nama Anggota</th>
-            <th className="text-secondary fw-semibold border-0">Total Skor</th>
-            <th className="text-secondary fw-semibold border-0 text-center rounded-end-2">
-              Materi Selesai
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.length > 0 ? (
-            data.map((item, idx) => (
-              <tr key={item.ranking_id}>
-                <td>
-                  <div
-                    className={`fw-bold d-flex align-items-center justify-content-center rounded-circle ${
-                      idx === 0
-                        ? "bg-warning text-white"
-                        : idx === 1
-                        ? "bg-secondary text-white"
-                        : idx === 2
-                        ? "bg-orange text-white"
-                        : "bg-light text-muted"
-                    }`}
-                    style={{ width: "32px", height: "32px" }}
-                  >
-                    {idx + 1}
-                  </div>
-                </td>
-                <td className="fw-medium text-dark">
-                  {item.user?.nama_lengkap || "Unknown"}
-                </td>
-                <td className="text-primary fw-bold">{item.total_score}</td>
-                <td className="text-center">{item.materials_completed}</td>
-              </tr>
-            ))
-          ) : (
+    <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm p-4">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border-collapse border-neutral-200 dark:border-neutral-700 rounded-xl overflow-hidden">
+          <caption className="visually-hidden">
+            Peringkat peserta training berdasarkan total skor dan jumlah materi
+            yang telah diselesaikan
+          </caption>
+          <thead className="bg-neutral-50 dark:bg-neutral-900/50">
             <tr>
-              <td colSpan={4} className="text-center py-4 text-muted">
-                Belum ada data ranking.
-              </td>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Peringkat
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Nama Anggota
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700">
+                Total Skor
+              </th>
+              <th scope="col" className="px-4 py-3 text-xs font-semibold text-neutral-500 uppercase tracking-wider border-b border-neutral-200 dark:border-neutral-700 text-center">
+                Materi Selesai
+              </th>
             </tr>
-          )}
-        </tbody>
-      </Table>
+          </thead>
+          <tbody className="divide-y divide-neutral-100 dark:divide-neutral-700/50">
+            {data.length > 0 ? (
+              data.map((item, idx) => (
+                <tr
+                  key={item.ranking_id}
+                  className="border-b border-neutral-100 dark:border-neutral-700/50 hover:bg-neutral-50/50 dark:hover:bg-neutral-800/50 transition-colors"
+                >
+                  <td className="px-4 py-3 text-center">
+                    <div className={rankBadge(idx)}>{idx + 1}</div>
+                  </td>
+                  <td className="px-4 py-3 font-medium text-neutral-800 dark:text-neutral-100">
+                    {item.user?.nama_lengkap || "Unknown"}
+                  </td>
+                  <td className="px-4 py-3 font-bold text-navy-700 dark:text-navy-400">
+                    {item.total_score}
+                  </td>
+                  <td className="px-4 py-3 text-neutral-700 dark:text-neutral-300 text-center">
+                    {item.materials_completed}
+                  </td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan={4} className="px-4 py-4 text-center text-neutral-500">
+                  Belum ada data ranking.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
@@ -492,22 +542,24 @@ const CurriculumModal = ({ show, onHide, curriculum, onSuccess }) => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    setForm(
-      curriculum
-        ? {
-            curriculum_name: curriculum.curriculum_name || "",
-            curriculum_type: curriculum.curriculum_type || "WAJIB",
-            description: curriculum.description || "",
-            is_active:
-              curriculum.is_active === undefined ? true : curriculum.is_active,
-          }
-        : {
-            curriculum_name: "",
-            curriculum_type: "WAJIB",
-            description: "",
-            is_active: true,
-          }
-    );
+    if (show) {
+      setForm(
+        curriculum
+          ? {
+              curriculum_name: curriculum.curriculum_name || "",
+              curriculum_type: curriculum.curriculum_type || "WAJIB",
+              description: curriculum.description || "",
+              is_active:
+                curriculum.is_active === undefined ? true : curriculum.is_active,
+            }
+          : {
+              curriculum_name: "",
+              curriculum_type: "WAJIB",
+              description: "",
+              is_active: true,
+            }
+      );
+    }
   }, [curriculum, show]);
 
   const handleChange = (e) => {
@@ -516,6 +568,12 @@ const CurriculumModal = ({ show, onHide, curriculum, onSuccess }) => {
       ...prev,
       [name]: type === "checkbox" ? checked : value,
     }));
+  };
+
+  const handleToggleActive = () => {
+    handleChange({
+      target: { name: "is_active", type: "checkbox", checked: !form.is_active },
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -542,75 +600,114 @@ const CurriculumModal = ({ show, onHide, curriculum, onSuccess }) => {
   };
 
   return (
-    <Modal show={show} onHide={onHide} centered backdrop="static">
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fw-bold">
+    <TailwindModal show={show} onHide={onHide} size="md">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <h3 className="font-bold text-neutral-800 dark:text-neutral-100">
           {curriculum ? "Edit Kurikulum" : "Tambah Kurikulum"}
-        </Modal.Title>
-      </Modal.Header>
-      <Form onSubmit={handleSubmit}>
-        <Modal.Body>
-          <Form.Group className="mb-3">
-            <Form.Label className="fw-medium text-dark small">
-              Nama Kurikulum <span className="text-danger">*</span>
-            </Form.Label>
-            <Form.Control aria-label="Nama Kurikulum"
-              type="text"
-              name="curriculum_name"
-              value={form.curriculum_name}
-              onChange={handleChange}
-              placeholder="Masukkan nama kurikulum"
-              required
+        </h3>
+      </div>
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Nama Kurikulum <span className="text-red-600 dark:text-red-400">*</span>
+          </label>
+          <input
+            aria-label="Nama Kurikulum"
+            type="text"
+            name="curriculum_name"
+            value={form.curriculum_name}
+            onChange={handleChange}
+            placeholder="Masukkan nama kurikulum"
+            required
+            className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+          />
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Tipe Kurikulum <span className="text-red-600 dark:text-red-400">*</span>
+          </label>
+          <select
+            name="curriculum_type"
+            value={form.curriculum_type}
+            onChange={handleChange}
+            required
+            className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+          >
+            <option value="WAJIB">Wajib</option>
+            <option value="REGULER">Reguler</option>
+          </select>
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Deskripsi
+          </label>
+          <textarea
+            aria-label="Deskripsi Kurikulum"
+            rows={3}
+            name="description"
+            value={form.description}
+            onChange={handleChange}
+            placeholder="Masukkan deskripsi kurikulum"
+            className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+          ></textarea>
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Status Aktif
+          </label>
+          <span
+            role="switch"
+            aria-checked={form.is_active}
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === " " || e.key === "Enter") {
+                e.preventDefault();
+                handleToggleActive();
+              }
+            }}
+            onClick={handleToggleActive}
+            className={`inline-flex items-center cursor-pointer rounded-full border-2 border-transparent p-0.5 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${
+              form.is_active ? "border-navy-700" : "border-neutral-300"
+            }`}
+          >
+            <span
+              className={`block h-5 w-5 rounded-full shadow-sm transition-all duration-300 ease-in-out ${
+                form.is_active ? "bg-navy-700 translate-x-5" : "bg-neutral-300 translate-x-0"
+              }`}
+              aria-hidden="true"
             />
-          </Form.Group>
-          <Form.Group className="mb-3">
-            <Form.Label className="fw-medium text-dark small">
-              Tipe Kurikulum <span className="text-danger">*</span>
-            </Form.Label>
-            <Form.Select
-              name="curriculum_type"
-              value={form.curriculum_type}
-              onChange={handleChange}
-              required
-            >
-              <option value="WAJIB">Wajib</option>
-              <option value="REGULER">Reguler</option>
-            </Form.Select>
-          </Form.Group>
-          <Form.Group className="mb-3">
-            <Form.Label className="fw-medium text-dark small">
-              Deskripsi
-            </Form.Label>
-            <Form.Control aria-label="Deskripsi Kurikulum"
-              as="textarea"
-              rows={3}
-              name="description"
-              value={form.description}
-              onChange={handleChange}
-              placeholder="Masukkan deskripsi kurikulum"
-            />
-          </Form.Group>
-          <Form.Group className="mb-3">
-            <Form.Check
-              type="switch"
-              id="is_active_switch"
-              label="Status Aktif"
-              name="is_active"
-              checked={form.is_active}
-              onChange={handleChange}
-            />
-          </Form.Group>
-        </Modal.Body>
-        <Modal.Footer className="border-0 pt-0">
-          <Button variant="light" onClick={onHide} disabled={loading}>
-            Batal
-          </Button>
-          <Button variant="primary" type="submit" disabled={loading}>
-            {loading ? <Spinner size="sm" /> : "Simpan"}
-          </Button>
-        </Modal.Footer>
-      </Form>
-    </Modal>
+          </span>
+        </div>
+      </form>
+      <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-neutral-700 mt-3">
+        <button
+          type="button"
+          onClick={onHide}
+          disabled={loading}
+          className="inline-flex items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 px-4 py-2 font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          disabled={loading}
+          className="inline-flex items-center justify-center rounded-lg bg-navy-700 hover:bg-navy-600 text-white px-4 py-2 font-medium shadow-sm transition-colors disabled:opacity-50 disabled:pointer-events-none"
+        >
+          {loading ? (
+            <span className="flex items-center gap-1">
+              <span
+                className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"
+                role="status"
+                aria-hidden="true"
+              />
+              Simpan
+            </span>
+          ) : (
+            "Simpan"
+          )}
+        </button>
+      </div>
+    </TailwindModal>
   );
 };
 
@@ -629,6 +726,14 @@ const MaterialModal = ({ show, onHide, material, onSuccess }) => {
 
   useEffect(() => {
     if (show) {
+      const loadCurriculums = async () => {
+        try {
+          const res = await trainingService.getCurriculums();
+          if (res.data?.status) setCurriculums(res.data.data);
+        } catch (err) {
+          /* console.error: err */
+        }
+      };
       loadCurriculums();
       setForm(
         material
@@ -647,7 +752,7 @@ const MaterialModal = ({ show, onHide, material, onSuccess }) => {
               content: "",
               media_url: "",
               sequence_no: 1,
-            }
+            },
       );
     }
   }, [material, show]);
@@ -690,118 +795,138 @@ const MaterialModal = ({ show, onHide, material, onSuccess }) => {
   };
 
   return (
-    <Modal show={show} onHide={onHide} centered backdrop="static" size="lg">
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fw-bold">
+    <TailwindModal show={show} onHide={onHide} size="lg">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <h3 className="font-bold text-neutral-800 dark:text-neutral-100">
           {material ? "Edit Materi" : "Tambah Materi"}
-        </Modal.Title>
-      </Modal.Header>
-      <Form onSubmit={handleSubmit}>
-        <Modal.Body>
-          <div className="row">
-            <div className="col-md-6">
-              <Form.Group className="mb-3">
-                <Form.Label className="fw-medium text-dark small">
-                  Kurikulum <span className="text-danger">*</span>
-                </Form.Label>
-                <Form.Select
-                  name="curriculum_id"
-                  value={form.curriculum_id}
-                  onChange={handleChange}
-                  required
-                >
-                  <option value="">Pilih Kurikulum</option>
-                  {curriculums.map((c) => (
-                    <option key={c.curriculum_id} value={c.curriculum_id}>
-                      {c.curriculum_name}
-                    </option>
-                  ))}
-                </Form.Select>
-              </Form.Group>
-            </div>
-            <div className="col-md-6">
-              <Form.Group className="mb-3">
-                <Form.Label className="fw-medium text-dark small">
-                  Judul Materi <span className="text-danger">*</span>
-                </Form.Label>
-                <Form.Control aria-label="Judul Materi"
-                  type="text"
-                  name="material_name"
-                  value={form.material_name}
-                  onChange={handleChange}
-                  placeholder="Judul Materi"
-                  required
-                />
-              </Form.Group>
-            </div>
-            <div className="col-md-6">
-              <Form.Group className="mb-3">
-                <Form.Label className="fw-medium text-dark small">
-                  Tipe Materi <span className="text-danger">*</span>
-                </Form.Label>
-                <Form.Select
-                  name="material_type"
-                  value={form.material_type}
-                  onChange={handleChange}
-                  required
-                >
-                  <option value="ARTICLE">Artikel</option>
-                  <option value="VIDEO">Video</option>
-                  <option value="DOCUMENT">Dokumen</option>
-                </Form.Select>
-              </Form.Group>
-            </div>
-            <div className="col-md-6">
-              <Form.Group className="mb-3">
-                <Form.Label className="fw-medium text-dark small">
-                  Urutan <span className="text-danger">*</span>
-                </Form.Label>
-                <Form.Control
-                  type="number"
-                  name="sequence_no"
-                  value={form.sequence_no}
-                  onChange={handleChange}
-                  required
-                />
-              </Form.Group>
-            </div>
+        </h3>
+      </div>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-1">
+            <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              Kurikulum <span className="text-red-600 dark:text-red-400">*</span>
+            </label>
+            <select
+              name="curriculum_id"
+              value={form.curriculum_id}
+              onChange={handleChange}
+              required
+              className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+            >
+              <option value="">Pilih Kurikulum</option>
+              {curriculums.map((c) => (
+                <option key={c.curriculum_id} value={c.curriculum_id}>
+                  {c.curriculum_name}
+                </option>
+              ))}
+            </select>
           </div>
-          <Form.Group className="mb-3">
-            <Form.Label className="fw-medium text-dark small">
-              URL Media (Video/Doc)
-            </Form.Label>
-            <Form.Control aria-label="URL Media"
+          <div className="space-y-1">
+            <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              Judul Materi <span className="text-red-600 dark:text-red-400">*</span>
+            </label>
+            <input
+              aria-label="Judul Materi"
               type="text"
-              name="media_url"
-              value={form.media_url}
+              name="material_name"
+              value={form.material_name}
               onChange={handleChange}
-              placeholder="https://youtube.com/..."
+              placeholder="Judul Materi"
+              required
+              className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
             />
-          </Form.Group>
-          <Form.Group className="mb-3">
-            <Form.Label className="fw-medium text-dark small">
-              Konten Materi
-            </Form.Label>
-            <Form.Control aria-label="Konten Materi"
-              as="textarea"
-              rows={5}
-              name="content"
-              value={form.content}
+          </div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-1">
+            <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              Tipe Materi <span className="text-red-600 dark:text-red-400">*</span>
+            </label>
+            <select
+              name="material_type"
+              value={form.material_type}
               onChange={handleChange}
-              placeholder="Teks atau format HTML"
+              required
+              className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+            >
+              <option value="ARTICLE">Artikel</option>
+              <option value="VIDEO">Video</option>
+              <option value="DOCUMENT">Dokumen</option>
+            </select>
+          </div>
+          <div className="space-y-1">
+            <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              Urutan <span className="text-red-600 dark:text-red-400">*</span>
+            </label>
+            <input
+              type="number"
+              name="sequence_no"
+              value={form.sequence_no}
+              onChange={handleChange}
+              required
+              className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
             />
-          </Form.Group>
-        </Modal.Body>
-        <Modal.Footer className="border-0 pt-0">
-          <Button variant="light" onClick={onHide} disabled={loading}>
-            Batal
-          </Button>
-          <Button variant="primary" type="submit" disabled={loading}>
-            {loading ? <Spinner size="sm" /> : "Simpan"}
-          </Button>
-        </Modal.Footer>
-      </Form>
-    </Modal>
+          </div>
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            URL Media (Video/Doc)
+          </label>
+          <input
+            aria-label="URL Media"
+            type="text"
+            name="media_url"
+            value={form.media_url}
+            onChange={handleChange}
+            placeholder="https://youtube.com/..."
+            className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+          />
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Konten Materi
+          </label>
+          <textarea
+            aria-label="Konten Materi"
+            rows={5}
+            name="content"
+            value={form.content}
+            onChange={handleChange}
+            placeholder="Teks atau format HTML"
+            className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+          ></textarea>
+        </div>
+      </form>
+      <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-neutral-700 mt-3">
+        <button
+          type="button"
+          onClick={onHide}
+          disabled={loading}
+          className="inline-flex items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 px-4 py-2 font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          disabled={loading}
+          className="inline-flex items-center justify-center rounded-lg bg-navy-700 hover:bg-navy-600 text-white px-4 py-2 font-medium shadow-sm transition-colors disabled:opacity-50 disabled:pointer-events-none"
+        >
+          {loading ? (
+            <span className="flex items-center gap-1">
+              <span
+                className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"
+                role="status"
+                aria-hidden="true"
+              />
+              Simpan
+            </span>
+          ) : (
+            "Simpan"
+          )}
+        </button>
+      </div>
+    </TailwindModal>
   );
 };
 
@@ -819,6 +944,14 @@ const EvaluationModal = ({ show, onHide, evaluation, onSuccess }) => {
 
   useEffect(() => {
     if (show) {
+      const loadMaterials = async () => {
+        try {
+          const res = await trainingService.getMaterials();
+          if (res.data?.status) setMaterials(res.data.data);
+        } catch (err) {
+          /* console.error: err */
+        }
+      };
       loadMaterials();
       setForm(
         evaluation
@@ -835,7 +968,7 @@ const EvaluationModal = ({ show, onHide, evaluation, onSuccess }) => {
               options: { A: "", B: "", C: "", D: "" },
               correct_answer: "A",
               points: 10,
-            }
+            },
       );
     }
   }, [evaluation, show]);
@@ -885,109 +1018,131 @@ const EvaluationModal = ({ show, onHide, evaluation, onSuccess }) => {
   };
 
   return (
-    <Modal show={show} onHide={onHide} centered backdrop="static" size="lg">
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fw-bold">
+    <TailwindModal show={show} onHide={onHide} size="lg">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <h3 className="font-bold text-neutral-800 dark:text-neutral-100">
           {evaluation ? "Edit Soal Evaluasi" : "Tambah Soal Evaluasi"}
-        </Modal.Title>
-      </Modal.Header>
-      <Form onSubmit={handleSubmit}>
-        <Modal.Body>
-          <div className="row">
-            <div className="col-md-8">
-              <Form.Group className="mb-3">
-                <Form.Label className="fw-medium text-dark small">
-                  Terkait Materi <span className="text-danger">*</span>
-                </Form.Label>
-                <Form.Select
-                  name="material_id"
-                  value={form.material_id}
-                  onChange={handleChange}
-                  required
-                >
-                  <option value="">Pilih Materi</option>
-                  {materials.map((m) => (
-                    <option key={m.material_id} value={m.material_id}>
-                      {m.material_name}
-                    </option>
-                  ))}
-                </Form.Select>
-              </Form.Group>
-            </div>
-            <div className="col-md-4">
-              <Form.Group className="mb-3">
-                <Form.Label className="fw-medium text-dark small">
-                  Poin <span className="text-danger">*</span>
-                </Form.Label>
-                <Form.Control
-                  type="number"
-                  name="points"
-                  value={form.points}
-                  onChange={handleChange}
-                  required
-                />
-              </Form.Group>
-            </div>
-          </div>
-          <Form.Group className="mb-3">
-            <Form.Label className="fw-medium text-dark small">
-              Pertanyaan <span className="text-danger">*</span>
-            </Form.Label>
-            <Form.Control
-              as="textarea"
-              rows={3}
-              name="question"
-              value={form.question}
+        </h3>
+      </div>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="md:col-span-3 space-y-1">
+            <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              Terkait Materi <span className="text-red-600 dark:text-red-400">*</span>
+            </label>
+            <select
+              name="material_id"
+              value={form.material_id}
               onChange={handleChange}
               required
+              className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+            >
+              <option value="">Pilih Materi</option>
+              {materials.map((m) => (
+                <option key={m.material_id} value={m.material_id}>
+                  {m.material_name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="space-y-1">
+            <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              Poin <span className="text-red-600 dark:text-red-400">*</span>
+            </label>
+            <input
+              type="number"
+              name="points"
+              value={form.points}
+              onChange={handleChange}
+              required
+              className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
             />
-          </Form.Group>
-          <Form.Label className="fw-medium text-dark small">
-            Pilihan Ganda <span className="text-danger">*</span>
-          </Form.Label>
-          <div className="row mb-3">
+          </div>
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Pertanyaan <span className="text-red-600 dark:text-red-400">*</span>
+          </label>
+          <textarea
+            rows={3}
+            name="question"
+            value={form.question}
+            onChange={handleChange}
+            required
+            className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+          ></textarea>
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Pilihan Ganda <span className="text-red-600 dark:text-red-400">*</span>
+          </label>
+          <div className="grid grid-cols-2 gap-2 mb-3">
             {["A", "B", "C", "D"].map((opt) => (
-              <div key={opt} className="col-md-6 mb-2">
-                <div className="d-flex align-items-center">
-                  <span className="me-2 fw-bold">{opt}.</span>
-                  <Form.Control
+              <div key={opt} className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-neutral-800 dark:text-neutral-100">
+                    {opt}.
+                  </span>
+                  <input
                     type="text"
                     aria-label={`Opsi ${opt + 1}`}
                     value={form.options[opt]}
                     onChange={(e) => handleOptionChange(opt, e.target.value)}
                     required
+                    className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
             ))}
           </div>
-          <Form.Group className="mb-3">
-            <Form.Label className="fw-medium text-dark small">
-              Kunci Jawaban <span className="text-danger">*</span>
-            </Form.Label>
-            <Form.Select
-              name="correct_answer"
-              value={form.correct_answer}
-              onChange={handleChange}
-              required
-            >
-              <option value="A">A</option>
-              <option value="B">B</option>
-              <option value="C">C</option>
-              <option value="D">D</option>
-            </Form.Select>
-          </Form.Group>
-        </Modal.Body>
-        <Modal.Footer className="border-0 pt-0">
-          <Button variant="light" onClick={onHide} disabled={loading}>
-            Batal
-          </Button>
-          <Button variant="primary" type="submit" disabled={loading}>
-            {loading ? <Spinner size="sm" /> : "Simpan"}
-          </Button>
-        </Modal.Footer>
-      </Form>
-    </Modal>
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Kunci Jawaban <span className="text-red-600 dark:text-red-400">*</span>
+          </label>
+          <select
+            name="correct_answer"
+            value={form.correct_answer}
+            onChange={handleChange}
+            required
+            className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+          >
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+        </div>
+      </form>
+      <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-neutral-700 mt-3">
+        <button
+          type="button"
+          onClick={onHide}
+          disabled={loading}
+          className="inline-flex items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 px-4 py-2 font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          disabled={loading}
+          className="inline-flex items-center justify-center rounded-lg bg-navy-700 hover:bg-navy-600 text-white px-4 py-2 font-medium shadow-sm transition-colors disabled:opacity-50 disabled:pointer-events-none"
+        >
+          {loading ? (
+            <span className="flex items-center gap-1">
+              <span
+                className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"
+                role="status"
+                aria-hidden="true"
+              />
+              Simpan
+            </span>
+          ) : (
+            "Simpan"
+          )}
+        </button>
+      </div>
+    </TailwindModal>
   );
 };
 
@@ -1007,138 +1162,139 @@ const TrainingPage = () => {
   const triggerRefresh = () => setRefreshTrigger((prev) => prev + 1);
 
   return (
-    <div
-      className="p-4"
-      style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}
-    >
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h4 className="fw-bold text-dark mb-0">Manajemen Training & Edukasi</h4>
+    <div className="p-4 bg-neutral-50 min-h-screen">
+      <div className="flex justify-between items-center mb-4">
+        <h4 className="font-bold text-neutral-800 dark:text-neutral-100 mb-0">
+          Manajemen Training & Edukasi
+        </h4>
         {activeTab === "kurikulum" && (
-          <Button
-            variant="primary"
+          <button
+            type="button"
             onClick={() => {
               setEditCurriculum(null);
               setShowCurriculumModal(true);
             }}
-            className="fw-medium d-flex align-items-center gap-2 px-3 shadow-sm rounded-3"
+            className="inline-flex items-center gap-2 rounded-lg bg-navy-700 px-3 py-2 text-white font-medium shadow-sm hover:bg-navy-600 transition-colors"
           >
-            <Plus size={18} weight="bold" aria-hidden="true" /> Tambah Kurikulum
-          </Button>
+            <Plus size={18} weight="bold" aria-hidden="true" />
+            Tambah Kurikulum
+          </button>
         )}
         {activeTab === "materi" && (
-          <Button
-            variant="primary"
+          <button
+            type="button"
             onClick={() => {
               setEditMaterial(null);
               setShowMaterialModal(true);
             }}
-            className="fw-medium d-flex align-items-center gap-2 px-3 shadow-sm rounded-3"
+            className="inline-flex items-center gap-2 rounded-lg bg-navy-700 px-3 py-2 text-white font-medium shadow-sm hover:bg-navy-600 transition-colors"
           >
-            <Plus size={18} weight="bold" aria-hidden="true" /> Tambah Materi
-          </Button>
+            <Plus size={18} weight="bold" aria-hidden="true" />
+            Tambah Materi
+          </button>
         )}
         {activeTab === "evaluasi" && (
-          <Button
-            variant="primary"
+          <button
+            type="button"
             onClick={() => {
               setEditEvaluation(null);
               setShowEvaluationModal(true);
             }}
-            className="fw-medium d-flex align-items-center gap-2 px-3 shadow-sm rounded-3"
+            className="inline-flex items-center gap-2 rounded-lg bg-navy-700 px-3 py-2 text-white font-medium shadow-sm hover:bg-navy-600 transition-colors"
           >
-            <Plus size={18} weight="bold" aria-hidden="true" /> Tambah Soal Evaluasi
-          </Button>
+            <Plus size={18} weight="bold" aria-hidden="true" />
+            Tambah Soal Evaluasi
+          </button>
         )}
       </div>
 
-      <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
-        <Nav
-          variant="pills"
-          className="global-tabs tabs-md flex-nowrap mb-4 bg-white p-1 rounded-4 shadow-sm"
-          role="tablist"
-          aria-label="Tab Training"
-          style={{ width: "fit-content", overflowX: "auto" }}
+      <div
+        className="inline-flex items-center gap-1 px-1 py-1 rounded-xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 shadow-sm"
+        role="tablist"
+        aria-label="Tab Training"
+      >
+        <button
+          role="tab"
+          aria-selected={activeTab === "kurikulum"}
+          aria-controls="pane-kurikulum"
+          onClick={() => setActiveTab("kurikulum")}
+          className={`px-4 py-2 rounded-full font-medium transition-colors ${
+            activeTab === "kurikulum"
+              ? "bg-navy-700 text-white shadow-sm"
+              : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
+          }`}
         >
-          <Nav.Item>
-            <Nav.Link
-              eventKey="kurikulum"
-              className="px-4 py-2 rounded-pill fw-medium transition-all"
-              role="tab"
-              aria-selected={activeTab === "kurikulum"}
-              aria-controls="pane-kurikulum"
-            >
-              Kurikulum
-            </Nav.Link>
-          </Nav.Item>
-          <Nav.Item>
-            <Nav.Link
-              eventKey="materi"
-              className="px-4 py-2 rounded-pill fw-medium transition-all"
-              role="tab"
-              aria-selected={activeTab === "materi"}
-              aria-controls="pane-materi"
-            >
-              Materi
-            </Nav.Link>
-          </Nav.Item>
-          <Nav.Item>
-            <Nav.Link
-              eventKey="evaluasi"
-              className="px-4 py-2 rounded-pill fw-medium transition-all"
-              role="tab"
-              aria-selected={activeTab === "evaluasi"}
-              aria-controls="pane-evaluasi"
-            >
-              Evaluasi & Kuis
-            </Nav.Link>
-          </Nav.Item>
-          <Nav.Item>
-            <Nav.Link
-              eventKey="laporan"
-              className="px-4 py-2 rounded-pill fw-medium transition-all"
-              role="tab"
-              aria-selected={activeTab === "laporan"}
-              aria-controls="pane-laporan"
-            >
-              Laporan & Ranking
-            </Nav.Link>
-          </Nav.Item>
-        </Nav>
+          Kurikulum
+        </button>
+        <button
+          role="tab"
+          aria-selected={activeTab === "materi"}
+          aria-controls="pane-materi"
+          onClick={() => setActiveTab("materi")}
+          className={`px-4 py-2 rounded-full font-medium transition-colors ${
+            activeTab === "materi"
+              ? "bg-navy-700 text-white shadow-sm"
+              : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
+          }`}
+        >
+          Materi
+        </button>
+        <button
+          role="tab"
+          aria-selected={activeTab === "evaluasi"}
+          aria-controls="pane-evaluasi"
+          onClick={() => setActiveTab("evaluasi")}
+          className={`px-4 py-2 rounded-full font-medium transition-colors ${
+            activeTab === "evaluasi"
+              ? "bg-navy-700 text-white shadow-sm"
+              : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
+          }`}
+        >
+          Evaluasi & Kuis
+        </button>
+        <button
+          role="tab"
+          aria-selected={activeTab === "laporan"}
+          aria-controls="pane-laporan"
+          onClick={() => setActiveTab("laporan")}
+          className={`px-4 py-2 rounded-full font-medium transition-colors ${
+            activeTab === "laporan"
+              ? "bg-navy-700 text-white shadow-sm"
+              : "text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
+          }`}
+        >
+          Laporan & Ranking
+        </button>
+      </div>
 
-        <Tab.Content>
-          <Tab.Pane eventKey="kurikulum" id="pane-kurikulum" role="tabpanel">
-            <CurriculumTab
-              key={`curr-${refreshTrigger}`}
-              onEdit={(item) => {
-                setEditCurriculum(item);
-                setShowCurriculumModal(true);
-              }}
-            />
-          </Tab.Pane>
-          <Tab.Pane eventKey="materi" id="pane-materi" role="tabpanel">
-            <MaterialTab
-              key={`mat-${refreshTrigger}`}
-              onEdit={(item) => {
-                setEditMaterial(item);
-                setShowMaterialModal(true);
-              }}
-            />
-          </Tab.Pane>
-          <Tab.Pane eventKey="evaluasi" id="pane-evaluasi" role="tabpanel">
-            <EvaluationTab
-              key={`eval-${refreshTrigger}`}
-              onEdit={(item) => {
-                setEditEvaluation(item);
-                setShowEvaluationModal(true);
-              }}
-            />
-          </Tab.Pane>
-          <Tab.Pane eventKey="laporan" id="pane-laporan" role="tabpanel">
-            <RankingTab key={`rank-${refreshTrigger}`} />
-          </Tab.Pane>
-        </Tab.Content>
-
-      </Tab.Container>
+      {activeTab === "kurikulum" && (
+        <CurriculumTab
+          key={`curr-${refreshTrigger}`}
+          onEdit={(item) => {
+            setEditCurriculum(item);
+            setShowCurriculumModal(true);
+          }}
+        />
+      )}
+      {activeTab === "materi" && (
+        <MaterialTab
+          key={`mat-${refreshTrigger}`}
+          onEdit={(item) => {
+            setEditMaterial(item);
+            setShowMaterialModal(true);
+          }}
+        />
+      )}
+      {activeTab === "evaluasi" && (
+        <EvaluationTab
+          key={`eval-${refreshTrigger}`}
+          onEdit={(item) => {
+            setEditEvaluation(item);
+            setShowEvaluationModal(true);
+          }}
+        />
+      )}
+      {activeTab === "laporan" && <RankingTab key={`rank-${refreshTrigger}`} />}
 
       <CurriculumModal
         show={showCurriculumModal}

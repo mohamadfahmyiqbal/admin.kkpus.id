@@ -1,19 +1,25 @@
 import React from "react";
 // PATH: src/components/modals/jualbeli/JualBeliModalHeader.jsx
 
-import { Modal } from "react-bootstrap";
 import { ShoppingCart } from "phosphor-react";
 
 const JualBeliModalHeader = () => {
   return (
-    <Modal.Header closeButton className="border-0 px-4 pt-4 pb-2">
-      <Modal.Title className="fw-bold text-dark d-flex align-items-center gap-3">
-        <div className="bg-primary bg-opacity-10 p-2 rounded-3 d-flex">
-          <ShoppingCart size={24} className="text-primary" weight="fill" aria-hidden="true" />
+    <div className="border-b border-neutral-200 px-4 pt-4 pb-2 flex items-center justify-between">
+      <h2 className="font-bold text-neutral-900 flex items-center gap-3">
+        <div className="bg-blue-100 p-2 rounded-xl flex">
+          <ShoppingCart size={24} className="text-blue-600" weight="fill" aria-hidden="true" />
         </div>
         Persetujuan Jual Beli
-      </Modal.Title>
-    </Modal.Header>
+      </h2>
+      <button
+        type="button"
+        className="text-neutral-400 hover:text-neutral-600 transition-colors"
+        aria-label="Tutup"
+      >
+        &times;
+      </button>
+    </div>
   );
 };
 

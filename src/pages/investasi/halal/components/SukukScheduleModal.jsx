@@ -1,5 +1,4 @@
-
-import { Modal, Button, Table, Badge } from "react-bootstrap";
+import TailwindModal from "../../../../components/ui/TailwindModal";
 import { CalendarBlank, Coins, X } from "phosphor-react";
 
 const formatCurrency = (val) =>
@@ -54,121 +53,98 @@ const SukukScheduleModal = ({ show, onHide, type, member, issueName }) => {
   const totalAmount = schedules.reduce((acc, curr) => acc + curr.amount, 0);
 
   return (
-    <Modal
-      show={show}
-      onHide={onHide}
-      size="lg"
-      centered
-      backdrop="static"
-      contentClassName="border-0 rounded-4 shadow-xl overflow-hidden"
-    >
+    <TailwindModal show={show} onHide={onHide} size="lg" centered className="shadow-xl border-none overflow-hidden">
       <div
-        className={`bg-gradient bg-${
-          isPrincipal ? "success" : "info"
-        } bg-opacity-10 px-4 pt-4 pb-3 border-bottom`}
+        className={`px-4 pt-4 pb-3 border-b ${
+          isPrincipal ? "bg-emerald-50" : "bg-sky-50"
+        } border-neutral-200/50`}
         style={{ borderColor: "rgba(0,0,0,0.05)" }}
       >
-        <div className="d-flex justify-content-between align-items-start">
-          <div className="d-flex align-items-center gap-3">
+        <div className="flex justify-between items-start">
+          <div className="flex items-center gap-3">
             <div
-              className={`bg-white text-${
-                isPrincipal ? "success" : "info"
-              } p-3 rounded-circle shadow-sm d-flex`}
+              className={`bg-white p-3 rounded-full shadow-sm flex ${isPrincipal ? "text-emerald-600" : "text-sky-600"}`}
             >
               {icon}
             </div>
             <div>
-              <h5 className="fw-bold mb-1 text-dark">{title}</h5>
-              <div className="text-muted small fw-medium">
+              <h5 className="font-bold mb-1 text-neutral-900">{title}</h5>
+              <div className="text-neutral-500 text-xs font-medium">
                 {member.member_name} <span className="mx-2">•</span>{" "}
-                <span className="text-secondary">{issueName}</span>
+                <span className="text-neutral-400">{issueName}</span>
               </div>
             </div>
           </div>
-          <Button
-            variant="light"
-            size="sm"
-            className="rounded-circle d-flex align-items-center justify-content-center bg-white shadow-sm"
+          <button
+            type="button"
+            className="inline-flex items-center justify-center rounded-full bg-white shadow-sm w-8 h-8 text-neutral-600 hover:bg-neutral-100 transition-colors"
             style={{ width: "32px", height: "32px", border: "none" }}
             onClick={onHide}
           >
-            <X size={18} className="text-muted" aria-hidden="true" />
-          </Button>
+            <X size={18} className="text-neutral-400" aria-hidden="true" />
+          </button>
         </div>
       </div>
 
-      <Modal.Body className="p-0">
-        <div className="table-responsive" style={{ maxHeight: "60vh" }}>
-          <Table hover className="align-middle border-0 mb-0">
-            <caption className="visually-hidden">Jadwal pembayaran sukuk — tanggal, keterangan, nominal, dan status</caption>
-            <thead
-              className="bg-light sticky-top text-secondary text-uppercase"
-              style={{ letterSpacing: "0.5px", zIndex: 1 }}
-            >
+      <div className="p-0 flex-1 overflow-y-auto">
+        <div className="overflow-x-auto" style={{ maxHeight: "60vh" }}>
+          <table className="min-w-full align-middle">
+            <caption className="sr-only">Jadwal pembayaran sukuk — tanggal, keterangan, nominal, dan status</caption>
+            <thead className="bg-neutral-100 sticky top-0 z-10 text-neutral-500 uppercase">
               <tr>
-                <th className="py-3 px-4 border-0">No</th>
-                <th className="py-3 border-0">Tanggal</th>
-                <th className="py-3 border-0">Keterangan</th>
-                <th className="py-3 text-end border-0">Nominal</th>
-                <th className="py-3 text-center border-0 px-4">Status</th>
+                <th className="py-3 px-4 border-b border-neutral-200">No</th>
+                <th className="py-3 border-b border-neutral-200">Tanggal</th>
+                <th className="py-3 border-b border-neutral-200">Keterangan</th>
+                <th className="py-3 text-end border-b border-neutral-200">Nominal</th>
+                <th className="py-3 text-center border-b border-neutral-200 px-4">Status</th>
               </tr>
             </thead>
-            <tbody className="border-top-0">
+            <tbody className="border-t border-neutral-200 divide-y divide-neutral-200">
               {schedules.map((s, idx) => (
                 <tr
                   key={s.id}
-                  className="border-bottom"
-                  style={{ transition: "background-color 0.2s" }}
+                  className="border-b border-neutral-200 transition-colors duration-200"
                 >
-                  <td className="px-4 text-muted small">{idx + 1}</td>
-                  <td className="fw-medium text-dark">
+                  <td className="px-4 text-neutral-500 text-xs">{idx + 1}</td>
+                  <td className="font-medium text-neutral-900">
                     {new Date(s.date).toLocaleDateString("id-ID", {
                       year: "numeric",
                       month: "long",
                       day: "numeric",
                     })}
                   </td>
-                  <td className="text-muted small">{s.notes}</td>
-                  <td className="text-end fw-bold text-dark">
+                  <td className="text-neutral-500 text-xs">{s.notes}</td>
+                  <td className="text-end font-bold text-neutral-900">
                     {formatCurrency(s.amount)}
                   </td>
                   <td className="text-center px-4">
-                    <Badge
-                      bg={s.status === "Selesai" ? "success" : "light"}
-                      text={s.status === "Selesai" ? "white" : "dark"}
-                      className={`rounded-pill px-3 py-2 fw-medium ${
-                        s.status !== "Selesai" && "border"
-                      }`}
+                    <span
+                      className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${s.status === "Selesai" ? "bg-emerald-600 text-white" : "bg-neutral-100 text-neutral-800 border border-neutral-200"}`}
                     >
                       {s.status}
-                    </Badge>
+                    </span>
                   </td>
                 </tr>
               ))}
             </tbody>
-            <tfoot className="bg-light sticky-bottom">
+            <tfoot className="bg-neutral-100 sticky-bottom">
               <tr>
                 <td
                   colSpan="3"
-                  className="text-end fw-bold px-4 py-3 text-uppercase"
-                  style={{ letterSpacing: "0.5px" }}
+                  className="text-end font-bold px-4 py-3 uppercase tracking-wider"
                 >
                   Total Estimasi:
                 </td>
-                <td
-                  className={`text-end fw-bolder text-${
-                    isPrincipal ? "success" : "info"
-                  } fs-5 py-3`}
-                >
+                <td className={`text-end font-bold ${isPrincipal ? "text-emerald-600" : "text-sky-600"} text-lg py-3`}>
                   {formatCurrency(totalAmount)}
                 </td>
                 <td />
               </tr>
             </tfoot>
-          </Table>
+          </table>
         </div>
-      </Modal.Body>
-    </Modal>
+      </div>
+    </TailwindModal>
   );
 };
 

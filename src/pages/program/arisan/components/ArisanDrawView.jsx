@@ -1,9 +1,21 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect } from "react";
-import { Modal, Table, Button, Badge, Spinner, Form, Card } from "react-bootstrap";
+import TailwindModal from "../../../../components/ui/TailwindModal";
 import { ArrowLeft, Confetti, Check, Eye } from "phosphor-react";
 import Swal from "sweetalert2";
 import programService from "../../../../utils/api/UProgram";
+
+const iconButton = ({ children, onClick, title, color }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    title={title}
+    className={`p-2 rounded-full border shadow-sm ${color}`}
+    aria-label={title}
+  >
+    {children}
+  </button>
+);
 
 const ArisanDrawView = ({ batch, onBack }) => {
   const [draws, setDraws] = useState([]);
@@ -114,42 +126,38 @@ const ArisanDrawView = ({ batch, onBack }) => {
 
   return (
     <div className="animate-fade-in">
-      <div className="d-flex align-items-center mb-4 gap-3">
-        <Button
-          variant="light"
+      <div className="flex align-center justify-between mb-4 gap-3">
+        <iconButton
+          color="border-neutral-200 bg-white text-neutral-600 shadow-sm hover:bg-neutral-50"
           onClick={onBack}
-          className="p-2 rounded-circle border shadow-sm"
-          aria-label="Kembali"
+          title="Kembali"
         >
           <ArrowLeft size={20} aria-hidden="true" />
-        </Button>
-        <div className="flex-grow-1">
-          <h4 className="fw-bold text-dark mb-1">
+        </iconButton>
+        <div className="flex-1">
+          <h4 className="font-bold text-neutral-900 mb-1">
             Riwayat Pencairan / Kocokan - {batch.batch_name}
           </h4>
-          <p className="text-muted small mb-0">
+          <p className="text-neutral-500 small mb-0">
             Kelola riwayat pemenang kocokan dan status pencairan dana.
           </p>
         </div>
-        <Button
-          variant="primary"
-          className="d-flex align-items-center gap-2"
+        <button
+          type="button"
+          className="inline-flex items-center gap-2 bg-blue-600 text-white rounded-xl px-4 py-2 font-medium shadow-sm hover:bg-blue-700 transition-colors"
           onClick={handleConductDraw}
         >
           <Confetti size={20} aria-hidden="true" /> Kocok Bulan Selanjutnya
-        </Button>
+        </button>
       </div>
 
-      <Card className="border-0 shadow-sm rounded-4">
-        <Card.Body className="p-0">
-          <Table
-            hover
-            responsive
-            borderless
-            className="align-middle mb-0 custom-table-admin"
-          >
-            <caption className="visually-hidden">Jadwal pencairan arisan — bulan, pemenang, tanggal kocok, dan total pencairan</caption>
-            <thead className="table-light">
+      <div className="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left align-middle border-collapse">
+            <caption className="sr-only">
+              Jadwal pencairan arisan — bulan, pemenang, tanggal kocok, dan total pencairan
+            </caption>
+            <thead className="bg-neutral-50 text-neutral-500 text-xs uppercase">
               <tr>
                 <th className="px-4 py-3">Bulan Ke</th>
                 <th className="px-4 py-3">Pemenang</th>
@@ -159,28 +167,30 @@ const ArisanDrawView = ({ batch, onBack }) => {
                 <th className="px-4 py-3 text-center">Aksi</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-neutral-200">
               {loading ? (
                 <tr>
-                  <td colSpan="6" className="text-center py-5">
-                    <Spinner animation="border" variant="primary" />
+                  <td colSpan="6" className="text-center py-12">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto" />
                   </td>
                 </tr>
               ) : draws.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="text-center py-5 text-muted">
+                  <td colSpan="6" className="text-center py-12 text-neutral-500">
                     Belum ada kocokan dilakukan.
                   </td>
                 </tr>
               ) : (
                 draws.map((d) => (
-                  <tr key={d.arisan_draw_id}>
-                    <td className="px-4 py-3 fw-bold">Bulan {d.draw_month}</td>
+                  <tr key={d.arisan_draw_id} className="border-b">
+                    <td className="px-4 py-3 font-bold text-neutral-900">
+                      Bulan {d.draw_month}
+                    </td>
                     <td className="px-4 py-3">
-                      <div className="fw-medium text-dark">
+                      <div className="font-medium text-neutral-900">
                         {d.winner?.full_name || "-"}
                       </div>
-                      <div className="small text-muted">
+                      <div className="small text-neutral-500">
                         {d.winner?.phone_number || "-"}
                       </div>
                     </td>
@@ -189,37 +199,42 @@ const ArisanDrawView = ({ batch, onBack }) => {
                         ? new Date(d.draw_date).toLocaleDateString("id-ID")
                         : "-"}
                     </td>
-                    <td className="px-4 py-3 text-end fw-bold text-success">
+                    <td className="px-4 py-3 text-end font-bold text-emerald-600">
                       Rp {parseFloat(d.disbursement_amount || 0).toLocaleString("id-ID")}
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <Badge
-                        bg={d.status === "TRANSFERRED" ? "success" : "warning"}
+                      <span
+                        className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium ${
+                          d.status === "TRANSFERRED"
+                            ? "bg-emerald-100 text-emerald-700"
+                            : "bg-amber-100 text-amber-700"
+                        }`}
                       >
                         {d.status}
-                      </Badge>
+                      </span>
                     </td>
                     <td className="px-4 py-3 text-center">
                       {d.status === "PENDING" ? (
-                        <Button
-                          variant="light"
-                          size="sm"
-                          className="text-primary d-flex align-items-center gap-1 mx-auto border shadow-sm"
+                        <button
+                          type="button"
+                          className="p-1 rounded-full border border-blue-600/20 bg-blue-600/5 text-blue-600 text-xs shadow-sm hover:bg-blue-600/10 transition-colors mx-auto flex items-center gap-1"
                           onClick={() => handleOpenProofModal(d)}
+                          title="Tandai Cair"
+                          aria-label="Tandai Cair"
                         >
                           <Check size={16} aria-hidden="true" /> Tandai Cair
-                        </Button>
+                        </button>
                       ) : (
-                        <div className="d-flex flex-column align-items-center gap-1">
-                          <span className="text-muted small d-flex align-items-center">
-                            <Check size={16} className="text-success me-1" aria-hidden="true" /> Selesai
+                        <div className="flex flex-col items-center gap-1">
+                          <span className="text-neutral-500 small flex items-center gap-1">
+                            <Check size={16} className="text-emerald-600" aria-hidden="true" /> Selesai
                           </span>
                           {d.transfer_proof && (
                             <a
                               href={`https://api.kkpus.id/api/${d.transfer_proof}`}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-primary small text-decoration-none d-flex align-items-center gap-1"
+                              className="text-blue-600 small text-decoration-none flex items-center gap-1 hover:underline"
                             >
                               <Eye size={14} aria-hidden="true" /> Lihat Bukti
                             </a>
@@ -231,70 +246,76 @@ const ArisanDrawView = ({ batch, onBack }) => {
                 ))
               )}
             </tbody>
-          </Table>
-        </Card.Body>
-      </Card>
+          </table>
+        </div>
+      </div>
 
       {/* Modal Upload Bukti Transfer */}
-      <Modal
+      <TailwindModal
         show={showProofModal}
         onHide={() => !uploading && setShowProofModal(false)}
-        centered
+        size="md"
       >
-        <Modal.Header closeButton={!uploading}>
-          <Modal.Title className="fs-5 fw-bold">Upload Bukti Transfer</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
+        <div className="px-4 pt-4">
+          <h5 className="font-semibold text-neutral-900 text-sm">Upload Bukti Transfer</h5>
+        </div>
+        <div className="p-4">
+          <p className="text-neutral-500 text-sm mb-3">
+            Anda akan menandai pencairan untuk pemenang{" "}
+            <strong className="text-neutral-900">{selectedDraw?.winner?.full_name}</strong>{" "}
+            (Bulan ke-{selectedDraw?.draw_month}). Silakan upload bukti transfer sejumlah{" "}
+            <strong className="text-neutral-900">
+              Rp{" "}
+              {parseFloat(selectedDraw?.disbursement_amount || 0).toLocaleString("id-ID")}
+            </strong>
+            .
+          </p>
           <div className="mb-3">
-            <p className="text-muted small mb-3">
-              Anda akan menandai pencairan untuk pemenang{" "}
-              <strong>{selectedDraw?.winner?.full_name}</strong> (Bulan ke-
-              {selectedDraw?.draw_month}). Silakan upload bukti transfer sejumlah{" "}
-              <strong>
-                Rp{" "}
-                {parseFloat(
-                  selectedDraw?.disbursement_amount || 0
-                ).toLocaleString("id-ID")}
-              </strong>
-              .
+            <label className="block text-xs font-medium text-neutral-700 mb-1.5">
+              File Bukti Transfer
+            </label>
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/jpg,application/pdf"
+              onChange={(e) => setProofFile(e.target.files[0])}
+              disabled={uploading}
+              className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm disabled:opacity-60"
+            />
+            <p className="text-neutral-500 text-xs mt-1">
+              Maksimal ukuran file 5MB. Format yang didukung: JPG, PNG, PDF.
             </p>
-            <Form.Group>
-              <Form.Label className="fw-medium small">
-                File Bukti Transfer
-              </Form.Label>
-              <Form.Control
-                type="file"
-                accept="image/jpeg,image/png,image/jpg,application/pdf"
-                onChange={(e) => setProofFile(e.target.files[0])}
-                disabled={uploading}
-              />
-              <Form.Text className="text-muted small">
-                Maksimal ukuran file 5MB. Format yang didukung: JPG, PNG, PDF.
-              </Form.Text>
-            </Form.Group>
           </div>
-        </Modal.Body>
-        <Modal.Footer className="border-0 pb-4">
-          <Button
-            variant="light"
+        </div>
+        <div className="px-4 pb-4 flex justify-end gap-2 border-t border-neutral-200 bg-neutral-50">
+          <button
+            type="button"
             onClick={() => setShowProofModal(false)}
             disabled={uploading}
+            className="px-4 py-2 rounded-xl font-medium border border-neutral-300 text-neutral-700 bg-neutral-100 hover:bg-neutral-200 disabled:opacity-60 transition-colors"
           >
             Batal
-          </Button>
-          <Button
-            variant="primary"
+          </button>
+          <button
+            type="button"
             onClick={handleUploadProof}
             disabled={uploading || !proofFile}
+            className={`px-4 py-2 rounded-xl font-medium shadow-sm disabled:opacity-60 transition-colors ${
+              uploading || !proofFile
+                ? "bg-neutral-300 text-neutral-500"
+                : "bg-blue-600 text-white hover:bg-blue-700"
+            }`}
           >
             {uploading ? (
-              <Spinner animation="border" size="sm" />
+              <span className="flex items-center gap-1">
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />
+                Memproses...
+              </span>
             ) : (
               "Simpan & Cairkan"
             )}
-          </Button>
-        </Modal.Footer>
-      </Modal>
+          </button>
+        </div>
+      </TailwindModal>
     </div>
   );
 };

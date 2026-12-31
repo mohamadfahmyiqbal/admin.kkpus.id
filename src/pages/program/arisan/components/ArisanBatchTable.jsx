@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-import { Table, Button, Spinner, Card } from "react-bootstrap";
 import { Users } from "phosphor-react";
 import ArisanBatchFilterHeader from "./table/ArisanBatchFilterHeader";
 import ArisanBatchRow, { monthNames } from "./table/ArisanBatchRow";
@@ -74,45 +73,44 @@ const ArisanBatchTable = ({
   }, [filteredBatches, currentPage]);
 
   return (
-    <Card className="border-0 shadow-sm rounded-4">
-      <Card.Body className="p-0">
-        <Table
-          hover
-          responsive
-          borderless
-          className="align-middle mb-0 custom-table-admin"
-          style={{ whiteSpace: "nowrap" }}
-        >
-          <caption className="visually-hidden">Daftar batch arisan meliputi periode, kategori, nama, peserta, term, setoran, keberangkatan, total, dan status</caption>
-          <thead className="table-light">
+    <div className="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-hidden">
+      <div className="overflow-x-auto">
+        <table className="w-full text-left align-middle border-collapse">
+          <caption className="sr-only">
+            Daftar batch arisan meliputi periode, kategori, nama, peserta, term, setoran, keberangkatan, total, dan status
+          </caption>
+          <thead className="bg-neutral-50 text-neutral-500 text-xs uppercase">
             <ArisanBatchFilterHeader
               filter={filter}
               onFilterChange={handleFilterChange}
             />
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-neutral-200">
             {loading ? (
               <tr>
-                <td colSpan="10" className="text-center py-5">
-                  <Spinner animation="border" variant="primary" />
+                <td colSpan="10" className="text-center py-12">
+                  <div className="inline-flex items-center gap-2">
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600" />
+                    <span className="text-neutral-500 text-sm">Memuat data...</span>
+                  </div>
                 </td>
               </tr>
             ) : filteredBatches.length === 0 ? (
               <tr>
-                <td colSpan="10" className="text-center py-5">
-                  <div className="text-muted mb-3">
-                    <Users size={48} className="text-light mb-2 opacity-50" aria-hidden="true" />
-                    <br />
-                    Data tidak ditemukan atau belum ada batch arisan.
+                <td colSpan="10" className="text-center py-12">
+                  <div className="flex flex-col items-center justify-center">
+                    <Users size={48} className="text-neutral-300 mb-2 opacity-50" aria-hidden="true" />
+                    <p className="text-neutral-500 text-sm mb-3">
+                      Data tidak ditemukan atau belum ada batch arisan.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={onAddNew}
+                      className="bg-blue-600 text-white px-4 py-1.5 rounded-full text-sm font-semibold hover:bg-blue-700 transition-colors"
+                    >
+                      Buat Batch Baru
+                    </button>
                   </div>
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    onClick={onAddNew}
-                    className="px-4 rounded-pill"
-                  >
-                    Buat Batch Baru
-                  </Button>
                 </td>
               </tr>
             ) : (
@@ -128,8 +126,8 @@ const ArisanBatchTable = ({
               ))
             )}
           </tbody>
-        </Table>
-      </Card.Body>
+        </table>
+      </div>
 
       <ArisanBatchPagination
         currentPage={currentPage}
@@ -138,7 +136,7 @@ const ArisanBatchTable = ({
         totalPages={totalPages}
         onPageChange={setCurrentPage}
       />
-    </Card>
+    </div>
   );
 };
 

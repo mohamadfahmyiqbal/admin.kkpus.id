@@ -1,23 +1,25 @@
-
-import { Form, Button, Spinner } from "react-bootstrap";
 import { X, Check } from "phosphor-react";
 
 export const InvestasiApprovalNotes = ({ notes, setNotes }) => (
-  <div className="animate-fade-in border-top pt-4 mt-2">
-    <Form.Group>
-      <Form.Label htmlFor="investasi-note" className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
+  <div className="animate-fade-in border-t pt-4 mt-2">
+    <div>
+      <label
+        htmlFor="investasi-note"
+        className="text-xs font-bold text-neutral-500 mb-2 block flex items-center gap-1"
+      >
         Catatan (Opsional)
-      </Form.Label>
-      <Form.Control aria-label="Filter Tambahkan catatan persetujuan di sini"
-        as="textarea"
+      </label>
+      <textarea
+        id="investasi-note"
+        aria-label="Tambahkan catatan persetujuan di sini"
         rows={3}
         placeholder="Tambahkan catatan persetujuan di sini..."
-        className="rounded-3 border-light shadow-none bg-light focus-bg-white transition-all p-3 text-sm"
+        className="rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 transition-all p-3 text-sm block w-full"
         value={notes}
         onChange={(e) => setNotes(e.target.value)}
         style={{ resize: "none" }}
       />
-    </Form.Group>
+    </div>
   </div>
 );
 
@@ -28,47 +30,43 @@ export const InvestasiApprovalActions = ({
   onReject,
   onHide,
 }) => (
-  <div className="w-100 d-flex flex-column flex-md-row gap-2">
+  <div className="w-full flex flex-col md:flex-row gap-2">
     {canApprove ? (
       <>
-        <Button
-          variant="outline-danger"
-          className="flex-grow-1 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center"
+        <button
+          className="flex-grow font-bold py-2 rounded-xl flex items-center justify-center border-red-500 text-red-600 hover:bg-red-50 transition-colors disabled:opacity-60"
           onClick={onReject}
           disabled={loading}
         >
           {loading ? (
-            <Spinner size="sm" />
+            <span className="animate-spin mr-2 block w-4 h-4 border-2 border-current rounded-full text-red-600" />
           ) : (
             <>
-              <X className="me-2" aria-hidden="true" /> Tolak
+              <X className="mr-2" aria-hidden="true" /> Tolak
             </>
           )}
-        </Button>
-        <Button
-          variant="success"
-          className="flex-grow-1 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center border-0 shadow-sm text-white"
+        </button>
+        <button
+          className="flex-grow font-bold py-2 rounded-xl flex items-center justify-center border-none shadow-sm text-white bg-green-600 hover:bg-green-700 transition-colors disabled:opacity-60"
           onClick={onApprove}
           disabled={loading}
-          style={{ backgroundColor: "#10b981" }}
         >
           {loading ? (
-            <Spinner size="sm" />
+            <span className="animate-spin mr-2 block w-4 h-4 border-2 border-current rounded-full text-white" />
           ) : (
             <>
-              <Check className="me-2" aria-hidden="true" /> Terima & Lanjutkan
+              <Check className="mr-2" aria-hidden="true" /> Terima & Lanjutkan
             </>
           )}
-        </Button>
+        </button>
       </>
     ) : (
-      <Button
-        variant="light"
-        className="w-100 fw-bold py-2 rounded-3 border text-muted transition-all bg-white"
+      <button
+        className="w-full font-bold py-2 rounded-xl border text-neutral-500 transition-all bg-white hover:bg-neutral-100"
         onClick={onHide}
       >
         Tutup
-      </Button>
+      </button>
     )}
   </div>
 );

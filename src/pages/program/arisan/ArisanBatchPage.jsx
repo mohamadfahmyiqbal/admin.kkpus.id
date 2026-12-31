@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Container, Button } from "react-bootstrap";
+import TailwindModal from "../../../components/ui/TailwindModal";
 import { FileArrowDown, Plus } from "phosphor-react";
 import Swal from "sweetalert2";
 import programService from "../../../utils/api/UProgram";
@@ -191,38 +191,38 @@ const ArisanBatchPage = () => {
 
   return (
     <div className="page-content py-4 px-3 px-md-4">
-      <Container fluid className="px-0">
-        <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
+      <div className="max-w-7xl mx-auto px-3">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-6 animate-fade-in">
           <div>
-            <p className="text-muted small mb-0">
+            <p className="text-neutral-500 small mb-0">
               Kelola master data grup/batch arisan untuk anggota.
             </p>
           </div>
-          <div className="d-flex gap-2">
-            <Button
-              variant="outline-success"
-              className="d-flex align-items-center gap-2 bg-white"
+          <div className="flex gap-2">
+            <button
+              type="button"
+              className="inline-flex items-center gap-2 bg-white border border-neutral-300 rounded-xl px-4 py-2 font-medium text-neutral-700 hover:bg-neutral-100 transition-colors"
               onClick={handleExportBatches}
               disabled={loading || batches.length === 0}
               title="Export Batch Arisan ke Excel"
             >
-              <FileXls size={20} className="text-success" aria-hidden="true" />{" "}
+              <FileXls size={20} className="text-emerald-600" aria-hidden="true" />{" "}
               Export Excel
-            </Button>
-            <Button
-              variant="success"
-              className="d-flex align-items-center gap-2"
+            </button>
+            <button
+              type="button"
+              className="inline-flex items-center gap-2 bg-emerald-50 text-emerald-600 border border-emerald-200 rounded-xl px-4 py-2 font-medium hover:bg-emerald-100 transition-colors"
               onClick={() => setShowImportModal(true)}
             >
               <FileArrowDown size={20} aria-hidden="true" /> Import Excel
-            </Button>
-            <Button
-              variant="primary"
-              className="d-flex align-items-center gap-2"
+            </button>
+            <button
+              type="button"
+              className="inline-flex items-center gap-2 bg-emerald-600 text-white rounded-xl px-4 py-2 font-medium shadow-sm"
               onClick={handleOpenNewBatch}
             >
               <Plus size={20} aria-hidden="true" /> Buat Batch Baru
-            </Button>
+            </button>
           </div>
         </div>
 
@@ -258,7 +258,7 @@ const ArisanBatchPage = () => {
           onHide={() => setShowImportModal(false)}
           onSuccess={() => fetchBatches()}
         />
-      </Container>
+      </div>
     </div>
   );
 };

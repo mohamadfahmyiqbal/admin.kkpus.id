@@ -34,7 +34,7 @@ describe("TablePagination", () => {
       />
     );
     // Pagination info text is split across elements inside a span
-    const infoText = document.querySelector(".text-muted.small").textContent;
+    const infoText = document.querySelector(".text-xs.text-neutral-500").textContent;
     expect(infoText).toContain("1");
     expect(infoText).toContain("10");
     expect(infoText).toContain("50");
@@ -64,16 +64,16 @@ describe("TablePagination", () => {
     render(
       <TablePagination currentPage={1} totalPages={5} totalItems={50} pageSize={10} onPageChange={vi.fn()} />
     );
-    expect(document.querySelector('[aria-label="Halaman pertama"]').closest("li")).toHaveClass("disabled");
-    expect(document.querySelector('[aria-label="Halaman sebelumnya"]').closest("li")).toHaveClass("disabled");
+    expect(document.querySelector('[aria-label="Halaman pertama"]')).toBeDisabled();
+    expect(document.querySelector('[aria-label="Halaman sebelumnya"]')).toBeDisabled();
   });
 
   it("disables Next and Last on last page", () => {
     render(
       <TablePagination currentPage={5} totalPages={5} totalItems={50} pageSize={10} onPageChange={vi.fn()} />
     );
-    expect(document.querySelector('[aria-label="Halaman berikutnya"]').closest("li")).toHaveClass("disabled");
-    expect(document.querySelector('[aria-label="Halaman terakhir"]').closest("li")).toHaveClass("disabled");
+    expect(document.querySelector('[aria-label="Halaman berikutnya"]')).toBeDisabled();
+    expect(document.querySelector('[aria-label="Halaman terakhir"]')).toBeDisabled();
   });
 
   it("renders page size select when onPageSizeChange provided", () => {

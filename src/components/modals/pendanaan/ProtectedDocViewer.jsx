@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Spinner } from "react-bootstrap";
 import api from "../../../utils/api/common";
 
 const ProtectedDocViewer = ({ url, title }) => {
@@ -34,27 +33,25 @@ const ProtectedDocViewer = ({ url, title }) => {
 
   if (loading) {
     return (
-      <div className="d-flex align-items-center justify-content-center w-100 h-100 bg-light text-secondary">
-        <Spinner size="sm" animation="border" className="me-2" /> Memuat...
+      <div className="flex h-full w-full items-center justify-center bg-surface-100 text-neutral-500">
+        <span
+          className="animate-spin inline-block h-4 w-4 border-2 border-current rounded-full mr-2"
+          aria-hidden="true"
+        />
+        Memuat...
       </div>
     );
   }
 
   if (error || !url || url === "#") {
     return (
-      <div className="d-flex align-items-center justify-content-center w-100 h-100 bg-light text-danger small">
+      <div className="flex h-full w-full items-center justify-center bg-surface-100 text-danger text-xs">
         Gagal memuat dokumen
       </div>
     );
   }
 
-  return (
-    <iframe
-      src={blobUrl}
-      title={title}
-      style={{ width: "100%", height: "100%", border: "none" }}
-    />
-  );
+  return <iframe title={title} className="w-full h-full border-0" src={blobUrl} />;
 };
 
 export default ProtectedDocViewer;

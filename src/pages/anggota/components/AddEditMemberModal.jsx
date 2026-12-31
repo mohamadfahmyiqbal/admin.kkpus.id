@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, memo } from "react";
-import { Modal, Button, Form, Alert } from "react-bootstrap";
+import TailwindModal from "../../../components/ui/TailwindModal";
 import { Plus, Pencil } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../../utils/api/common";
@@ -149,338 +149,204 @@ const AddEditMemberModal = ({
     }
   };
 
-  return (
-    <Modal show={show} onHide={onHide} centered>
-      <Form onSubmit={handleSubmit}>
-        <Modal.Header closeButton className="border-0 px-4 pt-4 pb-2">
-          <Modal.Title className="fw-bold fs-5 d-flex align-items-center gap-2">
-            {mode === "edit" ? (
-              <>
-                <Pencil
-                  size={24}
-                  className="text-primary"
-                  weight="bold"
-                  aria-hidden="true"
-                />
-                <span>Edit Anggota</span>
-              </>
-            ) : (
-              <>
-                <Plus
-                  size={24}
-                  className="text-primary"
-                  weight="bold"
-                  aria-hidden="true"
-                />
-                <span>Tambah Anggota</span>
-              </>
-            )}
-          </Modal.Title>
-        </Modal.Header>
-
-        <Modal.Body className="px-4 pb-4">
-          {serverError && (
-            <Alert variant="danger" className="small mb-3">
-              {serverError}
-            </Alert>
-          )}
-          <div className="row g-3">
-            <div className="col-md-6">
-              <Form.Label htmlFor="member_no" className="fw-bold small text-dark mb-1">
-                No. Anggota / NIK <span className="text-danger">*</span>
-              </Form.Label>
-              <Form.Control
-                id="member_no"
-                placeholder="Masukkan No. Anggota / NIK"
-                value={form.member_no}
-                onChange={(e) => handleChange("member_no", e.target.value)}
-                isInvalid={!!errors.member_no}
-                aria-invalid={errors.member_no ? "true" : undefined}
-                aria-describedby={errors.member_no ? "member_no-feedback" : undefined}
-              />
-              {errors.member_no && (
-                <Form.Control.Feedback type="invalid" id="member_no-feedback">
-                  {errors.member_no}
-                </Form.Control.Feedback>
-              )}
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="full_name" className="fw-bold small text-dark mb-1">
-                Nama Lengkap <span className="text-danger">*</span>
-              </Form.Label>
-              <Form.Control
-                id="full_name"
-                placeholder="Masukkan nama lengkap"
-                value={form.full_name}
-                onChange={(e) => handleChange("full_name", e.target.value)}
-                isInvalid={!!errors.full_name}
-                aria-invalid={errors.full_name ? "true" : undefined}
-                aria-describedby={errors.full_name ? "full_name-feedback" : undefined}
-              />
-              {errors.full_name && (
-                <Form.Control.Feedback type="invalid" id="full_name-feedback">
-                  {errors.full_name}
-                </Form.Control.Feedback>
-              )}
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="email" className="fw-bold small text-dark mb-1">
-                Email
-              </Form.Label>
-              <Form.Control
-                type="email"
-                id="email"
-                placeholder="email@contoh.com"
-                value={form.email}
-                onChange={(e) => handleChange("email", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="phone_number" className="fw-bold small text-dark mb-1">
-                No. HP / Telepon
-              </Form.Label>
-              <Form.Control
-                type="tel"
-                id="phone_number"
-                placeholder="081234567890"
-                value={form.phone_number}
-                onChange={(e) => handleChange("phone_number", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="member_type" className="fw-bold small text-dark mb-1">
-                Jenis Anggota
-              </Form.Label>
-              <Form.Select
-                id="member_type"
-                value={form.member_type}
-                onChange={(e) => handleChange("member_type", e.target.value)}
-              >
-                {MEMBER_TYPES.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </Form.Select>
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="gender" className="fw-bold small text-dark mb-1">
-                Jenis Kelamin
-              </Form.Label>
-              <Form.Select
-                id="gender"
-                value={form.gender}
-                onChange={(e) => handleChange("gender", e.target.value)}
-              >
-                <option value="">Pilih</option>
-                {GENDERS.map((g) => (
-                  <option key={g} value={g}>
-                    {g}
-                  </option>
-                ))}
-              </Form.Select>
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="date_of_brith" className="fw-bold small text-dark mb-1">
-                Tanggal Lahir
-              </Form.Label>
-              <Form.Control
-                type="date"
-                id="date_of_brith"
-                value={form.date_of_brith}
-                onChange={(e) => handleChange("date_of_brith", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="join_date" className="fw-bold small text-dark mb-1">
-                Tanggal Bergabung
-              </Form.Label>
-              <Form.Control
-                type="date"
-                id="join_date"
-                value={form.join_date}
-                onChange={(e) => handleChange("join_date", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="nik_ktp" className="fw-bold small text-dark mb-1">
-                NIK KTP
-              </Form.Label>
-              <Form.Control
-                id="nik_ktp"
-                placeholder="NIK KTP"
-                value={form.nik_ktp}
-                onChange={(e) => handleChange("nik_ktp", e.target.value)}
-              />
-            </div>
-            <div className="col-12">
-              <Form.Label htmlFor="address" className="fw-bold small text-dark mb-1">
-                Alamat
-              </Form.Label>
-              <Form.Control
-                as="textarea"
-                rows={3}
-                id="address"
-                placeholder="Alamat lengkap"
-                value={form.address}
-                onChange={(e) => handleChange("address", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="status" className="fw-bold small text-dark mb-1">
-                Status
-              </Form.Label>
-              <Form.Select
-                id="status"
-                value={form.status}
-                onChange={(e) => handleChange("status", e.target.value)}
-              >
-                <option value="Aktif">Aktif</option>
-                <option value="NonAktif">Non Aktif</option>
-              </Form.Select>
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="status_id" className="fw-bold small text-dark mb-1">
-                Status ID
-              </Form.Label>
-              <Form.Control
-                id="status_id"
-                placeholder="Status ID"
-                value={form.status_id}
-                onChange={(e) => handleChange("status_id", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="province_id" className="fw-bold small text-dark mb-1">
-                Provinsi ID
-              </Form.Label>
-              <Form.Control
-                id="province_id"
-                placeholder="Provinsi ID"
-                value={form.province_id}
-                onChange={(e) => handleChange("province_id", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="city_id" className="fw-bold small text-dark mb-1">
-                Kota ID
-              </Form.Label>
-              <Form.Control
-                id="city_id"
-                placeholder="Kota ID"
-                value={form.city_id}
-                onChange={(e) => handleChange("city_id", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="district_id" className="fw-bold small text-dark mb-1">
-                Kecamatan ID
-              </Form.Label>
-              <Form.Control
-                id="district_id"
-                placeholder="Kecamatan ID"
-                value={form.district_id}
-                onChange={(e) => handleChange("district_id", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="subdistrict_id" className="fw-bold small text-dark mb-1">
-                Kelurahan ID
-              </Form.Label>
-              <Form.Control
-                id="subdistrict_id"
-                placeholder="Kelurahan ID"
-                value={form.subdistrict_id}
-                onChange={(e) => handleChange("subdistrict_id", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="rt" className="fw-bold small text-dark mb-1">
-                RT
-              </Form.Label>
-              <Form.Control
-                id="rt"
-                placeholder="RT"
-                value={form.rt}
-                onChange={(e) => handleChange("rt", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="rw" className="fw-bold small text-dark mb-1">
-                RW
-              </Form.Label>
-              <Form.Control
-                id="rw"
-                placeholder="RW"
-                value={form.rw}
-                onChange={(e) => handleChange("rw", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="ktp_photo_path" className="fw-bold small text-dark mb-1">
-                Foto KTP
-              </Form.Label>
-              <Form.Control
-                id="ktp_photo_path"
-                placeholder="Foto KTP path"
-                value={form.ktp_photo_path}
-                onChange={(e) => handleChange("ktp_photo_path", e.target.value)}
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="selfie_photo_path" className="fw-bold small text-dark mb-1">
-                Foto Selfie
-              </Form.Label>
-              <Form.Control
-                id="selfie_photo_path"
-                placeholder="Foto Selfie path"
-                value={form.selfie_photo_path}
-                onChange={(e) =>
-                  handleChange("selfie_photo_path", e.target.value)
-                }
-              />
-            </div>
-            <div className="col-md-6">
-              <Form.Label htmlFor="profile_photo_path" className="fw-bold small text-dark mb-1">
-                Foto Profil
-              </Form.Label>
-              <Form.Control
-                id="profile_photo_path"
-                placeholder="Foto Profil path"
-                value={form.profile_photo_path}
-                onChange={(e) =>
-                  handleChange("profile_photo_path", e.target.value)
-                }
-              />
-            </div>
+  const field = (id, label, type, opts = {}) => {
+    const err = errors[id];
+    return (
+      <div key={id} className="mb-3">
+        <label
+          htmlFor={id}
+          className="block text-xs font-bold text-neutral-900 mb-1"
+        >
+          {label}
+          {opts.required && <span className="text-red-500"> *</span>}
+        </label>
+        <input
+          id={id}
+          type={type}
+          placeholder={opts.placeholder || ""}
+          value={form[id] || ""}
+          onChange={(e) => handleChange(id, e.target.value)}
+          className={`w-full px-3 py-2 text-sm rounded-lg border focus:ring-2 outline-none transition-colors ${
+            err
+              ? "border-red-500 focus:ring-red-500"
+              : "border-neutral-300 dark:border-neutral-600 focus:ring-navy-500"
+          } bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100`}
+          aria-invalid={err ? "true" : undefined}
+          aria-describedby={err ? `${id}-feedback` : undefined}
+        />
+        {err && (
+          <div id={`${id}-feedback`} className="mt-1 text-xs text-red-500">
+            {err}
           </div>
-        </Modal.Body>
+        )}
+      </div>
+    );
+  };
 
-        <Modal.Footer className="px-4 pb-3">
-          <Button
-            variant="outline-secondary"
+  const selectField = (id, label, options, opts = {}) => {
+    const err = errors[id];
+    return (
+      <div key={id} className="mb-3">
+        <label
+          htmlFor={id}
+          className="block text-xs font-bold text-neutral-900 mb-1"
+        >
+          {label}
+          {opts.required && <span className="text-red-500"> *</span>}
+        </label>
+        <select
+          id={id}
+          value={form[id]}
+          onChange={(e) => handleChange(id, e.target.value)}
+          className={`w-full px-3 py-2 text-sm rounded-lg border focus:ring-2 outline-none transition-colors ${
+            err
+              ? "border-red-500 focus:ring-red-500"
+              : "border-neutral-300 dark:border-neutral-600 focus:ring-navy-500"
+          } bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100`}
+        >
+          {options.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </select>
+        {err && (
+          <div id={`${id}-feedback`} className="mt-1 text-xs text-red-500">
+            {err}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const textareaField = (id, label, rows = 3, opts = {}) => {
+    const err = errors[id];
+    return (
+      <div key={id} className="mb-3">
+        <label
+          htmlFor={id}
+          className="block text-xs font-bold text-neutral-900 mb-1"
+        >
+          {label}
+          {opts.required && <span className="text-red-500"> *</span>}
+        </label>
+        <textarea
+          id={id}
+          rows={rows}
+          placeholder={opts.placeholder || ""}
+          value={form[id] || ""}
+          onChange={(e) => handleChange(id, e.target.value)}
+          className={`w-full px-3 py-2 text-sm rounded-lg border focus:ring-2 outline-none transition-colors ${
+            err
+              ? "border-red-500 focus:ring-red-500"
+              : "border-neutral-300 dark:border-neutral-600 focus:ring-navy-500"
+          } bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100`}
+          aria-invalid={err ? "true" : undefined}
+          aria-describedby={err ? `${id}-feedback` : undefined}
+        />
+        {err && (
+          <div id={`${id}-feedback`} className="mt-1 text-xs text-red-500">
+            {err}
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return (
+    <TailwindModal show={show} onHide={onHide}>
+      <form onSubmit={handleSubmit} className="flex flex-col h-full">
+        <div className="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 rounded-t-xl">
+          <div className="flex items-center gap-2">
+            {mode === "edit" ? (
+              <Pencil
+                size={24}
+                weight="bold"
+                className="text-navy-500"
+                aria-hidden="true"
+              />
+            ) : (
+              <Plus size={24} weight="bold" className="text-navy-500" aria-hidden="true" />
+            )}
+            <h2 className="font-bold text-neutral-900">
+              {mode === "edit" ? "Edit Anggota" : "Tambah Anggota"}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onHide}
+            className="text-neutral-400 hover:text-neutral-600 transition-colors"
+            aria-label="Tutup"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div className="p-4 pb-4 flex-1 overflow-y-auto">
+          {serverError && (
+            <div className="mb-3 p-2 text-xs rounded-lg bg-red-50 border border-red-200 text-red-700">
+              {serverError}
+            </div>
+          )}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {field("member_no", "No. Anggota / NIK", "text", {
+              placeholder: "Masukkan No. Anggota / NIK",
+              required: true,
+            })}
+            {field("full_name", "Nama Lengkap", "text", {
+              placeholder: "Masukkan nama lengkap",
+              required: true,
+            })}
+            {field("email", "Email", "email", { placeholder: "email@contoh.com" })}
+            {field("phone_number", "No. HP / Telepon", "tel", {
+              placeholder: "081234567890",
+            })}
+            {selectField("member_type", "Jenis Anggota", MEMBER_TYPES)}
+            {selectField("gender", "Jenis Kelamin", [
+              "",
+              ...GENDERS,
+            ])}
+            {field("date_of_brith", "Tanggal Lahir", "date")}
+            {field("join_date", "Tanggal Bergabung", "date")}
+            {field("nik_ktp", "NIK KTP", "text", { placeholder: "NIK KTP" })}
+            <div className="md:col-span-2">
+              {textareaField("address", "Alamat", 3, { placeholder: "Alamat lengkap" })}
+            </div>
+            {selectField("status", "Status", ["Aktif", "NonAktif"])}
+            {field("status_id", "Status ID", "text", { placeholder: "Status ID" })}
+            {field("province_id", "Provinsi ID", "text", { placeholder: "Provinsi ID" })}
+            {field("city_id", "Kota ID", "text", { placeholder: "Kota ID" })}
+            {field("district_id", "Kecamatan ID", "text", { placeholder: "Kecamatan ID" })}
+            {field("subdistrict_id", "Kelurahan ID", "text", { placeholder: "Kelurahan ID" })}
+            {field("rt", "RT", "text", { placeholder: "RT" })}
+            {field("rw", "RW", "text", { placeholder: "RW" })}
+            {field("ktp_photo_path", "Foto KTP", "text", { placeholder: "Foto KTP path" })}
+            {field("selfie_photo_path", "Foto Selfie", "text", { placeholder: "Foto Selfie path" })}
+            {field("profile_photo_path", "Foto Profil", "text", { placeholder: "Foto Profil path" })}
+          </div>
+        </div>
+
+        <div className="p-4 border-t border-neutral-200 dark:border-neutral-700 flex gap-2 justify-end">
+          <button
+            type="button"
             onClick={onHide}
             disabled={submitting}
+            className="px-4 py-2 font-semibold border rounded-lg bg-neutral-50 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors disabled:opacity-50 disabled:pointer-events-none"
             aria-label={`Batal ${mode === "edit" ? "edit" : "tambah"} anggota`}
           >
             Batal
-          </Button>
-          <Button
-            variant="primary"
+          </button>
+          <button
             type="submit"
             disabled={submitting}
-            className="d-flex align-items-center gap-2 fw-semibold px-4 shadow-sm"
+            className="px-4 py-2 font-semibold rounded-lg shadow-sm bg-navy-500 text-white hover:bg-navy-600 disabled:opacity-50 disabled:pointer-events-none transition-colors flex items-center gap-2"
             aria-label={submitting ? "Menyimpan data anggota..." : `Simpan data anggota (${mode === "edit" ? "edit" : "tambah"})`}
           >
-            {submitting
-              ? "Menyimpan..."
-              : mode === "edit"
-                ? "Perbarui"
-                : "Simpan"}
-          </Button>
-        </Modal.Footer>
-      </Form>
-    </Modal>
+            {submitting ? "Menyimpan..." : mode === "edit" ? "Perbarui" : "Simpan"}
+          </button>
+        </div>
+      </form>
+    </TailwindModal>
   );
 };
 

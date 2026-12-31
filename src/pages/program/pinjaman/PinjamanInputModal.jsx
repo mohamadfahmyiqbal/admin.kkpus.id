@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Card, Button, Form, Row, Col } from "react-bootstrap";
 import { ArrowLeft, FloppyDisk } from "phosphor-react";
 import Swal from "sweetalert2";
 import programService from "../../../utils/api/UProgram";
@@ -89,151 +88,132 @@ const PinjamanInputModal = () => {
   };
 
   return (
-    <div
-      className="py-4 px-3 px-md-4"
-      style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}
-    >
-      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
+    <div className="py-4 px-3 md:px-4 bg-neutral-50 min-h-screen">
+      <div className="flex flex-col md:flex-row justify-between md:items-center mb-4 gap-3 animate-fade-in">
         <div>
-          <p className="text-muted small mb-0">
+          <p className="text-neutral-500 text-xs mb-0">
             Form input penambahan atau penarikan modal Pinjaman Lunak.
           </p>
         </div>
-        <Button
-          variant="outline-secondary"
-          className="d-flex align-items-center gap-2"
+        <button
+          type="button"
+          className="border border-neutral-300 shadow-sm bg-white text-neutral-600 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-navy-600"
           onClick={() => navigate("/program/pinjaman")}
-          style={{ borderRadius: "8px" }}
         >
           <ArrowLeft size={18} aria-hidden="true" />
           Kembali
-        </Button>
+        </button>
       </div>
 
-      <Card className="border-0 shadow-sm rounded-4 overflow-hidden animate-fade-in">
-        <Card.Body className="p-4 p-md-5">
-          <Form onSubmit={handleSubmit}>
-            <Row>
-              <Col md={6}>
-                <Form.Group className="mb-3">
-                  <Form.Label
-                    className="fw-medium text-dark"
-                    htmlFor="id-bulan"
-                  >
-                    Bulan / Tanggal <span className="text-danger">*</span>
-                  </Form.Label>
-                  <Form.Control
-                    id="id-bulan"
-                    type="date"
-                    name="bulan"
-                    value={formData.bulan}
-                    onChange={handleChange}
-                    required
-                    className="form-control-lg"
-                  />
-                </Form.Group>
-              </Col>
-              <Col md={6}>
-                <Form.Group className="mb-3">
-                  <Form.Label className="fw-medium text-dark">
-                    No Transaksi
-                  </Form.Label>
-                  <Form.Control
-                    aria-label="Filter Auto-generate jika kosong"
-                    type="text"
-                    name="noTransaksi"
-                    value={formData.noTransaksi}
-                    onChange={handleChange}
-                    placeholder="Auto-generate jika kosong"
-                    className="form-control-lg"
-                  />
-                </Form.Group>
-              </Col>
-            </Row>
+      <div className="border shadow-sm rounded-xl overflow-hidden animate-fade-in">
+        <div className="p-4 md:p-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-neutral-900 mb-1" htmlFor="id-bulan">
+                  Bulan / Tanggal <span className="text-danger">*</span>
+                </label>
+                <input
+                  id="id-bulan"
+                  type="date"
+                  name="bulan"
+                  value={formData.bulan}
+                  onChange={handleChange}
+                  required
+                  className="block w-full border border-neutral-300 rounded-md shadow-sm text-lg py-2 px-3 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-neutral-900 mb-1">
+                  No Transaksi
+                </label>
+                <input
+                  aria-label="Filter Auto-generate jika kosong"
+                  type="text"
+                  name="noTransaksi"
+                  value={formData.noTransaksi}
+                  onChange={handleChange}
+                  placeholder="Auto-generate jika kosong"
+                  className="block w-full border border-neutral-300 rounded-md shadow-sm text-lg py-2 px-3 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
+                />
+              </div>
+            </div>
 
-            <Form.Group className="mb-3">
-              <Form.Label className="fw-medium text-dark" htmlFor="id-pic">
+            <div className="mb-3">
+              <label className="block text-sm font-medium text-neutral-900 mb-1" htmlFor="id-pic">
                 PIC (Person In Charge) <span className="text-danger">*</span>
-              </Form.Label>
-              <Form.Control
+              </label>
+              <input
                 type="text"
                 name="pic"
                 value={formData.pic}
                 readOnly
-                className="form-control-lg bg-light"
-                style={{ cursor: "not-allowed" }}
+                className="block w-full border border-neutral-300 rounded-md shadow-sm bg-neutral-100 text-lg py-2 px-3 cursor-not-allowed focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
               />
-            </Form.Group>
+            </div>
 
-            <Form.Group className="mb-3">
-              <Form.Label className="fw-medium text-dark">
+            <div className="mb-3">
+              <label className="block text-sm font-medium text-neutral-900 mb-1">
                 Keperluan <span className="text-danger">*</span>
-              </Form.Label>
-              <Form.Control
+              </label>
+              <textarea
                 aria-label="Filter Contoh: Penambahan modal awal"
-                as="textarea"
                 rows={3}
                 name="keperluan"
                 value={formData.keperluan}
                 onChange={handleChange}
                 placeholder="Contoh: Penambahan modal awal"
                 required
-                className="form-control-lg"
+                className="block w-full border border-neutral-300 rounded-md shadow-sm text-lg py-2 px-3 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
               />
-            </Form.Group>
+            </div>
 
-            <Row>
-              <Col md={6}>
-                <Form.Group className="mb-4">
-                  <Form.Label className="fw-medium text-dark">
-                    Jenis Transaksi <span className="text-danger">*</span>
-                  </Form.Label>
-                  <Form.Select
-                    name="jenis"
-                    value={formData.jenis}
-                    onChange={handleChange}
-                    required
-                    className="form-control-lg"
-                  >
-                    <option value="DEBET">Debet (Penambahan Modal)</option>
-                    <option value="KREDIT">Kredit (Penarikan Modal)</option>
-                  </Form.Select>
-                </Form.Group>
-              </Col>
-              <Col md={6}>
-                <Form.Group className="mb-4">
-                  <Form.Label className="fw-medium text-dark">
-                    Jumlah (Rp) <span className="text-danger">*</span>
-                  </Form.Label>
-                  <Form.Control
-                    aria-label="Filter 0"
-                    type="text"
-                    name="jumlah"
-                    value={formData.jumlah}
-                    onChange={handleChange}
-                    placeholder="0"
-                    required
-                    className="form-control-lg"
-                  />
-                </Form.Group>
-              </Col>
-            </Row>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-neutral-900 mb-1">
+                  Jenis Transaksi <span className="text-danger">*</span>
+                </label>
+                <select
+                  name="jenis"
+                  value={formData.jenis}
+                  onChange={handleChange}
+                  required
+                  className="block w-full border border-neutral-300 rounded-md shadow-sm text-lg py-2 px-3 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
+                >
+                  <option value="DEBET">Debet (Penambahan Modal)</option>
+                  <option value="KREDIT">Kredit (Penarikan Modal)</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-neutral-900 mb-1">
+                  Jumlah (Rp) <span className="text-danger">*</span>
+                </label>
+                <input
+                  aria-label="Filter 0"
+                  type="text"
+                  name="jumlah"
+                  value={formData.jumlah}
+                  onChange={handleChange}
+                  placeholder="0"
+                  required
+                  className="block w-full border border-neutral-300 rounded-md shadow-sm text-lg py-2 px-3 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
+                />
+              </div>
+            </div>
 
-            <div className="d-grid pt-2">
-              <Button
-                variant="primary"
+            <div className="grid justify-items-center pt-2">
+              <button
                 type="submit"
                 disabled={loading}
-                className="btn-lg d-flex justify-content-center align-items-center gap-2"
-                style={{ borderRadius: "8px", fontWeight: 500 }}
+                className="bg-navy-600 text-white hover:bg-navy-700 shadow-sm inline-flex justify-center items-center gap-2 rounded-lg font-medium text-lg py-3 px-8 focus:outline-none focus:ring-2 focus:ring-navy-600/30 disabled:opacity-50 disabled:pointer-events-none"
               >
                 <FloppyDisk size={20} aria-hidden="true" />
                 {loading ? "Menyimpan..." : "Simpan Modal"}
-              </Button>
+              </button>
             </div>
-          </Form>
-        </Card.Body>
-      </Card>
+          </form>
+        </div>
+      </div>
     </div>
   );
 };

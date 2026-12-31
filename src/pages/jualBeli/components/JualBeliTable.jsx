@@ -1,8 +1,40 @@
 import { useState, useMemo } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
 import EmptyState from "../../../components/ui/EmptyState";
-import { Table, Badge, Form, Button, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { ArrowsDownUp, CaretUp, CaretDown, X, Eye, Coins, CheckCircle, Trash } from "phosphor-react";
+
+const sortIcon = (sortConfig, key) => {
+  if (sortConfig.key !== key) {
+    return <ArrowsDownUp size={13} className="text-neutral-500 ms-1 opacity-50" aria-hidden="true" />;
+  }
+  return sortConfig.direction === "asc" ? (
+    <CaretUp size={13} className="text-navy-600 ms-1" weight="bold" aria-hidden="true" />
+  ) : (
+    <CaretDown size={13} className="text-navy-600 ms-1" weight="bold" aria-hidden="true" />
+  );
+};
+
+const actionBtn = (icon, label, onClick, variant = "primary") => {
+  const base =
+    "inline-flex items-center justify-center rounded-md text-sm font-medium shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2";
+  const variants = {
+    primary: `${base} bg-navy-600 text-white hover:bg-navy-700 focus:ring-navy-600`,
+    success: `${base} bg-emerald-500 text-white hover:bg-emerald-600 focus:ring-emerald-600`,
+    warning: `${base} bg-[#f59e0b] text-white hover:bg-[#d97706] focus:ring-[#f59e0b]`,
+    danger: `${base} bg-[#ef4444] text-white hover:bg-[#dc2626] focus:ring-[#ef4444]`,
+    light: `${base} bg-neutral-100 text-neutral-700 hover:bg-neutral-200 focus:ring-neutral-300`,
+  };
+  return (
+    <button
+      className={variants[variant]}
+      onClick={onClick}
+      title={label}
+      aria-label={label}
+    >
+      {icon}
+    </button>
+  );
+};
 
 const JualBeliTable = ({
   list = [],
@@ -70,16 +102,7 @@ const JualBeliTable = ({
     setCurrentPage(1);
   };
 
-  const renderSortIcon = (key) => {
-    if (sortConfig.key !== key) {
-      return <ArrowsDownUp size={13} className="text-muted ms-1 opacity-50" aria-hidden="true" />;
-    }
-    return sortConfig.direction === "asc" ? (
-      <CaretUp size={13} className="text-primary ms-1" weight="bold" aria-hidden="true" />
-    ) : (
-      <CaretDown size={13} className="text-primary ms-1" weight="bold" aria-hidden="true" />
-    );
-  };
+  const renderSortIcon = (key) => sortIcon(sortConfig, key);
 
   const hasAnyFilter = Object.values(colFilters).some((v) => Boolean(v));
 
@@ -253,85 +276,108 @@ const JualBeliTable = ({
   return (
     <div>
       <div
-        className="table-responsive mt-3 jb-table-wrapper border rounded-3"
+        className="overflow-x-auto mt-3 border border-neutral-200 dark:border-neutral-700 rounded-lg"
         style={{ width: "100%", overflowX: "auto" }}
       >
-        <Table
-          className="custom-table-admin align-middle mb-0 text-nowrap"
-          borderless
+        <table
+          className="w-full text-sm text-nowrap align-middle"
           style={{ whiteSpace: "nowrap", minWidth: "1480px" }}
         >
-          <caption className="visually-hidden">Daftar transaksi jual beli meliputi anggota, type, nama barang, total, DP, tenor, cicilan, piutang, diskon, sisa cicilan, dan status</caption>
-          <thead className="table-light">
+          <caption className="sr-only">
+            Daftar transaksi jual beli meliputi anggota, type, nama barang,
+            total, DP, tenor, cicilan, piutang, diskon, sisa cicilan, dan
+            status
+          </caption>
+          <thead className="bg-neutral-50 dark:bg-neutral-700">
             {/* Baris 1: Header Nama Kolom & Sort */}
             <tr>
-              <th className="px-3 py-3 text-center" style={{ width: "45px" }}>
-                <Form.Check
+              <th className="px-2 py-2 text-center" style={{ width: "45px" }}>
+                <input
                   type="checkbox"
-                  checked={paginatedList.length > 0 && paginatedList.every((tx) => selectedIds.includes(tx.id || tx.financing_id))}
-                  onChange={() => onToggleSelectAll && onToggleSelectAll(paginatedList.map((tx) => tx.id || tx.financing_id))}
+                  checked={
+                    paginatedList.length > 0 &&
+                    paginatedList.every(
+                      (tx) =>
+                        selectedIds.includes(tx.id || tx.financing_id)
+                    )
+                  }
+                  onChange={() =>
+                    onToggleSelectAll &&
+                    onToggleSelectAll(
+                      paginatedList.map((tx) => tx.id || tx.financing_id)
+                    )
+                  }
                   title="Pilih Semua di Halaman Ini"
+                  className="rounded border-neutral-300 text-navy-600 focus:ring-navy-600 hover:bg-neutral-50"
                 />
               </th>
-              <th className="px-3 py-3 text-muted fw-bold text-center" style={{ width: "150px" }}>
+              <th className="px-2 py-2 text-neutral-500 font-bold text-center" style={{ width: "150px" }}>
                 Action
               </th>
               <th
                 role="button"
-                className="py-3 text-muted fw-bold user-select-none"
+                className="px-2 py-2 text-neutral-500 font-bold select-none text-center"
                 onClick={() => handleSort("anggota")}
               >
                 Anggota {renderSortIcon("anggota")}
               </th>
               <th
                 role="button"
-                className="py-3 text-muted fw-bold user-select-none"
+                className="px-2 py-2 text-neutral-500 font-bold select-none text-center"
                 onClick={() => handleSort("category")}
               >
                 Type {renderSortIcon("category")}
               </th>
               <th
                 role="button"
-                className="py-3 text-muted fw-bold user-select-none"
+                className="px-2 py-2 text-neutral-500 font-bold select-none text-center"
                 onClick={() => handleSort("namaBarang")}
               >
                 Nama Barang {renderSortIcon("namaBarang")}
               </th>
               <th
                 role="button"
-                className="py-3 text-muted fw-bold text-end user-select-none"
+                className="px-2 py-2 text-neutral-500 font-bold select-none text-right"
                 onClick={() => handleSort("totalJualBeli")}
               >
                 Total Jual Beli {renderSortIcon("totalJualBeli")}
               </th>
               <th
                 role="button"
-                className="py-3 text-muted fw-bold text-end user-select-none"
+                className="px-2 py-2 text-neutral-500 font-bold select-none text-right"
                 onClick={() => handleSort("dp")}
               >
                 DP {renderSortIcon("dp")}
               </th>
               <th
                 role="button"
-                className="py-3 text-muted fw-bold text-center user-select-none"
+                className="px-2 py-2 text-neutral-500 font-bold select-none text-center"
                 onClick={() => handleSort("cooperation_months")}
               >
                 Tenor {renderSortIcon("cooperation_months")}
               </th>
-              <th className="py-3 text-muted fw-bold text-center">Sisa Tenor</th>
+              <th className="px-2 py-2 text-neutral-500 font-bold text-center">
+                Sisa Tenor
+              </th>
               <th
                 role="button"
-                className="py-3 text-muted fw-bold text-end user-select-none"
+                className="px-2 py-2 text-neutral-500 font-bold select-none text-right"
                 onClick={() => handleSort("cicilan")}
               >
                 Cicilan {renderSortIcon("cicilan")}
               </th>
-              <th className="py-3 text-muted fw-bold text-end">Piutang</th>
-              <th className="py-3 text-muted fw-bold text-end">Diskon Pelunasan</th>
-              <th className="py-3 text-muted fw-bold text-end">Sisa Cicilan</th>
+              <th className="px-2 py-2 text-neutral-500 font-bold text-right">
+                Piutang
+              </th>
+              <th className="px-2 py-2 text-neutral-500 font-bold text-right">
+                Diskon Pelunasan
+              </th>
+              <th className="px-2 py-2 text-neutral-500 font-bold text-right">
+                Sisa Cicilan
+              </th>
               <th
                 role="button"
-                className="px-4 py-3 text-muted fw-bold text-center user-select-none"
+                className="px-4 py-2 text-neutral-500 font-bold select-none text-center"
                 onClick={() => handleSort("status")}
               >
                 Status Cicilan {renderSortIcon("status")}
@@ -339,153 +385,140 @@ const JualBeliTable = ({
             </tr>
 
             {/* Baris 2: Input Pencarian di SEMUA kolom kecuali Action */}
-            <tr className="bg-light bg-opacity-75">
-              <th className="py-2 px-2 text-center"></th>
-              <th className="py-2 px-2 text-center">
+            <tr className="bg-neutral-100 dark:bg-neutral-700">
+              <th className="py-1 px-2 text-center"></th>
+              <th className="py-1 px-2 text-center">
                 {hasAnyFilter ? (
-                  <Button
-                    variant="outline-danger"
-                    size="sm"
-                    className="p-1 px-2 border-0 d-inline-flex align-items-center gap-1 rounded-pill"
+                  <button
                     onClick={handleResetFilters}
                     title="Reset Semua Pencarian Kolom"
+                    className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 border border-transparent text-xs font-semibold border-[#ef4444] text-[#ef4444] hover:bg-[#ef4444]/10 focus:outline-none focus:ring-2 focus:ring-[#ef4444] transition-colors"
                   >
                     <X size={15} weight="bold" aria-hidden="true" />
-                    <span style={{ fontSize: "11px" }}>Reset</span>
-                  </Button>
+                    <span>Reset</span>
+                  </button>
                 ) : (
-                  <span className="text-muted small opacity-50" style={{ fontSize: "11px" }}>Filter:</span>
+                  <span className="text-neutral-500 text-xs opacity-50">
+                    Filter:
+                  </span>
                 )}
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cari anggota"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter Cari anggota"
                   placeholder="Cari anggota..."
                   value={colFilters.anggota}
                   onChange={(e) => handleFilterChange("anggota", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
-                  style={{ minWidth: "140px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-neutral-900 shadow-none focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[140px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cari type"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter Cari type"
                   placeholder="Cari type..."
                   value={colFilters.type}
                   onChange={(e) => handleFilterChange("type", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
-                  style={{ minWidth: "110px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-neutral-900 focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[110px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cari barang"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter Cari barang"
                   placeholder="Cari barang..."
                   value={colFilters.namaBarang}
                   onChange={(e) => handleFilterChange("namaBarang", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
-                  style={{ minWidth: "140px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-neutral-900 focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[140px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Total"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter Total"
                   placeholder="Total..."
                   value={colFilters.totalJualBeli}
                   onChange={(e) => handleFilterChange("totalJualBeli", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
-                  style={{ minWidth: "110px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-right focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[110px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter DP"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter DP"
                   placeholder="DP..."
                   value={colFilters.dp}
                   onChange={(e) => handleFilterChange("dp", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
-                  style={{ minWidth: "90px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-right focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[90px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Tenor"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter Tenor"
                   placeholder="Tenor..."
                   value={colFilters.tenor}
                   onChange={(e) => handleFilterChange("tenor", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-center"
-                  style={{ minWidth: "75px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-center focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[75px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Sisa"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter Sisa"
                   placeholder="Sisa..."
                   value={colFilters.sisaTenor}
                   onChange={(e) => handleFilterChange("sisaTenor", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-center"
-                  style={{ minWidth: "75px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-center focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[75px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cicilan"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter Cicilan"
                   placeholder="Cicilan..."
                   value={colFilters.cicilan}
                   onChange={(e) => handleFilterChange("cicilan", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
-                  style={{ minWidth: "100px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-right focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[100px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Piutang"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter Piutang"
                   placeholder="Piutang..."
                   value={colFilters.piutang}
                   onChange={(e) => handleFilterChange("piutang", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
-                  style={{ minWidth: "100px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-right focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[100px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Diskon"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter Diskon"
                   placeholder="Diskon..."
                   value={colFilters.diskon}
                   onChange={(e) => handleFilterChange("diskon", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
-                  style={{ minWidth: "90px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-right focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[90px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Sisa"
-                  size="sm"
+              <th className="py-1 px-2">
+                <input
                   type="text"
+                  aria-label="Filter Sisa"
                   placeholder="Sisa..."
                   value={colFilters.sisaCicilan}
                   onChange={(e) => handleFilterChange("sisaCicilan", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
-                  style={{ minWidth: "100px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs text-right focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[100px]"
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Select
-                  size="sm"
+              <th className="py-1 px-2">
+                <select
                   aria-label="Filter status transaksi"
                   value={colFilters.status}
                   onChange={(e) => handleFilterChange("status", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
-                  style={{ minWidth: "115px", fontSize: "12px" }}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-2 py-1 text-xs focus:border-navy-600 focus:ring-1 focus:ring-navy-600 min-w-[115px]"
                 >
                   <option value="">Semua Status</option>
                   <option value="COMPLETED">COMPLETED</option>
@@ -494,14 +527,14 @@ const JualBeliTable = ({
                   <option value="PAID">PAID</option>
                   <option value="LUNAS">LUNAS</option>
                   <option value="PENDING">PENDING</option>
-                </Form.Select>
+                </select>
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="bg-white dark:bg-neutral-800 divide-y divide-neutral-200 dark:divide-neutral-700">
             {paginatedList.length === 0 ? (
               <tr>
-                <td colSpan="14" className="p-0 border-0">
+                <td colSpan="14" className="p-0 border-none">
                   <EmptyState
                     title="Tidak ada transaksi"
                     message="Belum ada data transaksi yang cocok dengan kriteria pencarian."
@@ -547,176 +580,152 @@ const JualBeliTable = ({
                   tx.status === "LUNAS" ||
                   tx.status === "ACTIVE";
 
+                const statusVariant = isTxApproved
+                  ? "success"
+                  : tx.status === "PENDING"
+                  ? "warning"
+                  : "secondary";
+
                 return (
-                  <tr key={tx.id || tx.financing_id} className={`hover-shadow-sm transition-all ${selectedIds.includes(tx.id || tx.financing_id) ? "table-active bg-primary bg-opacity-10" : ""}`}>
-                    <td className="px-3 text-center py-3">
-                      <Form.Check
+                  <tr
+                    key={tx.id || tx.financing_id}
+                    className={`hover:bg-neutral-50 dark:hover:bg-neutral-700 transition-colors ${
+                      selectedIds.includes(tx.id || tx.financing_id)
+                        ? "bg-navy-600/10"
+                        : ""
+                    }`}
+                  >
+                    <td className="px-2 py-2 text-center">
+                      <input
                         type="checkbox"
                         checked={selectedIds.includes(tx.id || tx.financing_id)}
-                        onChange={() => onToggleSelect && onToggleSelect(tx.id || tx.financing_id)}
+                        onChange={() =>
+                          onToggleSelect &&
+                          onToggleSelect(tx.id || tx.financing_id)
+                        }
+                        className="rounded border-neutral-300 text-navy-600 focus:ring-navy-600 hover:bg-neutral-50"
                       />
                     </td>
                     {/* Action Buttons */}
-                    <td className="px-3 text-center py-3">
-                      <div className="d-flex justify-content-center align-items-center gap-1">
-                        <OverlayTrigger
-                          placement="top"
-                          overlay={<Tooltip id={`tt-detail-${tx.id || tx.financing_id}`}>Lihat Detail</Tooltip>}
-                        >
-                          <Button
-                            variant="light"
-                            size="sm"
-                            className="btn-action-table text-primary bg-primary bg-opacity-10 hover-bg-primary border-0"
-                            onClick={() => onViewDetail(tx)}
-                          >
-                            <Eye size={16} weight="bold" aria-hidden="true" />
-                          </Button>
-                        </OverlayTrigger>
-
-                        <OverlayTrigger
-                          placement="top"
-                          overlay={<Tooltip id={`tt-setoran-${tx.id || tx.financing_id}`}>Kartu Setoran</Tooltip>}
-                        >
-                          <Button
-                            variant="light"
-                            size="sm"
-                            className="btn-action-table text-success bg-success bg-opacity-10 hover-bg-success border-0"
-                            onClick={() => onViewSetoran(tx)}
-                          >
-                            <Coins size={16} weight="bold" aria-hidden="true" />
-                          </Button>
-                        </OverlayTrigger>
+                    <td className="px-2 py-2 text-center">
+                      <div className="flex justify-center gap-1">
+                        {actionBtn(
+                          <Eye size={16} weight="bold" aria-hidden="true" />,
+                          "Lihat Detail",
+                          () => onViewDetail(tx)
+                        )}
+                        {actionBtn(
+                          <Coins size={16} weight="bold" aria-hidden="true" />,
+                          "Kartu Setoran",
+                          () => onViewSetoran(tx),
+                          "success"
+                        )}
 
                         {isApprovalTab && tx.status === "PENDING" && (
-                          <OverlayTrigger
-                            placement="top"
-                            overlay={<Tooltip id={`tt-approve-${tx.id || tx.financing_id}`}>Approval</Tooltip>}
-                          >
-                            <Button
-                              variant="light"
-                              size="sm"
-                              className="btn-action-table text-warning bg-warning bg-opacity-15 hover-bg-warning border-0"
-                              onClick={() => onApprove(tx)}
-                            >
-                              <CheckCircle size={16} weight="bold" aria-hidden="true" />
-                            </Button>
-                          </OverlayTrigger>
+                          actionBtn(
+                            <CheckCircle size={16} weight="bold" aria-hidden="true" />,
+                            "Approval",
+                            () => onApprove(tx),
+                            "warning"
+                          )
                         )}
 
                         {onDelete && (
-                          <OverlayTrigger
-                            placement="top"
-                            overlay={<Tooltip id={`tt-del-${tx.id || tx.financing_id}`}>Hapus Transaksi</Tooltip>}
-                          >
-                            <Button
-                              variant="light"
-                              size="sm"
-                              className="btn-action-table text-danger bg-danger bg-opacity-10 hover-bg-danger border-0"
-                              onClick={() => onDelete(tx)}
-                            >
-                              <Trash size={16} weight="bold" aria-hidden="true" />
-                            </Button>
-                          </OverlayTrigger>
+                          actionBtn(
+                            <Trash size={16} weight="bold" aria-hidden="true" />,
+                            "Hapus Transaksi",
+                            () => onDelete(tx),
+                            "danger"
+                          )
                         )}
                       </div>
                     </td>
-                    <td className="py-3">
-                      <div className="d-flex flex-column">
-                        <span className="fw-bold text-dark jb-text-main">
+                    <td className="px-2 py-2">
+                      <div>
+                        <span className="font-bold text-neutral-900">
                           {tx.nama_nasabah ||
                             tx.member_name ||
                             tx.user_id ||
                             "-"}
                         </span>
                         {tx.member_no && (
-                          <span className="text-muted" style={{ fontSize: "11px" }}>
+                          <span className="text-neutral-500 text-xs">
                             No: {tx.member_no}
                           </span>
                         )}
                       </div>
                     </td>
-                    <td className="py-3">
-                      <span className="badge bg-light text-secondary border px-2 py-1 rounded-pill fw-medium">
+                    <td className="px-2 py-2">
+                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium border bg-neutral-100 text-neutral-600 border-neutral-200">
                         {tx.category || "-"}
                       </span>
                     </td>
-                    <td className="py-3">
-                      <span className="fw-semibold text-dark jb-text-main">
+                    <td className="px-2 py-2">
+                      <span className="font-semibold text-neutral-900">
                         {tx.item_name || tx.purpose || "-"}
                       </span>
                     </td>
-                    <td className="text-end py-3">
-                      <span className="fw-bold text-dark jb-text-main">
+                    <td className="text-right px-2 py-2">
+                      <span className="font-bold text-neutral-900">
                         {formatRp(totalJualBeli)}
                       </span>
                     </td>
-                    <td className="text-end py-3">
-                      <span className="fw-semibold text-muted jb-text-main">
+                    <td className="text-right px-2 py-2">
+                      <span className="font-semibold text-neutral-500">
                         {formatRp(dp)}
                       </span>
                     </td>
-                    <td className="text-center py-3">
-                      <span className="badge bg-light text-dark border px-2 py-1 rounded-pill">
+                    <td className="text-center px-2 py-2">
+                      <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium border bg-neutral-100 text-neutral-600 border-neutral-200">
                         {tx.cooperation_months} Bln
                       </span>
                     </td>
-                    <td className="text-center py-3">
-                      <span className={`badge px-2 py-1 rounded-pill ${sisaTenor === 0 ? "bg-success bg-opacity-10 text-success border border-success border-opacity-25" : "bg-light text-dark border"}`}>
+                    <td className="text-center px-2 py-2">
+                      <span
+                        className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium border ${sisaTenor === 0 ? "bg-emerald-50 text-emerald-600 border-emerald-200" : "bg-neutral-100 text-neutral-600 border-neutral-200"}`}
+                      >
                         {sisaTenor} Bln
                       </span>
                     </td>
-                    <td className="text-end py-3">
-                      <span className="fw-semibold text-dark jb-text-main">
+                    <td className="text-right px-2 py-2">
+                      <span className="font-semibold text-neutral-900">
                         {formatRp(installment)}
                       </span>
                     </td>
-                    <td className="text-end py-3">
-                      <span className="fw-bold text-dark jb-text-main">
+                    <td className="text-right px-2 py-2">
+                      <span className="font-bold text-neutral-900">
                         {formatRp(piutang)}
                       </span>
                     </td>
-                    <td className="text-end py-3">
-                      <span className={`fw-semibold ${discount > 0 ? "text-success" : "text-muted"} jb-text-main`}>
+                    <td className="text-right px-2 py-2">
+                      <span className={`font-semibold ${discount > 0 ? "text-emerald-600" : "text-neutral-500"}`}>
                         {formatRp(discount)}
                       </span>
                     </td>
-                    <td className="text-end py-3">
-                      <span className={`fw-bold ${sisaCicilan === 0 ? "text-success" : "text-danger"} jb-text-main`}>
+                    <td className="text-right px-2 py-2">
+                      <span className={`font-bold ${sisaCicilan === 0 ? "text-emerald-600" : "text-[#ef4444]"}`}>
                         {formatRp(sisaCicilan)}
                       </span>
                     </td>
-                    <td className="px-4 text-center py-3">
-                      <Badge
-                        bg={
-                          isTxApproved
-                            ? "success"
-                            : tx.status === "PENDING"
-                            ? "warning"
-                            : "secondary"
-                        }
-                        className={`px-3 py-2 jb-badge-text bg-opacity-10 text-${
-                          isTxApproved
-                            ? "success"
-                            : tx.status === "PENDING"
-                            ? "warning"
-                            : "secondary"
-                        } border border-${
-                          isTxApproved
-                            ? "success"
-                            : tx.status === "PENDING"
-                            ? "warning"
-                            : "secondary"
-                        } border-opacity-25 rounded-pill`}
+                    <td className="px-4 text-center py-2">
+                      <span
+                        className={`inline-flex items-center px-3 py-2 rounded-full text-xs font-medium border bg-opacity-10 border-opacity-25 border ${
+                          statusVariant === "success"
+                            ? "border-emerald-200 text-emerald-600 bg-emerald-50"
+                            : statusVariant === "warning"
+                            ? "border-[#f59e0b]/25 text-[#f59e0b] bg-[#f59e0b]/10"
+                            : "border-neutral-200 text-neutral-600 bg-neutral-100"
+                        }`}
                       >
                         {tx.status}
-                      </Badge>
+                      </span>
                     </td>
                   </tr>
                 );
               })
             )}
           </tbody>
-        </Table>
+        </table>
       </div>
 
       {/* Pagination Footer */}

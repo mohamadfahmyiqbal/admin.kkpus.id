@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Button } from "react-bootstrap";
 import { FileXls } from "phosphor-react";
 import SukukCatalogTab from "./components/SukukCatalogTab";
 import SukukManagementTab from "./components/SukukManagementTab";
@@ -66,52 +65,47 @@ const InvestasiHalalListPage = () => {
 
   return (
     <div className="page-content">
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h4 className="fw-bold mb-0 text-dark">Investasi Halal</h4>
-        <div className="d-flex gap-2">
-          <Button
-            variant="outline-success"
-            className="d-flex align-items-center gap-2"
+      <div className="flex justify-between items-center mb-4">
+        <h4 className="font-bold mb-0 text-neutral-900">Investasi Halal</h4>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-emerald-700 font-medium border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 transition-colors"
             onClick={handleExport}
             disabled={isExporting}
+            aria-label={`Export Excel (${activeTab === "katalog" ? "Katalog" : "Manajemen"})`}
           >
-            <FileXls size={18} className="text-success" aria-hidden="true" />
+            <FileXls size={18} className="text-emerald-600" aria-hidden="true" />
             {isExporting ? "Exporting..." : `Export Excel (${activeTab === "katalog" ? "Katalog" : "Manajemen"})`}
-          </Button>
-          <Button
-            variant="success"
-            className="d-flex align-items-center gap-2"
+          </button>
+          <button
+            type="button"
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 bg-emerald-600 text-white font-medium shadow-sm hover:bg-emerald-700 transition-colors"
             onClick={() => setShowImport(true)}
           >
-            <i className="bi bi-upload" /> Import Excel
-          </Button>
+            Import Excel
+          </button>
         </div>
       </div>
 
-      <div className="bg-white p-2 rounded-pill shadow-sm mb-4 d-inline-flex border">
-        <div className="d-flex gap-1 flex-nowrap">
-          <div
-            onClick={() => setActiveTab("katalog")}
-            className={`rounded-pill px-4 py-2 fw-medium transition-all ${
-              activeTab === "katalog"
-                ? "bg-primary text-white shadow-sm"
-                : "text-muted bg-transparent"
-            }`}
+      <div className="bg-white p-2 rounded-full shadow-sm mb-4 inline-flex border border-neutral-200">
+        <div className="flex gap-1 flex-nowrap">
+          <button
+            type="button"
+            className={`rounded-full px-4 py-2 font-medium transition-all ${activeTab === "katalog" ? "bg-navy-600 text-white shadow-sm" : "text-neutral-500 bg-transparent"}`}
             style={{ cursor: "pointer", transition: "all 0.3s ease" }}
+            onClick={() => setActiveTab("katalog")}
           >
             Katalog Produk
-          </div>
-          <div
-            onClick={() => setActiveTab("manajemen")}
-            className={`rounded-pill px-4 py-2 fw-medium transition-all ${
-              activeTab === "manajemen"
-                ? "bg-primary text-white shadow-sm"
-                : "text-muted bg-transparent"
-            }`}
+          </button>
+          <button
+            type="button"
+            className={`rounded-full px-4 py-2 font-medium transition-all ${activeTab === "manajemen" ? "bg-navy-600 text-white shadow-sm" : "text-neutral-500 bg-transparent"}`}
             style={{ cursor: "pointer", transition: "all 0.3s ease" }}
+            onClick={() => setActiveTab("manajemen")}
           >
             Manajemen
-          </div>
+          </button>
         </div>
       </div>
 

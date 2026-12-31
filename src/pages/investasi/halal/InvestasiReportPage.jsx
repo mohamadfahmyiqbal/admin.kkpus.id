@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { Card, Nav, Tab } from "react-bootstrap";
 import api from "../../../utils/api/common";
 import exportToExcel from "../../../utils/helpers/exportToExcel";
 import InvestasiReportHeader from "./report/InvestasiReportHeader";
@@ -107,68 +106,62 @@ const InvestasiReportPage = () => {
     );
   };
 
+  const tabPills = [
+    { key: "list", label: "List Report" },
+    { key: "jurnal", label: "Jurnal Report" },
+  ];
+
   return (
-    <div
-      className="simpanan-dashboard py-4 px-3 px-md-4"
-      style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}
-    >
+    <div className="simpanan-dashboard py-4 px-3 px-md-4" style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}>
       <InvestasiReportHeader
         onExportExcel={handleExportExcel}
         exportDisabled={loading || reportData.length === 0}
       />
 
       <div className="animate-fade-in">
-        <Card className="border-0 shadow-sm rounded-4 overflow-hidden">
-          <Card.Body className="p-0">
-            <Tab.Container
-              activeKey={activeTab}
-              onSelect={(k) => setActiveTab(k)}
-            >
-              <div className="global-tabs-wrapper px-4 pt-3 mb-0 border-bottom">
-                <Nav variant="pills" className="global-tabs tabs-sm border-0 gap-2" role="tablist" aria-label="Kategori laporan investasi halal">
-                  <Nav.Item role="presentation">
-                    <Nav.Link
-                      eventKey="list"
+        <div className="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-hidden">
+          <div className="p-0">
+            <div className="global-tabs-wrapper px-4 pt-3 mb-0 border-b border-neutral-200" role="tablist" aria-label="Kategori laporan investasi halal">
+              <div className="inline-flex gap-2">
+                {tabPills.map((tab) => {
+                  const active = activeTab === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
                       role="tab"
-                      className="rounded-pill px-4 py-2 fw-medium"
+                      aria-selected={active}
+                      onClick={() => setActiveTab(tab.key)}
+                      className={`rounded-full px-4 py-2 font-medium transition-colors ${active ? "bg-navy-600 text-white shadow-sm" : "text-neutral-500 bg-transparent hover:bg-neutral-100"}`}
                     >
-                      List Report
-                    </Nav.Link>
-                  </Nav.Item>
-                  <Nav.Item role="presentation">
-                    <Nav.Link
-                      eventKey="jurnal"
-                      role="tab"
-                      className="rounded-pill px-4 py-2 fw-medium"
-                    >
-                      Jurnal Report
-                    </Nav.Link>
-                  </Nav.Item>
-                </Nav>
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
+            </div>
 
-              <Tab.Content className="p-4">
-                <Tab.Pane eventKey="list">
-                  <InvestasiListReportTab
-                    filteredData={filteredData}
-                    reportData={reportData}
-                    loading={loading}
-                    searchFilters={searchFilters}
-                    handleSearchChange={handleSearchChange}
-                    formatRupiah={formatRupiah}
-                  />
-                </Tab.Pane>
-                <Tab.Pane eventKey="jurnal">
-                  <InvestasiJurnalReportTab
-                    summaryData={summaryData}
-                    loading={loading}
-                    formatRupiah={formatRupiah}
-                  />
-                </Tab.Pane>
-              </Tab.Content>
-            </Tab.Container>
-          </Card.Body>
-        </Card>
+            <div className="p-4">
+              {activeTab === "list" && (
+                <InvestasiListReportTab
+                  filteredData={filteredData}
+                  reportData={reportData}
+                  loading={loading}
+                  searchFilters={searchFilters}
+                  handleSearchChange={handleSearchChange}
+                  formatRupiah={formatRupiah}
+                />
+              )}
+              {activeTab === "jurnal" && (
+                <InvestasiJurnalReportTab
+                  summaryData={summaryData}
+                  loading={loading}
+                  formatRupiah={formatRupiah}
+                />
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Modal, Form, Button } from "react-bootstrap";
+import TailwindModal from "../../components/ui/TailwindModal";
 import Swal from "sweetalert2";
 import api from "../../utils/api/common";
 
@@ -83,7 +83,7 @@ const EvaluationModal = ({ show, onHide, evaluation, onSuccess }) => {
       Swal.fire(
         "Gagal",
         err.response?.data?.message || "Terjadi kesalahan",
-        "error",
+        "error"
       );
     } finally {
       setLoading(false);
@@ -91,113 +91,131 @@ const EvaluationModal = ({ show, onHide, evaluation, onSuccess }) => {
   };
 
   return (
-    <Modal show={show} onHide={onHide} centered backdrop="static" size="lg">
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fw-bold">
+    <TailwindModal show={show} onHide={onHide} size="lg">
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <h3 className="font-bold text-neutral-800 dark:text-neutral-100">
           {evaluation ? "Edit Soal Evaluasi" : "Tambah Soal Evaluasi"}
-        </Modal.Title>
-      </Modal.Header>
-      <Form onSubmit={handleSubmit}>
-        <Modal.Body>
-          <div className="row">
-            <div className="col-md-8">
-              <Form.Group className="mb-3">
-                <Form.Label className="fw-medium text-dark small">
-                  Terkait Materi <span className="text-danger">*</span>
-                </Form.Label>
-                <Form.Select
-                  name="material_id"
-                  value={form.material_id}
-                  onChange={handleChange}
-                  required
-                >
-                  <option value="">Pilih Materi</option>
-                  {materials.map((m) => (
-                    <option key={m.material_id} value={m.material_id}>
-                      {m.material_name}
-                    </option>
-                  ))}
-                </Form.Select>
-              </Form.Group>
-            </div>
-            <div className="col-md-4">
-              <Form.Group className="mb-3">
-                <Form.Label className="fw-medium text-dark small">
-                  Poin <span className="text-danger">*</span>
-                </Form.Label>
-                <Form.Control
-                  type="number"
-                  name="points"
-                  value={form.points}
-                  onChange={handleChange}
-                  required
-                />
-              </Form.Group>
-            </div>
-          </div>
-          <Form.Group className="mb-3">
-            <Form.Label className="fw-medium text-dark small">
-              Pertanyaan <span className="text-danger">*</span>
-            </Form.Label>
-            <Form.Control
-              as="textarea"
-              rows={3}
-              name="question"
-              value={form.question}
+        </h3>
+      </div>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div className="md:col-span-3 space-y-1">
+            <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              Terkait Materi <span className="text-red-600 dark:text-red-400">*</span>
+            </label>
+            <select
+              name="material_id"
+              value={form.material_id}
               onChange={handleChange}
               required
+              className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+            >
+              <option value="">Pilih Materi</option>
+              {materials.map((m) => (
+                <option key={m.material_id} value={m.material_id}>
+                  {m.material_name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="space-y-1">
+            <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+              Poin <span className="text-red-600 dark:text-red-400">*</span>
+            </label>
+            <input
+              type="number"
+              name="points"
+              value={form.points}
+              onChange={handleChange}
+              required
+              className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
             />
-          </Form.Group>
-          <Form.Label className="fw-medium text-dark small">
-            Pilihan Ganda <span className="text-danger">*</span>
-          </Form.Label>
-          <div className="row mb-3">
+          </div>
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Pertanyaan <span className="text-red-600 dark:text-red-400">*</span>
+          </label>
+          <textarea
+            rows={3}
+            name="question"
+            value={form.question}
+            onChange={handleChange}
+            required
+            className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+          ></textarea>
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Pilihan Ganda <span className="text-red-600 dark:text-red-400">*</span>
+          </label>
+          <div className="grid grid-cols-2 gap-2 mb-3">
             {["A", "B", "C", "D"].map((opt) => (
-              <div key={opt} className="col-md-6 mb-2">
-                <div className="d-flex align-items-center">
-                  <span className="me-2 fw-bold">{opt}.</span>
-                  <Form.Control
+              <div key={opt} className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-neutral-800 dark:text-neutral-100">
+                    {opt}.
+                  </span>
+                  <input
                     type="text"
                     aria-label={`Opsi ${opt + 1}`}
                     value={form.options[opt]}
                     onChange={(e) => handleOptionChange(opt, e.target.value)}
                     required
+                    className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
             ))}
           </div>
-          <Form.Group className="mb-3">
-            <Form.Label className="fw-medium text-dark small">
-              Kunci Jawaban <span className="text-danger">*</span>
-            </Form.Label>
-            <Form.Select
-              name="correct_answer"
-              value={form.correct_answer}
-              onChange={handleChange}
-              required
-            >
-              <option value="A">A</option>
-              <option value="B">B</option>
-              <option value="C">C</option>
-              <option value="D">D</option>
-            </Form.Select>
-          </Form.Group>
-        </Modal.Body>
-        <Modal.Footer className="border-0 pt-0">
-          <Button variant="light" onClick={onHide} disabled={loading}>
-            Batal
-          </Button>
-          <Button variant="primary" type="submit" disabled={loading}>
-            {loading ? (
-              <span className="spinner-border spinner-border-sm me-1" />
-            ) : (
-              "Simpan"
-            )}
-          </Button>
-        </Modal.Footer>
-      </Form>
-    </Modal>
+        </div>
+        <div className="space-y-1">
+          <label className="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            Kunci Jawaban <span className="text-red-600 dark:text-red-400">*</span>
+          </label>
+          <select
+            name="correct_answer"
+            value={form.correct_answer}
+            onChange={handleChange}
+            required
+            className="block w-full rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 px-3 py-2 focus:border-navy-700 focus:ring-1 focus:ring-navy-700 focus:outline-none transition-colors"
+          >
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+        </div>
+      </form>
+      <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-neutral-700 mt-3">
+        <button
+          type="button"
+          onClick={onHide}
+          disabled={loading}
+          className="inline-flex items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 px-4 py-2 font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          disabled={loading}
+          className="inline-flex items-center justify-center rounded-lg bg-navy-700 hover:bg-navy-600 text-white px-4 py-2 font-medium shadow-sm transition-colors disabled:opacity-50 disabled:pointer-events-none"
+        >
+          {loading ? (
+            <span className="flex items-center gap-1">
+              <span
+                className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"
+                role="status"
+                aria-hidden="true"
+              />
+              Simpan
+            </span>
+          ) : (
+            "Simpan"
+          )}
+        </button>
+      </div>
+    </TailwindModal>
   );
 };
 

@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
 import TablePagination from "../../../components/ui/TablePagination";
-import { Table, Spinner } from "react-bootstrap";
 import { formatRupiah, REPORT_SEARCH_PLACEHOLDERS } from "./reportConstants";
 
 const SimpananListReportTable = ({
@@ -30,33 +29,36 @@ const SimpananListReportTable = ({
     return filteredList.slice(startIndex, startIndex + pageSize);
   }, [filteredList, startIndex, pageSize]);
 
+  const stickyHeaderStyle = { position: "sticky", top: 0, zIndex: 2 };
+  const stickyColNoStyle = { position: "sticky", left: 0, zIndex: 3, backgroundColor: "#f8fafc" };
+  const stickyColNamaStyle = { position: "sticky", left: "40px", zIndex: 3, backgroundColor: "#f8fafc" };
+  const stickyBgStyle = { backgroundColor: "#ffffff" };
+
   return (
     <div>
-      <div className="table-responsive border rounded-3">
-        <Table
-          className="table table-striped table-hover table-bordered align-middle mb-0 text-nowrap compact-table"
-          style={{ minWidth: "1200px" }}
-        >
-          <caption className="visually-hidden">Laporan list simpanan per anggota per tahun</caption>
-          <thead style={{ position: "sticky", top: 0, zIndex: 2 }}>
+      <div className="overflow-x-auto border border-gray-300 rounded-lg">
+        <table className="min-w-full divide-y divide-gray-300 bg-white" style={{ minWidth: "1200px" }}>
+          <caption className="sr-only">Laporan list simpanan per anggota per tahun</caption>
+          <thead style={stickyHeaderStyle}>
             <tr>
               <th
                 rowSpan="3"
-                className="align-middle position-sticky sticky-col-no thead-sticky"
-                style={{ borderRight: "1px solid #e2e8f0", width: "40px" }}
+                className="align-middle border-r border-gray-300 w-[40px]"
+                style={stickyColNoStyle}
               >
                 No
               </th>
               <th
                 rowSpan="3"
-                className="align-middle text-start position-sticky sticky-col-nama thead-sticky sticky-border"
+                className="align-middle text-left border-r border-gray-300"
+                style={stickyColNamaStyle}
               >
                 Nama
               </th>
-              <th colSpan="4" className="sticky-border text-center">
+              <th colSpan="4" className="border-r border-gray-300 text-center">
                 Simpanan Tahun Ini
               </th>
-              <th colSpan="4" className="sticky-border text-center">
+              <th colSpan="4" className="border-r border-gray-300 text-center">
                 Simpanan {currentYear - 1}
               </th>
               <th colSpan="2" className="text-center">
@@ -64,16 +66,16 @@ const SimpananListReportTable = ({
               </th>
             </tr>
             <tr>
-              <th className="num-cell">Total</th>
-              <th className="num-cell">Pokok</th>
-              <th className="num-cell">Wajib</th>
-              <th className="num-cell col-separator">Sukarela</th>
-              <th className="num-cell">Total</th>
-              <th className="num-cell">Pokok</th>
-              <th className="num-cell">Wajib</th>
-              <th className="num-cell col-separator">Sukarela</th>
-              <th className="num-cell">Total</th>
-              <th className="num-cell">Pokok</th>
+              <th className="text-right">Total</th>
+              <th className="text-right">Pokok</th>
+              <th className="text-right">Wajib</th>
+              <th className="text-right border-r border-gray-300">Sukarela</th>
+              <th className="text-right">Total</th>
+              <th className="text-right">Pokok</th>
+              <th className="text-right">Wajib</th>
+              <th className="text-right border-r border-gray-300">Sukarela</th>
+              <th className="text-right">Total</th>
+              <th className="text-right">Pokok</th>
             </tr>
             <tr>
               {REPORT_SEARCH_PLACEHOLDERS.map((ph, idx) => (
@@ -92,7 +94,7 @@ const SimpananListReportTable = ({
                 >
                   <input
                     type="text"
-                    className={`compact-search-input ${idx === 0 ? "text-center" : ""}`}
+                    className={`w-full px-2 py-1 text-xs border border-gray-300 rounded focus:ring-2 focus:ring-navy focus:border-navy outline-none bg-transparent ${idx === 0 ? "text-center" : ""}`}
                     placeholder={ph}
                     value={searchFilters[idx] || ""}
                     aria-label={`Filter year ${currentYear - idx || "search"}`}
@@ -106,17 +108,20 @@ const SimpananListReportTable = ({
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-gray-300">
             {loading ? (
               <tr>
-                <td colSpan={12} className="text-center py-4">
-                  <Spinner animation="border" variant="primary" size="sm" />
-                  <div className="mt-1 text-muted">Memuat data...</div>
+                <td colSpan={12} className="px-4 py-4 text-center">
+                  <svg className="animate-spin h-4 w-4 text-navy inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  <div className="mt-1 text-gray-500">Memuat data...</div>
                 </td>
               </tr>
             ) : filteredList.length === 0 ? (
               <tr>
-                <td colSpan={12} className="text-center text-muted py-4">
+                <td colSpan={12} className="px-4 py-4 text-center text-gray-500">
                   {searchFilters.some((f) => f.trim() !== "")
                     ? "Data tidak ditemukan dengan filter yang diberikan"
                     : "Belum ada data laporan"}
@@ -127,32 +132,42 @@ const SimpananListReportTable = ({
                 const rowNo = startIndex + idx + 1;
                 return (
                   <tr key={item.id || idx}>
-                    <td className="text-center position-sticky sticky-col-no bg-sticky col-separator">
+                    <td className="text-center border-r border-gray-300 bg-white" style={stickyBgStyle}>
                       {rowNo}
                     </td>
-                    <td className="fw-medium position-sticky sticky-col-nama bg-sticky sticky-border">
+                    <td className="font-medium border-r border-gray-300 bg-white" style={stickyBgStyle}>
                       {item.nama}
                     </td>
-                    <td className="num-cell text-primary fw-medium total-highlight">
+                    <td className="text-right text-navy-500 font-medium total-highlight">
                       {formatRupiah(item.tahun_ini?.total)}
                     </td>
-                    <td className="num-cell">{formatRupiah(item.tahun_ini?.pokok)}</td>
-                    <td className="num-cell">{formatRupiah(item.tahun_ini?.wajib)}</td>
-                    <td className="num-cell col-separator">
+                    <td className="text-right">
+                      {formatRupiah(item.tahun_ini?.pokok)}
+                    </td>
+                    <td className="text-right">
+                      {formatRupiah(item.tahun_ini?.wajib)}
+                    </td>
+                    <td className="text-right border-r border-gray-300">
                       {formatRupiah(item.tahun_ini?.sukarela)}
                     </td>
-                    <td className="num-cell text-primary fw-medium total-highlight">
+                    <td className="text-right text-navy-500 font-medium total-highlight">
                       {formatRupiah(item.tahun_lalu?.total)}
                     </td>
-                    <td className="num-cell">{formatRupiah(item.tahun_lalu?.pokok)}</td>
-                    <td className="num-cell">{formatRupiah(item.tahun_lalu?.wajib)}</td>
-                    <td className="num-cell col-separator">
+                    <td className="text-right">
+                      {formatRupiah(item.tahun_lalu?.pokok)}
+                    </td>
+                    <td className="text-right">
+                      {formatRupiah(item.tahun_lalu?.wajib)}
+                    </td>
+                    <td className="text-right border-r border-gray-300">
                       {formatRupiah(item.tahun_lalu?.sukarela)}
                     </td>
-                    <td className="num-cell text-primary fw-medium total-highlight">
+                    <td className="text-right text-navy-500 font-medium total-highlight">
                       {formatRupiah(item.tahun_lalu2?.total)}
                     </td>
-                    <td className="num-cell">{formatRupiah(item.tahun_lalu2?.pokok)}</td>
+                    <td className="text-right">
+                      {formatRupiah(item.tahun_lalu2?.pokok)}
+                    </td>
                   </tr>
                 );
               })
@@ -160,37 +175,42 @@ const SimpananListReportTable = ({
           </tbody>
           {reportList.length > 0 && (
             <tfoot
-              className="fw-bold"
+              className="font-bold"
               style={{ position: "sticky", bottom: 0, zIndex: 2 }}
             >
               <tr>
                 <td
                   colSpan="2"
-                  className="text-center position-sticky sticky-col-no thead-sticky sticky-border"
+                  className="text-center border-r border-gray-300"
+                  style={stickyColNoStyle}
                 >
                   Total Keseluruhan
                 </td>
-                <td className="num-cell text-primary">
+                <td className="text-right text-navy-500">
                   {formatRupiah(summary.total_all)}
                 </td>
-                <td className="num-cell">{formatRupiah(summary.total_pokok)}</td>
-                <td className="num-cell">{formatRupiah(summary.total_wajib)}</td>
+                <td className="text-right">
+                  {formatRupiah(summary.total_pokok)}
+                </td>
+                <td className="text-right">
+                  {formatRupiah(summary.total_wajib)}
+                </td>
                 <td
-                  className="num-cell col-separator"
+                  className="text-right border-r border-gray-300"
                   style={{ borderRight: "2px solid #e2e8f0" }}
                 >
                   {formatRupiah(summary.total_sukarela)}
                 </td>
-                <td className="num-cell text-primary">{formatRupiah(0)}</td>
-                <td className="num-cell">{formatRupiah(0)}</td>
-                <td className="num-cell">{formatRupiah(0)}</td>
-                <td className="num-cell col-separator">{formatRupiah(0)}</td>
-                <td className="num-cell text-primary">{formatRupiah(0)}</td>
-                <td className="num-cell">{formatRupiah(0)}</td>
+                <td className="text-right text-navy-500">{formatRupiah(0)}</td>
+                <td className="text-right">{formatRupiah(0)}</td>
+                <td className="text-right">{formatRupiah(0)}</td>
+                <td className="text-right border-r border-gray-300">{formatRupiah(0)}</td>
+                <td className="text-right text-navy-500">{formatRupiah(0)}</td>
+                <td className="text-right">{formatRupiah(0)}</td>
               </tr>
             </tfoot>
           )}
-        </Table>
+        </table>
       </div>
 
       {!loading && totalItems > 0 && (

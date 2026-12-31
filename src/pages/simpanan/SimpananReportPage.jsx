@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { Card, Tab, Nav, Button } from "react-bootstrap";
 import savingsService from "../../utils/api/USavings";
 import { exportToExcel } from "../../utils/helpers/exportToExcel";
 import { formatRupiah } from "./components/reportConstants";
@@ -134,31 +133,38 @@ const SimpananReportPage = () => {
 
   return (
     <div className="simpanan-dashboard px-md-4">
-      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
+      <div className="flex flex-col md:flex-row justify-between items-md-center mb-4 gap-3 animate-fade-in">
         <div>
-          <p className="text-muted small mb-0">
+          <p className="text-gray-500 text-xs mb-0">
             Laporan list dan jurnal transaksi simpanan anggota.
           </p>
         </div>
         <div>
-          <Button
-            variant="success"
-            className="d-flex align-items-center gap-2"
+          <button
+            type="button"
+            className="flex items-center gap-2 rounded-sm px-4 py-2.5 shadow-sm bg-success text-white disabled:opacity-50 disabled:pointer-events-none transition-colors"
             onClick={handleExport}
             disabled={loading || reportList.length === 0}
             aria-label="Export laporan simpanan ke Excel"
           >
-            <i className="bi bi-file-earmark-excel me-1" /> Export Excel
-          </Button>
+            <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14 2H6a2 2 0 0 1-2-2v16a2 2 0 0 1 2 2h12a2 2 0 0 1 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            Export Excel
+          </button>
         </div>
       </div>
 
       <div className="animate-fade-in">
-        <Card className="border-0 shadow-sm rounded-4 overflow-hidden">
-          <Card.Body className="p-0">
+        <div className="rounded-xl shadow-sm overflow-hidden">
+          <div className="p-0">
             <div
               ref={tabsWrapperRef}
-              className="tabs-scrollable-container pt-3 mb-0 w-100"
+              className="tabs-scrollable-container pt-3 mb-0 w-full"
               style={{
                 overflowX: "auto",
                 WebkitOverflowScrolling: "touch",
@@ -166,54 +172,63 @@ const SimpananReportPage = () => {
                 minWidth: 0,
               }}
             >
-              <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
-                <Nav
-                  variant="pills"
-                  className="global-tabs tabs-sm border-0 px-3 px-md-4 mb-0 flex-nowrap"
-                  role="tablist"
-                  aria-label="Kategori laporan simpanan"
-                  style={{
-                    display: "inline-flex",
-                    width: "max-content",
-                    minWidth: "max-content",
-                  }}
-                >
-                  <Nav.Item role="presentation">
-                    <Nav.Link eventKey="list" role="tab" aria-selected={activeTab === "list"} aria-controls="pane-report-list">List Report</Nav.Link>
-                  </Nav.Item>
-                  <Nav.Item role="presentation">
-                    <Nav.Link eventKey="jurnal" role="tab" aria-selected={activeTab === "jurnal"} aria-controls="pane-report-jurnal">Jurnal Report</Nav.Link>
-                  </Nav.Item>
-                </Nav>
+              <div className="global-tabs tabs-sm border-0 px-3 px-md-4 mb-0 flex-nowrap" role="tablist" aria-label="Kategori laporan simpanan" style={{
+                display: "inline-flex",
+                width: "max-content",
+                minWidth: "max-content",
+              }}>
+                <div role="presentation">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === "list"}
+                    aria-controls="pane-report-list"
+                    className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 bg-white hover:bg-navy-50 ${activeTab === "list" ? "bg-navy-50 text-navy" : "text-gray-600"}`}
+                    onClick={() => setActiveTab("list")}
+                  >
+                    List Report
+                  </button>
+                </div>
+                <div role="presentation">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === "jurnal"}
+                    aria-controls="pane-report-jurnal"
+                    className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 bg-white hover:bg-navy-50 ${activeTab === "jurnal" ? "bg-navy-50 text-navy" : "text-gray-600"}`}
+                    onClick={() => setActiveTab("jurnal")}
+                  >
+                    Jurnal Report
+                  </button>
+                </div>
+              </div>
 
-                <Tab.Content>
-                  <Tab.Pane eventKey="list" id="pane-report-list">
-                    <div className="p-2 p-md-3">
-                      <SimpananListReportTable
-                        loading={loading}
-                        filteredList={filteredList}
-                        reportList={reportList}
-                        summary={summary}
-                        searchFilters={searchFilters}
-                        onFilterChange={handleFilterChange}
-                        currentYear={currentYear}
-                      />
-                    </div>
-                  </Tab.Pane>
-
-                  <Tab.Pane eventKey="jurnal" id="pane-report-jurnal">
-                    <div className="p-2 p-md-3">
-                      <SimpananJurnalReportTable
-                        loading={loading}
-                        summary={summary}
-                      />
-                    </div>
-                  </Tab.Pane>
-                </Tab.Content>
-              </Tab.Container>
+              <div className="p-2 p-md-3">
+                {activeTab === "list" && (
+                  <div id="pane-report-list">
+                    <SimpananListReportTable
+                      loading={loading}
+                      filteredList={filteredList}
+                      reportList={reportList}
+                      summary={summary}
+                      searchFilters={searchFilters}
+                      onFilterChange={handleFilterChange}
+                      currentYear={currentYear}
+                    />
+                  </div>
+                )}
+                {activeTab === "jurnal" && (
+                  <div id="pane-report-jurnal">
+                    <SimpananJurnalReportTable
+                      loading={loading}
+                      summary={summary}
+                    />
+                  </div>
+                )}
+              </div>
             </div>
-          </Card.Body>
-        </Card>
+          </div>
+        </div>
       </div>
     </div>
   );

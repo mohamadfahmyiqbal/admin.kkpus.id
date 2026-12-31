@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Card, Table, Button, Badge, Form, Spinner } from "react-bootstrap";
 import { Eye, Users, SmileyMeh } from "phosphor-react";
 import api from "../../../../utils/api/common";
 import DetailSukukModal from "./DetailSukukModal";
@@ -11,6 +10,18 @@ const formatCurrency = (val) =>
     currency: "IDR",
     minimumFractionDigits: 0,
   }).format(val || 0);
+
+const filterInput = (props) => (
+  <input
+    className="mt-2 text-lowercase rounded-lg shadow-none border border-neutral-200 focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 outline-none"
+    {...props}
+  />
+);
+
+const statusVariant = (status) => {
+  if (status === "OPEN") return "bg-emerald-600 text-white";
+  return "bg-neutral-200 text-neutral-800";
+};
 
 const SukukCatalogTab = () => {
   const [data, setData] = useState([]);
@@ -84,156 +95,156 @@ const SukukCatalogTab = () => {
 
   return (
     <>
-      <Card className="border-0 shadow-sm rounded-4 mt-3 bg-white">
-        <Card.Body className="p-4">
-          <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-hidden mt-3">
+        <div className="p-4">
+          <div className="flex justify-between items-center mb-4">
             <div>
-              <h5 className="mb-1 fw-bold text-dark">
+              <h5 className="font-bold mb-1 text-neutral-900">
                 Katalog Produk Investasi
               </h5>
-              <p className="text-muted mb-0 small">
+              <p className="text-neutral-500 mb-0 text-sm">
                 Daftar produk sukuk yang tersedia untuk anggota koperasi.
               </p>
             </div>
-            <Button
-              variant="light"
-              size="sm"
-              className="rounded-pill px-3 shadow-sm border"
+            <button
+              type="button"
               onClick={fetchCatalog}
               disabled={loading}
+              className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium border border-neutral-300 text-neutral-700 shadow-sm bg-white hover:bg-neutral-50 transition-colors"
             >
-              <i className="bi bi-arrow-clockwise me-1" /> Refresh
-            </Button>
+              <svg
+                className="w-4 h-4 text-neutral-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Refresh
+            </button>
           </div>
 
-          <div className="table-responsive">
-            <Table
-              hover
-              responsive
-              className="align-middle border-0 shadow-sm"
-              style={{
-                backgroundColor: "#fff",
-                borderRadius: "12px",
-                overflow: "hidden",
-              }}
-            >
-              <caption className="visually-hidden">Katalog produk sukuk — nama, jenis, tingkat bagi hasil, tenor, dan status</caption>
-              <thead
-                className="bg-light text-secondary text-uppercase"
-                style={{ letterSpacing: "0.5px" }}
-              >
+          <div className="overflow-x-auto">
+            <table className="min-w-full align-middle divide-y divide-neutral-200">
+              <caption className="sr-only">Katalog produk sukuk — nama, jenis, tingkat bagi hasil, tenor, dan status</caption>
+              <thead className="bg-neutral-100 sticky top-0 z-20 text-neutral-500 uppercase">
                 <tr>
-                  <th className="py-3 px-4 border-0">Aksi</th>
-                  <th className="py-3 border-0">Jenis</th>
-                  <th className="py-3 border-0">Nama</th>
-                  <th className="py-3 border-0">Penerbit</th>
-                  <th className="py-3 text-end border-0">Nilai Pendanaan</th>
-                  <th className="py-3 text-end border-0">Target Pendanaan</th>
-                  <th className="py-3 text-center border-0">Tenor</th>
-                  <th className="py-3 text-center border-0">Proyeksi</th>
-                  <th className="py-3 text-center border-0">Harga Sukuk</th>
-                  <th className="py-3 text-center border-0">Status</th>
+                  <th className="py-3 px-4 border-b border-neutral-200">Aksi</th>
+                  <th className="py-3 border-b border-neutral-200">Jenis</th>
+                  <th className="py-3 border-b border-neutral-200">Nama</th>
+                  <th className="py-3 border-b border-neutral-200">Penerbit</th>
+                  <th className="py-3 text-end border-b border-neutral-200">Nilai Pendanaan</th>
+                  <th className="py-3 text-end border-b border-neutral-200">Target Pendanaan</th>
+                  <th className="py-3 text-center border-b border-neutral-200">Tenor</th>
+                  <th className="py-3 text-center border-b border-neutral-200">Proyeksi</th>
+                  <th className="py-3 text-center border-b border-neutral-200">Harga Sukuk</th>
+                  <th className="py-3 text-center border-b border-neutral-200">Status</th>
                 </tr>
-                <tr>
-                  <th className="py-2 px-2 border-0 bg-light" />
-                  <th className="py-2 px-1 border-0 bg-light">
-                    <Form.Control aria-label="Filter Cari"
-                      size="sm"
-                      placeholder="Cari..."
-                      value={filters.type}
-                      onChange={(e) => handleFilterChange(e, "type")}
-                    />
+                <tr className="bg-neutral-100 border-b border-neutral-200">
+                  <th className="py-2 px-2 border-b-0" />
+                  <th className="py-2 px-1 border-b-0">
+                    {filterInput({
+                      "aria-label": "Filter Cari",
+                      size: "sm",
+                      placeholder: "Cari...",
+                      value: filters.type,
+                      onChange: (e) => handleFilterChange(e, "type"),
+                    })}
                   </th>
-                  <th className="py-2 px-1 border-0 bg-light">
-                    <Form.Control aria-label="Filter Cari"
-                      size="sm"
-                      placeholder="Cari..."
-                      value={filters.issue_name}
-                      onChange={(e) => handleFilterChange(e, "issue_name")}
-                    />
+                  <th className="py-2 px-1 border-b-0">
+                    {filterInput({
+                      "aria-label": "Filter Cari",
+                      size: "sm",
+                      placeholder: "Cari...",
+                      value: filters.issue_name,
+                      onChange: (e) => handleFilterChange(e, "issue_name"),
+                    })}
                   </th>
-                  <th className="py-2 px-1 border-0 bg-light">
-                    <Form.Control aria-label="Filter Cari"
-                      size="sm"
-                      placeholder="Cari..."
-                      value={filters.issuer}
-                      onChange={(e) => handleFilterChange(e, "issuer")}
-                    />
+                  <th className="py-2 px-1 border-b-0">
+                    {filterInput({
+                      "aria-label": "Filter Cari",
+                      size: "sm",
+                      placeholder: "Cari...",
+                      value: filters.issuer,
+                      onChange: (e) => handleFilterChange(e, "issuer"),
+                    })}
                   </th>
-                  <th className="py-2 px-1 border-0 bg-light">
-                    <Form.Control aria-label="Filter Cari"
-                      size="sm"
-                      placeholder="Cari..."
-                      value={filters.min_investment}
-                      onChange={(e) => handleFilterChange(e, "min_investment")}
-                    />
+                  <th className="py-2 px-1 border-b-0">
+                    {filterInput({
+                      "aria-label": "Filter Cari",
+                      size: "sm",
+                      placeholder: "Cari...",
+                      value: filters.min_investment,
+                      onChange: (e) => handleFilterChange(e, "min_investment"),
+                    })}
                   </th>
-                  <th className="py-2 px-1 border-0 bg-light">
-                    <Form.Control aria-label="Filter Cari"
-                      size="sm"
-                      placeholder="Cari..."
-                      value={filters.total_amount}
-                      onChange={(e) => handleFilterChange(e, "total_amount")}
-                    />
+                  <th className="py-2 px-1 border-b-0">
+                    {filterInput({
+                      "aria-label": "Filter Cari",
+                      size: "sm",
+                      placeholder: "Cari...",
+                      value: filters.total_amount,
+                      onChange: (e) => handleFilterChange(e, "total_amount"),
+                    })}
                   </th>
-                  <th className="py-2 px-1 border-0 bg-light">
-                    <Form.Control aria-label="Filter Cari"
-                      size="sm"
-                      placeholder="Cari..."
-                      value={filters.tenor}
-                      onChange={(e) => handleFilterChange(e, "tenor")}
-                    />
+                  <th className="py-2 px-1 border-b-0">
+                    {filterInput({
+                      "aria-label": "Filter Cari",
+                      size: "sm",
+                      placeholder: "Cari...",
+                      value: filters.tenor,
+                      onChange: (e) => handleFilterChange(e, "tenor"),
+                    })}
                   </th>
-                  <th className="py-2 px-1 border-0 bg-light">
-                    <Form.Control aria-label="Filter Cari"
-                      size="sm"
-                      placeholder="Cari..."
-                      value={filters.coupon}
-                      onChange={(e) => handleFilterChange(e, "coupon")}
-                    />
+                  <th className="py-2 px-1 border-b-0">
+                    {filterInput({
+                      "aria-label": "Filter Cari",
+                      size: "sm",
+                      placeholder: "Cari...",
+                      value: filters.coupon,
+                      onChange: (e) => handleFilterChange(e, "coupon"),
+                    })}
                   </th>
-                  <th className="py-2 px-1 border-0 bg-light">
-                    <Form.Control aria-label="Filter Cari"
-                      size="sm"
-                      placeholder="Cari..."
-                      value={filters.price}
-                      onChange={(e) => handleFilterChange(e, "price")}
-                    />
+                  <th className="py-2 px-1 border-b-0">
+                    {filterInput({
+                      "aria-label": "Filter Cari",
+                      size: "sm",
+                      placeholder: "Cari...",
+                      value: filters.price,
+                      onChange: (e) => handleFilterChange(e, "price"),
+                    })}
                   </th>
-                  <th className="py-2 px-1 border-0 bg-light">
-                    <Form.Control aria-label="Filter Cari"
-                      size="sm"
-                      placeholder="Cari..."
-                      value={filters.status}
-                      onChange={(e) => handleFilterChange(e, "status")}
-                    />
+                  <th className="py-2 px-1 border-b-0">
+                    {filterInput({
+                      "aria-label": "Filter Cari",
+                      size: "sm",
+                      placeholder: "Cari...",
+                      value: filters.status,
+                      onChange: (e) => handleFilterChange(e, "status"),
+                    })}
                   </th>
                 </tr>
               </thead>
-              <tbody className="border-top-0">
+              <tbody className="border-t border-neutral-200">
                 {loading ? (
                   <tr>
                     <td colSpan="10" className="text-center py-5">
-                      <Spinner
-                        animation="border"
-                        variant="primary"
-                        size="sm"
-                        className="me-2"
-                      />
-                      <span className="text-muted">
-                        Memuat katalog investasi...
-                      </span>
+                      <span className="inline-block h-4 w-4 border-2 border-neutral-200 border-t-emerald-600 rounded-full animate-spin mr-2" role="status" aria-hidden="true" />
+                      <span className="text-neutral-500 font-medium">Memuat katalog investasi...</span>
                     </td>
                   </tr>
                 ) : data.length === 0 ? (
                   <tr>
-                    <td colSpan="10" className="text-center py-5 text-muted">
-                      <div className="d-flex flex-column align-items-center">
-                        <div className="bg-light rounded-circle p-3 mb-3">
-                          <SmileyMeh size={32} className="text-secondary" aria-hidden="true" />
+                    <td colSpan="10" className="text-center py-5 text-neutral-500">
+                      <div className="flex flex-col items-center">
+                        <div className="bg-neutral-100 rounded-full p-3 mb-3">
+                          <SmileyMeh size={32} className="text-neutral-400" aria-hidden="true" />
                         </div>
-                        <h6 className="fw-semibold text-dark">Katalog Kosong</h6>
-                        <p className="mb-0 small">
+                        <h6 className="font-semibold text-neutral-900">
+                          Katalog Kosong
+                        </h6>
+                        <p className="mb-0 text-neutral-500 text-sm">
                           Belum ada penawaran produk investasi saat ini.
                         </p>
                       </div>
@@ -241,31 +252,32 @@ const SukukCatalogTab = () => {
                   </tr>
                 ) : filteredData.length === 0 ? (
                   <tr>
-                    <td colSpan="10" className="text-center py-5 text-muted">
-                      <div className="d-flex flex-column align-items-center">
-                        <div className="bg-light rounded-circle p-3 mb-3">
-                          <SmileyMeh size={32} className="text-secondary" aria-hidden="true" />
+                    <td colSpan="10" className="text-center py-5 text-neutral-500">
+                      <div className="flex flex-col items-center">
+                        <div className="bg-neutral-100 rounded-full p-3 mb-3">
+                          <SmileyMeh size={32} className="text-neutral-400" aria-hidden="true" />
                         </div>
-                        <h6 className="fw-semibold text-dark">
+                        <h6 className="font-semibold text-neutral-900">
                           Data Tidak Ditemukan
                         </h6>
-                        <p className="mb-0 small">
-                          Belum ada penawaran produk investasi yang sesuai
-                          pencarian.
+                        <p className="mb-0 text-neutral-500 text-sm">
+                          Belum ada penawaran produk investasi yang sesuai pencarian.
                         </p>
                       </div>
                     </td>
                   </tr>
                 ) : (
                   filteredData.map((item) => (
-                    <tr key={item.issue_id} className="border-bottom">
+                    <tr
+                      key={item.issue_id}
+                      className="border-b border-neutral-200 hover:bg-neutral-50 transition-colors"
+                    >
                       <td className="text-center px-4">
-                        <div className="d-flex gap-2 justify-content-center">
-                          <Button
-                            variant="primary"
-                            size="sm"
-                            className="rounded-circle shadow-sm"
-                            style={{ width: "32px", height: "32px", padding: 0 }}
+                        <div className="flex gap-2 justify-center">
+                          <button
+                            type="button"
+                            className="inline-flex items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 shadow-sm p-1"
+                            style={{ width: "32px", height: "32px" }}
                             title="Lihat Detail Sukuk"
                             aria-label="Lihat Detail Sukuk"
                             onClick={() => {
@@ -274,12 +286,11 @@ const SukukCatalogTab = () => {
                             }}
                           >
                             <Eye size={18} aria-hidden="true" />
-                          </Button>
-                          <Button
-                            variant="outline-primary"
-                            size="sm"
-                            className="rounded-circle shadow-sm"
-                            style={{ width: "32px", height: "32px", padding: 0 }}
+                          </button>
+                          <button
+                            type="button"
+                            className="inline-flex items-center justify-center rounded-full bg-navy-50 border border-navy-200 hover:bg-navy-100 shadow-sm p-1"
+                            style={{ width: "32px", height: "32px" }}
                             title="Lihat Anggota"
                             aria-label="Lihat Anggota"
                             onClick={() => {
@@ -288,48 +299,48 @@ const SukukCatalogTab = () => {
                             }}
                           >
                             <Users size={18} aria-hidden="true" />
-                          </Button>
+                          </button>
                         </div>
                       </td>
-                      <td className="text-muted text-nowrap">{item.type}</td>
-                      <td className="fw-bold text-dark text-nowrap">
+                      <td className="text-neutral-500 text-nowrap">
+                        {item.type}
+                      </td>
+                      <td className="font-bold text-neutral-900 text-nowrap">
                         {item.issue_name}
                       </td>
-                      <td className="text-muted text-nowrap">{item.issuer}</td>
-                      <td className="fw-bold text-end text-dark">
+                      <td className="text-neutral-500 text-nowrap">
+                        {item.issuer}
+                      </td>
+                      <td className="font-bold text-end text-neutral-900">
                         {formatCurrency(item.min_investment)}
                       </td>
-                      <td className="fw-bold text-end text-primary">
+                      <td className="font-bold text-end text-emerald-600">
                         {formatCurrency(item.total_amount)}
                       </td>
                       <td className="text-center">
-                        <Badge bg="light" text="dark" className="px-2 py-1 border">
+                        <span className="inline-flex items-center px-2 py-1 rounded border border-neutral-300 text-neutral-800 text-xs bg-neutral-100">
                           {item.tenor || "-"}
-                        </Badge>
+                        </span>
                       </td>
-                      <td className="text-center text-success fw-bold text-nowrap">
+                      <td className="text-center font-bold text-emerald-600 text-nowrap">
                         {item.coupon}
                       </td>
-                      <td className="fw-bold text-end text-dark">
+                      <td className="font-bold text-end text-neutral-900">
                         {formatCurrency(item.price)}
                       </td>
                       <td className="text-center">
-                        <Badge
-                          pill
-                          bg={item.status === "OPEN" ? "success" : "secondary"}
-                          className="px-3 py-2"
-                        >
+                        <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${statusVariant(item.status)}`}>
                           {item.status}
-                        </Badge>
+                        </span>
                       </td>
                     </tr>
                   ))
                 )}
               </tbody>
-            </Table>
+            </table>
           </div>
-        </Card.Body>
-      </Card>
+        </div>
+      </div>
 
       <DetailSukukModal
         show={showDetail}

@@ -3,6 +3,7 @@ import { encodePageToken } from "../utils/helpers";
 import { EncryptedPage } from "./EncryptedPage";
 import PrivacyPage from "../pages/auth/components/PrivacyPage";
 import TermsPage from "../pages/auth/components/TermsPage";
+import ErrorBoundary from "../components/error/ErrorBoundary";
 
 const router = createBrowserRouter([
   {
@@ -10,18 +11,22 @@ const router = createBrowserRouter([
     element: (
       <Navigate to={`/${encodePageToken({ page: "globalSplash" })}`} replace />
     ),
+    errorElement: <ErrorBoundary />,
   },
   {
     path: "/:token",
     element: <EncryptedPage />,
+    errorElement: <ErrorBoundary />,
   },
   {
     path: "/kebijakan-privasi",
     element: <PrivacyPage />,
+    errorElement: <ErrorBoundary />,
   },
   {
     path: "/syarat-ketentuan",
     element: <TermsPage />,
+    errorElement: <ErrorBoundary />,
   },
 ]);
 

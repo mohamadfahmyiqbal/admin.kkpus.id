@@ -1,6 +1,4 @@
-
 import { useRegisterSW } from "virtual:pwa-register/react";
-import { Alert, Button } from "react-bootstrap";
 import { ArrowClockwise } from "phosphor-react";
 
 export const PwaUpdatePrompt = () => {
@@ -27,59 +25,39 @@ export const PwaUpdatePrompt = () => {
 
   return (
     <div
-      style={{
-        position: "fixed",
-        bottom: "24px",
-        right: "24px",
-        zIndex: 99999,
-        maxWidth: "380px",
-      }}
-      className="pwa-update-prompt shadow-lg"
+      className="fixed bottom-6 right-6 z-[99999] max-w-[380px] pwa-update-prompt shadow-lg"
     >
-      <Alert
-        variant="primary"
-        className="d-flex flex-column gap-2 mb-0 border-0 text-white"
-        style={{
-          backgroundColor: "#02113d",
-          borderRadius: "12px",
-          boxShadow: "0 10px 30px rgba(2, 17, 61, 0.4)",
-        }}
+      <div
+        className="flex flex-col gap-2 border-0 text-white rounded-[12px] bg-[#02113d] shadow-[0_10px_30px_rgba(2,17,61,0.4)]"
       >
-        <div className="d-flex align-items-center gap-2">
-          <ArrowClockwise size={22} className="text-warning flex-shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-2">
+          <ArrowClockwise size={22} className="text-warning shrink-0" aria-hidden="true" />
           <div>
-            <strong className="d-block" style={{ fontSize: "14px" }}>
+            <strong className="block text-sm font-semibold">
               Pembaruan Sistem Tersedia
             </strong>
-            <small style={{ color: "#4f46e5", fontSize: "12px" }}>
+            <p className="text-[#4f46e5] text-xs leading-none">
               Versi terbaru aplikasi telah siap. Klik perbarui untuk memuat perubahan.
-            </small>
+            </p>
           </div>
         </div>
-        <div className="d-flex justify-content-end gap-2 mt-1">
-          <Button
-            size="sm"
-            variant="outline-light"
-            style={{ fontSize: "12px", padding: "4px 10px" }}
+        <div className="flex justify-end gap-2 mt-1 pt-1">
+          <button
+            type="button"
+            className="text-xs px-3 py-1.5 border border-neutral-300 text-neutral-800 bg-white rounded hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-neutral-400"
             onClick={() => setNeedRefresh(false)}
           >
             Nanti
-          </Button>
-          <Button
-            size="sm"
-            variant="success"
-            style={{
-              fontSize: "12px",
-              padding: "4px 14px",
-              backgroundColor: "#10b981",
-              borderColor: "#10b981",
-            }}
+          </button>
+          <button
+            type="button"
+            className="text-xs px-3.5 py-1.5 bg-emerald-500 text-white rounded hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
             onClick={() => updateServiceWorker(true)}
           >
             Perbarui Sekarang
-          </Button>
+          </button>
         </div>
-      </Alert>
+      </div>
     </div>
   );
 };

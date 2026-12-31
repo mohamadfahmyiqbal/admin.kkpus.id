@@ -1,6 +1,5 @@
 import React from "react";
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { Row, Col, Card, Button, Tab, Nav } from "react-bootstrap";
 import Swal from "sweetalert2";
 import {
   Wallet,
@@ -37,28 +36,34 @@ const SummaryCard = ({ summary = {} }) => {
     { title: "Total Simpanan Sukarela", value: summary.total_sukarela, icon: ArrowUpRight, color: "info" },
   ];
 
+  const bgMap = {
+    primary: "bg-navy-50 text-navy",
+    success: "bg-emerald-100 text-emerald-600",
+    warning: "bg-amber-100 text-amber-600",
+    info: "bg-sky-100 text-sky-600",
+  };
+
   return (
-    <Row className="g-3 mb-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
       {cards.map((c) => (
-        <Col md={3} sm={6} key={c.title} role="article" aria-label={`${c.title}: ${formatRupiah(c.value || 0)}`}>
-          <Card className="border-0 shadow-sm rounded-4 h-100">
-            <Card.Body className="p-3 d-flex align-items-center">
-              <div className={`bg-${c.color} bg-opacity-10 p-3 rounded-4 me-3 flex-shrink-0`}>
-                <c.icon size={24} className={`text-${c.color}`} weight="bold" aria-hidden="true" />
-              </div>
-              <div className="overflow-hidden">
-                <p className="text-muted fw-semibold mb-0 text-truncate small text-uppercase">
-                  {c.title}
-                </p>
-                <h5 className="fw-bold text-dark mb-0 text-truncate mt-1">
-                  {formatRupiah(c.value || 0)}
-                </h5>
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
+        <div
+          key={c.title}
+          role="article"
+          aria-label={`${c.title}: ${formatRupiah(c.value || 0)}`}
+          className="bg-white rounded-xl shadow-sm p-4 flex flex-col h-[160px] justify-center"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <div className={`w-8 h-8 rounded-md flex-shrink-0 ${bgMap[c.color] || bgMap.primary}`}>
+              <c.icon size={20} className={bgMap[c.color] || bgMap.primary} weight="bold" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-gray-500 font-semibold truncate text-xs uppercase">{c.title}</p>
+              <h5 className="font-bold text-gray-900">{formatRupiah(c.value || 0)}</h5>
+            </div>
+          </div>
+        </div>
       ))}
-    </Row>
+    </div>
   );
 };
 
@@ -366,18 +371,17 @@ const SimpananDashboard = () => {
   return (
     <div className="pb-5">
       {/* Header Actions */}
-      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3" role="toolbar" aria-label="Aksi Dashboard Simpanan">
+      <div className="flex flex-col md:flex-row justify-between items-center md:items-center mb-4 gap-3" role="toolbar" aria-label="Aksi Dashboard Simpanan">
         <div>
-          <p className="text-muted small mb-0">
+          <p className="text-gray-500 text-xs mb-0">
             Pantau dan kelola seluruh transaksi simpanan anggota koperasi secara terstruktur.
           </p>
         </div>
 
-        <div className="d-flex flex-wrap gap-2 align-items-center">
-          <Button
-            variant="white"
-            size="sm"
-            className="border shadow-sm d-flex align-items-center gap-1.5 fw-medium text-muted bg-white px-3"
+        <div className="flex flex-wrap gap-2 items-center">
+          <button
+            type="button"
+            className="flex items-center gap-1.5 rounded-sm px-3 shadow-sm bg-white text-gray-500 border border-gray-300 disabled:opacity-50 disabled:pointer-events-none min-w-[44px] min-h-[44px] inline-flex items-center gap-2 transition-colors"
             onClick={() => {
               fetchSummary();
               fetchTransactions();
@@ -385,38 +389,33 @@ const SimpananDashboard = () => {
             disabled={loading}
             title="Refresh Data Transaksi"
             aria-label="Refresh data transaksi simpanan"
-            style={{ minWidth: "44px", minHeight: "44px", display: "inline-flex", alignItems: "center", gap: "8px" }}
           >
-            <ArrowClockwise size={16} weight="bold" className={loading ? "spin" : ""} aria-hidden="true" />
+            <ArrowClockwise size={16} weight="bold" className={loading ? "animate-spin" : ""} aria-hidden="true" />
             <span>{loading ? "Memuat..." : "Refresh"}</span>
-          </Button>
+          </button>
 
-          <Button
-            variant="outline-success"
-            size="sm"
-            className="shadow-sm d-flex align-items-center gap-1.5 fw-medium px-3 bg-white"
+          <button
+            type="button"
+            className="flex items-center gap-2 rounded-sm px-3 shadow-sm bg-white text-success border border-gray-300 disabled:opacity-50 disabled:pointer-events-none min-w-[44px] min-h-[44px] inline-flex items-center gap-2 transition-colors"
             onClick={handleExportTransactions}
             disabled={exporting || loading}
             title="Export Data Transaksi Simpanan ke Excel"
             aria-label="Export data transaksi simpanan ke Excel"
-            style={{ minWidth: "44px", minHeight: "44px", display: "inline-flex", alignItems: "center", gap: "8px" }}
           >
             <FileXls size={16} weight="bold" className="text-success" aria-hidden="true" />
             <span>{exporting ? "Mengekspor..." : "Export Excel"}</span>
-          </Button>
+          </button>
 
-          <Button
-            variant="success"
-            size="sm"
-            className="shadow-sm d-flex align-items-center gap-1.5 fw-medium text-white px-3"
+          <button
+            type="button"
+            className="flex items-center gap-2 rounded-sm px-3 shadow-sm bg-success text-white disabled:opacity-50 disabled:pointer-events-none min-w-[44px] min-h-[44px] inline-flex items-center gap-2 transition-colors"
             onClick={() => setShowImportModal(true)}
             title="Import Data Simpanan Excel"
             aria-label="Import data simpanan dari Excel"
-            style={{ minWidth: "44px", minHeight: "44px", display: "inline-flex", alignItems: "center", gap: "8px" }}
           >
             <UploadSimple size={16} weight="bold" aria-hidden="true" />
             <span>Import Excel</span>
-          </Button>
+          </button>
         </div>
       </div>
 
@@ -424,99 +423,108 @@ const SimpananDashboard = () => {
       <SummaryCard summary={summary} />
 
       {/* Main Table Card */}
-      <Card className="border-0 shadow-sm rounded-4 overflow-hidden">
+      <div className="rounded-xl shadow-sm overflow-hidden">
         {/* Navigation Tabs (Pokok, Wajib, Sukarela) */}
-        <div className="px-3 px-md-4 pt-3 pb-2 border-bottom bg-white">
-          <Tab.Container activeKey={activeType} onSelect={handleTypeSelect}>
-            <div className="d-flex flex-column flex-lg-row justify-content-between align-items-stretch align-items-lg-center gap-3">
-              <div
-                ref={tabsWrapperRef}
-                className="tabs-scrollable-container mb-0 flex-grow-1"
-                style={{
-                  overflowX: "auto",
-                  WebkitOverflowScrolling: "touch",
-                  maxWidth: "100%",
-                  minWidth: 0,
-                }}
-              >
-                <Nav
-                  variant="pills"
-                  className="global-tabs border-0 flex-nowrap"
-                  role="tablist"
-                  aria-label="Kategori Simpanan"
-                  style={{
-                    display: "inline-flex",
-                    width: "max-content",
-                    minWidth: "max-content",
-                  }}
+        <div className="px-3 px-md-4 pt-3 pb-2 border-b bg-white">
+          <div
+            ref={tabsWrapperRef}
+            className="tabs-scrollable-container mb-0 flex-grow-1"
+            style={{
+              overflowX: "auto",
+              WebkitOverflowScrolling: "touch",
+              maxWidth: "100%",
+              minWidth: 0,
+            }}
+          >
+            <div className="global-tabs border-0 flex-nowrap" role="tablist" aria-label="Kategori Simpanan" style={{
+              display: "inline-flex",
+              width: "max-content",
+              minWidth: "max-content",
+            }}>
+              <div role="presentation">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-controls="pane-simpanan-pokok"
+                  aria-current={activeType === "POKOK" ? "true" : undefined}
+                  className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 bg-white hover:bg-navy-50 ${activeType === "POKOK" ? "bg-navy-50 text-navy" : "text-gray-600"}`}
+                  onClick={() => handleTypeSelect("POKOK")}
                 >
-                  <Nav.Item role="presentation">
-                    <Nav.Link eventKey="POKOK" role="tab" aria-controls="pane-simpanan-pokok" aria-current={activeType === "POKOK" ? "true" : undefined}>Simpanan Pokok</Nav.Link>
-                  </Nav.Item>
-                  <Nav.Item role="presentation">
-                    <Nav.Link eventKey="WAJIB" role="tab" aria-controls="pane-simpanan-wajib" aria-current={activeType === "WAJIB" ? "true" : undefined}>Simpanan Wajib</Nav.Link>
-                  </Nav.Item>
-                  <Nav.Item role="presentation">
-                    <Nav.Link eventKey="SUKARELA" role="tab" aria-controls="pane-simpanan-sukarela" aria-current={activeType === "SUKARELA" ? "true" : undefined}>Simpanan Sukarela</Nav.Link>
-                  </Nav.Item>
-                </Nav>
+                  Simpanan Pokok
+                </button>
               </div>
-
-              {/* Sub-tabs for Sukarela (Setoran vs Pencairan) & Total Badge */}
-              <div className="d-flex flex-wrap align-items-center justify-content-between justify-content-lg-end gap-2 gap-md-3 flex-shrink-0">
-                {activeType === "SUKARELA" && (
-                  <div className="d-flex align-items-center gap-2">
-                    <span className="text-muted fw-bold text-uppercase">Kategori:</span>
-                    <div className="d-flex align-items-center gap-1 p-1 bg-light rounded-pill border">
-                      <button
-                        type="button"
-                        className={`btn btn-sm py-1 px-3 rounded-pill border-0 shadow-none d-flex align-items-center gap-1 fw-bold ${
-                          activeSukarelaCategory === "SETORAN"
-                            ? "bg-white text-primary shadow-sm"
-                            : "text-muted"
-                        }`}
-                        onClick={() => {
-                          setActiveSukarelaCategory("SETORAN");
-                          setPage(1);
-                        }}
-                        aria-label="Tampilkan transaksi setoran simpanan"
-                        aria-pressed={activeSukarelaCategory === "SETORAN"}
-                        style={{ minWidth: '44px', minHeight: '44px', padding: '8px 1rem' }}
-                      >
-                        <ArrowDownLeft size={14} className="text-success" weight="bold" aria-hidden="true" />
-                        Setoran
-                      </button>
-                      <button
-                        type="button"
-                        className={`btn btn-sm py-1 px-3 rounded-pill border-0 shadow-none d-flex align-items-center gap-1 fw-bold ${
-                          activeSukarelaCategory === "PENCAIRAN"
-                            ? "bg-white text-primary shadow-sm"
-                            : "text-muted"
-                        }`}
-                        onClick={() => {
-                          setActiveSukarelaCategory("PENCAIRAN");
-                          setPage(1);
-                        }}
-                        aria-label="Tampilkan pencairan sukarela"
-                        aria-pressed={activeSukarelaCategory === "PENCAIRAN"}
-                        style={{ minWidth: '44px', minHeight: '44px', padding: '8px 1rem' }}
-                      >
-                        <ArrowUpRight size={14} className="text-danger" weight="bold" aria-hidden="true" />
-                        Pencairan
-                      </button>
-                    </div>
-                  </div>
-                )}
-                <span className="badge bg-light text-dark border px-3 py-1.5 rounded-pill fw-semibold ms-auto ms-lg-0">
-                  Total: {pagination?.total_records || transactions.length} Transaksi
-                </span>
+              <div role="presentation">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-controls="pane-simpanan-wajib"
+                  aria-current={activeType === "WAJIB" ? "true" : undefined}
+                  className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 bg-white hover:bg-navy-50 ${activeType === "WAJIB" ? "bg-navy-50 text-navy" : "text-gray-600"}`}
+                  onClick={() => handleTypeSelect("WAJIB")}
+                >
+                  Simpanan Wajib
+                </button>
+              </div>
+              <div role="presentation">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-controls="pane-simpanan-sukarela"
+                  aria-current={activeType === "SUKARELA" ? "true" : undefined}
+                  className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 bg-white hover:bg-navy-50 ${activeType === "SUKARELA" ? "bg-navy-50 text-navy" : "text-gray-600"}`}
+                  onClick={() => handleTypeSelect("SUKARELA")}
+                >
+                  Simpanan Sukarela
+                </button>
               </div>
             </div>
-          </Tab.Container>
+          </div>
+
+          {/* Sub-tabs for Sukarela (Setoran vs Pencairan) & Total Badge */}
+          <div className="flex flex-wrap items-center justify-between justify-lg-end gap-2 gap-md-3 flex-shrink-0">
+            {activeType === "SUKARELA" && (
+              <div className="flex items-center gap-2">
+                <span className="text-gray-500 font-bold uppercase text-[0.7rem]">Kategori:</span>
+                <div className="flex items-center gap-1 rounded-full border p-1">
+                  <button
+                    type="button"
+                    className={`rounded-full py-1 px-3 text-xs font-medium transition-colors ${activeSukarelaCategory === "SETORAN" ? "bg-white text-navy shadow-sm" : "text-gray-500"}`}
+                    onClick={() => {
+                      setActiveSukarelaCategory("SETORAN");
+                      setPage(1);
+                    }}
+                    aria-label="Tampilkan transaksi setoran simpanan"
+                    aria-pressed={activeSukarelaCategory === "SETORAN"}
+                    style={{ minWidth: "44px", minHeight: "44px", padding: "8px 1rem" }}
+                  >
+                    <ArrowDownLeft size={14} className="text-success" weight="bold" aria-hidden="true" />
+                    Setoran
+                  </button>
+                  <button
+                    type="button"
+                    className={`rounded-full py-1 px-3 text-xs font-medium transition-colors ${activeSukarelaCategory === "PENCAIRAN" ? "bg-white text-danger shadow-sm" : "text-gray-500"}`}
+                    onClick={() => {
+                      setActiveSukarelaCategory("PENCAIRAN");
+                      setPage(1);
+                    }}
+                    aria-label="Tampilkan pencairan sukarela"
+                    aria-pressed={activeSukarelaCategory === "PENCAIRAN"}
+                    style={{ minWidth: "44px", minHeight: "44px", padding: "8px 1rem" }}
+                  >
+                    <ArrowUpRight size={14} className="text-danger" weight="bold" aria-hidden="true" />
+                    Pencairan
+                  </button>
+                </div>
+              </div>
+            )}
+            <span className="rounded-2xl px-3 py-1.5 text-xs font-medium bg-navy-50 text-navy">
+              Total: {pagination?.total_records || transactions.length} Transaksi
+            </span>
+          </div>
         </div>
 
         {/* Table Body with In-Header Search Rows */}
-        <Card.Body className="p-0">
+        <div className="rounded-xl overflow-hidden">
           <TransactionTable
             transactions={processedTransactions}
             loading={loading}
@@ -537,11 +545,11 @@ const SimpananDashboard = () => {
             onSearchChange={handleSearchChange}
             onResetFilter={handleResetFilters}
           />
-        </Card.Body>
-      </Card>
+        </div>
+      </div>
 
       {/* Lazy Loaded Modals with React.Suspense */}
-      <React.Suspense fallback={<div className="text-center py-4"><div className="spinner-border text-primary" role="status"><span className="visually-hidden">Memuat...</span></div></div>}>
+      <React.Suspense fallback={<div className="flex items-center justify-center py-4"><svg className="animate-spin h-4 w-4 text-navy inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span className="ml-2 text-gray-500">Memuat...</span></div>}>
         {showDetailModal && (
           <TransactionDetailModal
             show={showDetailModal}

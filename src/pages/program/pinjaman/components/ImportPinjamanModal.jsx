@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Modal, Button, Form, Alert, Spinner, Nav } from "react-bootstrap";
 import { UploadSimple, DownloadSimple, Coins, Receipt } from "phosphor-react";
 import Swal from "sweetalert2";
 import programService from "../../../../utils/api/UProgram";
 import { showImportFailureSwal } from "../../../../utils/helpers/importSwal";
+import TailwindModal from "../../../../components/ui/TailwindModal";
 
 const ImportPinjamanModal = ({ show, onHide, onSuccess }) => {
   const [activeTab, setActiveTab] = useState("master"); // "master" | "transaksi"
@@ -124,58 +124,63 @@ const ImportPinjamanModal = ({ show, onHide, onSuccess }) => {
     }
   };
 
-  return (
-    <Modal show={show} onHide={onHide} centered size="lg">
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fs-5 fw-bold text-dark">
-          <div className="d-flex align-items-center gap-2">
-            <div className="bg-primary bg-opacity-10 p-2 rounded">
-              <UploadSimple size={20} weight="bold" className="text-primary" aria-hidden="true" />
-            </div>
-            Import Data Pinjaman
-          </div>
-        </Modal.Title>
-      </Modal.Header>
+  const pillClass = (active) =>
+    `rounded-full py-2 font-semibold flex items-center justify-center gap-2 text-xs whitespace-nowrap transition-colors ${active ? "bg-navy-600 text-white" : "bg-white text-neutral-600 hover:bg-neutral-200 border border-neutral-300"}`;
 
-      <Modal.Body className="pt-3 pb-4 px-4">
+  return (
+    <TailwindModal show={show} onHide={onHide} size="xl">
+      <div className="px-6 py-4 border-b border-neutral-200 flex justify-between items-start">
+        <h2 className="text-lg font-bold text-neutral-900 flex items-center gap-2">
+          <div className="bg-navy-100 p-1.5 rounded">
+            <UploadSimple size={20} weight="bold" className="text-navy-600" aria-hidden="true" />
+          </div>
+          Import Data Pinjaman
+        </h2>
+        <button
+          type="button"
+          className="text-neutral-400 hover:text-neutral-600 focus:outline-none"
+          onClick={onHide}
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div className="px-6 pb-4 pt-2">
         {/* Nav Tabs Pemilihan Tipe Import */}
         <div
           className="global-tabs-wrapper mb-3"
           style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}
         >
-          <Nav
-            variant="pills"
-            activeKey={activeTab}
-            onSelect={handleTabChange}
-            className="bg-light p-1 rounded-pill flex-nowrap"
+          <div
+            className="flex items-center gap-1 bg-neutral-100 p-1 rounded-full flex-nowrap"
             style={{ minWidth: "max-content", width: "100%" }}
           >
-            <Nav.Item className="flex-fill text-center">
-              <Nav.Link
-                eventKey="master"
-                className="rounded-pill py-2 fw-semibold d-flex align-items-center justify-content-center gap-2 text-nowrap"
-              >
-                <Coins size={18} aria-hidden="true" />
-                1. Import Data Pinjaman (Kontrak)
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item className="flex-fill text-center">
-              <Nav.Link
-                eventKey="transaksi"
-                className="rounded-pill py-2 fw-semibold d-flex align-items-center justify-content-center gap-2 text-nowrap"
-              >
-                <Receipt size={18} aria-hidden="true" />
-                2. Import Data Transaksi (Cicilan)
-              </Nav.Link>
-            </Nav.Item>
-          </Nav>
+            <button
+              role="tab"
+              aria-selected={activeTab === "master"}
+              onClick={() => handleTabChange("master")}
+              className={pillClass(activeTab === "master")}
+            >
+              <Coins size={18} aria-hidden="true" />
+              1. Import Data Pinjaman (Kontrak)
+            </button>
+            <button
+              role="tab"
+              aria-selected={activeTab === "transaksi"}
+              onClick={() => handleTabChange("transaksi")}
+              className={pillClass(activeTab === "transaksi")}
+            >
+              <Receipt size={18} aria-hidden="true" />
+              2. Import Data Transaksi (Cicilan)
+            </button>
+          </div>
         </div>
 
-        <Alert
-          variant="info"
-          className="d-flex gap-3 align-items-start border-0 bg-primary bg-opacity-10 text-primary"
+        <div
+          className="flex gap-3 items-start border border-blue-200 bg-blue-50 text-navy-700 rounded-md p-3"
         >
-          <div className="w-100">
+            <div className="w-full">
             <strong>
               Langkah-langkah{" "}
               {activeTab === "master"
@@ -183,7 +188,7 @@ const ImportPinjamanModal = ({ show, onHide, onSuccess }) => {
                 : "Import Data Transaksi Cicilan"}
               :
             </strong>
-            <ol className="mb-0 mt-2 ps-3 small">
+            <ol className="mb-0 mt-2 pl-3 small list-disc">
               <li>Unduh template Excel yang telah disediakan di bawah.</li>
               {activeTab === "master" ? (
                 <>
@@ -212,10 +217,9 @@ const ImportPinjamanModal = ({ show, onHide, onSuccess }) => {
               )}
               <li>Unggah file Excel yang sudah diisi ke form di bawah.</li>
             </ol>
-            <Button
-              variant="outline-primary"
-              size="sm"
-              className="mt-3 d-flex align-items-center gap-2 fw-semibold"
+            <button
+              type="button"
+              className="mt-3 inline-flex items-center gap-2 font-semibold border border-navy-600 text-navy-600 hover:bg-navy-50 rounded-md px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-navy-600/30"
               onClick={() => {
                 window.location.href = getTemplateDownloadUrl();
               }}
@@ -225,70 +229,62 @@ const ImportPinjamanModal = ({ show, onHide, onSuccess }) => {
               {activeTab === "master"
                 ? "Data Pinjaman"
                 : "Transaksi Cicilan Pinjaman"}
-            </Button>
+            </button>
           </div>
-        </Alert>
+        </div>
 
-        <Form onSubmit={handleSubmit} className="mt-4">
-          <Form.Group>
-            <Form.Label className="fw-semibold small mb-2 text-dark">
+        <form onSubmit={handleSubmit} className="mt-4">
+          <div className="mb-3">
+            <label className="block font-semibold text-xs mb-2 text-neutral-900">
               Unggah File Excel (
               {activeTab === "master"
                 ? "Data Pinjaman"
                 : "Data Transaksi Cicilan"}
               )
-            </Form.Label>
-            <div className="position-relative">
-              <Form.Control
+            </label>
+            <div className="relative">
+              <input
                 type="file"
                 accept=".xlsx, .xls"
                 onChange={handleFileChange}
                 disabled={loading}
-                className="py-2 form-control-file"
+                className="block w-full text-sm text-neutral-500 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-400 cursor-pointer disabled:opacity-50 focus:outline-none"
               />
             </div>
             {errorMsg && (
-              <div className="text-danger small mt-2">{errorMsg}</div>
+              <p className="text-danger text-xs mt-2">{errorMsg}</p>
             )}
-            <Form.Text className="text-muted small">
+            <p className="text-neutral-500 text-xs">
               Format yang didukung: .xlsx, .xls
-            </Form.Text>
-          </Form.Group>
+            </p>
+          </div>
 
-          <div className="d-flex gap-2 mt-4 pt-2 justify-content-end">
-            <Button
-              variant="light"
+          <div className="flex gap-2 mt-4 pt-2 justify-end">
+            <button
+              type="button"
               onClick={onHide}
               disabled={loading}
-              className="px-4 fw-semibold border"
+              className="px-4 py-2 font-medium border border-neutral-300 text-neutral-600 rounded-md disabled:opacity-50 disabled:pointer-events-none hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-blue-600"
             >
               Batal
-            </Button>
-            <Button
-              variant="primary"
+            </button>
+            <button
               type="submit"
               disabled={!file || loading}
-              className="px-4 fw-semibold d-flex align-items-center gap-2"
+              className="px-4 py-2 font-medium bg-navy-600 text-white hover:bg-navy-700 rounded-md disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-navy-600/30 inline-flex items-center gap-2"
             >
               {loading ? (
-                <>
-                  <Spinner
-                    as="span"
-                    animation="border"
-                    size="sm"
-                    role="status"
-                    aria-hidden="true"
-                  />
+                <span className="inline-flex items-center gap-1">
                   Memproses...
-                </>
+                </span>
               ) : (
                 `Import ${activeTab === "master" ? "Data Pinjaman" : "Data Transaksi"}`
               )}
-            </Button>
+            </button>
           </div>
-        </Form>
-      </Modal.Body>
-    </Modal>
+        </form>
+      </div>
+    </TailwindModal>
   );
 };
 

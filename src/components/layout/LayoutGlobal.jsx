@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { Breadcrumb } from "react-bootstrap";
+
 import Topbar from "./Topbar";
 import SidebarNav from "./SidebarNav";
 import { encodePageToken } from "../../utils/helpers";
@@ -272,7 +272,7 @@ const LayoutGlobal = ({ children, pageName }) => {
           isSidebarOpen={isSidebarOpen}
         />
 
-          {showBackdrop && (
+        {showBackdrop && (
           <div
             className="fixed inset-0 bg-black/30 backdrop-blur-sm opacity-0 hover:opacity-75 md:opacity-100 transition-opacity pointer-events-auto"
             data-testid="sidebar-backdrop"
@@ -292,35 +292,39 @@ const LayoutGlobal = ({ children, pageName }) => {
           <div
             className="page-wrapper dashboard-page-wrapper d-flex flex-column"
             data-testid="page-wrapper"
-            aria-hidden={!isDesktop && isSidebarOpen}
             data-inert={!isDesktop && isSidebarOpen}>
-          <div className="container-fluid px-3 px-md-4 pt-3">
-            <Breadcrumb
-              className="mb-0 flex flex-wrap"
+          <div className="max-w-full w-full px-3 md:px-4 pt-3">
+            <ol
+              className="mb-0 flex flex-wrap items-center gap-x-1.5 gap-y-1"
               aria-label="Breadcrumb halaman"
               data-testid="breadcrumb"
             >
-              {breadcrumbItems.map((item, idx) =>
-                item.active ? (
-                  <Breadcrumb.Item active key={`${item.label}-${idx}`} aria-current="page">
-                    {item.label}
-                  </Breadcrumb.Item>
-                ) : item.page ? (
-                  <Breadcrumb.Item
-                    key={`${item.label}-${idx}`}
-                    href={`/${encodePageToken({ page: item.page })}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigate(`/${encodePageToken({ page: item.page })}`);
-                    }}
-                  >
-                    {item.label}
-                  </Breadcrumb.Item>
-                ) : (
-                  <Breadcrumb.Item key={`${item.label}-${idx}`}>{item.label}</Breadcrumb.Item>
-                ),
-              )}
-            </Breadcrumb>
+              {breadcrumbItems.map((item, idx) => (
+                <li key={`${item.label}-${idx}`} className="flex items-center">
+                  {item.active ? (
+                    <span aria-current="page" className="text-neutral-600 font-medium">
+                      {item.label}
+                    </span>
+                  ) : item.page ? (
+                    <a
+                      href={`/${encodePageToken({ page: item.page })}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(`/${encodePageToken({ page: item.page })}`);
+                      }}
+                      className="text-navy-600 hover:text-navy-700 underline-offset-4 hover:underline transition-colors"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <span className="text-neutral-500">{item.label}</span>
+                  )}
+                  {idx < breadcrumbItems.length - 1 && (
+                    <span className="mx-1 text-neutral-400">›</span>
+                  )}
+                </li>
+              ))}
+            </ol>
           </div>
 
             <main
@@ -330,33 +334,33 @@ const LayoutGlobal = ({ children, pageName }) => {
               role="main"
               tabIndex={-1}
             >
-            <h1 className="dashboard-page-title h4 fw-bold text-dark mb-3" data-testid="page-title">
+            <h1 className="dashboard-page-title text-headline-lg font-semibold text-neutral-900 mb-3" data-testid="page-title">
               {currentPageMeta.title || "Dashboard"}
             </h1>
             {children}
           </main>
 
           <footer className="footer dashboard-footer text-center p-2 border-t" data-testid="layout-footer">
-            <div className="flex flex-col md:flex row items-center justify-center gap-2 px-3 px-md-4 py-2">
+            <div className="flex flex-col md:flex-row items-center justify-center gap-2 px-3 md:px-4 py-2">
               <small>© {currentYear} kkpus.id — Paguyuban Usaha Sukses</small>
-              <div className="d-flex gap-3">
+              <div className="flex gap-3">
                 <button
                   type="button"
-                  className="small text-muted p-0 text-decoration-none border-0 bg-transparent"
+                  className="text-xs text-neutral-500 p-0 border-none bg-transparent hover:text-neutral-700 transition-colors"
                   data-testid="footer-help"
                 >
                   Bantuan
                 </button>
                 <button
                   type="button"
-                  className="small text-muted p-0 text-decoration-none border-0 bg-transparent"
+                  className="text-xs text-neutral-500 p-0 border-none bg-transparent hover:text-neutral-700 transition-colors"
                   data-testid="footer-privacy"
                 >
                   Kebijakan Privasi
                 </button>
                 <button
                   type="button"
-                  className="small text-muted p-0 text-decoration-none border-0 bg-transparent"
+                  className="text-xs text-neutral-500 p-0 border-none bg-transparent hover:text-neutral-700 transition-colors"
                   data-testid="footer-terms"
                 >
                   Syarat & Ketentuan

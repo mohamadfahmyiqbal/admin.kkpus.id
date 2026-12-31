@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Modal, Button, Form, Alert, Spinner } from "react-bootstrap";
 import { UploadSimple, DownloadSimple } from "phosphor-react";
 import Swal from "sweetalert2";
+import TailwindModal from "../../../../components/ui/TailwindModal";
 import investasiService from "../../../../utils/api/UInvestasi";
 import { showImportFailureSwal } from "../../../../utils/helpers/importSwal";
 
@@ -88,108 +88,98 @@ const ImportPendanaanModal = ({ show, onHide, onSuccess }) => {
   };
 
   return (
-    <Modal show={show} onHide={onHide} centered>
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fs-5 fw-bold text-dark">
-          <div className="d-flex align-items-center gap-2">
-            <div className="bg-primary bg-opacity-10 p-2 rounded">
-              <UploadSimple size={20} weight="bold" className="text-primary" aria-hidden="true" />
-            </div>
-            Import Pendanaan Syariah
-          </div>
-        </Modal.Title>
-      </Modal.Header>
+    <TailwindModal show={show} onHide={onHide} size="lg">
+      <div className="flex items-center gap-2">
+        <div className="bg-emerald-100 p-2 rounded text-emerald-600">
+          <UploadSimple size={20} weight="bold" aria-hidden="true" />
+        </div>
+        <h3 className="text-lg font-bold text-neutral-800">
+          Import Pendanaan Syariah
+        </h3>
+      </div>
 
-      <Modal.Body className="pt-3 pb-4 px-4">
-        <Alert
-          variant="info"
-          className="d-flex gap-3 align-items-start border-0 bg-primary bg-opacity-10 text-primary"
-        >
-          <div>
-            <strong>Langkah-langkah:</strong>
-            <ol className="mb-0 mt-2 ps-3 small">
-              <li>Unduh template Excel yang telah disediakan.</li>
-              <li>
-                Isi histori pendanaan UMKM sesuai dengan format kolom yang ada.
-              </li>
-              <li>Unggah file Excel yang sudah diisi ke form di bawah.</li>
-            </ol>
-            <Button
-              variant="outline-primary"
-              size="sm"
-              className="mt-3 d-flex align-items-center gap-2 fw-semibold"
-              onClick={() => {
-                const apiOrigin =
-                  import.meta.env.VITE_API_ORIGIN ||
-                  (import.meta.env.VITE_API_URL
-                    ? new URL(import.meta.env.VITE_API_URL).origin
-                    : window.location.origin);
-                window.location.href = `${apiOrigin}/api/financing/pendanaan/template-import`;
-              }}
-            >
-              <DownloadSimple size={16} weight="bold" aria-hidden="true" />
-              Unduh Template
-            </Button>
-          </div>
-        </Alert>
+      <div className="mt-4 bg-blue-50 border border-blue-100 rounded-lg p-3">
+        <p className="font-bold text-blue-800 text-sm mb-2">
+          Langkah-langkah:
+        </p>
+        <ol className="mb-0 mt-2 pl-4 list-inside list-decimal text-sm text-neutral-700">
+          <li className="mb-1">Unduh template Excel yang telah disediakan.</li>
+          <li className="mb-1">
+            Isi histori pendanaan UMKM sesuai dengan format kolom yang ada.
+          </li>
+          <li className="mb-1">
+            Unggah file Excel yang sudah diisi ke form di bawah.
+          </li>
+        </ol>
+        <div className="mt-3">
+          <button
+            type="button"
+            onClick={() => {
+              const apiOrigin =
+                import.meta.env.VITE_API_ORIGIN ||
+                (import.meta.env.VITE_API_URL
+                  ? new URL(import.meta.env.VITE_API_URL).origin
+                  : window.location.origin);
+              window.location.href = `${apiOrigin}/api/financing/pendanaan/template-import`;
+            }}
+            className="inline-flex items-center gap-2 rounded border border-blue-200 bg-white px-3 py-1.5 text-sm font-semibold text-blue-600 hover:bg-blue-50"
+          >
+            <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+            Unduh Template
+          </button>
+        </div>
+      </div>
 
-        <Form onSubmit={handleSubmit} className="mt-4">
-          <Form.Group>
-            <Form.Label htmlFor="import-pendanaan-file" className="fw-semibold small mb-2 text-dark">
-              Unggah File Excel
-            </Form.Label>
-            <div className="position-relative">
-              <Form.Control
-                id="import-pendanaan-file"
-                type="file"
-                accept=".xlsx, .xls"
-                onChange={handleFileChange}
-                disabled={loading}
-                className="py-2 form-control-file"
+      <form onSubmit={handleSubmit} className="mt-4">
+        <div className="mb-4">
+          <label
+            htmlFor="import-pendanaan-file"
+            className="block text-sm font-semibold text-neutral-800 mb-2"
+          >
+            Unggah File Excel
+          </label>
+          <input
+            id="import-pendanaan-file"
+            type="file"
+            accept=".xlsx, .xls"
+            onChange={handleFileChange}
+            disabled={loading}
+            className="block w-full text-sm text-neutral-500 file:mr-2 file:py-1 file:px-3 file:rounded file:border file:border-neutral-300 file:text-neutral-700 hover:file:bg-neutral-100 disabled:opacity-50 disabled:cursor-not-accepted"
+          />
+          {errorMsg && (
+            <p className="text-red-600 text-sm mt-2">{errorMsg}</p>
+          )}
+          <p className="text-neutral-500 text-xs mt-1">
+            Format yang didukung: .xlsx, .xls
+          </p>
+        </div>
+
+        <div className="flex gap-2 mt-4 pt-2 justify-end">
+          <button
+            type="button"
+            onClick={onHide}
+            disabled={loading}
+            className="rounded border border-neutral-300 bg-white px-4 py-2 font-semibold text-neutral-700 hover:bg-neutral-50 disabled:opacity-70 disabled:cursor-not-allowed"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            disabled={!file || loading}
+            className="rounded bg-emerald-600 px-4 py-2 font-semibold text-white flex items-center gap-2 hover:bg-emerald-700 disabled:opacity-70 disabled:cursor-not-allowed"
+          >
+            {loading ? (
+              <div
+                className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"
+                aria-hidden="true"
               />
-            </div>
-            {errorMsg && (
-              <div className="text-danger small mt-2">{errorMsg}</div>
+            ) : (
+              "Import Data"
             )}
-            <Form.Text className="text-muted small">
-              Format yang didukung: .xlsx, .xls
-            </Form.Text>
-          </Form.Group>
-
-          <div className="d-flex gap-2 mt-4 pt-2 justify-content-end">
-            <Button
-              variant="light"
-              onClick={onHide}
-              disabled={loading}
-              className="px-4 fw-semibold border"
-            >
-              Batal
-            </Button>
-            <Button
-              variant="primary"
-              type="submit"
-              disabled={!file || loading}
-              className="px-4 fw-semibold d-flex align-items-center gap-2"
-            >
-              {loading ? (
-                <>
-                  <Spinner
-                    as="span"
-                    animation="border"
-                    size="sm"
-                    role="status"
-                    aria-hidden="true"
-                  />
-                  Memproses...
-                </>
-              ) : (
-                "Import Data"
-              )}
-            </Button>
-          </div>
-        </Form>
-      </Modal.Body>
-    </Modal>
+          </button>
+        </div>
+      </form>
+    </TailwindModal>
   );
 };
 

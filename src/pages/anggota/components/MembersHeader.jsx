@@ -1,6 +1,4 @@
 import React from "react";
-
-import { Row, Col, Button } from "react-bootstrap";
 import { UploadSimple, DownloadSimple, Trash } from "phosphor-react";
 
 const MembersHeader = ({
@@ -13,46 +11,46 @@ const MembersHeader = ({
   const batchButtonAriaLabel = `Hapus permanen ${selectedCount} anggota yang dipilih`;
 
   return (
-    <Row className="mb-4 align-items-center">
-      <Col md={6}>
-        <h2 className="fw-bold mb-1">Daftar Anggota Koperasi</h2>
-        <p className="text-muted mb-0">
+    <div className="flex flex-col lg:flex-row items-center gap-4 mb-4">
+      <div className="w-full lg:w-1/2">
+        <h2 className="font-bold mb-1 text-neutral-900">Daftar Anggota Koperasi</h2>
+        <p className="text-neutral-500 mb-0 text-sm">
           Kelola data akun seluruh anggota terdaftar di Paguyuban Usaha Sukses.
         </p>
-      </Col>
-      <Col md={6} className="text-md-end mt-3 mt-md-0 d-flex flex-wrap gap-2 justify-content-md-end align-items-center">
+      </div>
+      <div className="w-full lg:w-1/2 mt-3 lg:mt-0 flex flex-wrap gap-2 justify-end items-center">
         {selectedCount > 0 && (
-          <Button
-            variant="danger"
-            className="d-flex align-items-center gap-2 fw-semibold px-3 shadow-sm"
+          <button
+            type="button"
+            className="bg-red-500 text-white hover:bg-red-600 px-3 py-2 rounded-lg font-semibold shadow-sm flex items-center gap-2 transition-colors"
             onClick={onDeleteBatch}
             aria-label={batchButtonAriaLabel}
           >
             <Trash size={18} weight="bold" aria-hidden="true" />
             Hapus ({selectedCount}) Anggota
-          </Button>
+          </button>
         )}
-        <Button
-          variant="outline-primary"
-          className="d-flex align-items-center gap-2 fw-semibold px-3 shadow-sm"
+        <button
+          type="button"
+          className="border border-navy-500 text-navy-500 hover:bg-navy-50 hover:text-navy-700 px-3 py-2 rounded-lg font-semibold shadow-sm flex items-center gap-2 transition-colors"
           onClick={onImport}
           aria-label="Impor data anggota dari Excel"
         >
           <UploadSimple size={18} weight="bold" aria-hidden="true" />
           Import Excel
-        </Button>
-        <Button
-          variant="success"
-          className="d-flex align-items-center gap-2 fw-semibold px-3 shadow-sm text-white"
-          onClick={onExport}
+        </button>
+        <button
+          type="button"
           disabled={disableExport}
+          className="bg-emerald-500 text-white hover:bg-emerald-600 px-3 py-2 rounded-lg font-semibold shadow-sm flex items-center gap-2 transition-colors disabled:opacity-50 disabled:pointer-events-none"
+          onClick={onExport}
           aria-label="Ekspor data anggota ke Excel"
         >
           <DownloadSimple size={18} weight="bold" aria-hidden="true" />
           Export Excel
-        </Button>
-      </Col>
-    </Row>
+        </button>
+      </div>
+    </div>
   );
 };
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Modal, Button, Form, Alert, Spinner, Nav, Tab } from "react-bootstrap";
 import { UploadSimple, DownloadSimple, Money, Receipt, Coins } from "phosphor-react";
+import TailwindModal from "../ui/TailwindModal";
 import Swal from "sweetalert2";
 import api from "../../utils/api/common";
 import { showImportFailureSwal } from "../../utils/helpers/importSwal";
@@ -54,6 +54,14 @@ export const SIMPANAN_IMPORT_TABS = [
     ],
   },
 ];
+
+const VARIANT_MAP = {
+  primary: "blue",
+  warning: "warning",
+  info: "info",
+  danger: "danger",
+  success: "success",
+};
 
 const GenericImportModal = ({
   show,
@@ -240,166 +248,176 @@ const GenericImportModal = ({
   if (!activeConfig) return null;
 
   const ActiveIcon = activeConfig.icon;
+  const variantColor = VARIANT_MAP[activeConfig.variant] ?? "blue";
 
   return (
-    <Modal show={show} onHide={onHide} centered size="lg">
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fs-5 fw-bold text-dark">
-          <div className="d-flex align-items-center gap-2">
-            <div className="bg-primary bg-opacity-10 p-2 rounded">
-              <UploadSimple size={20} weight="bold" className="text-primary" aria-hidden="true" />
-            </div>
-            {title}
+    <TailwindModal show={show} onHide={onHide} size="lg" className="shadow-2xl border-none">
+      <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-3 px-4">
+        <h2 className="font-bold text-neutral-900 text-lg flex items-center gap-2">
+          <div className="bg-blue-500/10 p-2 rounded-lg flex">
+            <UploadSimple size={20} weight="bold" className="text-blue-600" aria-hidden="true" />
           </div>
-        </Modal.Title>
-      </Modal.Header>
-
-      <Modal.Body className="pt-3 pb-4 px-3 px-md-4">
-        <Tab.Container activeKey={activeTab} onSelect={handleTabChange}>
-          {/* Tabs jenis simpanan */}
-          <div className="global-tabs-wrapper mb-3" style={{ overflowX: "auto" }}>
-            <Nav
-              variant="pills"
-              className="global-tabs tabs-sm flex-nowrap bg-light p-1 rounded-3"
-              style={{ width: "fit-content" }}
-            >
-              {tabs.map((tab) => {
-                const Icon = tab.icon;
-                const count = tabCounts[tab.tabKey];
-                return (
-                  <Nav.Item key={tab.tabKey}>
-                    <Nav.Link
-                      eventKey={tab.tabKey}
-                      className="px-3 py-2 rounded-2 fw-medium d-flex align-items-center gap-2"
-                    >
-                      <Icon size={16} weight="bold" aria-hidden="true" />
-                      <span>{tab.label}</span>
-                      {count ? (
-                        <span className="badge bg-success rounded-pill ms-1">
-                          {count.imported}
-                        </span>
-                      ) : null}
-                    </Nav.Link>
-                  </Nav.Item>
-                );
-              })}
-            </Nav>
-          </div>
-
-          <Tab.Content>
+          {title}
+        </h2>
+        <button
+          type="button"
+          onClick={onHide}
+          className="text-neutral-400 hover:text-neutral-600 transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+      <div className="flex-1 overflow-y-auto px-4 pb-4">
+        {/* Tabs jenis simpanan */}
+        <div className="global-tabs-wrapper mb-3" style={{ overflowX: "auto" }}>
+          <div className="flex flex-wrap gap-1 bg-neutral-100 p-1 rounded-xl">
             {tabs.map((tab) => {
               const Icon = tab.icon;
+              const count = tabCounts[tab.tabKey];
+              const active = activeTab === tab.tabKey;
+              const color = VARIANT_MAP[tab.variant] ?? "blue";
               return (
-                <Tab.Pane eventKey={tab.tabKey} key={tab.tabKey}>
-                  <Alert
-                    variant="info"
-                    className={`d-flex gap-3 align-items-start border-0 bg-${tab.variant} bg-opacity-10 text-${tab.variant} mb-3`}
-                  >
-                    <div className="w-100">
-                      <strong className="d-flex align-items-center gap-2 mb-1">
-                        <Icon size={16} weight="fill" aria-hidden="true" />
-                        {tab.label}
-                      </strong>
-                      {tab.description && (
-                        <p
-                          className="mb-2 small"
-                          style={{ color: "inherit", opacity: 0.9 }}
-                        >
-                          {tab.description}
-                        </p>
-                      )}
-                      <strong>Petunjuk Import:</strong>
-                      <ol className="mb-0 mt-2 ps-3 small" style={{ color: "inherit" }}>
-                        <li>
-                          Unduh template Excel <b>{tab.label}</b> di bawah (kolom Jenis
-                          Simpanan sudah terisi otomatis).
-                        </li>
-                        {instructionNotes.map((note, idx) => (
-                          <li key={idx}>{note}</li>
-                        ))}
-                        {(tab.notes || []).map((note, idx) => (
-                          <li key={`note-${idx}`}>{note}</li>
-                        ))}
-                        <li>Unggah file Excel yang sudah diisi ke formulir di bawah ini.</li>
-                      </ol>
-                      <Button
-                        variant={`outline-${tab.variant}`}
-                        size="sm"
-                        className="mt-3 d-inline-flex align-items-center gap-2 fw-semibold"
-                        onClick={handleDownloadTemplate}
-                        disabled={downloading}
-                      >
-                        {downloading ? (
-                          <Spinner animation="border" size="sm" />
-                        ) : (
-                          <DownloadSimple size={16} weight="bold" aria-hidden="true" />
-                        )}
-                        Unduh Template {tab.shortLabel}
-                      </Button>
-                    </div>
-                  </Alert>
-                </Tab.Pane>
+                <button
+                  key={tab.tabKey}
+                  type="button"
+                  onClick={() => handleTabChange(tab.tabKey)}
+                  aria-pressed={active}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    active
+                      ? `bg-${color}-500 text-white`
+                      : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
+                  }`}
+                >
+                  <Icon size={16} weight="bold" aria-hidden="true" />
+                  <span>{tab.label}</span>
+                  {count ? (
+                    <span className="bg-success text-white text-[10px] px-2 py-0.5 rounded-full font-bold">
+                      {count.imported}
+                    </span>
+                  ) : null}
+                </button>
               );
             })}
-          </Tab.Content>
-        </Tab.Container>
+          </div>
+        </div>
 
-        <Form onSubmit={handleSubmit} className="mt-2">
-          <Form.Group>
-            <Form.Label htmlFor="generic-import-file" className="fw-semibold small mb-2 text-dark d-flex align-items-center gap-2">
+        <div className="space-y-3">
+          {tabs.map((tab) => {
+            if (activeTab !== tab.tabKey) return null;
+            const Icon = tab.icon;
+            const color = VARIANT_MAP[tab.variant] ?? "blue";
+            return (
+              <div
+                key={tab.tabKey}
+                className={`flex gap-3 items-start rounded-xl p-3 mb-3 border border-${color}-200/50 bg-${color}-500/10 text-${color}-600`}
+              >
+                <div className="flex-1">
+                  <strong className="flex items-center gap-2 mb-1 block text-sm">
+                    <Icon size={16} weight="fill" aria-hidden="true" />
+                    {tab.label}
+                  </strong>
+                  {tab.description && (
+                    <p className="mb-2 text-sm leading-relaxed" style={{ opacity: 0.9 }}>
+                      {tab.description}
+                    </p>
+                  )}
+                  <strong className="block text-xs mb-1 text-neutral-700">
+                    Petunjuk Import:
+                  </strong>
+                  <ol className="mb-0 mt-2 pl-4 text-xs list-disc text-neutral-600 space-y-1">
+                    <li>
+                      Unduh template Excel <b>{tab.label}</b> di bawah (kolom Jenis
+                      Simpanan sudah terisi otomatis).
+                    </li>
+                    {instructionNotes.map((note, idx) => (
+                      <li key={idx}>{note}</li>
+                    ))}
+                    {(tab.notes || []).map((note, idx) => (
+                      <li key={`note-${idx}`}>{note}</li>
+                    ))}
+                    <li>Unggah file Excel yang sudah diisi ke formulir di bawah ini.</li>
+                  </ol>
+                  <button
+                    type="button"
+                    onClick={handleDownloadTemplate}
+                    disabled={downloading}
+                    className={`mt-3 inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors disabled:opacity-60 border border-${color}-500/50 text-${color}-600 hover:bg-${color}-500/10`}
+                  >
+                    {downloading ? (
+                      "Mengunduh..."
+                    ) : (
+                      <>
+                        <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+                        Unduh Template {tab.shortLabel}
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-2">
+          <div className="mb-3">
+            <label
+              htmlFor="generic-import-file"
+              className="text-xs font-bold text-neutral-500 mb-2 block flex items-center gap-2"
+            >
               <ActiveIcon size={15} weight="bold" aria-hidden="true" />
               Unggah File Excel — {activeConfig.label} (.xlsx / .xls)
-            </Form.Label>
-            <Form.Control
+            </label>
+            <input
               ref={fileInputRef}
               id="generic-import-file"
               type="file"
               accept=".xlsx, .xls"
               onChange={handleFileChange}
               disabled={uploading}
-              className="py-2"
+              className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm"
             />
             {file && (
-              <div className="small text-muted mt-1">
+              <p className="text-neutral-500 text-xs mt-1">
                 File dipilih: <b>{file.name}</b> ({(file.size / 1024).toFixed(1)} KB)
-              </div>
+              </p>
             )}
-            {errorMsg && <div className="text-danger small mt-2">{errorMsg}</div>}
-            <Form.Text className="text-muted small">
+            {errorMsg && <p className="text-danger text-xs mt-2">{errorMsg}</p>}
+            <p className="text-neutral-500 text-xs mt-2">
               Format yang didukung: Microsoft Excel (.xlsx, .xls). Data pada tab{" "}
               {activeConfig.label} akan disimpan sebagai jenis simpanan{" "}
               <b>{activeConfig.type}</b>.
-            </Form.Text>
-          </Form.Group>
+            </p>
+          </div>
 
-          <div className="d-flex gap-2 mt-4 pt-2 justify-content-end">
-            <Button
-              variant="light"
+          <div className="w-full flex flex-col md:flex-row gap-2 mt-6">
+            <button
+              type="button"
               onClick={onHide}
               disabled={uploading}
-              className="px-4 fw-semibold border"
+              className="flex-1 md:flex-1 flex items-center justify-center gap-2 px-4 font-semibold border border-neutral-300 text-neutral-700 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-60 transition-colors"
             >
               Batal
-            </Button>
-            <Button
-              variant={activeConfig.variant}
+            </button>
+            <button
               type="submit"
               disabled={!file || uploading}
-              className="px-4 fw-semibold d-flex align-items-center gap-2"
+              className={`flex-1 md:flex-1 flex items-center justify-center gap-2 px-4 font-semibold rounded-xl py-2 transition-colors disabled:opacity-60 ${
+                variantColor === "blue"
+                  ? "bg-blue-600 text-white hover:bg-blue-700"
+                  : `bg-${variantColor} text-white hover:opacity-90`
+              }`}
             >
               {uploading ? (
-                <>
-                  <Spinner animation="border" size="sm" />
-                  Mengimpor...
-                </>
+                "Mengimpor..."
               ) : (
                 `Import ${activeConfig.shortLabel}`
               )}
-            </Button>
+            </button>
           </div>
-        </Form>
-      </Modal.Body>
-    </Modal>
+        </form>
+      </div>
+    </TailwindModal>
   );
 };
 

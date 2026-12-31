@@ -1,5 +1,5 @@
 
-import { Button, Spinner } from "react-bootstrap";
+
 import { ArrowRight } from "phosphor-react";
 import EmptyState from "../../../components/ui/EmptyState";
 
@@ -15,16 +15,22 @@ const ApprovalTable = ({
 }) => (
   <>
     <div className="table-responsive">
-      <table className="table table-hover align-middle custom-table-admin mb-0 small">
+      <table className="min-w-full align-middle text-sm mb-0 border-collapse custom-table-admin">
         <thead>
           <tr
-            className="text-muted text-uppercase"
+            className="uppercase text-xs text-neutral-500"
             style={{ letterSpacing: "0.5px", fontSize: "0.8rem" }}
           >
-            <th scope="col" className="px-3 py-2 border-0 bg-light rounded-start">Rincian</th>
-            <th scope="col" className="px-3 py-2 border-0 bg-light">Nominal</th>
-            <th scope="col" className="px-3 py-2 border-0 bg-light">Waktu</th>
-            <th scope="col" className="px-3 py-2 text-end border-0 bg-light rounded-end">
+            <th scope="col" className="px-4 py-3 text-left bg-neutral-50 border-b border-neutral-200 rounded-tl-lg">
+              Rincian
+            </th>
+            <th scope="col" className="px-4 py-3 text-left bg-neutral-50 border-b border-neutral-200">
+              Nominal
+            </th>
+            <th scope="col" className="px-4 py-3 text-left bg-neutral-50 border-b border-neutral-200">
+              Waktu
+            </th>
+            <th scope="col" className="px-4 py-3 text-right bg-neutral-50 border-b border-neutral-200 rounded-tr-lg">
               Aksi
             </th>
           </tr>
@@ -32,50 +38,48 @@ const ApprovalTable = ({
         <tbody>
           {loading ? (
             <tr>
-              <td colSpan="4" className="text-center py-4 text-muted">
-                <Spinner animation="border" size="sm" className="me-2" />
+              <td colSpan="4" className="text-center py-4 text-neutral-500">
+                <span className="inline-block h-4 w-4 border-b-2 border-emerald-600 rounded-full animate-spin mr-2" aria-hidden="true" />
                 Memuat data...
               </td>
             </tr>
           ) : data.length === 0 ? (
             <tr>
-              <td colSpan="4" className="p-0 border-0">
+              <td colSpan="4" className="p-0">
                 <EmptyState title="Antrian Kosong" message={emptyMessage} />
               </td>
             </tr>
           ) : (
             data.map((item) => (
-              <tr key={item.id}>
-                <td className="px-3 py-3 border-bottom-0">
+              <tr key={item.id} className="border-b border-neutral-100 hover:bg-neutral-50">
+                <td className="px-4 py-4 border-b border-neutral-100">
                   <div
-                    className="fw-bold text-dark mb-1 text-truncate"
+                    className="font-bold text-neutral-900 mb-1 truncate"
                     style={{ maxWidth: "180px" }}
                   >
                     {item[titleField] || item.full_name || item.item || item.name || "-"}
                   </div>
                   <div
-                    className="text-muted text-truncate"
+                    className="text-neutral-500 truncate"
                     style={{ maxWidth: "180px" }}
                   >
                     {item[nameField] || item.status_name || item.name || item.tx_category || "-"}
                   </div>
                 </td>
-                <td className="px-3 py-3 fw-semibold text-dark border-bottom-0">
+                <td className="px-4 py-4 font-semibold text-neutral-900 border-b border-neutral-100">
                   {item.amount || "-"}
                 </td>
-                <td className="px-3 py-3 text-muted border-bottom-0">
+                <td className="px-4 py-4 text-neutral-500 border-b border-neutral-100">
                   {item.date || "-"}
                 </td>
-                <td className="px-3 py-3 text-end border-bottom-0">
-                  <Button
-                    variant="light"
-                    size="sm"
-                    className="rounded-pill px-3 py-2 shadow-sm border text-primary"
-                    style={{ fontWeight: 600 }}
+                <td className="px-4 py-4 text-right border-b border-neutral-100">
+                  <button
+                    type="button"
+                    className="rounded-full px-3 py-2 shadow-sm border border-neutral-300 bg-white text-emerald-600 font-semibold text-xs hover:bg-neutral-50"
                     onClick={() => onAction(item)}
                   >
                     {item.is_manual_payment ? "Proses" : item.registration_id ? "Review" : "Proses"}
-                  </Button>
+                  </button>
                 </td>
               </tr>
             ))
@@ -85,14 +89,14 @@ const ApprovalTable = ({
     </div>
     {data.length > 0 && (
       <div className="text-center py-3 border-top mt-2">
-        <Button
-          variant="link"
-          className="text-decoration-none extra-small fw-bold p-0 d-inline-flex align-items-center gap-1"
+        <button
+          type="button"
+          className="text-xs font-bold p-0 inline-flex items-center gap-1 text-emerald-600 hover:underline"
           onClick={() => onSeeAll(seeAllPage)}
           aria-label={`Lihat semua ${seeAllPage || "data"} antrian persetujuan`}
         >
           Lihat Semua <ArrowRight size={16} weight="bold" aria-hidden="true" />
-        </Button>
+        </button>
       </div>
     )}
   </>

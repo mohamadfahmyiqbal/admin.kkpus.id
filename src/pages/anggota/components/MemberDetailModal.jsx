@@ -1,6 +1,6 @@
 import React from "react";
 import { useState } from "react";
-import { Modal, Row, Col, Button, Badge, Nav, Tab, Card } from "react-bootstrap";
+import TailwindModal from "../../../components/ui/TailwindModal";
 import {
   User,
   Trash,
@@ -22,23 +22,23 @@ import ProtectedImage from "../../../components/ui/ProtectedImage";
 import { maskSensitiveData } from "../../../utils/helpers";
 
 const InfoCard = ({ icon: Icon, label, value, subValue, colProps = { md: 6 } }) => (
-  <Col {...colProps}>
-    <div className="p-3 border rounded-3 bg-white h-100 shadow-sm d-flex flex-column justify-content-between">
+  <div {...colProps}>
+    <div className="p-3 rounded-3 bg-white h-100 shadow-sm flex flex-col justify-between">
       <div>
-        <div className="d-flex align-items-center gap-2 text-muted mb-1">
-          {Icon && <Icon size={16} className="text-primary opacity-75" aria-hidden="true" />}
-          <small className="fw-semibold text-uppercase" style={{ letterSpacing: "0.5px" }}>
+        <div className="flex items-center gap-2 text-neutral-500 mb-1">
+          {Icon && <Icon size={16} className="text-navy-500 opacity-75" aria-hidden="true" />}
+          <small className="font-semibold uppercase" style={{ letterSpacing: "0.5px" }}>
             {label}
           </small>
         </div>
-        <div className="fw-bold text-dark fs-6 text-break">{value || "-"}</div>
+        <div className="font-bold text-neutral-900 text-sm break-words">{value || "-"}</div>
       </div>
-      {subValue && <small className="text-muted mt-1">{subValue}</small>}
+      {subValue && <small className="text-neutral-500 mt-1">{subValue}</small>}
     </div>
-  </Col>
+  </div>
 );
 
-const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditRole, reduceMotion = false }) => {
+const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditRole }) => {
   const [activeTab, setActiveTab] = useState("semua");
 
   if (!member) return null;
@@ -88,79 +88,79 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
 
   const fullAddress = addressParts.length > 0 ? addressParts.join(", ") : "-";
 
-  return (
-    <Modal show={show} onHide={onHide} centered size="lg" scrollable className="member-detail-modal" animation={reduceMotion ? false : undefined}>
-      <Modal.Header closeButton className="border-0 px-4 pt-4 pb-2">
-        <Modal.Title className="fw-bold fs-5 d-flex align-items-center gap-2">
-          <span>Detail Profil Lengkap Anggota</span>
-          <Badge bg="light" text="dark" className="border fw-normal small">
-            {member.member_no || member.member_id?.substring(0, 8)}
-          </Badge>
-        </Modal.Title>
-      </Modal.Header>
+  const badge = (kind, children) => {
+    const cls = {
+      navy: "bg-navy-500 text-white",
+      emerald: "bg-emerald-500 text-white",
+      amber: "bg-amber-500 text-white",
+      secondary: "bg-neutral-500 text-white",
+      dark: "bg-neutral-800 text-white",
+      light: "bg-neutral-200 border border-neutral-300 text-neutral-900",
+    }[kind] || "";
+    return (
+      <span className={`rounded-full px-3 py-1 font-bold text-xs ${cls}`}>{children}</span>
+    );
+  };
 
-      <Modal.Body className="px-4 pb-4">
+  return (
+    <TailwindModal show={show} onHide={onHide} centered size="lg" scrollable className="member-detail-modal">
+      <div className="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 rounded-t-xl">
+        <div className="flex items-center gap-2">
+          <span className="font-bold text-neutral-900">Detail Profil Lengkap Anggota</span>{" "}
+          <span className="bg-neutral-200 border border-neutral-300 text-neutral-900 rounded-full px-3 py-1 text-xs font-normal small">
+            {member.member_no || member.member_id?.substring(0, 8)}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={onHide}
+          className="text-neutral-400 hover:text-neutral-600 transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div className="px-4 pb-4 flex-1 overflow-y-auto">
         {/* Banner Header Ringkasan Profil */}
-        <div className="p-3 mb-4 rounded-4 bg-primary bg-opacity-10 border border-primary border-opacity-10 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
-          <div className="d-flex align-items-center gap-3">
-            <div
-              className="rounded-circle bg-white text-primary shadow-sm d-flex align-items-center justify-content-center"
-              style={{ width: "64px", height: "64px", flexShrink: 0 }}
-            >
+        <div className="p-3 mb-4 rounded-xl bg-navy-100 border border-navy-200 text-navy-900 flex flex-col md:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="rounded-full bg-white text-navy-500 shadow-sm flex items-center justify-center w-16 h-16 flex-shrink-0">
               <User size={32} weight="bold" aria-hidden="true" />
             </div>
             <div>
-              <h5 className="fw-bold text-dark mb-1">{member.full_name}</h5>
-              <div className="d-flex flex-wrap align-items-center gap-2">
-                <Badge
-                  bg={
-                    String(member.member_type || "").toLowerCase().includes("reguler")
-                      ? "primary"
-                      : "warning"
-                  }
-                  className="rounded-pill px-3 py-1"
-                >
-                  {member.member_type || "Reguler"}
-                </Badge>
-                <Badge
-                  bg={
-                    String(member.status?.status_name || "").toUpperCase() === "AKTIF"
-                      ? "success"
-                      : "secondary"
-                  }
-                  className="rounded-pill px-3 py-1"
-                >
-                  {member.status?.status_name || "Aktif"}
-                </Badge>
-                {roles.length > 0 ? (
-                  roles.map((r, i) => (
-                    <Badge key={i} bg="dark" className="rounded-pill px-3 py-1">
-                      {r}
-                    </Badge>
-                  ))
-                ) : (
-                  <Badge bg="light" text="muted" className="border rounded-pill px-3 py-1">
-                    Anggota
-                  </Badge>
+              <h5 className="font-bold text-neutral-900 mb-1">{member.full_name}</h5>
+              <div className="flex flex-wrap items-center gap-2">
+                {badge(
+                  String(member.member_type || "").toLowerCase().includes("reguler")
+                    ? "navy"
+                    : "amber",
+                  member.member_type || "Reguler"
                 )}
+                {badge(
+                  String(member.status?.status_name || "").toUpperCase() === "AKTIF"
+                    ? "emerald"
+                    : "secondary",
+                  member.status?.status_name || "Aktif"
+                )}
+                {roles.length > 0 ? roles.map((r) => badge("dark", r)) : badge("light", "Anggota")}
                 {onEditRole && (
-                  <Button
-                    variant="link"
-                    size="sm"
-                    className="p-0 text-primary text-decoration-none small fw-semibold"
+                  <button
+                    type="button"
+                    className="p-0 text-navy-600 text-decoration-none text-xs font-semibold hover:underline"
                     onClick={() => onEditRole(member)}
                     title="Ubah Role Anggota"
                     aria-label={`Ubah role ${member.full_name || "anggota"}`}
                   >
                     (Ubah Role)
-                  </Button>
+                  </button>
                 )}
               </div>
             </div>
           </div>
-          <div className="text-sm-end text-muted small">
+          <div className="text-sm-end text-neutral-500 text-sm">
             Bergabung sejak:
-            <div className="fw-semibold text-dark">
+            <div className="font-semibold text-neutral-900">
               {formatDate
                 ? formatDate(member.join_date || member.created_at || member.createdAt)
                 : (member.join_date || "-")}
@@ -169,47 +169,77 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
         </div>
 
         {/* Tab Navigasi Kategori Data */}
-        <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
-          <Nav variant="pills" className="bg-light p-1 rounded-3 mb-3 gap-1">
-            <Nav.Item>
-              <Nav.Link eventKey="semua" className="py-2 px-3 rounded-2 small fw-semibold">
-                Semua Informasi
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link eventKey="pribadi" className="py-2 px-3 rounded-2 small fw-semibold">
-                Biodata
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link eventKey="keuangan" className="py-2 px-3 rounded-2 small fw-semibold">
-                Simpanan & Finansial
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link eventKey="pekerjaan" className="py-2 px-3 rounded-2 small fw-semibold">
-                Pekerjaan & Rekening
-              </Nav.Link>
-            </Nav.Item>
+        <div className="mt-3">
+          <div className="flex flex-col sm:flex-row gap-2 mb-3">
+            <button
+              type="button"
+              className={`px-3 py-1 rounded-lg text-sm font-semibold transition-colors ${
+                activeTab === "semua"
+                  ? "bg-navy-500 text-white"
+                  : "bg-neutral-200 text-neutral-700 border border-neutral-300 dark:border-neutral-600"
+              }`}
+              onClick={() => setActiveTab("semua")}
+            >
+              Semua Informasi
+            </button>
+            <button
+              type="button"
+              className={`px-3 py-1 rounded-lg text-sm font-semibold transition-colors ${
+                activeTab === "pribadi"
+                  ? "bg-navy-500 text-white"
+                  : "bg-neutral-200 text-neutral-700 border border-neutral-300 dark:border-neutral-600"
+              }`}
+              onClick={() => setActiveTab("pribadi")}
+            >
+              Biodata
+            </button>
+            <button
+              type="button"
+              className={`px-3 py-1 rounded-lg text-sm font-semibold transition-colors ${
+                activeTab === "keuangan"
+                  ? "bg-navy-500 text-white"
+                  : "bg-neutral-200 text-neutral-700 border border-neutral-300 dark:border-neutral-600"
+              }`}
+              onClick={() => setActiveTab("keuangan")}
+            >
+              Simpanan & Finansial
+            </button>
+            <button
+              type="button"
+              className={`px-3 py-1 rounded-lg text-sm font-semibold transition-colors ${
+                activeTab === "pekerjaan"
+                  ? "bg-navy-500 text-white"
+                  : "bg-neutral-200 text-neutral-700 border border-neutral-300 dark:border-neutral-600"
+              }`}
+              onClick={() => setActiveTab("pekerjaan")}
+            >
+              Pekerjaan & Rekening
+            </button>
             {(reg?.ktp_photo_path || reg?.selfie_photo_path) && (
-              <Nav.Item>
-                <Nav.Link eventKey="dokumen" className="py-2 px-3 rounded-2 small fw-semibold">
-                  Dokumen KTP
-                </Nav.Link>
-              </Nav.Item>
+              <button
+                type="button"
+                className={`px-3 py-1 rounded-lg text-sm font-semibold transition-colors ${
+                  activeTab === "dokumen"
+                    ? "bg-navy-500 text-white"
+                    : "bg-neutral-200 text-neutral-700 border border-neutral-300 dark:border-neutral-600"
+                }`}
+                onClick={() => setActiveTab("dokumen")}
+              >
+                Dokumen KTP
+              </button>
             )}
-          </Nav>
+          </div>
 
-          <Tab.Content className="pt-2">
-            {/* Tab 0: Semua Informasi (Ditampilkan langsung agar tidak tersembunyi) */}
-            <Tab.Pane eventKey="semua">
-              <div className="d-flex flex-column gap-4">
+          <div className="pt-2">
+            {/* Tab 0: Semua Informasi */}
+            {activeTab === "semua" && (
+              <div className="flex flex-col gap-4">
                 {/* 1. Biodata */}
                 <div>
-                  <h6 className="fw-bold text-dark mb-3 small text-uppercase d-flex align-items-center gap-2">
-                    <User size={16} className="text-primary" aria-hidden="true" /> Biodata & Kontak Anggota
+                  <h6 className="font-bold text-neutral-900 mb-3 text-xs uppercase flex items-center gap-2">
+                    <User size={16} className="text-navy-500" aria-hidden="true" /> Biodata & Kontak Anggota
                   </h6>
-                  <Row className="g-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     <InfoCard
                       icon={IdentificationCard}
                       label="Nomor Induk Kependudukan (NIK)"
@@ -262,15 +292,15 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                       value={fullAddress}
                       colProps={{ md: 12 }}
                     />
-                  </Row>
+                  </div>
                 </div>
 
                 {/* 2. Pekerjaan & Rekening */}
                 <div>
-                  <h6 className="fw-bold text-dark mb-3 small text-uppercase d-flex align-items-center gap-2">
-                    <Buildings size={16} className="text-primary" aria-hidden="true" /> Pekerjaan, Rekening & Usaha
+                  <h6 className="font-bold text-neutral-900 mb-3 text-xs uppercase flex items-center gap-2">
+                    <Buildings size={16} className="text-navy-500" aria-hidden="true" /> Pekerjaan, Rekening & Usaha
                   </h6>
-                  <Row className="g-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     <InfoCard
                       icon={Buildings}
                       label="Pekerjaan / Jabatan"
@@ -309,52 +339,44 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                       }
                       colProps={{ md: 12 }}
                     />
-                  </Row>
+                  </div>
                 </div>
 
                 {/* 3. Finansial */}
                 <div>
-                  <h6 className="fw-bold text-dark mb-3 small text-uppercase d-flex align-items-center gap-2">
-                    <Wallet size={16} className="text-primary" aria-hidden="true" /> Simpanan & Finansial Koperasi
+                  <h6 className="font-bold text-neutral-900 mb-3 text-xs uppercase flex items-center gap-2">
+                    <Wallet size={16} className="text-navy-500" aria-hidden="true" /> Simpanan & Finansial Koperasi
                   </h6>
                   {fin ? (
                     <div>
-                      <Row className="g-3 mb-3">
-                        <Col sm={6} md={3}>
-                          <div className="p-3 border rounded-3 bg-success bg-opacity-10 text-center h-100">
-                            <small className="text-success fw-bold d-block mb-1">Simpanan Pokok</small>
-                            <h6 className="fw-bold text-dark mb-0">
-                              Rp {Number(fin.simpanan_pokok || 0).toLocaleString("id-ID")}
-                            </h6>
-                          </div>
-                        </Col>
-                        <Col sm={6} md={3}>
-                          <div className="p-3 border rounded-3 bg-success bg-opacity-10 text-center h-100">
-                            <small className="text-success fw-bold d-block mb-1">Simpanan Wajib</small>
-                            <h6 className="fw-bold text-dark mb-0">
-                              Rp {Number(fin.simpanan_wajib || 0).toLocaleString("id-ID")}
-                            </h6>
-                          </div>
-                        </Col>
-                        <Col sm={6} md={3}>
-                          <div className="p-3 border rounded-3 bg-primary bg-opacity-10 text-center h-100">
-                            <small className="text-primary fw-bold d-block mb-1">Simpanan Sukarela</small>
-                            <h6 className="fw-bold text-dark mb-0">
-                              Rp {Number(fin.simpanan_sukarela || 0).toLocaleString("id-ID")}
-                            </h6>
-                          </div>
-                        </Col>
-                        <Col sm={6} md={3}>
-                          <div className="p-3 border rounded-3 bg-info bg-opacity-10 text-center h-100">
-                            <small className="text-info fw-bold d-block mb-1">Tabungan Reguler</small>
-                            <h6 className="fw-bold text-dark mb-0">
-                              Rp {Number(fin.tabungan_reguler || 0).toLocaleString("id-ID")}
-                            </h6>
-                          </div>
-                        </Col>
-                      </Row>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+                        <div className="p-3 rounded-xl bg-emerald-500/10 text-center h-full">
+                          <small className="text-emerald-500 font-bold block mb-1">Simpanan Pokok</small>
+                          <h6 className="font-bold text-neutral-900 mb-0">
+                            Rp {Number(fin.simpanan_pokok || 0).toLocaleString("id-ID")}
+                          </h6>
+                        </div>
+                        <div className="p-3 rounded-xl bg-emerald-500/10 text-center h-full">
+                          <small className="text-emerald-500 font-bold block mb-1">Simpanan Wajib</small>
+                          <h6 className="font-bold text-neutral-900 mb-0">
+                            Rp {Number(fin.simpanan_wajib || 0).toLocaleString("id-ID")}
+                          </h6>
+                        </div>
+                        <div className="p-3 rounded-xl bg-navy-500/10 text-center h-full">
+                          <small className="text-navy-500 font-bold block mb-1">Simpanan Sukarela</small>
+                          <h6 className="font-bold text-neutral-900 mb-0">
+                            Rp {Number(fin.simpanan_sukarela || 0).toLocaleString("id-ID")}
+                          </h6>
+                        </div>
+                        <div className="p-3 rounded-xl bg-sky-500/10 text-center h-full">
+                          <small className="text-sky-500 font-bold block mb-1">Tabungan Reguler</small>
+                          <h6 className="font-bold text-neutral-900 mb-0">
+                            Rp {Number(fin.tabungan_reguler || 0).toLocaleString("id-ID")}
+                          </h6>
+                        </div>
+                      </div>
 
-                      <Row className="g-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <InfoCard
                           icon={Coins}
                           label="Investasi Halal"
@@ -381,11 +403,12 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                           subValue={`Terbayar: Rp ${Number(fin.arisan_terbayar || 0).toLocaleString("id-ID")}`}
                           colProps={{ sm: 6, md: 3 }}
                         />
-                      </Row>
+                      </div>
                     </div>
                   ) : (
-                    <div className="p-3 text-center text-muted bg-light rounded-3 border">
-                      <small>Belum ada ringkasan simpanan finansial tercatat untuk anggota ini.</small>
+                    <div className="p-3 text-center text-neutral-500 bg-neutral-100 dark:bg-neutral-800 rounded-xl">
+                      <Wallet size={32} className="mb-2 text-neutral-400 opacity-75" aria-hidden="true" />
+                      <p className="mb-0 text-sm">Belum ada ringkasan simpanan finansial tercatat untuk anggota ini.</p>
                     </div>
                   )}
                 </div>
@@ -393,49 +416,49 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                 {/* 4. Dokumen KTP jika ada */}
                 {(reg?.ktp_photo_path || reg?.selfie_photo_path) && (
                   <div>
-                    <h6 className="fw-bold text-dark mb-3 small text-uppercase d-flex align-items-center gap-2">
-                      <FileImage size={16} className="text-primary" aria-hidden="true" /> Dokumen Registrasi
+                    <h6 className="font-bold text-neutral-900 mb-3 text-xs uppercase flex items-center gap-2">
+                      <FileImage size={16} className="text-navy-500" aria-hidden="true" /> Dokumen Registrasi
                     </h6>
-                    <Row className="g-3">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {reg.ktp_photo_path && (
-                        <Col md={6}>
-                          <Card className="border shadow-none text-center p-3 h-100">
-                            <small className="fw-bold text-muted mb-2 d-block">Foto KTP</small>
+                        <div className="md:w-1/2">
+                          <div className="border shadow-none text-center p-3 h-full">
+                            <small className="font-bold text-neutral-500 block mb-2">Foto KTP</small>
                             <ProtectedImage
                               path={reg.ktp_photo_path}
                               asLink
                               fallback="https://placehold.co/400x300?text=KTP+Tidak+Ditemukan"
                               alt="Foto KTP"
-                              className="img-fluid rounded border shadow-sm"
+                              className="w-full h-auto rounded border shadow-sm"
                               style={{ maxHeight: "180px", objectFit: "contain", width: "100%", cursor: "zoom-in" }}
                             />
-                          </Card>
-                        </Col>
+                          </div>
+                        </div>
                       )}
                       {reg.selfie_photo_path && (
-                        <Col md={6}>
-                          <Card className="border shadow-none text-center p-3 h-100">
-                            <small className="fw-bold text-muted mb-2 d-block">Swafoto (Selfie)</small>
+                        <div className="md:w-1/2">
+                          <div className="border shadow-none text-center p-3 h-full">
+                            <small className="font-bold text-neutral-500 block mb-2">Swafoto (Selfie)</small>
                             <ProtectedImage
                               path={reg.selfie_photo_path}
                               asLink
                               fallback="https://placehold.co/400x300?text=Swafoto+Tidak+Ditemukan"
                               alt="Swafoto"
-                              className="img-fluid rounded border shadow-sm"
+                              className="w-full h-auto rounded border shadow-sm"
                               style={{ maxHeight: "180px", objectFit: "contain", width: "100%", cursor: "zoom-in" }}
                             />
-                          </Card>
-                        </Col>
+                          </div>
+                        </div>
                       )}
-                    </Row>
+                    </div>
                   </div>
                 )}
               </div>
-            </Tab.Pane>
+            )}
 
             {/* Tab 1: Biodata Spesifik */}
-            <Tab.Pane eventKey="pribadi">
-              <Row className="g-3">
+            {activeTab === "pribadi" && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <InfoCard
                   icon={IdentificationCard}
                   label="Nomor Induk Kependudukan (NIK)"
@@ -488,90 +511,88 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                   value={fullAddress}
                   colProps={{ md: 12 }}
                 />
-              </Row>
-            </Tab.Pane>
+              </div>
+            )}
 
             {/* Tab 2: Finansial Spesifik */}
-            <Tab.Pane eventKey="keuangan">
-              {fin ? (
-                <div>
-                  <h6 className="fw-bold text-dark mb-3 small text-uppercase">Kolektif Simpanan & Tabungan</h6>
-                  <Row className="g-3 mb-4">
-                    <Col sm={6} md={3}>
-                      <div className="p-3 border rounded-3 bg-success bg-opacity-10 text-center h-100">
-                        <small className="text-success fw-bold d-block mb-1">Simpanan Pokok</small>
-                        <h6 className="fw-bold text-dark mb-0">
+            {activeTab === "keuangan" && (
+              <div>
+                {fin ? (
+                  <div>
+                    <h6 className="font-bold text-neutral-900 mb-3 text-xs uppercase">
+                      Kolektif Simpanan & Tabungan
+                    </h6>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+                      <div className="p-3 rounded-xl bg-emerald-500/10 text-center h-full">
+                        <small className="text-emerald-500 font-bold block mb-1">Simpanan Pokok</small>
+                        <h6 className="font-bold text-neutral-900 mb-0">
                           Rp {Number(fin.simpanan_pokok || 0).toLocaleString("id-ID")}
                         </h6>
                       </div>
-                    </Col>
-                    <Col sm={6} md={3}>
-                      <div className="p-3 border rounded-3 bg-success bg-opacity-10 text-center h-100">
-                        <small className="text-success fw-bold d-block mb-1">Simpanan Wajib</small>
-                        <h6 className="fw-bold text-dark mb-0">
+                      <div className="p-3 rounded-xl bg-emerald-500/10 text-center h-full">
+                        <small className="text-emerald-500 font-bold block mb-1">Simpanan Wajib</small>
+                        <h6 className="font-bold text-neutral-900 mb-0">
                           Rp {Number(fin.simpanan_wajib || 0).toLocaleString("id-ID")}
                         </h6>
                       </div>
-                    </Col>
-                    <Col sm={6} md={3}>
-                      <div className="p-3 border rounded-3 bg-primary bg-opacity-10 text-center h-100">
-                        <small className="text-primary fw-bold d-block mb-1">Simpanan Sukarela</small>
-                        <h6 className="fw-bold text-dark mb-0">
+                      <div className="p-3 rounded-xl bg-navy-500/10 text-center h-full">
+                        <small className="text-navy-500 font-bold block mb-1">Simpanan Sukarela</small>
+                        <h6 className="font-bold text-neutral-900 mb-0">
                           Rp {Number(fin.simpanan_sukarela || 0).toLocaleString("id-ID")}
                         </h6>
                       </div>
-                    </Col>
-                    <Col sm={6} md={3}>
-                      <div className="p-3 border rounded-3 bg-info bg-opacity-10 text-center h-100">
-                        <small className="text-info fw-bold d-block mb-1">Tabungan Reguler</small>
-                        <h6 className="fw-bold text-dark mb-0">
+                      <div className="p-3 rounded-xl bg-sky-500/10 text-center h-full">
+                        <small className="text-sky-500 font-bold block mb-1">Tabungan Reguler</small>
+                        <h6 className="font-bold text-neutral-900 mb-0">
                           Rp {Number(fin.tabungan_reguler || 0).toLocaleString("id-ID")}
                         </h6>
                       </div>
-                    </Col>
-                  </Row>
+                    </div>
 
-                  <h6 className="fw-bold text-dark mb-3 small text-uppercase">Portofolio & Pinjaman / Pembiayaan</h6>
-                  <Row className="g-3">
-                    <InfoCard
-                      icon={Coins}
-                      label="Investasi Halal"
-                      value={`Rp ${Number(fin.total_investasi || 0).toLocaleString("id-ID")}`}
-                      colProps={{ sm: 6, md: 3 }}
-                    />
-                    <InfoCard
-                      icon={Coins}
-                      label="Pendanaan Syariah"
-                      value={`Rp ${Number(fin.total_pendanaan_syariah || 0).toLocaleString("id-ID")}`}
-                      colProps={{ sm: 6, md: 3 }}
-                    />
-                    <InfoCard
-                      icon={Receipt}
-                      label="Total Pinjaman Terbayar"
-                      value={`Rp ${Number(fin.pinjaman_terbayar || 0).toLocaleString("id-ID")}`}
-                      subValue={`Sisa: Rp ${Number(fin.pinjaman_sisa_cicilan || 0).toLocaleString("id-ID")}`}
-                      colProps={{ sm: 6, md: 3 }}
-                    />
-                    <InfoCard
-                      icon={Receipt}
-                      label="Arisan Diikuti"
-                      value={`${fin.arisan_diikuti_count || 0} Batch`}
-                      subValue={`Terbayar: Rp ${Number(fin.arisan_terbayar || 0).toLocaleString("id-ID")}`}
-                      colProps={{ sm: 6, md: 3 }}
-                    />
-                  </Row>
-                </div>
-              ) : (
-                <div className="text-center py-4 text-muted bg-light rounded-3">
-                  <Wallet size={32} className="mb-2 text-muted opacity-50" aria-hidden="true" />
-                  <p className="mb-0 small">Belum ada data ringkasan finansial untuk anggota ini.</p>
-                </div>
-              )}
-            </Tab.Pane>
+                    <h6 className="font-bold text-neutral-900 mb-3 text-xs uppercase">
+                      Portofolio & Pinjaman / Pembiayaan
+                    </h6>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      <InfoCard
+                        icon={Coins}
+                        label="Investasi Halal"
+                        value={`Rp ${Number(fin.total_investasi || 0).toLocaleString("id-ID")}`}
+                        colProps={{ sm: 6, md: 3 }}
+                      />
+                      <InfoCard
+                        icon={Coins}
+                        label="Pendanaan Syariah"
+                        value={`Rp ${Number(fin.total_pendanaan_syariah || 0).toLocaleString("id-ID")}`}
+                        colProps={{ sm: 6, md: 3 }}
+                      />
+                      <InfoCard
+                        icon={Receipt}
+                        label="Total Pinjaman Terbayar"
+                        value={`Rp ${Number(fin.pinjaman_terbayar || 0).toLocaleString("id-ID")}`}
+                        subValue={`Sisa: Rp ${Number(fin.pinjaman_sisa_cicilan || 0).toLocaleString("id-ID")}`}
+                        colProps={{ sm: 6, md: 3 }}
+                      />
+                      <InfoCard
+                        icon={Receipt}
+                        label="Arisan Diikuti"
+                        value={`${fin.arisan_diikuti_count || 0} Batch`}
+                        subValue={`Terbayar: Rp ${Number(fin.arisan_terbayar || 0).toLocaleString("id-ID")}`}
+                        colProps={{ sm: 6, md: 3 }}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="text-center py-4 text-neutral-500 bg-neutral-100 dark:bg-neutral-800 rounded-xl">
+                    <Wallet size={32} className="mb-2 text-neutral-400 opacity-50" aria-hidden="true" />
+                    <p className="mb-0 text-sm">Belum ada data ringkasan finansial untuk anggota ini.</p>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Tab 3: Pekerjaan Spesifik */}
-            <Tab.Pane eventKey="pekerjaan">
-              <Row className="g-3">
+            {activeTab === "pekerjaan" && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <InfoCard
                   icon={Buildings}
                   label="Pekerjaan / Jabatan"
@@ -610,62 +631,65 @@ const MemberDetailModal = ({ show, onHide, member, onDelete, formatDate, onEditR
                   }
                   colProps={{ md: 12 }}
                 />
-              </Row>
-            </Tab.Pane>
+              </div>
+            )}
 
             {/* Tab 4: Dokumen Spesifik */}
-            {(reg?.ktp_photo_path || reg?.selfie_photo_path) && (
-              <Tab.Pane eventKey="dokumen">
-                <Row className="g-3">
-                  {reg.ktp_photo_path && (
-                    <Col md={6}>
-                      <Card className="border shadow-none text-center p-3 h-100">
-                        <small className="fw-bold text-muted mb-2 d-block">Foto KTP Anggota</small>
-                        <ProtectedImage
-                          path={reg.ktp_photo_path}
-                          asLink
-                          alt="Foto KTP"
-                          className="img-fluid rounded border shadow-sm"
-                          style={{ maxHeight: "200px", objectFit: "contain", width: "100%", cursor: "zoom-in" }}
-                        />
-                      </Card>
-                    </Col>
-                  )}
-                  {reg.selfie_photo_path && (
-                    <Col md={6}>
-                      <Card className="border shadow-none text-center p-3 h-100">
-                        <small className="fw-bold text-muted mb-2 d-block">Swafoto (Selfie) Anggota</small>
-                        <ProtectedImage
-                          path={reg.selfie_photo_path}
-                          asLink
-                          alt="Swafoto"
-                          className="img-fluid rounded border shadow-sm"
-                          style={{ maxHeight: "200px", objectFit: "contain", width: "100%", cursor: "zoom-in" }}
-                        />
-                      </Card>
-                    </Col>
-                  )}
-                </Row>
-              </Tab.Pane>
+            {activeTab === "dokumen" && (reg?.ktp_photo_path || reg?.selfie_photo_path) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {reg.ktp_photo_path && (
+                  <div className="md:w-1/2">
+                    <div className="border shadow-none text-center p-3 h-full">
+                      <small className="font-bold text-neutral-500 block mb-2">Foto KTP Anggota</small>
+                      <ProtectedImage
+                        path={reg.ktp_photo_path}
+                        asLink
+                        alt="Foto KTP"
+                        className="w-full h-auto rounded border shadow-sm"
+                        style={{ maxHeight: "200px", objectFit: "contain", width: "100%", cursor: "zoom-in" }}
+                      />
+                    </div>
+                  </div>
+                )}
+                {reg.selfie_photo_path && (
+                  <div className="md:w-1/2">
+                    <div className="border shadow-none text-center p-3 h-full">
+                      <small className="font-bold text-neutral-500 block mb-2">Swafoto (Selfie) Anggota</small>
+                      <ProtectedImage
+                        path={reg.selfie_photo_path}
+                        asLink
+                        alt="Swafoto"
+                        className="w-full h-auto rounded border shadow-sm"
+                        style={{ maxHeight: "200px", objectFit: "contain", width: "100%", cursor: "zoom-in" }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
             )}
-          </Tab.Content>
-        </Tab.Container>
-      </Modal.Body>
+          </div>
+        </div>
+      </div>
 
-      <Modal.Footer className="border-0 px-4 pb-4 d-flex justify-content-between">
-        <Button
-          variant="outline-danger"
-          className="d-flex align-items-center gap-2 fw-semibold shadow-none"
+      <div className="p-4 border-t border-neutral-200 dark:border-neutral-700 flex justify-between gap-2">
+        <button
+          type="button"
+          className="flex items-center gap-2 font-semibold shadow-none border border-red-500 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
           onClick={() => onDelete(member?.member_id)}
           aria-label={`Hapus permanen anggota ${member?.full_name || "ini"}`}
         >
           <Trash size={16} aria-hidden="true" /> Hapus Anggota Ini
-        </Button>
-        <Button variant="secondary" className="px-4" onClick={onHide} aria-label="Tutup modal detail anggota">
+        </button>
+        <button
+          type="button"
+          className="px-4 py-2 font-semibold rounded-lg bg-neutral-50 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors"
+          onClick={onHide}
+          aria-label="Tutup modal detail anggota"
+        >
           Tutup
-        </Button>
-      </Modal.Footer>
-    </Modal>
+        </button>
+      </div>
+    </TailwindModal>
   );
 };
 

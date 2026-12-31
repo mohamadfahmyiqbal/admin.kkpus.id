@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { RouterProvider } from "react-router-dom";
 import ErrorBoundary from "./components/ui/ErrorBoundary";
 import router from "./routes/RouterConfig";
-import "bootstrap/dist/css/bootstrap.min.css";
+
 import "./styles/modules/_tokens.css";
 import "./styles/modules/_layout.css";
 import "./styles/modules/_landing.css";

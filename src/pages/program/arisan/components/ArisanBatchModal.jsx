@@ -1,6 +1,4 @@
-
-import { Modal, Form, Button } from "react-bootstrap";
-import { NumericFormat } from "react-number-format";
+import TailwindModal from "../../../../components/ui/TailwindModal";
 
 const ArisanBatchModal = ({
   show,
@@ -11,263 +9,262 @@ const ArisanBatchModal = ({
   isEditing,
 }) => {
   return (
-    <Modal
-      show={show}
-      onHide={onHide}
-      centered
-      size="lg"
-      backdrop="static"
-    >
-      <Modal.Header closeButton className="bg-light border-bottom-0 pb-3">
-        <Modal.Title className="fw-bold text-primary">
+    <TailwindModal show={show} onHide={onHide} size="lg" className="shadow-2xl border-none">
+      <div className="px-4 pt-4">
+        <h5 className="font-bold text-blue-600 text-sm">
           {isEditing ? "Edit Batch Arisan" : "Buat Batch Arisan Baru"}
-        </Modal.Title>
-      </Modal.Header>
+        </h5>
+      </div>
 
-      <Modal.Body className="p-4 bg-light">
+      <div className="p-4 bg-neutral-50">
         {/* Informasi Program */}
-        <div className="card border-0 shadow-sm rounded-4 mb-4">
-          <div className="card-body p-4">
-            <h6
-              className="fw-bold text-muted mb-3 text-uppercase"
-              style={{ letterSpacing: "1px" }}
-            >
-              Informasi Program
-            </h6>
-            <div className="row g-3">
-              <div className="col-md-12">
-                <Form.Group>
-                  <Form.Label htmlFor="program-name" className="fw-medium text-dark small">
-                    Nama Program
-                  </Form.Label>
-                  <Form.Control aria-label="Filter Contoh: Arisan Umrah Keluarga"
-                    type="text"
-                    value={formData.program_name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, program_name: e.target.value })
-                    }
-                    placeholder="Contoh: Arisan Umrah Keluarga"
-                    className="p-2"
-                  />
-                </Form.Group>
-              </div>
-              <div className="col-md-6">
-                <Form.Group>
-                  <Form.Label htmlFor="category" className="fw-medium text-dark small">
-                    Kategori
-                  </Form.Label>
-                  <Form.Control aria-label="Filter Contoh: Umrah"
-                    type="text"
-                    value={formData.category}
-                    onChange={(e) =>
-                      setFormData({ ...formData, category: e.target.value })
-                    }
-                    placeholder="Contoh: Umrah"
-                    className="p-2"
-                  />
-                </Form.Group>
-              </div>
-              <div className="col-md-6">
-                <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
-                    Nama Batch
-                  </Form.Label>
-                  <Form.Control aria-label="Filter Contoh: Batch 1 2026"
-                    type="text"
-                    value={formData.batch_name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, batch_name: e.target.value })
-                    }
-                    placeholder="Contoh: Batch 1 2026"
-                    className="p-2"
-                  />
-                </Form.Group>
+        <div className="mb-4">
+          <div className="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-hidden">
+            <div className="p-4">
+              <h6 className="font-bold text-neutral-500 mb-3 text-uppercase text-xs tracking-widest">
+                Informasi Program
+              </h6>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="col-span-1 md:col-span-2">
+                  <div>
+                    <label
+                      htmlFor="program-name"
+                      className="block text-xs font-medium text-neutral-700 mb-1.5"
+                    >
+                      Nama Program
+                    </label>
+                    <input
+                      id="program-name"
+                      type="text"
+                      aria-label="Filter Contoh: Arisan Umrah Keluarga"
+                      value={formData.program_name}
+                      onChange={(e) =>
+                        setFormData({ ...formData, program_name: e.target.value })
+                      }
+                      placeholder="Contoh: Arisan Umrah Keluarga"
+                      className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <div>
+                    <label
+                      htmlFor="category"
+                      className="block text-xs font-medium text-neutral-700 mb-1.5"
+                    >
+                      Kategori
+                    </label>
+                    <input
+                      id="category"
+                      type="text"
+                      aria-label="Filter Contoh: Umrah"
+                      value={formData.category}
+                      onChange={(e) =>
+                        setFormData({ ...formData, category: e.target.value })
+                      }
+                      placeholder="Contoh: Umrah"
+                      className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <div>
+                    <label className="block text-xs font-medium text-neutral-700 mb-1.5">
+                      Nama Batch
+                    </label>
+                    <input
+                      type="text"
+                      aria-label="Filter Contoh: Batch 1 2026"
+                      value={formData.batch_name}
+                      onChange={(e) =>
+                        setFormData({ ...formData, batch_name: e.target.value })
+                      }
+                      placeholder="Contoh: Batch 1 2026"
+                      className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Target & Biaya */}
-        <div className="card border-0 shadow-sm rounded-4 mb-4">
-          <div className="card-body p-4">
-            <h6
-              className="fw-bold text-muted mb-3 text-uppercase"
-              style={{ letterSpacing: "1px" }}
-            >
-              Target & Biaya
-            </h6>
-            <div className="row g-3 mb-3">
-              <div className="col-md-4">
-                <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
-                    Kuota Peserta
-                  </Form.Label>
-                  <div className="input-group">
-                    <Form.Control
-                      type="number"
-                      value={formData.participants_quota}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          participants_quota: e.target.value,
-                        })
-                      }
-                      className="p-2"
-                    />
-                    <span className="input-group-text bg-white text-muted">
-                      Orang
-                    </span>
-                  </div>
-                </Form.Group>
-              </div>
-              <div className="col-md-4">
-                <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
-                    Jml. Keberangkatan
-                  </Form.Label>
-                  <div className="input-group">
-                    <Form.Control
-                      type="number"
-                      value={formData.jumlah_keberangkatan}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          jumlah_keberangkatan: e.target.value,
-                        })
-                      }
-                      className="p-2"
-                    />
-                    <span className="input-group-text bg-white text-muted">
-                      Orang
-                    </span>
-                  </div>
-                </Form.Group>
-              </div>
-              <div className="col-md-4">
-                <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
-                    Durasi Arisan
-                  </Form.Label>
-                  <div className="input-group">
-                    <Form.Control
-                      type="number"
-                      value={formData.term_months}
-                      onChange={(e) => {
-                        const t = e.target.value;
-                        const r = formData.target_amount;
-                        if (t && r) {
-                          const base = Math.floor(r / t);
-                          const remainder = r % t;
+        <div className="mb-4">
+          <div className="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-hidden">
+            <div className="p-4">
+              <h6 className="font-bold text-neutral-500 mb-3 text-uppercase text-xs tracking-widest">
+                Target & Biaya
+              </h6>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+                <div>
+                  <div>
+                    <label className="block text-xs font-medium text-neutral-700 mb-1.5">
+                      Kuota Peserta
+                    </label>
+                    <div className="flex items-end gap-2">
+                      <input
+                        type="number"
+                        value={formData.participants_quota}
+                        onChange={(e) =>
                           setFormData({
                             ...formData,
-                            term_months: t,
+                            participants_quota: e.target.value,
+                          })
+                        }
+                        className="flex-1 block rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm"
+                      />
+                      <span className="text-neutral-500 text-xs whitespace-nowrap">
+                        Orang
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div>
+                    <label className="block text-xs font-medium text-neutral-700 mb-1.5">
+                      Jml. Keberangkatan
+                    </label>
+                    <div className="flex items-end gap-2">
+                      <input
+                        type="number"
+                        value={formData.jumlah_keberangkatan}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            jumlah_keberangkatan: e.target.value,
+                          })
+                        }
+                        className="flex-1 block rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm"
+                      />
+                      <span className="text-neutral-500 text-xs whitespace-nowrap">
+                        Orang
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div>
+                    <label className="block text-xs font-medium text-neutral-700 mb-1.5">
+                      Durasi Arisan
+                    </label>
+                    <div className="flex items-end gap-2">
+                      <input
+                        type="number"
+                        value={formData.term_months}
+                        onChange={(e) => {
+                          const t = e.target.value;
+                          const r = formData.target_amount;
+                          if (t && r) {
+                            const base = Math.floor(r / t);
+                            const remainder = r % t;
+                            setFormData({
+                              ...formData,
+                              term_months: t,
+                              monthly_installment: base,
+                              installment_last:
+                                remainder > 0 ? base + remainder : base,
+                            });
+                          } else {
+                            setFormData({
+                              ...formData,
+                              term_months: t,
+                              monthly_installment: "",
+                              installment_last: "",
+                            });
+                          }
+                        }}
+                        className="flex-1 block rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm"
+                      />
+                      <span className="text-neutral-500 text-xs whitespace-nowrap">
+                        Bulan
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <div>
+                    <label className="block text-xs font-medium text-neutral-700 mb-1.5">
+                      Total Biaya Perjalanan <span className="text-rose-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm font-bold text-emerald-600"
+                      value={formData.target_amount}
+                      onChange={(vals) => {
+                        const t = vals.target ? vals.target.value : vals.value;
+                        const r = formData.term_months;
+                        if (r && t) {
+                          const base = Math.floor(t / r);
+                          const remainder = t % r;
+                          setFormData({
+                            ...formData,
+                            target_amount: t,
                             monthly_installment: base,
-                            installment_last: remainder > 0 ? base + remainder : base,
+                            installment_last:
+                              remainder > 0 ? base + remainder : base,
                           });
                         } else {
                           setFormData({
                             ...formData,
-                            term_months: t,
+                            target_amount: t,
                             monthly_installment: "",
                             installment_last: "",
                           });
                         }
                       }}
-                      className="p-2"
+                      placeholder="Rp 0"
                     />
-                    <span className="input-group-text bg-white text-muted">
-                      Bulan
-                    </span>
+                    <p className="text-neutral-500 text-xs mt-1">
+                      Total dana yang dikumpulkan per peserta.
+                    </p>
                   </div>
-                </Form.Group>
-              </div>
-            </div>
-
-            <div className="row g-3">
-              <div className="col-md-6">
-                <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
-                    Total Biaya Perjalanan <span className="text-danger">*</span>
-                  </Form.Label>
-                  <NumericFormat
-                    className="form-control p-2 fw-bold text-success"
-                    value={formData.target_amount}
-                    thousandSeparator="."
-                    decimalSeparator=","
-                    prefix="Rp "
-                    onValueChange={(vals) => {
-                      const t = vals.value;
-                      const r = formData.term_months;
-                      if (r && t) {
-                        const base = Math.floor(t / r);
-                        const remainder = t % r;
-                        setFormData({
-                          ...formData,
-                          target_amount: t,
-                          monthly_installment: base,
-                          installment_last: remainder > 0 ? base + remainder : base,
-                        });
-                      } else {
-                        setFormData({
-                          ...formData,
-                          target_amount: t,
-                          monthly_installment: "",
-                          installment_last: "",
-                        });
-                      }
-                    }}
-                    placeholder="Rp 0"
-                  />
-                  <Form.Text className="text-muted">
-                    Total dana yang dikumpulkan per peserta.
-                  </Form.Text>
-                </Form.Group>
-              </div>
-              <div className="col-md-6">
-                <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
-                    Setoran Bulanan (Otomatis)
-                  </Form.Label>
-                  <NumericFormat
-                    className="form-control p-2 bg-light border-0 fw-bold"
-                    style={{ color: "#475569" }}
-                    value={formData.monthly_installment}
-                    thousandSeparator="."
-                    decimalSeparator=","
-                    prefix="Rp "
-                    readOnly
-                    disabled
-                  />
-                  <Form.Text className="text-muted">
-                    Dihitung otomatis (Biaya / Durasi).{" "}
-                    {formData.installment_last && formData.installment_last !== formData.monthly_installment && (
-                      <span className="text-warning">
-                        Setoran terakhir: Rp {Number(formData.installment_last).toLocaleString("id-ID")}
-                      </span>
-                    )}
-                  </Form.Text>
-                </Form.Group>
+                </div>
+                <div>
+                  <div>
+                    <label className="block text-xs font-medium text-neutral-700 mb-1.5">
+                      Setoran Bulanan (Otomatis)
+                    </label>
+                    <input
+                      type="text"
+                      className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm font-bold border-0"
+                      style={{ color: "#475569" }}
+                      value={formData.monthly_installment}
+                      readOnly
+                      disabled
+                    />
+                    <p className="text-neutral-500 text-xs mt-1">
+                      Dihitung otomatis (Biaya / Durasi).{" "}
+                      {formData.installment_last &&
+                        formData.installment_last !== formData.monthly_installment && (
+                          <span className="text-amber-600">
+                            Setoran terakhir: Rp {Number(formData.installment_last).toLocaleString("id-ID")}
+                          </span>
+                        )}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         {/* Pelaksanaan & Status */}
-        <div className="card border-0 shadow-sm rounded-4">
-          <div className="card-body p-4">
-            <h6
-              className="fw-bold text-muted mb-3 text-uppercase"
-              style={{ letterSpacing: "1px" }}
-            >
+        <div className="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-hidden">
+          <div className="p-4">
+            <h6 className="font-bold text-neutral-500 mb-3 text-uppercase text-xs tracking-widest">
               Pelaksanaan & Status
             </h6>
-            <div className="row g-3">
-              <div className="col-md-4">
-                <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <div>
+                  <label className="block text-xs font-medium text-neutral-700 mb-1.5">
                     Bulan Mulai
-                  </Form.Label>
-                  <Form.Select
+                  </label>
+                  <select
                     value={formData.period_start_month}
                     onChange={(e) =>
                       setFormData({
@@ -275,7 +272,7 @@ const ArisanBatchModal = ({
                         period_start_month: e.target.value,
                       })
                     }
-                    className="p-2"
+                    className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm font-medium text-blue-600"
                   >
                     {[...Array(12)].map((_, idx) => (
                       <option key={idx + 1} value={idx + 1}>
@@ -284,15 +281,15 @@ const ArisanBatchModal = ({
                         })}
                       </option>
                     ))}
-                  </Form.Select>
-                </Form.Group>
+                  </select>
+                </div>
               </div>
-              <div className="col-md-4">
-                <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
+              <div>
+                <div>
+                  <label className="block text-xs font-medium text-neutral-700 mb-1.5">
                     Tahun Mulai
-                  </Form.Label>
-                  <Form.Control
+                  </label>
+                  <input
                     type="number"
                     value={formData.period_start_year}
                     onChange={(e) =>
@@ -301,51 +298,51 @@ const ArisanBatchModal = ({
                         period_start_year: e.target.value,
                       })
                     }
-                    className="p-2"
+                    className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm"
                   />
-                </Form.Group>
+                </div>
               </div>
-              <div className="col-md-4">
-                <Form.Group>
-                  <Form.Label className="fw-medium text-dark small">
+              <div>
+                <div>
+                  <label className="block text-xs font-medium text-neutral-700 mb-1.5">
                     Status Batch
-                  </Form.Label>
-                  <Form.Select
+                  </label>
+                  <select
                     value={formData.status}
                     onChange={(e) =>
                       setFormData({ ...formData, status: e.target.value })
                     }
-                    className="p-2 fw-medium text-primary"
+                    className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm font-medium text-blue-600"
                   >
                     <option value="DRAFT">DRAFT</option>
                     <option value="OPEN">OPEN (Pendaftaran)</option>
                     <option value="ACTIVE">ACTIVE (Berjalan)</option>
                     <option value="COMPLETED">COMPLETED (Selesai)</option>
-                  </Form.Select>
-                </Form.Group>
+                  </select>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </Modal.Body>
+      </div>
 
-      <Modal.Footer className="bg-white border-top-0 pt-0 pb-4 px-4 d-flex justify-content-end gap-2">
-        <Button
-          variant="light"
+      <div className="px-4 pb-4 flex justify-end gap-2 border-t border-neutral-200 bg-neutral-50">
+        <button
+          type="button"
           onClick={onHide}
-          className="px-4 py-2 rounded-pill fw-medium text-muted border"
+          className="px-4 py-2 rounded-full font-medium border border-neutral-300 text-neutral-600 bg-neutral-100 hover:bg-neutral-200 transition-colors"
         >
           Batal
-        </Button>
-        <Button
-          variant="primary"
+        </button>
+        <button
+          type="button"
           onClick={onSave}
-          className="px-4 py-2 rounded-pill fw-medium shadow-sm"
+          className="px-4 py-2 rounded-full font-medium shadow-sm bg-blue-600 text-white hover:bg-blue-700 transition-colors"
         >
           Simpan Perubahan
-        </Button>
-      </Modal.Footer>
-    </Modal>
+        </button>
+      </div>
+    </TailwindModal>
   );
 };
 

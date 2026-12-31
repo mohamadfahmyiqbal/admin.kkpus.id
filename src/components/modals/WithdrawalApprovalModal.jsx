@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { Modal, Button, Form, Row, Col, Spinner } from "react-bootstrap";
 import { CheckCircle, XCircle, Money } from "phosphor-react";
+import TailwindModal from "../ui/TailwindModal";
 import Swal from "sweetalert2";
 import WithdrawalInfoCard from "./withdrawal/WithdrawalInfoCard";
 import WithdrawalApprovalFlow from "./withdrawal/WithdrawalApprovalFlow";
@@ -239,45 +239,35 @@ export const WithdrawalApprovalModal = ({
         ];
 
   return (
-    <Modal
-      show={show}
-      onHide={onHide}
-      centered
-      size="lg"
-      className="border-0 shadow-lg"
-      onEntered={() => {
-        if (firstFocusableRef.current) {
-          firstFocusableRef.current.focus();
-        }
-      }}
-    >
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fw-bold text-dark d-flex align-items-center gap-2">
-          <CheckCircle
-            size={28}
-            className="text-primary"
-            weight="fill"
-            aria-hidden="true"
-          />
+    <TailwindModal show={show} onHide={onHide} size="lg" className="shadow-2xl border-none">
+      <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-3 px-4">
+        <h2 className="font-bold text-neutral-900 text-lg flex items-center gap-2">
+          <CheckCircle size={28} className="text-blue-600" weight="fill" aria-hidden="true" />
           Detail & Approval Pencairan
-        </Modal.Title>
-      </Modal.Header>
-
-      <Modal.Body className="pt-3 px-4">
+        </h2>
+        <button
+          type="button"
+          onClick={onHide}
+          className="text-neutral-400 hover:text-neutral-600 transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+      <div className="flex-1 overflow-y-auto px-4 pb-4">
         {/* Nominal Card */}
-        <div className="bg-primary bg-opacity-10 p-4 rounded-4 mb-4 border border-primary border-opacity-10 position-relative overflow-hidden">
-          <div className="position-relative z-1 text-center">
+        <div className="bg-blue-500/10 border border-blue-500/20 p-4 rounded-xl mb-4 relative overflow-hidden">
+          <div className="relative z-1 text-center">
             <p
-              className="text-primary small mb-1 text-uppercase fw-bold"
-              style={{ letterSpacing: "1px" }}
+              className="text-blue-600 text-xs mb-1 font-bold uppercase tracking-widest"
             >
               Nominal Pencairan
             </p>
-            <h2 className="fw-bold text-primary mb-0">{formatAmount()}</h2>
+            <h2 className="font-bold text-blue-600 mb-0">{formatAmount()}</h2>
           </div>
           <Money
             size={90}
-            className="position-absolute text-primary opacity-5"
+            className="absolute text-blue-500/20"
             style={{ right: -15, bottom: -15 }}
             weight="fill"
             aria-hidden="true"
@@ -311,85 +301,73 @@ export const WithdrawalApprovalModal = ({
 
         {/* Input Catatan jika ada hak approve */}
         {canApprove && (
-          <div className="border-top pt-3">
-            <Form.Group>
-              <Form.Label
+          <div className="border-t pt-3">
+            <div className="mb-2">
+              <label
                 htmlFor="withdrawal-note"
-                className="small fw-bold text-muted"
+                className="text-xs font-bold text-neutral-500 block"
               >
                 Catatan Persetujuan / Penolakan (Opsional)
-              </Form.Label>
-              <Form.Control
-                aria-label="Filter Tambahkan catatan persetujuan atau alasan"
-                as="textarea"
+              </label>
+              <textarea
+                id="withdrawal-note"
+                aria-label="Tambahkan catatan persetujuan atau alasan"
                 rows={2}
                 placeholder="Tambahkan catatan persetujuan atau alasan..."
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                className="rounded-3 border-light shadow-none small"
+                className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-2 text-sm"
               />
-            </Form.Group>
+            </div>
           </div>
         )}
-      </Modal.Body>
-
-      <Modal.Footer className="border-0 pt-2 pb-4 px-4 gap-2">
-        <Row className="w-100 m-0">
+      </div>
+      <div className="border-t border-neutral-200 px-4 pb-4 pt-3">
+        <div className="w-full flex flex-col md:flex-row gap-2">
           {canApprove ? (
             <>
-              <Col md={6} className="ps-0 pe-2 mb-2 mb-md-0">
-                <Button
-                  ref={firstFocusableRef}
-                  variant="outline-danger"
-                  className="w-100 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center gap-2"
-                  onClick={() => handleAction("reject")}
-                  disabled={processing}
-                >
-                  {processing ? (
-                    <Spinner size="sm" />
-                  ) : (
-                    <>
-                      <XCircle size={18} aria-hidden="true" /> Tolak
-                    </>
-                  )}
-                </Button>
-              </Col>
-              <Col md={6} className="pe-0 ps-2">
-                <Button
-                  variant="success"
-                  className="w-100 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center gap-2 border-0 shadow-sm"
-                  onClick={() => handleAction("approve")}
-                  disabled={processing}
-                  style={{ backgroundColor: "#10b981" }}
-                >
-                  {processing ? (
-                    <Spinner size="sm" />
-                  ) : (
-                    <>
-                      <CheckCircle size={18} weight="bold" aria-hidden="true" />
-                      {isCurrentStepTreasurer
-                        ? "Kirim & Setujui"
-                        : "Terima & Lanjutkan"}
-                    </>
-                  )}
-                </Button>
-              </Col>
+              <button
+                ref={firstFocusableRef}
+                type="button"
+                onClick={() => handleAction("reject")}
+                disabled={processing}
+                className="flex-1 flex items-center justify-center gap-2 border border-danger text-danger font-bold py-2 rounded-xl hover:bg-danger/10 disabled:opacity-60 transition-colors"
+              >
+                {processing ? "Memproses..." : (
+                  <>
+                    <XCircle size={18} aria-hidden="true" /> Tolak
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleAction("approve")}
+                disabled={processing}
+                className="flex-1 flex items-center justify-center gap-2 bg-emerald-500 text-white font-bold py-2 rounded-xl shadow-sm hover:bg-emerald-600 disabled:opacity-60 transition-colors"
+              >
+                {processing ? "Memproses..." : (
+                  <>
+                    <CheckCircle size={18} weight="bold" aria-hidden="true" />
+                    {isCurrentStepTreasurer
+                      ? "Kirim & Setujui"
+                      : "Terima & Lanjutkan"}
+                  </>
+                )}
+              </button>
             </>
           ) : (
-            <Col md={12} className="px-0">
-              <Button
-                ref={firstFocusableRef}
-                variant="light"
-                className="w-100 fw-bold py-2 rounded-3 border text-muted"
-                onClick={onHide}
-              >
-                Tutup
-              </Button>
-            </Col>
+            <button
+              ref={firstFocusableRef}
+              type="button"
+              onClick={onHide}
+              className="flex-1 flex items-center justify-center gap-2 border border-neutral-300 text-neutral-700 font-bold py-2 rounded-xl bg-neutral-100 hover:bg-neutral-200 disabled:opacity-60 transition-colors"
+            >
+              Tutup
+            </button>
           )}
-        </Row>
-      </Modal.Footer>
-    </Modal>
+        </div>
+      </div>
+    </TailwindModal>
   );
 };
 

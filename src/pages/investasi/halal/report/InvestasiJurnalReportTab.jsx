@@ -1,7 +1,3 @@
-
-import { Card, Row, Col } from "react-bootstrap";
-import { Wallet, ChartLineUp, CheckCircle } from "phosphor-react";
-
 const InvestasiJurnalReportTab = ({ summaryData, loading, formatRupiah }) => {
   const { totalSetoran = 0, totalImbalHasil = 0, totalPengembalian = 0 } =
     summaryData || {};
@@ -9,148 +5,114 @@ const InvestasiJurnalReportTab = ({ summaryData, loading, formatRupiah }) => {
   if (loading) {
     return (
       <div className="text-center py-5">
-        <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">Loading...</span>
-        </div>
-        <div className="mt-2 text-muted fw-medium">Memuat data jurnal...</div>
+        <div className="inline-block h-4 w-4 border-2 border-neutral-200 border-t-emerald-600 rounded-full animate-spin mr-2" role="status" aria-hidden="true" />
+        <span className="text-neutral-500 font-medium">Memuat data jurnal...</span>
       </div>
     );
   }
 
   return (
-    <div className="jurnal-tab-wrapper animate-fade-in p-4">
+    <div className="jurnal-tab-wrapper p-4">
       <div className="mb-4">
-        <h5 className="fw-bold text-dark mb-1">Rekapitulasi Jurnal Investasi</h5>
-        <p className="text-muted small">
+        <h5 className="font-bold text-neutral-900 mb-1">Rekapitulasi Jurnal Investasi</h5>
+        <p className="text-neutral-500 text-sm">
           Ringkasan total dana investasi terkumpul, proyeksi keuntungan, dan total liabilitas pengembalian dana.
         </p>
       </div>
 
-      <Row className="g-4 mb-4">
-        <Col lg={4} md={6}>
-          <Card
-            className="border-0 shadow-sm rounded-4 h-100 overflow-hidden"
-            style={{ transition: "transform 0.2s", cursor: "pointer" }}
-            onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-5px)")}
-            onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}
-          >
-            <Card.Body className="p-4 d-flex align-items-center">
-              <div className="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-4">
-                <Wallet size={32} aria-hidden="true" />
-              </div>
-              <div>
-                <p
-                  className="text-muted small fw-bold mb-1 text-uppercase"
-                  style={{ letterSpacing: "0.5px" }}
-                >
-                  Total Investasi (Pokok)
-                </p>
-                <h4 className="fw-bold text-dark mb-0">
-                  {formatRupiah(totalSetoran)}
-                </h4>
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col lg={4} md={6}>
-          <Card
-            className="border-0 shadow-sm rounded-4 h-100 overflow-hidden"
-            style={{ transition: "transform 0.2s", cursor: "pointer" }}
-            onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-5px)")}
-            onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}
-          >
-            <Card.Body className="p-4 d-flex align-items-center">
-              <div className="bg-info bg-opacity-10 text-info p-3 rounded-circle me-4">
-                <ChartLineUp size={32} aria-hidden="true" />
-              </div>
-              <div>
-                <p
-                  className="text-muted small fw-bold mb-1 text-uppercase"
-                  style={{ letterSpacing: "0.5px" }}
-                >
-                  Total Proyeksi Imbal Hasil
-                </p>
-                <h4 className="fw-bold text-dark mb-0">
-                  {formatRupiah(totalImbalHasil)}
-                </h4>
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col lg={4} md={12}>
-          <Card
-            className="border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-success text-white"
-            style={{ transition: "transform 0.2s", cursor: "pointer" }}
-            onMouseOver={(e) => (e.currentTarget.style.transform = "translateY(-5px)")}
-            onMouseOut={(e) => (e.currentTarget.style.transform = "translateY(0)")}
-          >
-            <Card.Body className="p-4 d-flex align-items-center">
-              <div className="bg-white bg-opacity-25 text-white p-3 rounded-circle me-4">
-                <CheckCircle size={32} aria-hidden="true" />
-              </div>
-              <div>
-                <p
-                  className="text-white-50 small fw-bold mb-1 text-uppercase"
-                  style={{ letterSpacing: "0.5px" }}
-                >
-                  Total Liabilitas (Pengembalian)
-                </p>
-                <h4 className="fw-bold text-white mb-0">
-                  {formatRupiah(totalPengembalian)}
-                </h4>
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
-
-      <Card className="border-0 shadow-sm rounded-4 mt-5">
-        <Card.Header className="bg-white border-0 pt-4 pb-0">
-          <h6 className="fw-bold text-dark">Detail Akuntansi</h6>
-        </Card.Header>
-        <Card.Body className="p-4">
-          <div className="table-responsive">
-            <table className="table table-borderless compact-table mb-0">
-              <tbody>
-                <tr>
-                  <td className="text-muted fw-medium" style={{ width: "30%" }}>
-                    Debit (Kas/Bank Masuk)
-                  </td>
-                  <td className="fw-bold text-dark text-end">
-                    {formatRupiah(totalSetoran)}
-                  </td>
-                </tr>
-                <tr className="border-bottom">
-                  <td className="text-muted fw-medium pb-3">
-                    Kredit (Liabilitas Sukuk)
-                  </td>
-                  <td className="fw-bold text-primary pb-3 text-end">
-                    {formatRupiah(totalSetoran)}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="text-muted fw-medium pt-3">
-                    Proyeksi Beban Imbal Hasil
-                  </td>
-                  <td className="fw-bold text-dark pt-3 text-end">
-                    {formatRupiah(totalImbalHasil)}
-                  </td>
-                </tr>
-                <tr className="border-bottom">
-                  <td className="text-muted fw-medium pb-3">
-                    Kredit (Utang Bagi Hasil)
-                  </td>
-                  <td className="fw-bold text-info pb-3 text-end">
-                    {formatRupiah(totalImbalHasil)}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <div className="bg-white rounded-xl shadow-sm overflow-hidden hover:translate-y-2 hover:shadow-md transition-transform">
+          <div className="p-4 flex align-items-center">
+            <div className="bg-emerald-50 rounded-circle flex-shrink-0 text-emerald-600">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </div>
+            <div className="ml-3">
+              <p className="text-neutral-500 text-xs uppercase tracking-wider mb-1">Total Investasi (Pokok)</p>
+              <h4 className="font-bold text-neutral-900">
+                {formatRupiah(totalSetoran)}
+              </h4>
+            </div>
           </div>
-        </Card.Body>
-      </Card>
+        </div>
+
+        <div className="bg-info rounded-xl shadow-sm overflow-hidden hover:translate-y-2 hover:shadow-md transition-transform">
+          <div className="p-4 flex align-items-center">
+            <div className="bg-sky-50 rounded-circle flex-shrink-0 text-sky-600">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </div>
+            <div className="ml-3">
+              <p className="text-neutral-500 text-xs uppercase tracking-wider mb-1">Total Proyeksi Imbal Hasil</p>
+              <h4 className="font-bold text-neutral-900">
+                {formatRupiah(totalImbalHasil)}
+              </h4>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-emerald-50 text-emerald-600 rounded-xl shadow-sm overflow-hidden hover:translate-y-2 hover:shadow-md transition-transform">
+          <div className="p-4 flex align-items-center">
+            <div className="rounded-circle flex-shrink-0">
+              <svg className="w-5 h-5 text-emerald-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+              </svg>
+            </div>
+            <div className="ml-3">
+              <p className="text-neutral-500 text-xs uppercase tracking-wider mb-1">Total Liabilitas (Pengembalian)</p>
+              <h4 className="font-bold text-white">
+                {formatRupiah(totalPengembalian)}
+              </h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div className="border-b border-neutral-200 p-4">
+          <h6 className="font-bold text-neutral-700 text-sm">Detail Akuntansi</h6>
+        </div>
+        <div className="p-4 overflow-x-auto">
+          <table className="min-w-full divide-y divide-neutral-200">
+            <tbody>
+              <tr>
+                <td className="text-neutral-500 text-sm font-medium" style={{ width: "30%" }}>
+                  Debit (Kas/Bank Masuk)
+                </td>
+                <td className="font-bold text-neutral-900 text-end">
+                  {formatRupiah(totalSetoran)}
+                </td>
+              </tr>
+              <tr className="border-b border-neutral-200">
+                <td className="text-neutral-500 py-3 font-medium">
+                  Kredit (Liabilitas Sukuk)
+                </td>
+                <td className="font-bold text-navy-600 text-end">
+                  {formatRupiah(totalSetoran)}
+                </td>
+              </tr>
+              <tr>
+                <td className="text-neutral-500 text-sm pt-3 font-medium">
+                  Proyeksi Beban Imbal Hasil
+                </td>
+                <td className="font-bold text-neutral-900 pt-3 text-end">
+                  {formatRupiah(totalImbalHasil)}
+                </td>
+              </tr>
+              <tr className="border-b border-neutral-200">
+                <td className="text-neutral-500 py-3 font-medium">
+                  Kredit (Utang Bagi Hasil)
+                </td>
+                <td className="font-bold text-info text-end">
+                  {formatRupiah(totalImbalHasil)}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 };

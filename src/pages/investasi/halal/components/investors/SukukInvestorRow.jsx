@@ -1,5 +1,3 @@
-
-import { Button, Spinner, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { Coins, CalendarBlank, UploadSimple, FileText } from "phosphor-react";
 import { SukukInvestorStatusBadge, formatCurrency } from "./SukukInvestorStatusBadge";
 
@@ -13,120 +11,81 @@ const SukukInvestorRow = ({
 
   return (
     <tr
-      className="border-bottom"
-      style={{ transition: "background-color 0.2s ease-in-out" }}
+      className="border-b border-neutral-200 transition-colors duration-200"
     >
       <td className="text-center px-4">
-        <div className="d-flex justify-content-center gap-2">
-          <OverlayTrigger
-            placement="top"
-            overlay={<Tooltip>Jadwal Pengembalian Pokok</Tooltip>}
+        <div className="flex justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => onOpenSchedule(item, "pengembalian")}
+            className="inline-flex items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-all duration-200 w-9 h-9 text-emerald-600"
+            title="Jadwal Pengembalian Pokok"
+            aria-label="Jadwal Pengembalian Pokok"
           >
-            <Button
-              variant="outline-success"
-              size="sm"
-              className="rounded-circle d-flex align-items-center justify-content-center bg-success bg-opacity-10 border-0 hover-scale"
-              onClick={() => onOpenSchedule(item, "pengembalian")}
-              aria-label="Jadwal Pengembalian Pokok"
-              style={{
-                width: "36px",
-                height: "36px",
-                transition: "all 0.2s",
-              }}
-            >
-              <Coins size={18} aria-hidden="true" />
-            </Button>
-          </OverlayTrigger>
+            <Coins size={18} aria-hidden="true" />
+          </button>
 
-          <OverlayTrigger
-            placement="top"
-            overlay={<Tooltip>Jadwal Imbal Hasil</Tooltip>}
+          <button
+            type="button"
+            onClick={() => onOpenSchedule(item, "imbal_hasil")}
+            className="inline-flex items-center justify-center rounded-full bg-sky-50 border border-sky-200 hover:bg-sky-100 transition-all duration-200 w-9 h-9 text-sky-600"
+            title="Jadwal Imbal Hasil"
+            aria-label="Jadwal Imbal Hasil"
           >
-            <Button
-              variant="outline-info"
-              size="sm"
-              className="rounded-circle d-flex align-items-center justify-content-center bg-info bg-opacity-10 border-0 hover-scale"
-              onClick={() => onOpenSchedule(item, "imbal_hasil")}
-              aria-label="Jadwal Imbal Hasil"
-              style={{
-                width: "36px",
-                height: "36px",
-                transition: "all 0.2s",
-              }}
-            >
-              <CalendarBlank size={18} aria-hidden="true" />
-            </Button>
-          </OverlayTrigger>
+            <CalendarBlank size={18} aria-hidden="true" />
+          </button>
 
           {item.status === "WITHDRAWAL_REQUESTED" && (
-            <OverlayTrigger
-              placement="top"
-              overlay={<Tooltip>Upload Bukti Transfer Pencairan</Tooltip>}
+            <button
+              type="button"
+              disabled={isUploading}
+              onClick={() => onTriggerUpload(item.order_id || item.id)}
+              className={`inline-flex items-center justify-center rounded-full bg-navy-50 border border-navy-200 hover:bg-navy-100 transition-all duration-200 w-9 h-9 text-navy-600 ${isUploading ? "opacity-60 cursor-not-allowed" : ""}`}
+              title="Upload Bukti Transfer Pencairan"
+              aria-label="Upload Bukti Transfer Pencairan"
             >
-              <Button
-                variant="outline-primary"
-                size="sm"
-                className="rounded-circle d-flex align-items-center justify-content-center bg-primary bg-opacity-10 border-0 hover-scale"
-                onClick={() => onTriggerUpload(item.order_id || item.id)}
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  transition: "all 0.2s",
-                }}
-                disabled={isUploading}
-                aria-label="Upload Bukti Transfer Pencairan"
-              >
-                {isUploading ? (
-                  <Spinner size="sm" animation="border" />
-                ) : (
-                  <UploadSimple size={16} aria-hidden="true" />
-                )}
-              </Button>
-            </OverlayTrigger>
+              {isUploading ? (
+                <span className="inline-block h-4 w-4 border-2 border-neutral-200 border-t-emerald-600 rounded-full animate-spin" role="status" aria-hidden="true" />
+              ) : (
+                <UploadSimple size={16} aria-hidden="true" />
+              )}
+            </button>
           )}
 
           {item.status === "WITHDRAWN" && item.transfer_proof && (
-            <OverlayTrigger
-              placement="top"
-              overlay={<Tooltip>Lihat Bukti Transfer</Tooltip>}
+            <button
+              type="button"
+              onClick={() =>
+                window.open(
+                  `https://api.kkpus.id/api/${item.transfer_proof}`,
+                  "_blank"
+                )
+              }
+              className="inline-flex items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition-all duration-200 w-9 h-9 text-emerald-600"
+              title="Lihat Bukti Transfer"
+              aria-label="Lihat Bukti Transfer"
             >
-              <Button
-                variant="outline-success"
-                size="sm"
-                className="rounded-circle d-flex align-items-center justify-content-center bg-success bg-opacity-10 border-0 hover-scale"
-                onClick={() =>
-                  window.open(
-                    `https://api.kkpus.id/api/${item.transfer_proof}`,
-                    "_blank"
-                  )
-                }
-                style={{
-                  width: "36px",
-                  height: "36px",
-                  transition: "all 0.2s",
-                }}
-                aria-label="Lihat Bukti Transfer"
-              >
-                <FileText size={16} aria-hidden="true" />
-              </Button>
-            </OverlayTrigger>
+              <FileText size={16} aria-hidden="true" />
+            </button>
           )}
         </div>
       </td>
-      <td className="text-dark">
-        <div className="fw-bold">{item.member_name}</div>
-        <div className="text-muted small fw-medium mt-1">
+      <td className="text-neutral-900">
+        <div className="font-bold">{item.member_name}</div>
+        <div className="text-neutral-500 text-xs font-medium mt-1">
           ID: {item.member_no}
         </div>
       </td>
-      <td className="text-center fw-medium text-dark">{item.lembar} lb</td>
-      <td className="fw-bold text-end text-dark">
+      <td className="text-center font-medium text-neutral-900">
+        {item.lembar} lb
+      </td>
+      <td className="font-bold text-end text-neutral-900">
         {formatCurrency(item.amount)}
       </td>
-      <td className="fw-bold text-end text-success">
+      <td className="font-bold text-end text-emerald-600">
         {formatCurrency(item.pengembalian)}
       </td>
-      <td className="fw-bold text-end text-info">
+      <td className="font-bold text-end text-sky-600">
         {formatCurrency(item.imbal_hasil)}
       </td>
       <td className="text-center px-4">

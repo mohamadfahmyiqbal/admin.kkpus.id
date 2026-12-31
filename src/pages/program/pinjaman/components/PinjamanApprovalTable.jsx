@@ -1,13 +1,5 @@
 import { useState, useMemo } from "react";
 import TablePagination from "../../../../components/ui/TablePagination";
-import {
-  Table,
-  Button,
-  Form,
-  Spinner,
-  OverlayTrigger,
-  Tooltip,
-} from "react-bootstrap";
 import { X, ArrowsDownUp, CaretUp, CaretDown, CheckCircle } from "phosphor-react";
 
 const PinjamanApprovalTable = ({
@@ -53,12 +45,12 @@ const PinjamanApprovalTable = ({
 
   const renderSortIcon = (key) => {
     if (sortConfig.key !== key) {
-      return <ArrowsDownUp size={12} className="text-muted ms-1 opacity-50" aria-hidden="true" />;
+      return <ArrowsDownUp size={12} className="text-neutral-500 ms-1 opacity-50" aria-hidden="true" />;
     }
     return sortConfig.direction === "asc" ? (
-      <CaretUp size={12} className="text-primary ms-1" weight="bold" aria-hidden="true" />
+      <CaretUp size={12} className="text-navy-600 ms-1" weight="bold" aria-hidden="true" />
     ) : (
-      <CaretDown size={12} className="text-primary ms-1" weight="bold" aria-hidden="true" />
+      <CaretDown size={12} className="text-navy-600 ms-1" weight="bold" aria-hidden="true" />
     );
   };
 
@@ -131,14 +123,16 @@ const PinjamanApprovalTable = ({
 
   return (
     <div>
-      <div className="table-responsive border rounded-3">
-        <Table hover className="table compact-table table-striped table-bordered align-middle mb-0 text-nowrap custom-table-admin">
-          <caption className="visually-hidden">Antrian persetujuan pinjaman meliputi rincian, nominal, waktu, dan aksi proses persetujuan</caption>
-          <thead className="table-light sticky-top" style={{ zIndex: 2 }}>
+      <div className="overflow-x-auto border border-neutral-200 rounded-lg shadow-sm">
+        <table className="w-full border-collapse text-nowrap compact-table custom-table-admin">
+          <caption className="visually-hidden">
+            Antrian persetujuan pinjaman meliputi rincian, nominal, waktu, dan aksi proses persetujuan
+          </caption>
+          <thead className="bg-neutral-100 sticky z-20 top-0" style={{ zIndex: 2 }}>
             <tr>
               <th
                 role="button"
-                className="px-3 py-3 font-medium user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium user-select-none"
                 onClick={() => handleSort("rincian")}
                 style={{ cursor: "pointer" }}
               >
@@ -146,7 +140,7 @@ const PinjamanApprovalTable = ({
               </th>
               <th
                 role="button"
-                className="px-3 py-3 font-medium user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium"
                 style={{ width: "220px", cursor: "pointer" }}
                 onClick={() => handleSort("nominal")}
               >
@@ -154,81 +148,68 @@ const PinjamanApprovalTable = ({
               </th>
               <th
                 role="button"
-                className="px-3 py-3 font-medium user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium text-center"
                 style={{ width: "160px", cursor: "pointer" }}
                 onClick={() => handleSort("waktu")}
               >
                 Waktu {renderSortIcon("waktu")}
               </th>
-              <th className="px-3 py-3 text-center font-medium" style={{ width: "120px", minWidth: "120px" }}>
+              <th className="border border-neutral-200 px-3 py-3 text-center font-medium">
                 Aksi
               </th>
             </tr>
 
             {/* Filter row */}
-            <tr className="bg-light bg-opacity-75">
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cari anggota / item"
-                  size="sm"
+            <tr className="bg-neutral-100/75">
+              <th className="border border-neutral-200 py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Filter Cari anggota / item"
                   placeholder="Cari anggota / item..."
                   value={colFilters.rincian}
-                  onChange={(e) =>
-                    handleFilterChange("rincian", e.target.value)
-                  }
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
+                  onChange={(e) => handleFilterChange("rincian", e.target.value)}
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto w-full text-[11px] focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
                   style={{ fontSize: "11px" }}
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cari nominal"
-                  size="sm"
+              <th className="border border-neutral-200 py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Filter Cari nominal"
                   placeholder="Cari nominal..."
                   value={colFilters.nominal}
-                  onChange={(e) =>
-                    handleFilterChange("nominal", e.target.value)
-                  }
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
+                  onChange={(e) => handleFilterChange("nominal", e.target.value)}
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto w-full text-[11px] focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
                   style={{ fontSize: "11px" }}
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cari tanggal"
-                  size="sm"
+              <th className="border border-neutral-200 py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Filter Cari tanggal"
                   placeholder="Cari tanggal..."
                   value={colFilters.waktu}
-                  onChange={(e) =>
-                    handleFilterChange("waktu", e.target.value)
-                  }
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
+                  onChange={(e) => handleFilterChange("waktu", e.target.value)}
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto w-full text-[11px] focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
                   style={{ fontSize: "11px" }}
                 />
               </th>
-              <th className="py-2 px-2 text-center align-middle">
+              <th className="border border-neutral-200 py-2 px-2 text-center align-middle">
                 {hasAnyFilter && (
-                  <OverlayTrigger
-                    placement="top"
-                    overlay={
-                      <Tooltip id="tt-reset-approval-filters">
-                        Reset Semua Filter
-                      </Tooltip>
-                    }
+                  <button
+                    type="button"
+                    className="btn-action-table text-danger bg-danger-500/10 hover:bg-danger-500/20 border-transparent rounded"
+                    style={{
+                      width: "26px",
+                      height: "26px",
+                      minWidth: "26px",
+                      minHeight: "26px",
+                    }}
+                    onClick={handleResetFilters}
+                    aria-label="Reset Semua Filter"
                   >
-                    <Button
-                      variant="light"
-                      size="sm"
-                      className="btn-action-table text-danger bg-danger bg-opacity-10 hover-bg-danger border-0 mx-auto"
-                      style={{
-                        width: "26px",
-                        height: "26px",
-                        minWidth: "26px",
-                        minHeight: "26px",
-                      }}
-                      onClick={handleResetFilters}
-                      aria-label="Reset Semua Filter"
-                    >
-                      <X size={14} weight="bold" aria-hidden="true" />
-                    </Button>
-                  </OverlayTrigger>
+                    <X size={14} weight="bold" aria-hidden="true" />
+                  </button>
                 )}
               </th>
             </tr>
@@ -236,16 +217,13 @@ const PinjamanApprovalTable = ({
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan="4" className="text-center py-4">
-                  <Spinner animation="border" variant="primary" size="sm" />
-                  <div className="mt-1 text-muted small">
-                    Memuat antrian approval...
-                  </div>
+                <td colSpan="4" className="border text-center py-4 text-muted small">
+                  Memuat antrian approval...
                 </td>
               </tr>
             ) : paginatedList.length === 0 ? (
               <tr>
-                <td colSpan="4" className="text-center py-4 text-muted">
+                <td colSpan="4" className="border text-center py-4 text-muted">
                   {hasAnyFilter
                     ? "Tidak ada antrian yang cocok dengan filter pencarian"
                     : "Tidak ada antrian persetujuan"}
@@ -254,55 +232,39 @@ const PinjamanApprovalTable = ({
             ) : (
               paginatedList.map((item, idx) => (
                 <tr key={item.id || idx}>
-                  <td className="px-3 py-2">
-                    <div
-                      className="fw-bold text-dark mb-1 text-truncate"
-                      style={{ maxWidth: "260px" }}
-                    >
+                  <td className="border px-3 py-2">
+                    <div className="font-bold text-neutral-900 mb-1 text-truncate" style={{ maxWidth: "260px" }}>
                       {item.name}
                     </div>
-                    <div
-                      className="text-muted text-truncate small"
-                      style={{ maxWidth: "260px" }}
-                    >
+                    <div className="text-neutral-500 text-truncate text-sm block" style={{ maxWidth: "260px" }}>
                       {item.item}
                     </div>
                   </td>
-                  <td className="px-3 py-2 fw-semibold text-primary">
+                  <td className="border px-3 py-2 font-semibold text-navy-600">
                     {item.amount || "-"}
                   </td>
-                  <td className="px-3 py-2 text-muted">
+                  <td className="border px-3 py-2 text-neutral-500">
                     {item.date
                       ? new Date(item.date).toLocaleDateString("id-ID")
                       : "-"}
                   </td>
-                  <td className="px-3 py-2 text-center">
-                    <OverlayTrigger
-                      placement="top"
-                      overlay={
-                        <Tooltip id={`tt-proc-${item.id || idx}`}>
-                          Proses Persetujuan Pinjaman
-                        </Tooltip>
-                      }
+                  <td className="border px-3 py-2 text-center">
+                    <button
+                      type="button"
+                      className="rounded-full px-3 py-1 shadow-sm inline-flex items-center gap-1 border-0 text-white bg-navy-600 hover:bg-navy-700 font-semibold"
+                      style={{ fontSize: "12px", transition: "all 0.2s" }}
+                      onClick={() => onProcessApproval(item)}
+                      title="Proses Persetujuan Pinjaman"
                     >
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        className="rounded-pill px-3 py-1 shadow-sm d-inline-flex align-items-center gap-1 border-0"
-                        style={{ fontWeight: 600, fontSize: "12px", transition: "all 0.2s" }}
-                        onClick={() => onProcessApproval(item)}
-                        aria-label="Proses Approval"
-                      >
-                        <CheckCircle size={14} weight="bold" aria-hidden="true" />
-                        <span>Proses</span>
-                      </Button>
-                    </OverlayTrigger>
+                      <CheckCircle size={14} weight="bold" aria-hidden="true" />
+                      <span>Proses</span>
+                    </button>
                   </td>
                 </tr>
               ))
             )}
           </tbody>
-        </Table>
+        </table>
       </div>
 
       {/* Pagination Footer */}

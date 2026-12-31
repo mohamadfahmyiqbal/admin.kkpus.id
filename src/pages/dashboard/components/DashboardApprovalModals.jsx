@@ -1,6 +1,6 @@
 // PATH: src/pages/dashboard/components/DashboardApprovalModals.jsx
 import { Suspense, lazy } from "react";
-import { Spinner } from "react-bootstrap";
+
 import approvalService from "../../../utils/api/UApproval";
 
 const RegistrationReviewModal = lazy(() => import("../../anggota/RegistrationReviewModal"));
@@ -52,7 +52,7 @@ const DashboardApprovalModals = ({ modalState, fetchData }) => {
     <Suspense
       fallback={
         <div className="text-center p-3">
-          <Spinner animation="border" variant="primary" />
+          <span className="inline-block h-6 w-6 border-b-2 border-emerald-600 rounded-full animate-spin" aria-hidden="true" />
         </div>
       }
     >

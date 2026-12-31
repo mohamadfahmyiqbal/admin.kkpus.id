@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from "react";
-import { Table, Form, InputGroup, Button } from "react-bootstrap";
 import {
   MagnifyingGlass,
   DownloadSimple,
@@ -138,59 +137,62 @@ const ImportFailureTable = ({
   if (rows.length === 0) return null;
 
   return (
-    <div className="text-start mt-3">
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-        <div className="fw-semibold small text-danger d-flex align-items-center gap-2">
+    <div className="mt-3">
+      <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
+        <div className="font-semibold text-xs text-danger flex items-center gap-2">
           <WarningCircle size={16} weight="fill" aria-hidden="true" />
           Daftar Baris Gagal ({rows.length})
         </div>
-        <Button
-          variant="outline-secondary"
-          size="sm"
-          className="d-inline-flex align-items-center gap-2"
+        <button
+          type="button"
+          className="inline-flex items-center gap-2 border border-neutral-300 text-neutral-700 bg-white rounded text-xs px-2.5 py-1.5 hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-neutral-400"
           onClick={handleDownload}
         >
           <DownloadSimple size={14} weight="bold" aria-hidden="true" />
           Unduh CSV
-        </Button>
+        </button>
       </div>
 
-      <InputGroup size="sm" className="mb-2">
-        <InputGroup.Text className="bg-white">
+      <div className="flex items-center gap-1.5 mb-2 border border-neutral-300 rounded-md">
+        <div className="bg-neutral-100 px-3 py-1.5 text-xs flex items-center">
           <MagnifyingGlass size={14} weight="bold" aria-hidden="true" />
-        </InputGroup.Text>
-        <Form.Control aria-label="Filter Cari baris, no. anggota, nama, atau penyebab"
+        </div>
+        <input
+          className="flex-1 border-none bg-transparent focus:ring-0 px-3 py-1.5 text-sm outline-none"
+          aria-label="Filter Cari baris, no. anggota, nama, atau penyebab"
           placeholder="Cari baris, no. anggota, nama, atau penyebab..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-      </InputGroup>
+      </div>
 
       <div
-        className="border rounded-3"
-        style={{ maxHeight: 260, overflowY: "auto" }}
+        className="border border-neutral-200 rounded-xl overflow-y-auto"
+        style={{ maxHeight: 260 }}
       >
-        <Table hover size="sm" className="mb-0 align-middle custom-table-admin">
-          <caption className="visually-hidden">Tabel kegagalan impor meliputi baris, anggota, nama, dan penyebab kegagalan</caption>
-          <thead className="sticky-top bg-light">
+        <table className="mb-0 align-middle custom-table-admin w-full text-sm">
+          <caption className="sr-only">
+            Tabel kegagalan impor meliputi baris, anggota, nama, dan penyebab kegagalan
+          </caption>
+          <thead className="sticky top-0 z-10 bg-neutral-100">
             <tr>
-              <th style={{ width: 70 }} className="py-2">
-                <Rows size={13} className="me-1" aria-hidden="true" />
+              <th style={{ width: 70 }} className="px-3 py-2">
+                <Rows size={13} className="mr-1" aria-hidden="true" />
                 Baris
               </th>
               {hasAccountColumn && (
                 <>
-                  <th style={{ width: 140 }} className="py-2">
-                    <IdentificationCard size={13} className="me-1" aria-hidden="true" />
+                  <th style={{ width: 140 }} className="px-3 py-2">
+                    <IdentificationCard size={13} className="mr-1" aria-hidden="true" />
                     No. Anggota
                   </th>
-                  <th className="py-2">
-                    <User size={13} className="me-1" aria-hidden="true" />
+                  <th className="px-3 py-2">
+                    <User size={13} className="mr-1" aria-hidden="true" />
                     Nama
                   </th>
                 </>
               )}
-              <th className="py-2">Penyebab Gagal</th>
+              <th className="px-3 py-2">Penyebab Gagal</th>
             </tr>
           </thead>
           <tbody>
@@ -198,7 +200,7 @@ const ImportFailureTable = ({
               <tr>
                 <td
                   colSpan={hasAccountColumn ? 4 : 2}
-                  className="text-center py-4 text-muted small"
+                  className="px-3 py-4 text-center text-neutral-500 text-sm"
                 >
                   Tidak ada baris yang cocok dengan pencarian.
                 </td>
@@ -206,23 +208,25 @@ const ImportFailureTable = ({
             ) : (
               filteredRows.map((r) => (
                 <tr key={r.key}>
-                  <td className="fw-semibold text-muted">{r.row ?? "-"}</td>
+                  <td className="font-semibold text-neutral-500">
+                    {r.row ?? "-"}
+                  </td>
                   {hasAccountColumn && (
                     <>
-                      <td className="fw-semibold">
+                      <td className="font-semibold">
                         {r.account ? (
-                          <span className="badge bg-light text-dark border">
+                          <span className="bg-neutral-100 text-neutral-900 border border-neutral-300 text-xs border rounded-full px-2 py-0.5">
                             {r.account}
                           </span>
                         ) : (
-                          <span className="text-muted">-</span>
+                          <span className="text-neutral-500 text-xs">-</span>
                         )}
                       </td>
                       <td>
                         {r.name ? (
                           r.name
                         ) : (
-                          <span className="text-muted">-</span>
+                          <span className="text-neutral-500 text-xs">-</span>
                         )}
                       </td>
                     </>
@@ -230,7 +234,7 @@ const ImportFailureTable = ({
                   <td>
                     <span className="text-danger">{r.reason}</span>
                     {r.field ? (
-                      <span className="badge bg-danger-subtle text-danger-emphasis ms-2 fw-normal">
+                      <span className="bg-danger/10 text-danger border border-danger/20 text-xs font-normal ms-2 rounded px-2 py-0.5">
                         {r.field}
                       </span>
                     ) : null}
@@ -239,11 +243,11 @@ const ImportFailureTable = ({
               ))
             )}
           </tbody>
-        </Table>
+        </table>
       </div>
 
-      <div className="d-flex justify-content-between align-items-center mt-2">
-        <small className="text-muted">
+      <div className="flex justify-between items-center mt-2">
+        <small className="text-xs text-neutral-500">
           Menampilkan {filteredRows.length} dari {rows.length} baris gagal
         </small>
       </div>

@@ -1,6 +1,15 @@
-
-import { Table, Badge } from "react-bootstrap";
 import { Eye, Table as TableIcon, CheckCircle, SmileyMeh } from "phosphor-react";
+
+const statusStyle = (status) => {
+  switch (status) {
+    case "APPROVED":
+      return "border border-emerald-200/25 bg-emerald-50/50 text-emerald-700";
+    case "PENDING":
+      return "border border-yellow-200/25 bg-yellow-50/50 text-yellow-700";
+    default:
+      return "border border-neutral-200/25 bg-neutral-100 text-neutral-600";
+  }
+};
 
 const PendanaanTable = ({
   items = [],
@@ -11,41 +20,60 @@ const PendanaanTable = ({
   onApproval,
 }) => {
   return (
-    <div className="table-responsive mt-3 jb-table-wrapper border">
-      <Table
-        className="custom-table-admin align-middle mb-0"
-        borderless
-        hover
-      >
-        <caption className="visually-hidden">Daftar anggota pendanaan syariah — pembiayaan, bagi hasil, tenor, cicilan per bulan, piutang, dan status</caption>
-        <thead>
-          <tr className="bg-light">
-            <th className="px-4 py-3 text-muted fw-bold text-center">Action</th>
-            <th className="py-3 text-muted fw-bold">Anggota</th>
-            <th className="py-3 text-muted fw-bold">Nama Usaha (Item)</th>
-            <th className="py-3 text-muted fw-bold text-end">
+    <div className="overflow-x-auto mt-3 border border-neutral-200 rounded-xl shadow-sm">
+      <table className="custom-table-admin w-full text-sm align-middle">
+        <caption className="sr-only">Daftar anggota pendanaan syariah — pembiayaan, bagi hasil, tenor, cicilan per bulan, piutang, dan status</caption>
+        <thead className="bg-neutral-50">
+          <tr>
+            <th className="px-4 py-3 text-center text-xs font-semibold text-neutral-500">
+              Action
+            </th>
+            <th className="px-4 py-3 text-xs font-semibold text-neutral-500">
+              Anggota
+            </th>
+            <th className="px-4 py-3 text-xs font-semibold text-neutral-500">
+              Nama Usaha (Item)
+            </th>
+            <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500">
               Total Pembiayaan
             </th>
-            <th className="py-3 text-muted fw-bold text-end">
+            <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500">
               Bagi Hasil / Margin
             </th>
-            <th className="py-3 text-muted fw-bold text-center">Tenor</th>
-            <th className="py-3 text-muted fw-bold text-end">Cicilan/Bln</th>
-            <th className="py-3 text-muted fw-bold text-end">Piutang</th>
-            <th className="py-3 text-muted fw-bold text-end">Sisa Cicilan</th>
-            <th className="px-4 py-3 text-muted fw-bold text-center">Status</th>
+            <th className="px-4 py-3 text-center text-xs font-semibold text-neutral-500">
+              Tenor
+            </th>
+            <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500">
+              Cicilan/Bln
+            </th>
+            <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500">
+              Piutang
+            </th>
+            <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500">
+              Sisa Cicilan
+            </th>
+            <th className="px-4 py-3 text-center text-xs font-semibold text-neutral-500">
+              Status
+            </th>
           </tr>
         </thead>
         <tbody>
           {items.length === 0 ? (
             <tr>
-              <td colSpan="10" className="text-center py-5 text-muted">
-                <div className="d-flex flex-column align-items-center">
-                  <span className="mb-3 p-3 bg-light rounded-circle text-muted">
+              <td
+                colSpan="10"
+                className="px-4 py-6 text-center text-neutral-500"
+              >
+                <div className="flex flex-col items-center">
+                  <span className="mb-3 p-3 bg-neutral-100 rounded-full text-neutral-400">
                     <SmileyMeh size={32} aria-hidden="true" />
                   </span>
-                  <h6 className="fw-semibold">Tidak ada transaksi</h6>
-                  <small>Belum ada data transaksi Pendanaan Syariah.</small>
+                  <h6 className="font-semibold text-neutral-800">
+                    Tidak ada transaksi
+                  </h6>
+                  <p className="text-xs text-neutral-500 mt-1">
+                    Belum ada data transaksi Pendanaan Syariah.
+                  </p>
                 </div>
               </td>
             </tr>
@@ -53,19 +81,21 @@ const PendanaanTable = ({
             items.map((item) => (
               <tr
                 key={item.id || item.financing_id}
-                className="border-bottom"
+                className="border-b border-neutral-100 last:border-b-0"
               >
-                <td className="px-4 text-center py-3">
-                  <div className="d-flex justify-content-center gap-2">
+                <td className="px-4 py-3 text-center">
+                  <div className="flex items-center justify-center gap-2">
                     <button
-                      className="btn btn-sm btn-outline-primary rounded-circle p-2 d-flex align-items-center justify-content-center"
+                      type="button"
+                      className="w-8 h-8 rounded-full border border-blue-500 text-blue-600 flex items-center justify-center hover:bg-blue-50"
                       title="Lihat Detail"
                       onClick={() => onDetail(item)}
                     >
                       <Eye size={16} weight="bold" aria-hidden="true" />
                     </button>
                     <button
-                      className="btn btn-sm btn-outline-success rounded-circle p-2 d-flex align-items-center justify-content-center"
+                      type="button"
+                      className="w-8 h-8 rounded-full border border-emerald-500 text-emerald-600 flex items-center justify-center hover:bg-emerald-50"
                       title="Tabel Setoran"
                       aria-label="Tabel Setoran"
                       onClick={() => onSetoran(item)}
@@ -74,7 +104,8 @@ const PendanaanTable = ({
                     </button>
                     {isApproval && item.status === "PENDING" && (
                       <button
-                        className="btn btn-sm btn-outline-warning rounded-circle p-2 d-flex align-items-center justify-content-center"
+                        type="button"
+                        className="w-8 h-8 rounded-full border border-yellow-500 text-yellow-600 flex items-center justify-center hover:bg-yellow-50"
                         title="Proses Approval"
                         onClick={() => onApproval(item)}
                       >
@@ -83,44 +114,44 @@ const PendanaanTable = ({
                     )}
                   </div>
                 </td>
-                <td className="py-3">
-                  <span className="fw-bold text-dark">
+                <td className="px-4 py-3">
+                  <span className="font-medium text-neutral-800">
                     {item.nama_nasabah ||
                       item.member_name ||
                       item.user_id ||
                       "-"}
                   </span>
                 </td>
-                <td className="py-3">
-                  <span className="fw-bold text-dark">
+                <td className="px-4 py-3">
+                  <span className="font-medium text-neutral-800">
                     {item.item_name || "-"}
                   </span>
                 </td>
-                <td className="text-end py-3">
-                  <span className="fw-bold text-dark">
+                <td className="px-4 py-3 text-right">
+                  <span className="font-medium text-neutral-800">
                     {formatCurrency(
                       Number(item.item_price || item.amount_requested || 0) +
                         Number(item.operational_cost || 0)
                     )}
                   </span>
                 </td>
-                <td className="text-end py-3">
-                  <span className="fw-bold text-success">
+                <td className="px-4 py-3 text-right">
+                  <span className="font-bold text-emerald-500">
                     {formatCurrency(item.margin_amount || 0)}
                   </span>
                 </td>
-                <td className="text-center py-3">
-                  <span className="fw-bold text-dark">
+                <td className="px-4 py-3 text-center">
+                  <span className="font-medium text-neutral-800">
                     {item.cooperation_months} Bln
                   </span>
                 </td>
-                <td className="text-end py-3">
-                  <span className="fw-bold text-dark">
+                <td className="px-4 py-3 text-right">
+                  <span className="font-medium text-neutral-800">
                     {formatCurrency(item.monthly_installment || 0)}
                   </span>
                 </td>
-                <td className="text-end py-3">
-                  <span className="fw-bold text-dark">
+                <td className="px-4 py-3 text-right">
+                  <span className="font-medium text-neutral-800">
                     {formatCurrency(
                       Number(item.item_price || item.amount_requested || 0) +
                         Number(item.operational_cost || 0) -
@@ -129,8 +160,8 @@ const PendanaanTable = ({
                     )}
                   </span>
                 </td>
-                <td className="text-end py-3">
-                  <span className="fw-bold text-dark">
+                <td className="px-4 py-3 text-right">
+                  <span className="font-medium text-neutral-800">
                     {formatCurrency(
                       Number(item.item_price || item.amount_requested || 0) +
                         Number(item.operational_cost || 0) +
@@ -139,37 +170,18 @@ const PendanaanTable = ({
                     )}
                   </span>
                 </td>
-                <td className="px-4 text-center py-3">
-                  <Badge
-                    bg={
-                      item.status === "APPROVED"
-                        ? "success"
-                        : item.status === "PENDING"
-                        ? "warning"
-                        : "secondary"
-                    }
-                    className={`px-3 py-2 bg-opacity-10 text-${
-                      item.status === "APPROVED"
-                        ? "success"
-                        : item.status === "PENDING"
-                        ? "warning"
-                        : "secondary"
-                    } border border-${
-                      item.status === "APPROVED"
-                        ? "success"
-                        : item.status === "PENDING"
-                        ? "warning"
-                        : "secondary"
-                    } border-opacity-25 rounded-pill`}
+                <td className="px-4 py-3 text-center">
+                  <span
+                    className={`inline-block rounded-full px-3 py-1.5 text-xs font-bold border ${statusStyle(item.status)}`}
                   >
                     {item.status}
-                  </Badge>
+                  </span>
                 </td>
               </tr>
             ))
           )}
         </tbody>
-      </Table>
+      </table>
     </div>
   );
 };

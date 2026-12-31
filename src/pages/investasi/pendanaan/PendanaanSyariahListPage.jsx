@@ -1,5 +1,4 @@
 import { useState, useEffect, useMemo } from "react";
-import { Spinner } from "react-bootstrap";
 import investasiService from "../../../utils/api/UInvestasi";
 import PendanaanSyariahApprovalModal from "../../../components/modals/PendanaanSyariahApprovalModal";
 import JualBeliSetoranModal from "../../../components/modals/JualBeliSetoranModal";
@@ -124,9 +123,14 @@ const PendanaanSyariahListPage = () => {
       />
 
       {loading ? (
-        <div className="loading-container d-flex flex-column justify-content-center align-items-center h-100 py-5">
-          <Spinner animation="border" variant="primary" className="mb-3" />
-          <p className="text-muted fw-medium">
+        <div className="loading-container flex flex-col items-center justify-center min-h-[60vh] py-5">
+          <div
+            className="w-8 h-8 border-4 border-neutral-200 border-t-emerald-600 rounded-full animate-spin mb-3"
+            role="status"
+          >
+            <span className="sr-only">Memuat data...</span>
+          </div>
+          <p className="text-neutral-500 font-medium">
             Memuat data pendanaan syariah...
           </p>
         </div>

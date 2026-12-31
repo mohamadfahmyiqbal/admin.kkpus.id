@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
-import { OverlayTrigger, Tooltip, Button } from "react-bootstrap";
 import { CheckCircle } from "phosphor-react";
+
 const TableHeader = ({
   paginatedList,
   currentPage,
@@ -19,24 +19,23 @@ const TableHeader = ({
   // Determine which action buttons to show in the header
 
   return (
-    <thead className="table-light">
+    <thead className="bg-neutral-50">
       <tr>
         {/* Checkbox column for select all */}
         <th className="px-3 py-3 text-center" style={{ width: "45px" }}>
-          <OverlayTrigger
-            overlay={
-              <Tooltip title="Select All" placement="bottom">
-                <Button onClick={onToggleSelectAll} variant="primary" size="sm">
-                  <CheckCircle />
-                </Button>
-              </Tooltip>
-            }
-          />
+          <button
+            onClick={onToggleSelectAll}
+            className="inline-flex items-center justify-center rounded-md text-sm font-medium shadow-sm bg-navy-600 text-white hover:bg-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2 transition-colors"
+            title="Select All"
+            aria-label="Select All"
+          >
+            <CheckCircle size={16} weight="bold" aria-hidden="true" />
+          </button>
         </th>
 
         {/* Action column header */}
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "150px" }}
         >
           Action
@@ -44,7 +43,7 @@ const TableHeader = ({
 
         {/* Column headers with sort */}
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "120px" }}
           onClick={() =>
             onSort({
@@ -58,7 +57,7 @@ const TableHeader = ({
           {sortConfig?.prop === "id" && renderSort(sortConfig, "id")}
         </th>
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "180px" }}
           onClick={() =>
             onSort({
@@ -74,7 +73,7 @@ const TableHeader = ({
             renderSort(sortConfig, "transactionDate")}
         </th>
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "120px" }}
           onClick={() =>
             onSort({
@@ -89,7 +88,7 @@ const TableHeader = ({
             renderSort(sortConfig, "customerName")}
         </th>
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "120px" }}
           onClick={() =>
             onSort({
@@ -104,7 +103,7 @@ const TableHeader = ({
             renderSort(sortConfig, "totalJualBeli")}
         </th>
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "120px" }}
           onClick={() =>
             onSort({
@@ -119,7 +118,7 @@ const TableHeader = ({
             renderSort(sortConfig, "currentPage")}
         </th>
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "120px" }}
           onClick={() =>
             onSort({
@@ -134,7 +133,7 @@ const TableHeader = ({
             renderSort(sortConfig, "pageSize")}
         </th>
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "120px" }}
           onClick={() =>
             onSort({
@@ -149,7 +148,7 @@ const TableHeader = ({
             renderSort(sortConfig, "formatRp")}
         </th>
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "120px" }}
           onClick={() =>
             onSort({
@@ -164,7 +163,7 @@ const TableHeader = ({
             renderSort(sortConfig, "colFilters")}
         </th>
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "120px" }}
           onClick={() =>
             onSort({
@@ -179,7 +178,7 @@ const TableHeader = ({
             renderSort(sortConfig, "handleFilter")}
         </th>
         <th
-          className="px-3 py-3 text-muted fw-bold text-center"
+          className="px-3 py-3 text-neutral-500 font-bold text-center"
           style={{ width: "120px" }}
           onClick={() =>
             onSort({
@@ -193,21 +192,21 @@ const TableHeader = ({
           {sortConfig?.prop === "handleReset" &&
             renderSort(sortConfig, "handleReset")}
         </th>
-        <th className="py-3 text-muted fw-bold text-center">Sisa Tenor</th>
+        <th className="py-3 text-neutral-500 font-bold text-center">Sisa Tenor</th>
         <th
-          className="py-3 text-muted fw-bold text-end"
+          className="py-3 text-neutral-500 font-bold text-right"
           style={{ width: "150px" }}
         >
           Piutang
         </th>
         <th
-          className="py-3 text-muted fw-bold text-end"
+          className="py-3 text-neutral-500 font-bold text-right"
           style={{ width: "150px" }}
         >
           Diskon Pelunasan
         </th>
         <th
-          className="py-3 text-muted fw-bold text-end"
+          className="py-3 text-neutral-500 font-bold text-right"
           style={{ width: "150px" }}
         >
           Sisa Cicilan
@@ -216,3 +215,5 @@ const TableHeader = ({
     </thead>
   );
 };
+
+export default TableHeader;

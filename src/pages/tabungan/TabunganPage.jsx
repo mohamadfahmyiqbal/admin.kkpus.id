@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Button, Tab, Nav, Row, Col, Card, Table, Badge } from "react-bootstrap";
 import {
   FileArrowDown,
   Plus,
@@ -17,6 +16,76 @@ import TabunganProgressTable from "./components/TabunganProgressTable";
 import TabunganTransactionsTab from "./components/TabunganTransactionsTab";
 import MasterProgramModal from "./components/MasterProgramModal";
 import ImportTabunganModal from "./components/ImportTabunganModal";
+
+const formatCurrency = (val) =>
+  new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    minimumFractionDigits: 0,
+  }).format(val || 0);
+
+const BtnOutline = ({ children, onClick, disabled, title, className = "" }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    disabled={disabled}
+    title={title}
+    className={`inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-neutral-200 bg-white text-neutral-700 font-medium text-sm shadow-sm transition-colors hover:bg-emerald-50 disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
+  >
+    {children}
+  </button>
+);
+
+const BtnPrimary = ({ children, onClick, disabled, className = "" }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    disabled={disabled}
+    className={`inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 text-white font-medium text-sm shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
+  >
+    {children}
+  </button>
+);
+
+const PillNav = ({ active, items, onSelect }) => (
+  <div className="flex flex-nowrap bg-white p-1 rounded-xl shadow-sm" style={{ width: "fit-content" }}>
+    {items.map((item) => {
+      const activeItem = active === item.key;
+      return (
+        <button
+          type="button"
+          key={item.key}
+          onClick={() => onSelect(item.key)}
+          aria-current={activeItem ? "page" : undefined}
+          className={`px-3 px-md-4 py-2 rounded-full font-medium text-sm transition-colors ${
+            activeItem
+              ? "bg-white text-neutral-900"
+              : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-50"
+          }`}
+        >
+          {item.label}
+        </button>
+      );
+    })}
+  </div>
+);
+
+const SpinnerIcon = ({ size = "w-5 h-5", className = "" }) => (
+  <svg
+    className={`${size} text-current animate-spin ${className}`}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+    <path
+      className="opacity-75"
+      fill="currentColor"
+      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+    />
+  </svg>
+);
 
 const TabunganPage = () => {
   const [activeTab, setActiveTab] = useState("peserta");
@@ -39,13 +108,6 @@ const TabunganPage = () => {
         const summary = res.data.data.summary || {};
         const cards = [];
         let idCounter = 1;
-
-        const formatCurrency = (val) =>
-          new Intl.NumberFormat("id-ID", {
-            style: "currency",
-            currency: "IDR",
-            minimumFractionDigits: 0,
-          }).format(val || 0);
 
         Object.keys(summary)
           .sort((a, b) => b - a)
@@ -173,7 +235,7 @@ const TabunganPage = () => {
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#d33",
-      cancelButtonColor: "#adb5bd",
+      cancelButtonColor: "#6b7280",
       confirmButtonText: "Ya, Hapus",
       cancelButtonText: "Batal",
     }).then(async (result) => {
@@ -194,141 +256,95 @@ const TabunganPage = () => {
   };
 
   return (
-    <div className="py-3 py-md-4 px-2 px-sm-3 px-md-4" style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}>
-      <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-3 mb-md-4 gap-3 animate-fade-in">
+    <div className="py-3 md:py-4 px-2 sm:px-3 md:px-4" style={{ backgroundColor: "#f8f9fa", minHeight: "100vh" }}>
+      <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-3 md:mb-4 gap-3 animate-fade-in">
         <div>
-          <p className="text-muted small mb-0">
+          <p className="text-neutral-500 text-sm mb-0">
             Kelola progress simpanan target/tabungan mudharabah anggota.
           </p>
         </div>
-        <div className="d-flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {activeTab === "peserta" && (
             <>
-              <Button
-                variant="outline-success"
+              <BtnOutline
                 onClick={handleExportTabungan}
-                className="fw-medium d-inline-flex align-items-center gap-1 gap-sm-2 px-3 py-2 shadow-sm rounded-3 text-nowrap flex-grow-1 flex-sm-grow-0 justify-content-center bg-white"
-                size="sm"
                 disabled={loadingSummary || tableData.length === 0}
                 title="Export Data Peserta Tabungan ke Excel"
               >
-                <FileXls size={18} weight="bold" className="text-success" aria-hidden="true" />
+                <FileXls size={18} className="text-emerald-600" aria-hidden="true" />
                 <span>Export Excel</span>
-              </Button>
-              <Button
-                variant="success"
+              </BtnOutline>
+              <BtnOutline
                 onClick={() => setShowImportModal(true)}
-                className="fw-medium d-inline-flex align-items-center gap-1 gap-sm-2 px-3 py-2 shadow-sm rounded-3 text-nowrap flex-grow-1 flex-sm-grow-0 justify-content-center"
-                size="sm"
+                title="Import Excel"
               >
-                <FileArrowDown size={18} weight="bold" aria-hidden="true" />
+                <FileArrowDown size={18} aria-hidden="true" />
                 <span>Import Excel</span>
-              </Button>
+              </BtnOutline>
             </>
           )}
           {activeTab === "program" && (
             <>
-              <Button
-                variant="outline-success"
+              <BtnOutline
                 onClick={handleExportPrograms}
-                className="fw-medium d-inline-flex align-items-center gap-1 gap-sm-2 px-3 py-2 shadow-sm rounded-3 text-nowrap flex-grow-1 flex-sm-grow-0 justify-content-center bg-white"
-                size="sm"
                 disabled={loadingPrograms || masterPrograms.length === 0}
                 title="Export Master Program Tabungan ke Excel"
               >
-                <FileXls size={18} weight="bold" className="text-success" aria-hidden="true" />
+                <FileXls size={18} className="text-emerald-600" aria-hidden="true" />
                 <span>Export Excel</span>
-              </Button>
-              <Button
-                variant="primary"
+              </BtnOutline>
+              <BtnPrimary
                 onClick={() => {
                   setSelectedProgram(null);
                   setShowProgramModal(true);
                 }}
-                className="fw-medium d-inline-flex align-items-center gap-1 gap-sm-2 px-3 py-2 shadow-sm rounded-3 text-nowrap flex-grow-1 flex-sm-grow-0 justify-content-center"
-                size="sm"
               >
-                <Plus size={18} weight="bold" aria-hidden="true" />
+                <Plus size={18} aria-hidden="true" />
                 <span>Buat Program</span>
-              </Button>
+              </BtnPrimary>
             </>
           )}
         </div>
       </div>
 
-      <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
-        {/* Scrollable Tabs Wrapper for Mobile */}
-        <div className="global-tabs-wrapper mb-3 mb-md-4 pb-2" style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
-          <Nav
-            variant="pills"
-            className="global-tabs tabs-md flex-nowrap bg-white p-1 rounded-4 shadow-sm"
-            style={{ width: "fit-content" }}
-          >
-            <Nav.Item>
-              <Nav.Link
-                eventKey="peserta"
-                className="px-3 px-md-4 py-2 rounded-pill fw-medium transition-all text-nowrap"
-              >
-                Daftar Peserta
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link
-                eventKey="transaksi"
-                className="px-3 px-md-4 py-2 rounded-pill fw-medium transition-all text-nowrap"
-              >
-                Transaksi & Persetujuan
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link
-                eventKey="program"
-                className="px-3 px-md-4 py-2 rounded-pill fw-medium transition-all text-nowrap"
-              >
-                Master Program
-              </Nav.Link>
-            </Nav.Item>
-          </Nav>
-        </div>
+      <div className="global-tabs-wrapper mb-4 pb-2" style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
+        <PillNav
+          active={activeTab}
+          items={[
+            { key: "peserta", label: "Daftar Peserta" },
+            { key: "transaksi", label: "Transaksi & Persetujuan" },
+            { key: "program", label: "Master Program" },
+          ]}
+          onSelect={setActiveTab}
+        />
+      </div>
 
-        <Tab.Content>
-          {/* Tab 1: Daftar Peserta & Cards */}
-          <Tab.Pane eventKey="peserta">
+      <div>
+        {/* Tab 1: Daftar Peserta & Cards */}
+        {activeTab === "peserta" && (
+          <>
             {loadingSummary ? (
-              <div
-                className="d-flex justify-content-center align-items-center"
-                style={{ minHeight: "40vh" }}
-              >
-                <div className="spinner-border text-primary" role="status" />
+              <div className="flex justify-center items-center min-h-[40vh]">
+                <SpinnerIcon className="text-primary" />
               </div>
             ) : (
               <>
                 {/* Summary Cards */}
-                <Row className="mb-3 mb-md-4 g-2 g-sm-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                   {summaryCards.map((c) => (
-                    <Col xs={12} sm={6} lg={3} key={c.id}>
-                      <Card
-                        className="shadow-sm border-0 h-100"
-                        style={{ borderRadius: "12px" }}
-                      >
-                        <Card.Body className="p-3 p-md-4 d-flex align-items-center">
-                          <div
-                            className="me-3 bg-light rounded-circle d-flex align-items-center justify-content-center text-primary flex-shrink-0"
-                            style={{ width: "46px", height: "46px" }}
-                          >
-                            <Coins size={22} weight="bold" aria-hidden="true" />
-                          </div>
-                          <div className="overflow-hidden">
-                            <h6 className="text-muted fw-semibold mb-1 extra-small text-uppercase text-truncate">
-                              {c.title}
-                            </h6>
-                            <h5 className="fw-bold text-dark mb-0 fs-6 fs-md-5 text-truncate">{c.total}</h5>
-                          </div>
-                        </Card.Body>
-                      </Card>
-                    </Col>
+                    <div key={c.id} className="shadow-sm border-none h-full rounded-xl p-3 p-md-4 flex items-center border border-neutral-200 bg-white">
+                      <div className="me-3 bg-surface-50 rounded-circle flex items-center justify-center text-emerald-600 flex-shrink-0" style={{ width: "46px", height: "46px" }}>
+                        <Coins size={22} weight="bold" aria-hidden="true" />
+                      </div>
+                      <div className="overflow-hidden">
+                        <h6 className="text-neutral-500 font-medium text-xs mb-1 uppercase truncate">
+                          {c.title}
+                        </h6>
+                        <h5 className="font-bold text-neutral-900 mb-0 text-sm truncate">{c.total}</h5>
+                      </div>
+                    </div>
                   ))}
-                </Row>
+                </div>
 
                 <TabunganProgressTable
                   currentPage="tabunganList"
@@ -336,41 +352,40 @@ const TabunganPage = () => {
                 />
               </>
             )}
-          </Tab.Pane>
+          </>
+        )}
 
-          {/* Tab 2: Transaksi & Persetujuan */}
-          <Tab.Pane eventKey="transaksi">
-            <TabunganTransactionsTab />
-          </Tab.Pane>
+        {/* Tab 2: Transaksi & Persetujuan */}
+        {activeTab === "transaksi" && (
+          <TabunganTransactionsTab />
+        )}
 
-          {/* Tab 3: Master Program */}
-          <Tab.Pane eventKey="program">
+        {/* Tab 3: Master Program */}
+        {activeTab === "program" && (
+          <>
             {loadingPrograms ? (
-              <div
-                className="d-flex justify-content-center align-items-center"
-                style={{ minHeight: "40vh" }}
-              >
-                <div className="spinner-border text-primary" role="status" />
+              <div className="flex justify-center items-center min-h-[40vh]">
+                <SpinnerIcon className="text-primary" />
               </div>
             ) : (
-              <Card className="border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-                <div className="table-responsive">
-                  <Table hover className="mb-0 align-middle custom-table-admin text-nowrap">
-                    <caption className="visually-hidden">Master program tabungan dengan aksi edit dan hapus</caption>
-                    <thead className="bg-light">
+              <div className="shadow-sm border-none rounded-xl overflow-hidden border border-neutral-200 mb-4">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-nowrap">
+                    <caption className="sr-only">Master program tabungan dengan aksi edit dan hapus</caption>
+                    <thead className="bg-surface-50">
                       <tr>
-                        <th className="px-3 px-md-4 py-3 font-medium text-muted small">No</th>
-                        <th className="px-3 px-md-4 py-3 font-medium text-muted small">Nama Program</th>
-                        <th className="px-3 px-md-4 py-3 font-medium text-muted small">Kategori</th>
-                        <th className="px-3 px-md-4 py-3 font-medium text-muted small text-center">Aksi</th>
+                        <th className="px-4 py-3 text-neutral-500 text-xs font-medium">No</th>
+                        <th className="px-4 py-3 text-neutral-500 text-xs font-medium">Nama Program</th>
+                        <th className="px-4 py-3 text-neutral-500 text-xs font-medium">Kategori</th>
+                        <th className="px-4 py-3 text-neutral-500 text-xs font-medium text-center">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody className="divide-y divide-neutral-200">
                       {masterPrograms.length === 0 ? (
                         <tr>
-                          <td colSpan="4" className="text-center py-5">
-                            <div className="text-muted mb-3">
-                              <FolderOpen size={48} className="text-light mb-2 opacity-50" aria-hidden="true" />
+                          <td colSpan="4" className="text-center py-10">
+                            <div className="text-neutral-400 mb-3">
+                              <FolderOpen size={48} className="text-neutral-200 mb-2 opacity-50" aria-hidden="true" />
                               <br />
                               Belum ada master program tabungan.
                             </div>
@@ -378,29 +393,19 @@ const TabunganPage = () => {
                         </tr>
                       ) : (
                         masterPrograms.map((p, idx) => (
-                          <tr
-                            key={p.saving_target_id || idx}
-                            className="border-bottom"
-                            style={{ borderColor: "#f8fafc" }}
-                          >
-                            <td className="px-3 px-md-4 py-3 text-muted small">{idx + 1}</td>
-                            <td className="px-3 px-md-4 py-3 fw-medium text-dark">
-                              {p.target_name || "-"}
-                            </td>
-                            <td className="px-3 px-md-4 py-3">
-                              <Badge
-                                bg="info"
-                                className="bg-opacity-10 text-info px-2 py-1 rounded-pill fw-medium border-0"
-                              >
+                          <tr key={p.saving_target_id || idx}>
+                            <td className="px-4 py-3 text-neutral-500 text-xs">{idx + 1}</td>
+                            <td className="px-4 py-3 font-medium text-neutral-900">{p.target_name || "-"}</td>
+                            <td className="px-4 py-3">
+                              <span className="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-[10px] font-bold text-emerald-600 uppercase tracking-tighter">
                                 {p.category || "-"}
-                              </Badge>
+                              </span>
                             </td>
-                            <td className="px-3 px-md-4 py-3 text-center">
-                              <div className="d-flex justify-content-center gap-2">
-                                <Button
-                                  variant="light"
-                                  size="sm"
-                                  className="btn-icon text-primary rounded-circle border shadow-sm p-1 d-inline-flex align-items-center justify-content-center"
+                            <td className="px-4 py-3 text-center">
+                              <div className="flex justify-center gap-2">
+                                <button
+                                  type="button"
+                                  className="p-1 rounded-full border border-neutral-200 text-emerald-600 shadow-sm flex items-center justify-center hover:bg-emerald-50 transition-colors"
                                   style={{ width: "32px", height: "32px" }}
                                   onClick={() => {
                                     setSelectedProgram(p);
@@ -410,31 +415,30 @@ const TabunganPage = () => {
                                   aria-label={`Edit program ${p.target_name || ""}`}
                                 >
                                   <PencilSimple size={18} aria-hidden="true" />
-                                </Button>
-                                <Button
-                                  variant="light"
-                                  size="sm"
-                                  className="btn-icon text-danger rounded-circle border shadow-sm p-1 d-inline-flex align-items-center justify-content-center"
+                                </button>
+                                <button
+                                  type="button"
+                                  className="p-1 rounded-full border border-neutral-200 text-danger shadow-sm flex items-center justify-center hover:bg-danger/10 transition-colors"
                                   style={{ width: "32px", height: "32px" }}
                                   onClick={() => handleDeleteProgram(p.saving_target_id)}
                                   title="Hapus Program"
                                   aria-label={`Hapus program ${p.target_name || ""}`}
                                 >
                                   <Trash size={18} aria-hidden="true" />
-                                </Button>
+                                </button>
                               </div>
                             </td>
                           </tr>
                         ))
                       )}
                     </tbody>
-                  </Table>
+                  </table>
                 </div>
-              </Card>
+              </div>
             )}
-          </Tab.Pane>
-        </Tab.Content>
-      </Tab.Container>
+          </>
+        )}
+      </div>
 
       {/* Modal Buat / Edit Master Program */}
       <MasterProgramModal

@@ -18,7 +18,7 @@ import { encodePageToken } from "../../utils/helpers";
 
 const Submenu = memo(function Submenu({ items, isOpen, currentPage, onNavigate }) {
   return (
-    <ul className={`sidebar-submenu list-unstyled ${isOpen ? "show" : ""}`} role="group">
+    <ul className={`sidebar-submenu list-none ${isOpen ? "" : "hidden"}`} role="group">
       {items.map((child, idx) => (
         <li key={child.href || idx} className={child.href === currentPage ? "active" : ""}>
           <button
@@ -265,8 +265,8 @@ export const SidebarNav = ({
         role="navigation"
         aria-label="Navigasi utama"
       >
-        <div className="scroll-sidebar h-100 d-flex flex-column">
-          <nav className="sidebar-nav flex-grow-1 sidebar-nav-container">
+        <div className="scroll-sidebar h-full flex flex-column">
+          <nav className="sidebar-nav flex-grow sidebar-nav-container">
             <ul id="sidebarnav" role="menu" aria-label="Menu utama" className="list-none">
               {menuItems.map((item, idx) => (
                 <MenuItem
@@ -300,12 +300,12 @@ export const SidebarNav = ({
         aria-hidden={!isSidebarOpen}
         aria-label="Menu utama"
       >
-      <div className="scroll-sidebar h-100 d-flex flex-column">
+      <div className="scroll-sidebar h-full flex flex-column">
         <div className="sidebar-brand-box-custom p-4">
-          <div className="d-flex align-items-center gap-3 sidebar-brand-logo-wrap">
+          <div className="flex items-center gap-3 sidebar-brand-logo-wrap">
             <img src="/assets/icons/PUSlogo.png" alt="Logo KKPUS" className="sidebar-brand-logo" />
-            <div className="d-flex flex-column sidebar-brand-text">
-              <span className="fw-bold text-white fs-15">BACKOFFICE</span>
+            <div className="flex flex-col sidebar-brand-text">
+              <span className="font-bold text-white text-[0.9375rem]">BACKOFFICE</span>
               <span className="sidebar-brand-subtitle">PUS System</span>
             </div>
           </div>
@@ -336,16 +336,16 @@ export const SidebarNav = ({
         </nav>
 
         {!isMobile && user && (
-          <div className="mt-auto p-4 border-top bg-light">
-            <div className="d-flex align-items-center gap-3">
-              <div className="rounded-circle bg-white border d-flex align-items-center justify-content-center shadow-sm sidebar-user-avatar">
-                <FaUserShield size={24} className="text-muted" aria-hidden="true" />
+          <div className="mt-auto p-4 border-t border-neutral-200 bg-neutral-100">
+            <div className="flex items-center gap-3">
+              <div className="rounded-full bg-white border flex items-center justify-center shadow-sm sidebar-user-avatar">
+                <FaUserShield size={24} className="text-neutral-500" aria-hidden="true" />
               </div>
-              <div className="d-flex flex-column min-w-0">
-                <span className="fw-bold text-dark text-truncate sidebar-user-name">
+              <div className="flex flex-col min-w-0">
+                <span className="font-bold text-neutral-900 truncate sidebar-user-name">
                   {user.full_name || "Pengguna"}
                 </span>
-                <span className="text-muted text-truncate sidebar-user-role">
+                <span className="text-neutral-500 truncate sidebar-user-role">
                   {user.roles ? (Array.isArray(user.roles) ? user.roles.join(", ") : user.roles) : "Pengguna"}
                 </span>
               </div>

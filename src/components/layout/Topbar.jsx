@@ -39,13 +39,13 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
       <div className="topbar-stars" aria-hidden="true" style={{ overflow: "hidden" }} />
       <div className="header-masjid-bg" aria-hidden="true" />
       <nav
-        className="navbar top-navbar navbar-expand-md navbar-dark px-2 px-sm-3 px-md-4 h-100"
+        className="px-2 sm:px-3 md:px-4 h-full"
         role="navigation"
         aria-label="Admin Panel"
         style={{ position: "relative", zIndex: 10, overflow: "visible" }}
       >
-        <div className="container-fluid">
-          <div className="navbar-header d-flex align-items-center gap-2 gap-sm-3">
+        <div className="max-w-full w-full">
+          <div className="flex items-center gap-2 sm:gap-3">
             {!isDesktop && (
               <SidebarToggleButton
                 sidebarShown={isSidebarShown}
@@ -54,16 +54,16 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
             )}
             <button
               type="button"
-              className="navbar-brand d-flex align-items-center btn btn-link p-0 border-0 text-decoration-none shadow-none header-brand-btn"
+              className="flex items-center p-0 border-none bg-transparent shadow-none header-brand-btn"
               onClick={() => handleNav("dashboard")}
               aria-label="Beranda"
               title="Kembali ke Dashboard"
             >
-              <div className="header-logo-container d-flex align-items-center justify-content-center" style={{ maxWidth: "160px" }}>
-                <span className="text-xl font-bold text-white text-truncate">KKPU Admin Portal</span>
+              <div className="header-logo-container flex items-center justify-center" style={{ maxWidth: "160px" }}>
+                <span className="text-xl font-bold text-white truncate">KKPU Admin Portal</span>
               </div>
-              <div className="d-flex flex-column ms-2 text-start header-logo-wrap">
-                <span className="text-sm text-white-700">Paguyuban Usaha Sukses</span>
+              <div className="flex flex-col ms-2 text-start header-logo-wrap">
+                <span className="text-sm text-neutral-400">Paguyuban Usaha Sukses</span>
               </div>
             </button>
           </div>
@@ -126,9 +126,9 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
             </nav>
           )}
 
-          <div className="d-flex justify-content-end align-items-center gap-2 gap-sm-3 ms-auto" style={{ zIndex: 10 }}>
-            <ul className="d-flex align-items-center flex-row list-unstyled mb-0 gap-2 gap-sm-3">
-              <li className="nav-item">
+          <div className="flex justify-end items-center gap-2 sm:gap-3 ms-auto" style={{ zIndex: 10 }}>
+            <ul className="flex items-center list-none mb-0 gap-2 sm:gap-3">
+              <li>
                 <NotificationDropdown user={user} />
               </li>
 
@@ -139,7 +139,7 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
               <li className="nav-item position-relative">
                 <button
                   type="button"
-                  className="btn btn-link p-0 border-0 d-flex align-items-center gap-2 text-white text-decoration-none shadow-none"
+                  className="p-0 border-none flex items-center gap-2 text-white shadow-none"
                   onClick={() => {
                     setUserMenuOpen((prev) => !prev);
                     if (!userMenuOpen) {
@@ -154,21 +154,21 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
               aria-label="Menu pengguna"
                   title="Menu pengguna"
                 >
-                  <div className="topbar-avatar rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0">
+                  <div className="topbar-avatar rounded-full flex items-center justify-center text-white shrink-0">
                     <UserCircle size={22} weight="bold" color="#ffffff" style={{ color: "#ffffff", display: "block" }} aria-hidden="true" />
                   </div>
-                  <div className="d-none d-md-flex flex-column text-start" style={{ maxWidth: "160px" }}>
-                    <span className="small fw-bold text-white text-truncate leading-none">
+                  <div className="hidden md:flex flex-col text-start" style={{ maxWidth: "160px" }}>
+                    <span className="text-xs font-bold text-white truncate leading-none">
                       {user?.full_name || "Pengguna"}
                     </span>
-                    <span className="text-white-50 small text-truncate mt-1">
+                    <span className="text-neutral-400 text-xs truncate mt-1">
                       {user?.roles ? (Array.isArray(user.roles) ? user.roles.join(", ") : user.roles) : "Pengguna"}
                     </span>
                   </div>
                 </button>
 
                 {userMenuOpen && (
-                  <div id="account-dropdown" className="topbar-user-menu shadow-lg rounded-3 border-0 bg-white mt-2"
+                  <div id="account-dropdown" className="topbar-user-menu shadow-lg rounded-xl border-none bg-white mt-2"
                     role="menu"
                   tabIndex={0}
                     style={{
@@ -198,11 +198,11 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
                       }
                     }}
                   >
-                    <div className="px-3 py-2 border-bottom">
-                      <div className="fw-bold text-dark small text-truncate">
+                    <div className="px-3 py-2 border-b border-neutral-200">
+                      <div className="font-bold text-neutral-900 text-xs truncate">
                         {user?.full_name || "Pengguna"}
                       </div>
-                      <div className="text-muted small text-truncate">
+                      <div className="text-neutral-500 text-xs truncate">
                         {user?.roles ? (Array.isArray(user.roles) ? user.roles.join(", ") : user.roles) : "Pengguna"}
                       </div>
                     </div>
@@ -210,25 +210,25 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
                       type="button"
                       role="menuitem"
                       tabIndex={-1}
-                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 border-0"
+                      className="flex items-center gap-2 py-2 px-3 border-none hover:bg-neutral-100 transition-colors"
                       onClick={toggleTheme}
  aria-label="Toggle dark/light theme"
                     >
                       {theme === "dark"
                         ? <Sun size={16} weight="bold" aria-hidden="true" />
                         : <Moon size={16} weight="bold" aria-hidden="true" />}
-                      <span className="small fw-semibold">
+                      <span className="text-xs font-semibold">
                         {theme === "dark" ? "Mode Terang" : "Mode Gelap"}
                       </span>
                     </button>
-                    <div className="dropdown-divider my-1" />
-                    <div className="px-3 py-2 d-none d-md-block">
+                    <hr className="border-b border-neutral-200 my-1" />
+                    <div className="px-3 py-2 hidden md:block">
                       <div className="relative">
                         <input
   type="text"
   id="global-search"
   placeholder="Cari..."
-  className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+  className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/60 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400"
   aria-label="Pencarian global"
 />
 
@@ -236,17 +236,17 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
                         <kbd className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] text-white/60 bg-white/10 px-1.5 py-0.5 rounded">Ctrl K</kbd>
                       </div>
                     </div>
-                    <div className="dropdown-divider my-1" />
+                    <hr className="border-b border-neutral-200 my-1" />
                     <button
                       type="button"
                       role="menuitem"
                       tabIndex={-1}
-                      className="dropdown-item d-flex align-items-center gap-2 py-2 px-3 border-0 text-danger"
+                      className="flex items-center gap-2 py-2 px-3 border-none text-red-600 hover:bg-neutral-100 transition-colors"
                       onClick={logout}
                     aria-label="Keluar"
                     >
                       <SignOut size={16} weight="bold" aria-hidden="true" />
-                      <span className="small fw-semibold">Keluar</span>
+                      <span className="text-xs font-semibold">Keluar</span>
                     </button>
                   </div>
                 )}

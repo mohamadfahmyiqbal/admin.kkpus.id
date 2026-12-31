@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback } from "react";
-import { Card, Button, Form } from "react-bootstrap";
 import { MagnifyingGlass, ArrowClockwise } from "phosphor-react";
 import tabunganService from "../../../utils/api/UTabungan";
 import TransactionTable from "../../../components/ui/TransactionTable";
@@ -76,49 +75,49 @@ const TabunganTransactionsTab = () => {
     .includes("bendahara");
 
   return (
-    <Card className="border-0 shadow-sm rounded-4 overflow-hidden mt-3">
-      <div className="table-filter-bar px-3 px-md-4 py-3">
-        <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 gap-sm-3">
-          <div className="search-input-group d-flex align-items-center bg-light px-3 py-2 rounded-3 flex-grow-1" style={{ maxWidth: "360px" }}>
-            <MagnifyingGlass className="search-icon text-muted me-2" size={18} aria-hidden="true" />
-            <Form.Control aria-label="Filter Cari anggota"
+    <div className="shadow-sm border border-neutral-200 rounded-xl overflow-hidden border-separate mt-3">
+      <div className="table-filter-bar px-3 md:px-4 py-3">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 sm:gap-3">
+          <div className="search-input-group flex items-center bg-surface-50 px-3 py-2 rounded-xl flex-grow-1" style={{ maxWidth: "360px" }}>
+            <MagnifyingGlass className="search-icon text-neutral-500 mr-2" size={18} aria-hidden="true" />
+            <input
+              aria-label="Filter Cari anggota"
               type="text"
               placeholder="Cari anggota..."
-              className="rounded-3 shadow-none border-0 bg-transparent p-0"
+              className="rounded-xl border-none bg-transparent p-0 px-0 focus:ring-0 outline-none flex-1"
               value={searchFilters.member}
               onChange={(e) => handleSearchChange("member", e.target.value)}
             />
           </div>
-          <div className="d-flex gap-2">
-            <Button
-              variant="light"
-              className="rounded-3 border-0 bg-light d-inline-flex align-items-center gap-1 gap-sm-2 text-muted fw-medium small px-3 py-2"
+          <div className="flex gap-2">
+            <button
+              type="button"
               onClick={fetchTransactions}
+              className="rounded-xl border border-neutral-200 bg-surface-50 text-neutral-500 font-medium text-xs px-3 py-2 inline-flex items-center gap-1 sm:gap-2 transition-colors hover:bg-neutral-100"
             >
-              <ArrowClockwise size={16} aria-hidden="true" /> <span>Refresh</span>
-            </Button>
+              <ArrowClockwise size={16} aria-hidden="true" />
+              <span>Refresh</span>
+            </button>
           </div>
         </div>
       </div>
 
-      <Card.Body className="p-0">
-        <div className="px-3 px-md-4 pt-3 mb-0">
-          <h5 className="mb-3 text-dark fw-bold fs-6 fs-md-5">
-            Persetujuan & Riwayat Pencairan
-          </h5>
-          <TransactionTable
-            transactions={transactions}
-            loading={loading}
-            formatRupiah={formatRupiah}
-            pagination={pagination}
-            onPageChange={setPage}
-            onSearchChange={handleSearchChange}
-            searchFilters={searchFilters}
-            onApprove={handleApprove}
-            onView={handleView}
-          />
-        </div>
-      </Card.Body>
+      <div className="p-0 md:px-4 pt-3">
+        <h5 className="mb-3 text-neutral-900 font-bold text-xs text-base">
+          Persetujuan & Riwayat Pencairan
+        </h5>
+        <TransactionTable
+          transactions={transactions}
+          loading={loading}
+          formatRupiah={formatRupiah}
+          pagination={pagination}
+          onPageChange={setPage}
+          onSearchChange={handleSearchChange}
+          searchFilters={searchFilters}
+          onApprove={handleApprove}
+          onView={handleView}
+        />
+      </div>
 
       <WithdrawalApprovalModal
         show={showApprovalModal}
@@ -136,7 +135,7 @@ const TabunganTransactionsTab = () => {
         transaction={selectedTx}
         formatRupiah={formatRupiah}
       />
-    </Card>
+    </div>
   );
 };
 

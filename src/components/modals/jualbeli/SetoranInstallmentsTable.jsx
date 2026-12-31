@@ -1,5 +1,3 @@
-
-import { Table, Form, Badge, Button, Spinner } from "react-bootstrap";
 import { Eye, Receipt } from "phosphor-react";
 import { formatDate } from "./SetoranInvoiceModal";
 
@@ -14,70 +12,67 @@ const SetoranInstallmentsTable = ({
   onVerify,
 }) => {
   return (
-    <div className="table-responsive mt-3 jb-table-wrapper border rounded-3">
-      <Table className="custom-table-admin align-middle mb-0" borderless hover>
-        <caption className="visually-hidden">Daftar cicilan setoran jual beli — nomor, tanggal jatuh tempo, nominal, status, bukti, dan aksi</caption>
-        <thead className="bg-light">
+    <div className="overflow-x-auto mt-3 border border-neutral-200 rounded-xl bg-white jb-table-wrapper">
+      <table className="w-full text-sm border-collapse">
+        <caption className="sr-only">Daftar cicilan setoran jual beli — nomor, tanggal jatuh tempo, nominal, status, bukti, dan aksi</caption>
+        <thead className="bg-surface-100">
           <tr>
-            <th className="py-3 px-3 text-muted fw-bold small">
+            <th className="px-3 py-3 text-left text-xs font-bold text-neutral-500">
               Periode
-              <Form.Control aria-label="Filter Cari"
-                size="sm"
+              <input
+                aria-label="Filter Cari"
                 type="text"
                 placeholder="Cari..."
-                className="mt-2 text-xs"
+                className="block w-full mt-2 text-xs rounded border border-neutral-300 bg-white px-2 py-1.5 text-neutral-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                 value={filters.periode}
                 onChange={(e) => onFilterChange(e, "periode")}
               />
             </th>
-            <th className="py-3 px-3 text-muted fw-bold small">
+            <th className="px-3 py-3 text-left text-xs font-bold text-neutral-500">
               Tanggal Setor
-              <Form.Control aria-label="Filter Cari"
-                size="sm"
+              <input
+                aria-label="Filter Cari"
                 type="text"
                 placeholder="Cari..."
-                className="mt-2 text-xs"
+                className="block w-full mt-2 text-xs rounded border border-neutral-300 bg-white px-2 py-1.5 text-neutral-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                 value={filters.tanggal}
                 onChange={(e) => onFilterChange(e, "tanggal")}
               />
             </th>
-            <th className="py-3 px-3 text-muted fw-bold small">
+            <th className="px-3 py-3 text-left text-xs font-bold text-neutral-500">
               Nama Setoran
-              <Form.Control aria-label="Filter Cari"
-                size="sm"
+              <input
+                aria-label="Filter Cari"
                 type="text"
                 placeholder="Cari..."
-                className="mt-2 text-xs"
+                className="block w-full mt-2 text-xs rounded border border-neutral-300 bg-white px-2 py-1.5 text-neutral-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                 value={filters.nama}
                 onChange={(e) => onFilterChange(e, "nama")}
               />
             </th>
-            <th className="py-3 px-3 text-muted fw-bold small text-end">
-              <div className="text-end">Jumlah</div>
-              <Form.Control aria-label="Filter Cari"
-                size="sm"
+            <th className="px-3 py-3 text-right text-xs font-bold text-neutral-500">
+              <div className="text-right">Jumlah</div>
+              <input
+                aria-label="Filter Cari"
                 type="text"
                 placeholder="Cari..."
-                className="mt-2 text-xs"
+                className="block w-full mt-2 text-xs rounded border border-neutral-300 bg-white px-2 py-1.5 text-neutral-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                 value={filters.jumlah}
                 onChange={(e) => onFilterChange(e, "jumlah")}
               />
             </th>
-            <th className="py-3 px-3 text-muted fw-bold small text-center">
+            <th className="px-3 py-3 text-center text-xs font-bold text-neutral-500">
               <div className="text-center">Status</div>
-              <Form.Control aria-label="Filter Cari"
-                size="sm"
+              <input
+                aria-label="Filter Cari"
                 type="text"
                 placeholder="Cari..."
-                className="mt-2 text-xs"
+                className="block w-full mt-2 text-xs rounded border border-neutral-300 bg-white px-2 py-1.5 text-neutral-900 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
                 value={filters.status}
                 onChange={(e) => onFilterChange(e, "status")}
               />
             </th>
-            <th
-              className="py-3 px-3 text-muted fw-bold small text-center"
-              style={{ verticalAlign: "top" }}
-            >
+            <th className="px-3 py-3 text-center align-top text-xs font-bold text-neutral-500">
               <div className="text-center">Aksi</div>
             </th>
           </tr>
@@ -85,24 +80,26 @@ const SetoranInstallmentsTable = ({
         <tbody>
           {loading ? (
             <tr>
-              <td colSpan="6" className="text-center py-5">
-                <Spinner
-                  animation="border"
-                  variant="success"
-                  size="sm"
-                  className="mb-2"
-                />
-                <p className="text-muted small mb-0">
-                  Memuat data setoran...
-                </p>
+              <td colSpan={6} className="text-center py-5">
+                <div className="flex flex-col items-center">
+                  <span
+                    className="animate-spin inline-block h-5 w-5 border-2 border-success rounded-full mb-2"
+                    aria-hidden="true"
+                  />
+                  <p className="text-neutral-500 text-xs mb-0">
+                    Memuat data setoran...
+                  </p>
+                </div>
               </td>
             </tr>
           ) : installments.length === 0 ? (
             <tr>
-              <td colSpan="6" className="text-center py-4 text-muted small">
-                <div className="d-flex flex-column align-items-center">
+              <td colSpan={6} className="text-center py-4 text-neutral-500 text-xs">
+                <div className="flex flex-col items-center">
                   <Eye size={24} className="mb-2 opacity-50" aria-hidden="true" />
-                  Belum ada data setoran yang cocok.
+                  <p className="mb-0">
+                    Belum ada data setoran yang cocok.
+                  </p>
                 </div>
               </td>
             </tr>
@@ -112,56 +109,45 @@ const SetoranInstallmentsTable = ({
                 item.status === "PAID" || item.status === "COMPLETED";
               const isPendingVerification =
                 item.status === "PENDING_VERIFICATION";
+              const badgeVariant = isPaid
+                ? "success"
+                : isPendingVerification
+                ? "info"
+                : "warning";
 
               return (
-                <tr key={item.id || idx} className="border-bottom">
-                  <td className="py-3 px-3 small">
+                <tr
+                  key={item.id || idx}
+                  className="border-b border-neutral-200 hover:bg-neutral-50"
+                >
+                  <td className="px-3 py-3 text-left text-xs">
                     Bulan {item.installment_number || idx + 1}
                   </td>
-                  <td className="py-3 px-3 small">
+                  <td className="px-3 py-3 text-left text-xs">
                     {formatDate(item.payment_date)}
                   </td>
-                  <td className="py-3 px-3 small">
+                  <td className="px-3 py-3 text-left text-xs">
                     {item.description ||
                       `Setoran ${item.installment_number || idx + 1}`}
                   </td>
-                  <td className="py-3 px-3 small text-end fw-bold">
+                  <td className="px-3 py-3 text-right text-xs font-bold">
                     {formatRp ? formatRp(item.amount) : item.amount}
                   </td>
-                  <td className="py-3 px-3 text-center">
-                    <Badge
-                      bg={
-                        isPaid
-                          ? "success"
-                          : isPendingVerification
-                          ? "info"
-                          : "warning"
-                      }
-                      className={`px-2 py-1 bg-opacity-10 text-${
-                        isPaid
-                          ? "success"
-                          : isPendingVerification
-                          ? "primary"
-                          : "warning"
-                      } border border-${
-                        isPaid
-                          ? "success"
-                          : isPendingVerification
-                          ? "primary"
-                          : "warning"
-                      } border-opacity-25`}
+                  <td className="px-3 py-3 text-center">
+                    <span
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border border-opacity-25 bg-${badgeVariant} bg-opacity-10 text-${badgeVariant} border-${badgeVariant} border-opacity-25`}
                     >
                       {isPendingVerification
                         ? "Menunggu Verifikasi"
                         : item.status || "PENDING"}
-                    </Badge>
+                    </span>
                   </td>
-                  <td className="py-3 px-3 text-center">
-                    <div className="d-flex justify-content-center gap-1">
+                  <td className="px-3 py-3 text-center">
+                    <div className="flex items-center justify-center gap-1">
                       {isPendingVerification && (
-                        <Button
-                          variant="warning"
-                          size="sm"
+                        <button
+                          type="button"
+                          className="rounded-full px-2 py-1 text-xs font-bold border border-warning text-warning hover:bg-warning/50 transition-colors"
                           onClick={() =>
                             onVerify({
                               id: item.transaction_id,
@@ -180,19 +166,17 @@ const SetoranInstallmentsTable = ({
                               created_at: item.payment_date,
                             })
                           }
-                          className="d-inline-flex align-items-center rounded-pill px-2 py-1 text-xs fw-bold"
                         >
                           Verifikasi
-                        </Button>
+                        </button>
                       )}
-                      <Button
-                        variant="outline-primary"
-                        size="sm"
+                      <button
+                        type="button"
+                        className="rounded-full px-3 py-1 text-xs border border-neutral-300 text-neutral-600 hover:bg-neutral-50 transition-colors"
                         onClick={() => onViewInvoice(item)}
-                        className="d-inline-flex align-items-center rounded-pill px-3"
                       >
-                        <Receipt size={16} className="me-1" aria-hidden="true" /> Invoice
-                      </Button>
+                        <Receipt size={16} className="mr-1" aria-hidden="true" /> Invoice
+                      </button>
                     </div>
                   </td>
                 </tr>
@@ -200,7 +184,7 @@ const SetoranInstallmentsTable = ({
             })
           )}
         </tbody>
-      </Table>
+      </table>
     </div>
   );
 };

@@ -1,4 +1,3 @@
-import { Card } from "react-bootstrap";
 import { ProtectedImage } from "../../../components/ui/ProtectedImage";
 import { ProtectedFileLink } from "../../../components/ui/ProtectedFileLink";
 
@@ -7,13 +6,13 @@ const FALLBACK_DOC_IMAGE = "https://placehold.co/400x300?text=File+Bukan+Gambar"
 const TerminationReasonSection = ({ reason, supportingDocumentPath }) => {
   return (
     <>
-      <h6 className="fw-bold mb-3 text-dark mt-4">2. Alasan Berhenti</h6>
-      <Card className="border-0 shadow-sm rounded-4 p-4 mb-4" style={{ borderColor: "#f1f5f9" }}>
-        <p className="text-dark fw-medium mb-4">{reason || "Tidak ada alasan yang diberikan."}</p>
+      <h6 className="font-bold mb-3 mt-4 text-neutral-900">2. Alasan Berhenti</h6>
+      <div className="border rounded-xl shadow-sm p-4 mb-4 bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700">
+        <p className="text-neutral-900 font-medium mb-4">{reason || "Tidak ada alasan yang diberikan."}</p>
         {supportingDocumentPath && (
-          <div className="border-top pt-3">
-            <h6 className="fw-bold mb-3 text-dark">Dokumen Pendukung</h6>
-            <div className="text-center p-3 border rounded-3 bg-light shadow-sm d-inline-block">
+          <div className="border-t pt-3 border-neutral-200 dark:border-neutral-700">
+            <h6 className="font-bold mb-3 mt-4 text-neutral-900">Dokumen Pendukung</h6>
+            <div className="text-center p-3 rounded-3 bg-neutral-100 dark:bg-neutral-900 shadow-sm d-inline-block">
               <ProtectedImage
                 path={supportingDocumentPath}
                 fallback={FALLBACK_DOC_IMAGE}
@@ -24,7 +23,7 @@ const TerminationReasonSection = ({ reason, supportingDocumentPath }) => {
               <div className="mt-2">
                 <ProtectedFileLink
                   path={supportingDocumentPath}
-                  className="btn btn-sm btn-outline-primary"
+                  className="px-3 py-1 rounded font-medium text-neutral-700 dark:text-neutral-300 transition-colors border border-neutral-300 dark:border-neutral-600 hover:bg-neutral-200 dark:hover:bg-neutral-700 cursor-pointer"
                 >
                   Lihat Dokumen
                 </ProtectedFileLink>
@@ -32,7 +31,7 @@ const TerminationReasonSection = ({ reason, supportingDocumentPath }) => {
             </div>
           </div>
         )}
-      </Card>
+      </div>
     </>
   );
 };

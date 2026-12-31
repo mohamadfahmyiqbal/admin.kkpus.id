@@ -1,7 +1,7 @@
 // PATH: src/pages/dashboard/Dashboard.jsx
 import { useState, useEffect } from "react";
 import { encodePageToken } from "../../utils/helpers";
-import { Row, Col, Alert } from "react-bootstrap";
+
 import { useNavigate } from "react-router-dom";
 
 import DashboardHeader from "./components/DashboardHeader";
@@ -61,15 +61,26 @@ const Dashboard = () => {
 
         <DashboardStats stats={statsList} loading={loading} />
 
-        {error && (
-          <Alert variant="danger" className="d-flex justify-content-between align-items-center" role="alert" aria-live="assertive">
+    {error && (
+        <div className="dashboard-error-banner flex justify-between items-center" role="alert" aria-live="assertive">
+          <div className="flex items-center gap-2">
+            <span className="text-red-600" aria-hidden="true">⚠</span>
             <span>{error}</span>
-            <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => fetchData()}>Coba Lagi</button>
-          </Alert>
-        )}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              className="text-xs bg-emerald-600 text-white px-3 py-1.5 rounded-md hover:bg-emerald-700 transition-colors"
+              onClick={() => fetchData()}
+            >
+              Coba Lagi
+            </button>
+          </div>
+        </div>
+    )}
 
-      <Row>
-        <Col xl={8} lg={12} className="mb-4">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="col-span-1 lg:col-span-8 mb-4">
           <DashboardApprovalQueue
             activeTab={activeTab}
             setActiveTab={setActiveTab}
@@ -84,15 +95,15 @@ const Dashboard = () => {
             handleInvestasiReviewClick={modalState.handleInvestasiReviewClick}
             onSeeAll={handleQuickNav}
           />
-        </Col>
+        </div>
 
-        <Col xl={4} lg={12} className="mb-4">
+        <div className="col-span-1 lg:col-span-4 mb-4">
           <DashboardNotificationsCard
             notifications={notifications}
             onOpenNotifications={() => handleQuickNav("notificationPage")}
           />
-        </Col>
-      </Row>
+        </div>
+      </div>
 
       <DashboardApprovalModals modalState={modalState} fetchData={fetchData} />
       </main>

@@ -1,5 +1,3 @@
-
-import { Form } from "react-bootstrap";
 import { Info } from "phosphor-react";
 
 const JualBeliActionForm = ({
@@ -19,82 +17,61 @@ const JualBeliActionForm = ({
       {isTreasurer && (
         <>
           {!isPelunasan && (
-            <Form.Group className="mb-4">
-              <Form.Label htmlFor="operational-cost" className="small fw-bold text-muted mb-2">
+            <div className="mb-4">
+              <label htmlFor="operational-cost" className="block text-xs font-bold text-neutral-500 mb-2">
                 Input Biaya Operasional
-              </Form.Label>
-              <div className="input-group input-group-merge rounded-3 overflow-hidden border border-light focus-ring-primary transition-all">
-                <span className="input-group-text bg-light border-0 text-muted fw-bold">
-                  Rp
-                </span>
-                <Form.Control aria-label="Filter 0 (Gunakan '-' untuk pengurang)"
-                  type="text"
-                  placeholder="0 (Gunakan '-' untuk pengurang)"
-                  className="border-0 shadow-none bg-white py-2"
-                  value={
-                    operationalCost
-                      ? new Intl.NumberFormat("id-ID").format(operationalCost)
-                      : operationalCost === "-"
-                      ? "-"
-                      : ""
-                  }
-                  onChange={(e) =>
-                    setOperationalCost(
-                      e.target.value
-                        .replace(/[^\d-]/g, "")
-                        .replace(/(?!^)-/g, "")
-                    )
-                  }
+              </label>
+              <div className="rounded-xl overflow-hidden border border-neutral-200 focus-within:ring-2 focus-within:ring-blue-500 transition-all">
+                <input
+                  type="number"
+                  id="operational-cost"
+                  className="block w-full p-2 text-sm border-none bg-transparent focus:ring-0"
+                  value={operationalCost}
+                  onChange={(e) => setOperationalCost(e.target.value)}
+                  aria-label="Biaya operasional"
                 />
               </div>
-            </Form.Group>
+            </div>
           )}
 
           {isPelunasan && (
-            <Form.Group className="mb-4">
-              <Form.Label htmlFor="discount-amount" className="small fw-bold text-muted mb-2">
+            <div className="mb-4">
+              <label htmlFor="discount-amount" className="block text-xs font-bold text-neutral-500 mb-2">
                 Input Diskon Pelunasan
-              </Form.Label>
-              <div className="input-group input-group-merge rounded-3 overflow-hidden border border-light focus-ring-primary transition-all">
-                <span className="input-group-text bg-light border-0 text-muted fw-bold">
-                  Rp
-                </span>
-                <Form.Control aria-label="Filter 0"
-                  type="text"
-                  placeholder="0"
-                  className="border-0 shadow-none bg-white py-2"
-                  value={
-                    discount
-                      ? new Intl.NumberFormat("id-ID").format(discount)
-                      : ""
-                  }
-                  onChange={(e) =>
-                    setDiscount(e.target.value.replace(/[^\d]/g, ""))
-                  }
+              </label>
+              <div className="rounded-xl overflow-hidden border border-neutral-200 focus-within:ring-2 focus-within:ring-blue-500 transition-all">
+                <input
+                  type="number"
+                  id="discount-amount"
+                  className="block w-full p-2 text-sm border-none bg-transparent focus:ring-0"
+                  value={discount}
+                  onChange={(e) => setDiscount(e.target.value)}
+                  aria-label="Diskon pelunasan"
                 />
               </div>
-              <Form.Text className="text-muted mt-2 d-flex align-items-center gap-1">
+              <p className="text-neutral-500 text-xs mt-1 flex items-center gap-1">
                 <Info size={14} aria-hidden="true" /> Diskon ini akan mengurangi total pembayaran pelunasan.
-              </Form.Text>
-            </Form.Group>
+              </p>
+            </div>
           )}
         </>
       )}
 
-      <Form.Group>
-        <Form.Label htmlFor="jualbeli-note" className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
+      <div>
+        <label
+          htmlFor="jualbeli-note"
+          className="text-xs font-bold text-neutral-500 mb-2 block flex items-center gap-1"
+        >
           Catatan (Opsional)
-        </Form.Label>
-        <Form.Control aria-label="Filter Tambahkan catatan persetujuan di sini"
-          as="textarea"
-          rows={3}
-          placeholder="Tambahkan catatan persetujuan di sini..."
-          className="rounded-3 border-light shadow-none bg-light focus-bg-white transition-all p-3 text-sm"
+        </label>
+        <input
+          id="jualbeli-note"
+          aria-label="Tambahkan catatan persetujuan di sini"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          style={{ resize: "none" }}
+          className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 transition-all p-2 text-sm"
         />
-      </Form.Group>
+      </div>
     </div>
   );
 };

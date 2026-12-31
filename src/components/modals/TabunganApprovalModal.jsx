@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import { Modal, Button, Form, Spinner, Badge, ListGroup } from "react-bootstrap";
 import { User, Coins, Calendar, Check, X, WarningCircle } from "phosphor-react";
 import Swal from "sweetalert2";
 import approvalService from "../../utils/api/UApproval";
 import ApprovalPlaceholder from "../ui/ApprovalPlaceholder";
+import TailwindModal from "../ui/TailwindModal";
 
 const TabunganApprovalModal = ({
   show,
@@ -177,138 +177,118 @@ const TabunganApprovalModal = ({
   };
 
   return (
-    <Modal
-      show={show}
-      onHide={onHide}
-      centered
-      size="md"
-      contentClassName="border-0 rounded-4 shadow-xl"
-    >
-      <Modal.Header closeButton className="border-0 px-4 pt-4 pb-2">
-        <Modal.Title className="fw-bold text-dark d-flex align-items-center gap-3">
-          <div className="bg-warning bg-opacity-10 p-2 rounded-3 d-flex">
-            <Coins size={24} className="text-warning" weight="fill" aria-hidden="true" />
+    <TailwindModal show={show} onHide={onHide} size="md" className="rounded-xl shadow-lg">
+      <div className="px-4 pt-4 pb-2 flex justify-between items-center">
+        <div className="flex items-center gap-3 font-bold text-neutral-900">
+          <div className="bg-warning/10 p-2 rounded-xl flex items-center justify-center text-warning">
+            <Coins size={24} weight="fill" aria-hidden="true" />
           </div>
           Persetujuan Tabungan
-        </Modal.Title>
-      </Modal.Header>
-
-      <Modal.Body className="pt-3 px-4 pb-4">
-        <div
-          className="bg-gradient bg-warning bg-opacity-10 p-4 rounded-4 mb-4 position-relative overflow-hidden"
-          style={{ border: "1px solid rgba(255, 193, 7, 0.15)" }}
+        </div>
+        <button
+          type="button"
+          onClick={onHide}
+          className="p-2 rounded-md text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600 transition-colors"
+          aria-label="Tutup"
         >
-          <div className="position-relative z-1 text-center">
+          <X size={20} weight="fill" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div className="px-4 pt-3 pb-4">
+        <div className="bg-warning/10 p-4 rounded-xl mb-4 relative overflow-hidden border border-warning/20">
+          <div className="relative z-10 text-center">
             <p
-              className="text-warning small mb-1 text-uppercase fw-bold"
-              style={{ letterSpacing: "1px", opacity: 0.8 }}
+              className="text-warning text-xs uppercase font-bold opacity-80 mb-1 tracking-[1px]"
             >
               Target Tabungan
             </p>
-            <h2 className="fw-bolder text-warning mb-0" style={{ letterSpacing: "-0.5px" }}>
+            <h2 className="text-headline-md font-black text-warning mb-0 tracking-[-0.5px]">
               {formatAmount(transaction.target_amount || transaction.amount_requested)}
             </h2>
           </div>
           <Coins
             size={100}
-            className="position-absolute text-warning"
-            style={{
-              right: -15,
-              bottom: -15,
-              opacity: 0.05,
-              transform: "rotate(-10deg)",
-            }}
-            weight="fill" aria-hidden="true" />
+            className="absolute right-[-15px] bottom-[-15px] text-warning/5 rotate-[-10deg]"
+            weight="fill"
+            aria-hidden="true"
+          />
         </div>
 
         <div className="mb-4">
-          <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-            <WarningCircle size={18} className="text-muted" aria-hidden="true" />
+          <h6 className="text-body-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <WarningCircle size={18} className="text-neutral-500" aria-hidden="true" />
             Informasi Pengajuan
           </h6>
-          <ListGroup
-            variant="flush"
-            className="border rounded-4 overflow-hidden bg-white shadow-sm"
-            style={{ borderColor: "#f1f5f9" }}
-          >
-            <ListGroup.Item className="px-4 py-3 d-flex justify-content-between align-items-center border-bottom border-light bg-transparent">
-              <div className="d-flex align-items-center gap-3">
-                <div
-                  className="bg-light p-2 rounded-circle text-secondary d-flex align-items-center justify-content-center"
-                  style={{ width: "36px", height: "36px" }}
-                >
+          <div className="border border-neutral-200 rounded-xl overflow-hidden bg-white shadow-sm">
+            <div className="px-4 py-3 flex justify-between items-center border-b border-neutral-200 bg-transparent">
+              <div className="flex items-center gap-3">
+                <div className="bg-neutral-100 p-2 rounded-full w-[36px] h-[36px] flex items-center justify-center text-neutral-500">
                   <User size={18} weight="fill" aria-hidden="true" />
                 </div>
-                <span className="text-muted small fw-medium">Nama Anggota</span>
+                <span className="text-neutral-500 text-sm font-medium">Nama Anggota</span>
               </div>
-              <div className="text-end">
-                <p className="mb-0 fw-bold text-dark small">
+              <div className="text-right">
+                <p className="mb-0 font-bold text-neutral-900 text-sm">
                   {transaction.member_name || transaction.member || transaction.name}
                 </p>
-                <span className="text-muted">
+                <span className="text-neutral-500 text-sm block">
                   ID: {transaction.member_id?.substring(0, 8) || transaction.id?.substring(0, 8)}
                 </span>
               </div>
-            </ListGroup.Item>
+            </div>
 
-            <ListGroup.Item className="px-4 py-3 d-flex justify-content-between align-items-center border-bottom border-light bg-transparent">
-              <div className="d-flex align-items-center gap-3">
-                <div
-                  className="bg-light p-2 rounded-circle text-secondary d-flex align-items-center justify-content-center"
-                  style={{ width: "36px", height: "36px" }}
-                >
+            <div className="px-4 py-3 flex justify-between items-center border-b border-neutral-200 bg-transparent">
+              <div className="flex items-center gap-3">
+                <div className="bg-neutral-100 p-2 rounded-full w-[36px] h-[36px] flex items-center justify-center text-neutral-500">
                   <Coins size={18} weight="fill" aria-hidden="true" />
                 </div>
-                <span className="text-muted small fw-medium">Kategori Tabungan</span>
+                <span className="text-neutral-500 text-sm font-medium">Kategori Tabungan</span>
               </div>
-              <div className="text-end">
-                <span className="fw-bold text-dark small d-block">
+              <div className="text-right">
+                <span className="font-bold text-neutral-900 text-sm block">
                   {transaction.category || transaction.item || transaction.item_name || "Tidak ada"}
                 </span>
               </div>
-            </ListGroup.Item>
+            </div>
 
-            <ListGroup.Item className="px-4 py-3 d-flex justify-content-between align-items-center bg-transparent border-0">
-              <div className="d-flex align-items-center gap-3">
-                <div
-                  className="bg-light p-2 rounded-circle text-secondary d-flex align-items-center justify-content-center"
-                  style={{ width: "36px", height: "36px" }}
-                >
+            <div className="px-4 py-3 flex justify-between items-center border-none bg-transparent">
+              <div className="flex items-center gap-3">
+                <div className="bg-neutral-100 p-2 rounded-full w-[36px] h-[36px] flex items-center justify-center text-neutral-500">
                   <Calendar size={18} weight="fill" aria-hidden="true" />
                 </div>
-                <span className="text-muted small fw-medium">Durasi Target</span>
+                <span className="text-neutral-500 text-sm font-medium">Durasi Target</span>
               </div>
-              <div className="text-end">
-                <Badge bg="info" className="bg-opacity-10 text-info fw-bold border-0 px-3 py-2 rounded-pill small">
+              <div className="text-right">
+                <span className="bg-info/10 text-info font-bold px-3 py-2 rounded-full text-sm">
                   {transaction.term_months || transaction.tenure || "-"} Bulan
-                </Badge>
-                <span className="text-muted d-block mt-1">
+                </span>
+                <span className="text-neutral-500 text-sm block mt-1">
                   Min. {formatAmount(transaction.min_monthly_deposit || transaction.monthly_installment || 0)}/bln
                 </span>
               </div>
-            </ListGroup.Item>
-          </ListGroup>
+            </div>
+          </div>
         </div>
 
         <div className="mb-4">
-          <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-            <Coins size={18} className="text-muted" aria-hidden="true" />
+          <h6 className="text-body-lg font-bold text-neutral-900 mb-3 flex items-center gap-2">
+            <Coins size={18} className="text-neutral-500" aria-hidden="true" />
             Tindakan Persetujuan
           </h6>
-          <div className="border border-light rounded-4 p-4 bg-white shadow-sm">
+          <div className="border border-neutral-200 rounded-xl bg-white shadow-sm p-4">
             <div className="text-center mb-4">
-              <h6 className="fw-bold text-uppercase text-secondary mb-2" style={{ letterSpacing: "1.5px" }}>
+              <h6 className="text-body-md font-bold text-neutral-500 mb-2 uppercase tracking-[1.5px]">
                 Alur Persetujuan
               </h6>
-              <div className="mx-auto rounded-pill" style={{ width: "40px", height: "3px", background: "#cbd5e1" }} />
+              <div className="mx-auto rounded-full w-[40px] h-[3] bg-neutral-300" />
             </div>
 
-            <div className="position-relative mb-3 mt-2 px-md-3">
+            <div className="relative mb-3 mt-2">
               <div
-                className="position-absolute d-none d-md-block"
-                style={{ top: "28px", left: "10%", right: "10%", height: "2px", background: "#f1f5f9", zIndex: 0 }}
+                className="absolute hidden md:block top-[28px] left-10 right-10 h-[2px] bg-neutral-200 z-0"
               />
-              <div className="d-flex justify-content-between align-items-start position-relative" style={{ zIndex: 1, width: "100%" }}>
+              <div className="relative z-10 w-full flex justify-between items-start">
                 {(transaction?.flow?.steps?.length > 0
                   ? [...transaction.flow.steps].sort((a, b) => a.step_order - b.step_order)
                   : [
@@ -347,10 +327,10 @@ const TabunganApprovalModal = ({
               </div>
             </div>
 
-            <div className="text-center mt-3 pt-3 border-top">
-              <span className="text-muted small fw-medium d-block">
+            <div className="text-center mt-3 pt-3 border-t">
+              <span className="text-neutral-500 text-sm font-medium block">
                 Tahap Saat Ini:{" "}
-                <span className="fw-bold text-primary">
+                <span className="font-bold text-navy-600">
                   {transaction?.currentStep?.step_name || "Menunggu Persetujuan"}
                 </span>
               </span>
@@ -359,59 +339,66 @@ const TabunganApprovalModal = ({
         </div>
 
         {canApprove && (
-          <div className="animate-fade-in border-top pt-4 mt-2">
-            <Form.Group>
-              <Form.Label htmlFor="tabungan-note" className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
-                Catatan (Opsional)
-              </Form.Label>
-              <Form.Control aria-label="Filter Tambahkan catatan persetujuan di sini"
-                as="textarea"
-                rows={3}
-                placeholder="Tambahkan catatan persetujuan di sini..."
-                className="rounded-3 border-light shadow-none bg-light focus-bg-white transition-all p-3 text-sm"
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                style={{ resize: "none" }}
-              />
-            </Form.Group>
+          <div className="animate-fade-in border-t pt-4 mt-2">
+            <label htmlFor="tabungan-note" className="text-sm font-bold text-neutral-500 mb-2 flex items-center gap-1 block">
+              Catatan (Opsional)
+            </label>
+            <textarea
+              id="tabungan-note"
+              aria-label="Tambahkan catatan persetujuan di sini"
+              rows={3}
+              placeholder="Tambahkan catatan persetujuan di sini..."
+              className="block w-full rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-sm focus:ring-2 focus:ring-navy-500 transition-colors resize-none"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
           </div>
         )}
-      </Modal.Body>
+      </div>
 
-      <Modal.Footer className="border-0 px-4 pb-4 pt-1">
-        <div className="w-100 d-flex flex-column flex-md-row gap-2">
+      <div className="px-4 pb-4 pt-1">
+        <div className="w-full flex flex-col md:flex-row gap-2">
           {canApprove ? (
             <>
-              <Button
-                variant="outline-danger"
-                className="flex-grow-1 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center"
+              <button
+                type="button"
                 onClick={handleReject}
                 disabled={loading}
+                className="flex-1 font-bold py-2 rounded-xl flex items-center justify-center gap-2 border border-danger text-danger hover:bg-danger/50 disabled:opacity-60 transition-colors"
               >
-                {loading ? <Spinner size="sm" /> : <><X className="me-2" aria-hidden="true" /> Tolak</>}
-              </Button>
-              <Button
-                variant="success"
-                className="flex-grow-1 fw-bold py-2 rounded-3 d-flex align-items-center justify-content-center border-0 shadow-sm text-white"
+                {loading ? "Memproses..." : (
+                  <>
+                    <X size={18} weight="fill" aria-hidden="true" />
+                    Tolak
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
                 onClick={handleApprove}
                 disabled={loading}
-                style={{ backgroundColor: "#10b981" }}
+                className="flex-1 font-bold py-2 rounded-xl flex items-center justify-center gap-2 bg-success text-white shadow-sm hover:bg-success/90 disabled:opacity-60 transition-colors"
               >
-                {loading ? <Spinner size="sm" /> : <><Check className="me-2" aria-hidden="true" /> Terima & Lanjutkan</>}
-              </Button>
+                {loading ? "Memproses..." : (
+                  <>
+                    <Check size={18} weight="fill" aria-hidden="true" />
+                    Terima & Lanjutkan
+                  </>
+                )}
+              </button>
             </>
           ) : (
-            <Button
-              variant="light"
-              className="w-100 fw-bold py-2 rounded-3 border text-muted transition-all bg-white"
+            <button
+              type="button"
               onClick={onHide}
+              className="w-full font-bold py-2 rounded-xl border border-neutral-200 text-neutral-500 bg-white hover:bg-neutral-50 transition-colors"
             >
               Tutup
-            </Button>
+            </button>
           )}
         </div>
-      </Modal.Footer>
-    </Modal>
+      </div>
+    </TailwindModal>
   );
 };
 

@@ -1,6 +1,4 @@
 import { useState, useCallback } from "react";
-import { Button, Form, Card, Alert } from "react-bootstrap";
-
 const ApprovalActionForm = ({
   transaction,
   onSubmit,
@@ -28,31 +26,46 @@ const ApprovalActionForm = ({
   }, [onSubmit, transaction, formData, onCancel]);
 
   return (
-    <Card className="mb-4">
-      <Card.Body>
-        <Form>
-          <Form.Group controlId="approval-notes">
-            <Form.Label>Catatan Persetujuan</Form.Label>
-            <Form.Control
-              as="textarea"
-              name="notes"
-              value={formData.notes}
-              onChange={handleChange}
-              rows={3}
-            />
-          </Form.Group>
+    <div className="mb-4 border rounded-xl bg-white p-4 shadow-sm">
+      <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }}>
+        <div className="mb-3">
+          <label className="block text-sm font-medium text-neutral-700 mb-1">
+            Catatan Persetujuan
+          </label>
+          <textarea
+            name="notes"
+            value={formData.notes}
+            onChange={handleChange}
+            rows={3}
+            className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 transition-all p-2 text-sm"
+          />
+        </div>
 
-          {error && <Alert variant="danger">{error}</Alert>}
+        {error && (
+          <div className="mb-3 p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-sm">
+            {error}
+          </div>
+        )}
 
-          <Button variant="primary" onClick={handleSubmit} disabled={isLoading}>
+        <div className="flex gap-2">
+          <button
+            type="submit"
+            onClick={handleSubmit}
+            disabled={isLoading}
+            className="bg-blue-600 text-white px-4 py-2 rounded-xl font-medium hover:bg-blue-700 disabled:opacity-60 transition-colors"
+          >
             {isLoading ? "Menyimpan..." : "Simpan"}
-          </Button>
-          <Button variant="secondary" onClick={onCancel} className="ms-2">
+          </button>
+          <button
+            type="button"
+            onClick={onCancel}
+            className="ml-2 px-4 py-2 rounded-xl font-medium text-neutral-700 bg-neutral-100 hover:bg-neutral-200 transition-colors"
+          >
             Batal
-          </Button>
-        </Form>
-      </Card.Body>
-    </Card>
+          </button>
+        </div>
+      </form>
+    </div>
   );
 };
 

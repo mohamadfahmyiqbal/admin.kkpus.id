@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useMemo } from "react";
-import { Modal, Card } from "react-bootstrap";
+import TailwindModal from "../../../../components/ui/TailwindModal";
 import Swal from "sweetalert2";
 import jualBeliService from "../../../../utils/api/UJualBeli";
 import ProgramApprovalModal from "../../../../components/modals/ProgramApprovalModal";
@@ -165,25 +165,25 @@ const ArisanParticipantsModal = ({ batchId, onBack }) => {
   };
 
   return (
-    <Modal
-      show={Boolean(batchId)}
-      onHide={onBack}
-      size="xl"
-      centered
-      enforceFocus={false}
-    >
-      <Modal.Header closeButton className="bg-light border-bottom-0 pb-3">
-        <Modal.Title className="fw-bold text-primary">
-          Daftar Peserta Arisan
-          <div className="text-muted small fw-normal mt-1">
-            Kelola persetujuan, pendaftaran dan nomor urut peserta.
+    <TailwindModal show={Boolean(batchId)} onHide={onBack} size="xl">
+      <div className="px-4 pt-4 bg-neutral-50">
+        <div className="flex items-start gap-3">
+          <div className="flex-shrink-0">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-medium">
+              Daftar Peserta Arisan
+            </span>
           </div>
-        </Modal.Title>
-      </Modal.Header>
+          <div className="flex-1">
+            <div className="text-sm font-semibold text-neutral-900">
+              Kelola persetujuan, pendaftaran dan nomor urut peserta.
+            </div>
+          </div>
+        </div>
+      </div>
 
-      <Modal.Body className="p-4 bg-light">
-        <Card className="border-0 shadow-sm rounded-4">
-          <Card.Body className="p-0">
+      <div className="p-4">
+        <div className="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-hidden">
+          <div className="p-0">
             <ArisanParticipantsTable
               loading={loading}
               filtered={filtered}
@@ -193,8 +193,8 @@ const ArisanParticipantsModal = ({ batchId, onBack }) => {
               onOpenApproval={handleOpenApproval}
               onOpenInstallments={handleOpenInstallments}
             />
-          </Card.Body>
-        </Card>
+          </div>
+        </div>
 
         {/* Modal Approval */}
         <ProgramApprovalModal
@@ -252,8 +252,8 @@ const ArisanParticipantsModal = ({ batchId, onBack }) => {
             fetchParticipants();
           }}
         />
-      </Modal.Body>
-    </Modal>
+      </div>
+    </TailwindModal>
   );
 };
 

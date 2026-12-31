@@ -1,5 +1,4 @@
-import { Table, Badge } from "react-bootstrap";
-import { Eye, CheckCircle } from "phosphor-react";
+import { CheckCircle, Eye } from "phosphor-react";
 import TablePagination from "../../../../components/ui/TablePagination";
 
 export const MemberBillsTable = ({
@@ -12,95 +11,89 @@ export const MemberBillsTable = ({
   onVerifyPayment,
 }) => {
   return (
-    <div className="table-responsive" style={{ minHeight: "350px" }}>
-      <Table hover className="align-middle custom-table-admin">
-        <caption className="visually-hidden">Daftar tagihan dan setoran anggota meliputi periode, tanggal, nama anggota, nama setoran, jumlah, dan status pembayaran</caption>
-        <thead className="table-light">
+    <div className="overflow-x-auto" style={{ minHeight: "350px" }}>
+      <table className="w-full text-sm">
+        <caption className="sr-only">Daftar tagihan dan setoran anggota meliputi periode, tanggal, nama anggota, nama setoran, jumlah, dan status pembayaran</caption>
+        <thead className="bg-surface-50 sticky top-0 z-10">
           <tr>
-            <th scope="col" className="text-secondary fw-semibold text-nowrap">
+            <th className="px-2 py-2 text-neutral-500 text-xs font-medium text-nowrap" scope="col">
               Action
             </th>
-            <th scope="col" className="text-secondary fw-semibold text-nowrap">
+            <th className="px-2 py-2 text-neutral-500 text-xs font-medium text-nowrap" scope="col">
               Periode
             </th>
-            <th scope="col" className="text-secondary fw-semibold text-nowrap">
+            <th className="px-2 py-2 text-neutral-500 text-xs font-medium text-nowrap" scope="col">
               Tanggal
             </th>
-            <th scope="col" className="text-secondary fw-semibold text-nowrap">
+            <th className="px-2 py-2 text-neutral-500 text-xs font-medium text-nowrap" scope="col">
               Nama Anggota
             </th>
-            <th scope="col" className="text-secondary fw-semibold text-nowrap">
+            <th className="px-2 py-2 text-neutral-500 text-xs font-medium text-nowrap" scope="col">
               Nama Setoran
             </th>
-            <th
-              scope="col"
-              className="text-secondary fw-semibold text-nowrap text-end"
-            >
+            <th className="px-2 py-2 text-neutral-500 text-xs font-medium text-nowrap text-end" scope="col">
               Jumlah
             </th>
-            <th
-              scope="col"
-              className="text-secondary fw-semibold text-nowrap text-center"
-            >
+            <th className="px-2 py-2 text-neutral-500 text-xs font-medium text-nowrap text-center" scope="col">
               Status
             </th>
           </tr>
-          <tr>
-            <th />
-            <th>
+          <tr className="bg-surface-50">
+            <th scope="col" />
+            <th scope="col">
               <input
                 type="text"
-                className="form-control form-control-sm shadow-none"
+                className="rounded-xl border border-neutral-200 bg-surface-50 text-xs block w-full p-1 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none"
                 placeholder="Cari..."
                 aria-label="Filter periode"
                 value={search.periode}
                 onChange={(e) => onFilterChange("periode", e.target.value)}
               />
             </th>
-            <th>
+            <th scope="col">
               <input
                 type="text"
-                className="form-control form-control-sm shadow-none"
+                className="rounded-xl border border-neutral-200 bg-surface-50 text-xs block w-full p-1 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none"
                 placeholder="Cari..."
                 aria-label="Filter tanggal"
                 value={search.tanggal}
                 onChange={(e) => onFilterChange("tanggal", e.target.value)}
               />
             </th>
-            <th>
+            <th scope="col">
               <input
                 type="text"
-                className="form-control form-control-sm shadow-none"
+                className="rounded-xl border border-neutral-200 bg-surface-50 text-xs block w-full p-1 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none"
                 placeholder="Cari..."
                 aria-label="Filter nama anggota"
                 value={search.namaAnggota}
                 onChange={(e) => onFilterChange("namaAnggota", e.target.value)}
               />
             </th>
-            <th>
+            <th scope="col">
               <input
                 type="text"
-                className="form-control form-control-sm shadow-none"
+                className="rounded-xl border border-neutral-200 bg-surface-50 text-xs block w-full p-1 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none"
                 placeholder="Cari..."
                 aria-label="Filter nama setoran"
                 value={search.namaSetoran}
                 onChange={(e) => onFilterChange("namaSetoran", e.target.value)}
               />
             </th>
-            <th>
+            <th scope="col">
               <input
                 type="text"
-                className="form-control form-control-sm shadow-none"
+                className="rounded-xl border border-neutral-200 bg-surface-50 text-xs block w-full p-1 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none"
                 placeholder="Cari..."
                 aria-label="Filter jumlah"
                 value={search.jumlah}
                 onChange={(e) => onFilterChange("jumlah", e.target.value)}
               />
             </th>
-            <th>
+            <th scope="col">
               <input
                 type="text"
-                className="form-control form-control-sm shadow-none"
+                className="rounded-xl border border-neutral-200 bg-surface-50 text-xs block w-full p-1 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none"
                 placeholder="Cari..."
                 aria-label="Filter status"
                 value={search.status}
@@ -109,7 +102,7 @@ export const MemberBillsTable = ({
             </th>
           </tr>
         </thead>
-        <tbody className="border-top-0">
+        <tbody className="divide-y divide-neutral-200">
           {bills.length > 0 ? (
             bills.map((b, i) => {
               const pri = b.due_date
@@ -129,8 +122,8 @@ export const MemberBillsTable = ({
 
               return (
                 <tr key={b.id || i}>
-                  <td>
-                    <div className="d-flex align-items-center gap-1">
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-1">
                       {isPendingVerification && (
                         <button
                           onClick={() =>
@@ -146,7 +139,7 @@ export const MemberBillsTable = ({
                               created_at: b.due_date,
                             })
                           }
-                          className="btn btn-sm btn-light text-warning border-0 rounded-circle d-flex align-items-center justify-content-center"
+                          className="p-1.5 rounded-full border border-neutral-200 text-neutral-500 hover:bg-warning hover:text-warning transition-colors"
                           title="Verifikasi Pembayaran"
                           style={{ width: "32px", height: "32px" }}
                         >
@@ -155,7 +148,7 @@ export const MemberBillsTable = ({
                       )}
                       <button
                         onClick={() => onViewInvoice(b)}
-                        className="btn btn-sm btn-light text-primary border-0 rounded-circle d-flex align-items-center justify-content-center"
+                        className="p-1.5 rounded-full border border-neutral-200 text-neutral-500 hover:bg-info hover:text-white transition-colors"
                         title="Detail Tagihan"
                         style={{ width: "32px", height: "32px" }}
                       >
@@ -163,45 +156,42 @@ export const MemberBillsTable = ({
                       </button>
                     </div>
                   </td>
-                  <td className="text-muted text-nowrap">{pri}</td>
-                  <td className="text-muted text-nowrap">{tg}</td>
-                  <td className="fw-medium text-dark text-nowrap">
+                  <td className="px-4 py-3 text-neutral-500 text-sm">{pri}</td>
+                  <td className="px-4 py-3 text-neutral-500 text-sm">{tg}</td>
+                  <td className="px-4 py-3 font-medium text-neutral-900 text-sm">
                     {member?.nama}
                   </td>
-                  <td className="text-muted text-nowrap">
+                  <td className="px-4 py-3 text-neutral-500 text-sm">
                     {b.item_name || "Setoran Tabungan"}
                   </td>
-                  <td className="fw-semibold text-success text-nowrap text-end">
+                  <td className="px-4 py-3 font-medium text-emerald-600 text-end text-sm">
                     {formatRupiah(b.amount)}
                   </td>
-                  <td className="text-center">
-                    <Badge
-                      bg={
-                        b.status === "PAID"
-                          ? "success"
-                          : isPendingVerification
-                          ? "info"
+                  <td className="px-4 py-3 text-center text-sm">
+                    <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-tighter ${
+                      isPendingVerification
+                        ? "bg-info/10 text-info"
+                        : b.status === "PAID"
+                          ? "bg-neutral-100 text-neutral-600"
                           : b.status === "UNPAID"
-                          ? "warning"
-                          : "secondary"
-                      }
-                      className="rounded-pill px-2 py-1"
-                    >
+                            ? "bg-neutral-100 text-neutral-600"
+                            : "bg-neutral-100 text-neutral-600"
+                    }`}>
                       {isPendingVerification ? "Menunggu Verifikasi" : b.status}
-                    </Badge>
+                    </span>
                   </td>
                 </tr>
               );
             })
           ) : (
             <tr>
-              <td colSpan="7" className="text-center text-muted py-4">
+              <td colSpan="7" className="px-4 py-8 text-center text-neutral-500">
                 Data tidak ditemukan.
               </td>
             </tr>
           )}
         </tbody>
-      </Table>
+      </table>
     </div>
   );
 };

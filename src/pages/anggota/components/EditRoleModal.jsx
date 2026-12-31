@@ -1,9 +1,17 @@
 import React from "react";
 import { useState, useEffect } from "react";
-import { Modal, Button, Form, Spinner, Alert, Badge } from "react-bootstrap";
+import TailwindModal from "../../../components/ui/TailwindModal";
 import { UserGear, WarningCircle } from "phosphor-react";
 import Swal from "sweetalert2";
 import api from "../../../utils/api/common";
+
+const Spinner = ({ className = "" }) => (
+  <div
+    className={`w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin ${className}`}
+    role="status"
+    aria-hidden="true"
+  />
+);
 
 const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
   const [roles, setRoles] = useState([]);
@@ -31,7 +39,7 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
     }
   }, [show]);
 
-    // Set initial selected roles berdasarkan member yang dipilih
+  // Set initial selected roles berdasarkan member yang dipilih
   useEffect(() => {
     if (member && show) {
       const currentRoleIds = (member.roleAssignments || [])
@@ -131,90 +139,95 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
     .includes("reguler");
 
   return (
-    <Modal show={show} onHide={onHide} centered>
-      <Form onSubmit={handleSubmit}>
-        <Modal.Header closeButton className="border-0 px-4 pt-4 pb-2">
-          <Modal.Title className="fw-bold fs-5 d-flex align-items-center gap-2">
-            <UserGear size={24} className="text-primary" weight="bold" aria-hidden="true" />
-            <span>Ubah Role / Peran Anggota</span>
-          </Modal.Title>
-        </Modal.Header>
+    <TailwindModal show={show} onHide={onHide} size="md">
+      <form onSubmit={handleSubmit} className="flex flex-col h-full">
+        <div className="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 rounded-t-xl">
+          <div className="flex items-center gap-2">
+            <UserGear size={24} weight="bold" className="text-navy-500" aria-hidden="true" />
+            <span className="font-bold text-neutral-900">Ubah Role / Peran Anggota</span>
+          </div>
+          <button
+            type="button"
+            onClick={onHide}
+            className="text-neutral-400 hover:text-neutral-600 transition-colors"
+            aria-label="Tutup"
+          >
+            &times;
+          </button>
+        </div>
 
-        <Modal.Body className="px-4 pb-4">
+        <div className="p-4 pb-4 flex-1 overflow-y-auto">
           {member && (
-            <div className="p-3 mb-3 bg-light rounded-3 border">
-              <div className="d-flex justify-content-between align-items-center">
+            <div className="p-3 mb-3 rounded-3 border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800">
+              <div className="flex justify-between items-center">
                 <div>
-                  <h6 className="fw-bold text-dark mb-0">{member.full_name}</h6>
-                  <small className="text-muted">
+                  <h6 className="font-bold text-neutral-900 mb-0">{member.full_name}</h6>
+                  <small className="text-neutral-500">
                     No. Anggota: <b>{member.member_no || member.member_id}</b>
                   </small>
                 </div>
-                <Badge
-                  bg={isReguler ? "primary" : "warning"}
-                  className="rounded-pill px-3 py-1"
-                >
+                <span className={`rounded-full px-3 py-1 font-medium ${isReguler ? "bg-navy-500 text-white" : "bg-amber-500 text-white"}`}>
                   {member.member_type || "Reguler"}
-                </Badge>
+                </span>
               </div>
             </div>
           )}
 
           {!isReguler && (
-            <Alert variant="warning" className="small py-2 border-0 mb-3">
-              <WarningCircle size={16} className="me-1" aria-hidden="true" /> Anggota berstatus <b>{member?.member_type || "Luar Biasa"}</b> tidak dapat diberikan role khusus kepengurusan. Ubah tipe menjadi <b>Reguler</b> jika ingin memberikan hak akses/role.
-            </Alert>
+            <div className="small p-2 mb-3 rounded-3 border-0 bg-amber-50 border border-amber-200 text-amber-700 flex items-center gap-1">
+              <WarningCircle size={16} aria-hidden="true" />
+              <span>Anggota berstatus <b>{member?.member_type || "Luar Biasa"}</b> tidak dapat diberikan role khusus kepengurusan. Ubah tipe menjadi <b>Reguler</b> jika ingin memberikan hak akses/role.</span>
+            </div>
           )}
 
           <div className="mb-2">
-            <Form.Label htmlFor="role-select" className="fw-bold small text-dark mb-2">
+            <label htmlFor="role-select" className="font-bold text-sm text-neutral-900 mb-2 block">
               Pilih Peran / Hak Akses Pengguna:
-            </Form.Label>
-            <p className="text-muted small mb-3">
+            </label>
+            <p className="text-neutral-500 text-xs mb-3">
               Pilih satu atau beberapa role yang akan diberikan kepada anggota ini. Jika semua tidak dicentang, anggota akan berstatus sebagai <b>Anggota Biasa</b>.
             </p>
 
             {loadingRoles ? (
-              <div className="text-center py-4 text-muted">
-                <Spinner animation="border" size="sm" className="me-2 text-primary" />
+              <div className="text-center py-4 text-neutral-500">
+                <Spinner className="me-1 inline-block text-navy-500" />
                 Memuat daftar role...
               </div>
             ) : roles.length === 0 ? (
-              <div className="text-center py-3 text-muted border rounded-3 bg-light">
+              <div className="text-center py-3 text-neutral-500 border rounded-3 bg-neutral-50 dark:bg-neutral-800">
                 <small>Tidak ada role yang tersedia di sistem.</small>
               </div>
             ) : (
-              <div className="d-flex flex-column gap-2 p-3 border rounded-3 bg-white">
+              <div className="flex flex-col gap-2 p-3 rounded-3 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900">
                 {roles.map((r) => {
                   const isChecked = selectedRoleIds.includes(r.role_id);
                   return (
                     <div
                       key={r.role_id}
-                      className={`p-3 rounded-3 border d-flex align-items-center justify-content-between cursor-pointer ${
-                        isChecked ? "border-primary bg-primary bg-opacity-10" : "bg-light"
-                      }`}
+                      className={`p-3 rounded-3 border cursor-pointer flex items-center justify-between transition-colors ${isChecked ? "border-navy-500 bg-navy-500/10" : "border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900"}`}
                       onClick={() => isReguler && handleCheckboxChange(r.role_id)}
                       style={{ cursor: isReguler ? "pointer" : "not-allowed" }}
                     >
-                      <div className="d-flex align-items-center gap-2">
-                        <Form.Check
+                      <div className="flex items-center gap-2">
+                        <input
                           type="checkbox"
                           id={`role-${r.role_id}`}
                           checked={isChecked}
                           onChange={() => handleCheckboxChange(r.role_id)}
                           disabled={!isReguler}
+                          className="text-navy-500 focus:ring-navy-500 border-neutral-300 rounded"
                           onClick={(e) => e.stopPropagation()}
                         />
                         <label
                           htmlFor={`role-${r.role_id}`}
-                          className="fw-semibold text-dark mb-0"
+                          className="font-semibold text-neutral-900 mb-0 cursor-pointer"
                           style={{ cursor: isReguler ? "pointer" : "not-allowed" }}
                         >
                           {r.role_name}
                         </label>
                       </div>
                       {r.description && (
-                        <small className="text-muted ms-2">{r.description}</small>
+                        <small className="text-neutral-500 ml-2">{r.description}</small>
                       )}
                     </div>
                   );
@@ -222,31 +235,36 @@ const EditRoleModal = ({ show, onHide, member, onSuccess }) => {
               </div>
             )}
           </div>
-        </Modal.Body>
+        </div>
 
-        <Modal.Footer className="border-0 px-4 pb-4">
-          <Button variant="light" onClick={onHide} disabled={submitting} aria-label="Batal ubah role">
+        <div className="p-4 border-t border-neutral-200 dark:border-neutral-700 flex gap-2 justify-end">
+          <button
+            type="button"
+            onClick={onHide}
+            disabled={submitting}
+            className="px-4 py-2 font-semibold border border-neutral-300 dark:border-neutral-600 rounded-lg bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors disabled:opacity-50 disabled:pointer-events-none"
+            aria-label="Batal ubah role"
+          >
             Batal
-          </Button>
-          <Button
+          </button>
+          <button
             type="submit"
-            variant="primary"
-            className="px-4 fw-semibold"
             disabled={submitting || !isReguler}
+            className="px-4 py-2 font-semibold bg-navy-500 text-white hover:bg-navy-600 rounded-lg shadow-sm disabled:opacity-50 disabled:pointer-events-none transition-colors"
             aria-label={submitting ? "Menyimpan role..." : "Simpan perubahan role"}
           >
             {submitting ? (
               <>
-                <Spinner animation="border" size="sm" className="me-1" aria-hidden="true" />
+                <Spinner className="mr-1 inline-block" />
                 Menyimpan...
               </>
             ) : (
               "Simpan Role"
             )}
-          </Button>
-        </Modal.Footer>
-      </Form>
-    </Modal>
+          </button>
+        </div>
+      </form>
+    </TailwindModal>
   );
 };
 

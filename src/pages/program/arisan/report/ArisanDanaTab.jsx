@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Table, Spinner } from "react-bootstrap";
 
 export const ArisanDanaTab = ({
   loading,
@@ -32,25 +31,28 @@ export const ArisanDanaTab = ({
 
   return (
     <div className="p-3 p-md-4">
-      <div className="table-responsive border-0 shadow-sm rounded-4">
-        <Table
-          hover
-          borderless
-          className="align-middle mb-0 text-nowrap custom-table-admin compact-table"
+      <div className="overflow-x-auto">
+        <table
+          className="w-full text-left align-middle border-collapse whitespace-nowrap custom-table-admin compact-table"
         >
-          <caption className="visually-hidden">Laporan penggunaan dana arisan meliputi batch, total komitmen, sisa komitmen, dan penggunaan dana per tahun</caption>
-          <thead className="table-light text-center sticky-top" style={{ zIndex: 2 }}>
+          <caption className="sr-only">
+            Laporan penggunaan dana arisan meliputi batch, total komitmen, sisa komitmen, dan penggunaan dana per tahun
+          </caption>
+          <thead
+            className="bg-neutral-50 text-neutral-500 text-xs uppercase sticky-top z-20 text-center"
+            style={{ zIndex: 2 }}
+          >
             <tr>
               <th
                 rowSpan="2"
-                className="align-middle font-medium text-muted small text-center border-bottom border-end"
+                className="align-middle font-medium text-neutral-500 text-xs text-center border-b border-r w-16"
                 style={{ width: "60px" }}
               >
                 No
               </th>
               <th
                 rowSpan="2"
-                className="align-middle font-medium text-muted small text-start border-bottom border-end"
+                className="align-middle font-medium text-neutral-500 text-xs text-start border-b border-r sticky left-0 z-30 bg-neutral-50"
                 style={{
                   position: "sticky",
                   left: 0,
@@ -63,34 +65,40 @@ export const ArisanDanaTab = ({
               >
                 Batch
               </th>
-              <th rowSpan="2" className="align-middle font-medium text-muted small text-end border-bottom">
+              <th
+                rowSpan="2"
+                className="align-middle font-medium text-neutral-500 text-xs text-end border-b"
+              >
                 Total Komitmen
               </th>
               <th
                 rowSpan="2"
-                className="align-middle font-medium text-muted small text-end border-bottom border-end"
+                className="align-middle font-medium text-neutral-500 text-xs text-end border-b border-r"
               >
                 Sisa Komitmen
               </th>
-              <th colSpan="3" className="font-medium text-muted small border-bottom">
+              <th
+                colSpan="3"
+                className="font-medium text-neutral-500 text-xs border-b"
+              >
                 Penggunaan Dana
               </th>
             </tr>
             <tr>
-              <th className="text-end font-medium text-muted small border-bottom">
+              <th className="text-end font-medium text-neutral-500 text-xs border-b">
                 {currentYear}
               </th>
-              <th className="text-end font-medium text-muted small border-bottom">
+              <th className="text-end font-medium text-neutral-500 text-xs border-b">
                 {currentYear - 1}
               </th>
-              <th className="text-end font-medium text-muted small border-bottom">
+              <th className="text-end font-medium text-neutral-500 text-xs border-b">
                 {currentYear - 2}
               </th>
             </tr>
-            <tr className="bg-light border-bottom">
-              <th className="border-end" style={{ backgroundColor: "#f8f9fa" }} />
+            <tr className="bg-neutral-100 border-b">
+              <th className="border-r" style={{ backgroundColor: "#f8f9fa" }} />
               <th
-                className="border-end"
+                className="border-r sticky left-0 z-30 bg-neutral-50"
                 style={{
                   position: "sticky",
                   left: 0,
@@ -100,7 +108,7 @@ export const ArisanDanaTab = ({
               >
                 <input
                   type="text"
-                  className="form-control form-control-sm"
+                  className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-1 text-xs"
                   aria-label="Filter batch"
                   placeholder="Cari Batch..."
                   value={filter.batch}
@@ -110,17 +118,17 @@ export const ArisanDanaTab = ({
               <th>
                 <input
                   type="text"
-                  className="form-control form-control-sm"
+                  className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-1 text-xs"
                   aria-label="Filter total komitmen"
                   placeholder="Cari..."
                   value={filter.komitmen}
                   onChange={(e) => handleFilterChange(e, "komitmen")}
                 />
               </th>
-              <th className="border-end">
+              <th className="border-r">
                 <input
                   type="text"
-                  className="form-control form-control-sm"
+                  className="block w-full rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 p-1 text-xs"
                   aria-label="Filter sisa komitmen"
                   placeholder="Cari..."
                   value={filter.sisa}
@@ -130,22 +138,24 @@ export const ArisanDanaTab = ({
               <th colSpan="3" style={{ backgroundColor: "#f8f9fa" }} />
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-neutral-200">
             {loading ? (
               <tr>
-                <td colSpan="7" className="text-center py-4">
-                  <Spinner animation="border" variant="primary" />
-                  <div className="mt-2 text-muted fw-medium small">
+                <td colSpan="7" className="text-center py-8">
+                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600 mx-auto mb-2" />
+                  <div className="mt-2 text-neutral-500 font-medium text-xs">
                     Memuat data laporan...
                   </div>
                 </td>
               </tr>
             ) : filteredData.length === 0 ? (
               <tr>
-                <td colSpan="7" className="text-center bg-light py-5">
-                  <div className="d-flex flex-column align-items-center justify-content-center">
-                    <h6 className="fw-bold text-dark mb-1">Belum ada data laporan</h6>
-                    <p className="small text-muted mb-0">
+                <td colSpan="7" className="text-center bg-neutral-50 py-12">
+                  <div className="flex flex-col items-center justify-center">
+                    <h6 className="font-bold text-neutral-900 mb-1">
+                      Belum ada data laporan
+                    </h6>
+                    <p className="small text-neutral-500 mb-0">
                       Data penggunaan dana arisan akan muncul di sini
                     </p>
                   </div>
@@ -155,17 +165,17 @@ export const ArisanDanaTab = ({
               filteredData.map((item, idx) => (
                 <tr
                   key={item.id || idx}
-                  className="align-middle border-bottom"
+                  className="align-middle border-b"
                   style={{ borderColor: "#f8fafc" }}
                 >
                   <td
-                    className="text-center text-muted border-end"
+                    className="text-center text-neutral-500 border-r"
                     style={{ backgroundColor: "#fff" }}
                   >
                     {idx + 1}
                   </td>
                   <td
-                    className="fw-bold text-dark border-end text-truncate"
+                    className="font-bold text-neutral-900 border-r text-truncate sticky left-0 z-10 bg-white"
                     style={{
                       position: "sticky",
                       left: 0,
@@ -176,19 +186,19 @@ export const ArisanDanaTab = ({
                   >
                     {item.batch}
                   </td>
-                  <td className="text-end fw-bold text-success">
+                  <td className="text-end font-bold text-emerald-600">
                     {formatRupiah(item.total_komitmen)}
                   </td>
-                  <td className="text-end text-danger fw-bold border-end">
+                  <td className="text-end text-rose-500 font-bold border-r">
                     {formatRupiah(item.sisa_komitmen)}
                   </td>
-                  <td className="text-end fw-medium text-dark">
+                  <td className="text-end font-medium text-neutral-900">
                     {formatRupiah(item.penggunaan_ini)}
                   </td>
-                  <td className="text-end text-muted">
+                  <td className="text-end text-neutral-500">
                     {formatRupiah(item.penggunaan_lalu)}
                   </td>
-                  <td className="text-end text-muted">
+                  <td className="text-end text-neutral-500">
                     {formatRupiah(item.penggunaan_lalu2)}
                   </td>
                 </tr>
@@ -196,11 +206,11 @@ export const ArisanDanaTab = ({
             )}
           </tbody>
           {filteredData.length > 0 && (
-            <tfoot className="fw-bold" style={{ backgroundColor: "#f1f5f9" }}>
+            <tfoot className="font-bold bg-neutral-100">
               <tr>
                 <td
                   colSpan="2"
-                  className="text-end text-uppercase small text-muted letter-spacing-1 border-end"
+                  className="text-end text-uppercase text-xs text-neutral-500 tracking-widest border-r sticky left-0 z-10 bg-neutral-100"
                   style={{
                     position: "sticky",
                     left: 0,
@@ -211,25 +221,25 @@ export const ArisanDanaTab = ({
                 >
                   Total Keseluruhan
                 </td>
-                <td className="text-end text-success fs-6">
+                <td className="text-end text-emerald-600 text-sm">
                   {formatRupiah(danaTotals.total_komitmen || 0)}
                 </td>
-                <td className="text-end text-danger fs-6 border-end">
+                <td className="text-end text-rose-500 text-sm border-r">
                   {formatRupiah(danaTotals.sisa_komitmen || 0)}
                 </td>
-                <td className="text-end text-dark">
+                <td className="text-end text-neutral-900">
                   {formatRupiah(danaTotals.penggunaan_ini || 0)}
                 </td>
-                <td className="text-end text-muted">
+                <td className="text-end text-neutral-500">
                   {formatRupiah(danaTotals.penggunaan_lalu || 0)}
                 </td>
-                <td className="text-end text-muted">
+                <td className="text-end text-neutral-500">
                   {formatRupiah(danaTotals.penggunaan_lalu2 || 0)}
                 </td>
               </tr>
             </tfoot>
           )}
-        </Table>
+        </table>
       </div>
     </div>
   );

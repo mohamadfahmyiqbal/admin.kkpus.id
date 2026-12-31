@@ -1,6 +1,16 @@
 import { useState, useMemo } from "react";
-import { Table, Spinner, Form, Button } from "react-bootstrap";
 import { X, ArrowsDownUp, CaretUp, CaretDown } from "phosphor-react";
+
+const sortIcon = (sortConfig, key) => {
+  if (sortConfig.key !== key) {
+    return <ArrowsDownUp size={12} className="text-neutral-500 ms-1 opacity-50" aria-hidden="true" />;
+  }
+  return sortConfig.direction === "asc" ? (
+    <CaretUp size={12} className="text-navy-600 ms-1" weight="bold" aria-hidden="true" />
+  ) : (
+    <CaretDown size={12} className="text-navy-600 ms-1" weight="bold" aria-hidden="true" />
+  );
+};
 
 const JualBeliReportJurnalTable = ({
   jurnal = {},
@@ -71,16 +81,7 @@ const JualBeliReportJurnalTable = ({
     });
   };
 
-  const renderSortIcon = (key) => {
-    if (sortConfig.key !== key) {
-      return <ArrowsDownUp size={12} className="text-muted ms-1 opacity-50" aria-hidden="true" />;
-    }
-    return sortConfig.direction === "asc" ? (
-      <CaretUp size={12} className="text-primary ms-1" weight="bold" aria-hidden="true" />
-    ) : (
-      <CaretDown size={12} className="text-primary ms-1" weight="bold" aria-hidden="true" />
-    );
-  };
+  const renderSortIcon = (key) => sortIcon(sortConfig, key);
 
   const hasAnyFilter = Object.values(colFilters).some((v) => Boolean(v));
 
@@ -141,158 +142,162 @@ const JualBeliReportJurnalTable = ({
   }, [filteredRows, sortConfig]);
 
   return (
-    <div className="table-responsive border rounded-3">
-      <Table className="table compact-table table-striped table-hover table-bordered align-middle mb-0 text-nowrap custom-table-admin">
-        <caption className="visually-hidden">Jurnal akuntansi jual beli meliputi akun, deskripsi, debet, dan kredit</caption>
-        <thead className="table-light text-center sticky-top" style={{ zIndex: 2 }}>
-          <tr>
-            <th
-              role="button"
-              className="text-start user-select-none"
-              style={{ width: "160px" }}
-              onClick={() => handleSort("akun")}
-            >
-              Akun {renderSortIcon("akun")}
-            </th>
-            <th
-              role="button"
-              className="text-start user-select-none"
-              onClick={() => handleSort("deskripsi")}
-            >
-              Deskripsi {renderSortIcon("deskripsi")}
-            </th>
-            <th
-              role="button"
-              className="text-end user-select-none"
-              style={{ width: "200px" }}
-              onClick={() => handleSort("debet")}
-            >
-              Debet {renderSortIcon("debet")}
-            </th>
-            <th
-              role="button"
-              className="text-end user-select-none"
-              style={{ width: "200px" }}
-              onClick={() => handleSort("kredit")}
-            >
-              Kredit {renderSortIcon("kredit")}
-            </th>
-          </tr>
+    <div className="overflow-x-auto">
+      <div className="border border-neutral-200 dark:border-neutral-700 rounded-lg overflow-hidden">
+        <table className="w-full text-left min-w-[640px] text-sm">
+          <caption className="sr-only">
+            Jurnal akuntansi jual beli meliputi akun, deskripsi, debet, dan
+            kredit
+          </caption>
+          <thead className="bg-neutral-50 dark:bg-neutral-700 sticky top-0 z-10">
+            <tr>
+              <th
+                role="button"
+                className="px-4 py-2 select-none cursor-pointer whitespace-nowrap"
+                style={{ width: "160px" }}
+                onClick={() => handleSort("akun")}
+              >
+                Akun {renderSortIcon("akun")}
+              </th>
+              <th
+                role="button"
+                className="px-4 py-2 select-none cursor-pointer whitespace-nowrap"
+                onClick={() => handleSort("deskripsi")}
+              >
+                Deskripsi {renderSortIcon("deskripsi")}
+              </th>
+              <th
+                role="button"
+                className="px-4 py-2 select-none cursor-pointer whitespace-nowrap text-right"
+                style={{ width: "200px" }}
+                onClick={() => handleSort("debet")}
+              >
+                Debet {renderSortIcon("debet")}
+              </th>
+              <th
+                role="button"
+                className="px-4 py-2 select-none cursor-pointer whitespace-nowrap text-right"
+                style={{ width: "200px" }}
+                onClick={() => handleSort("kredit")}
+              >
+                Kredit {renderSortIcon("kredit")}
+              </th>
+            </tr>
 
-          {/* Baris Input Filter */}
-          <tr className="bg-light bg-opacity-75">
-            <th className="py-2 px-2">
-              <div className="d-flex align-items-center gap-1">
-                <Form.Control aria-label="Filter Cari akun"
-                  size="sm"
+            {/* Baris Input Filter */}
+            <tr className="bg-neutral-100 dark:bg-neutral-700">
+              <th className="py-2 px-2">
+                <div className="flex items-center gap-1">
+                  <input
+                    type="text"
+                    aria-label="Filter Cari akun"
+                    placeholder="Cari akun..."
+                    value={colFilters.akun}
+                    onChange={(e) => handleFilterChange("akun", e.target.value)}
+                    className="block w-full rounded-md border border-neutral-300 bg-white px-3 py-1 text-xs shadow-none border-neutral-300 focus:border-navy-600 focus:ring-1 focus:ring-navy-600"
+                  />
+                  {hasAnyFilter && (
+                    <button
+                      onClick={handleResetFilters}
+                      title="Reset Semua Filter"
+                      className="inline-flex items-center justify-center rounded-md text-sm font-medium shadow-sm border border-transparent bg-transparent hover:bg-[#ef4444]/10 text-[#ef4444] focus:outline-none focus:ring-2 focus:ring-[#ef4444] transition-colors"
+                    >
+                      <X size={14} weight="bold" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </th>
+              <th className="py-2 px-2">
+                <input
                   type="text"
-                  placeholder="Cari akun..."
-                  value={colFilters.akun}
-                  onChange={(e) => handleFilterChange("akun", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
-                  style={{ fontSize: "11px" }}
+                  aria-label="Filter Cari deskripsi"
+                  placeholder="Cari deskripsi..."
+                  value={colFilters.deskripsi}
+                  onChange={(e) => handleFilterChange("deskripsi", e.target.value)}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-3 py-1 text-xs focus:border-navy-600 focus:ring-1 focus:ring-navy-600"
                 />
-                {hasAnyFilter && (
-                  <Button
-                    variant="outline-danger"
-                    size="sm"
-                    className="p-0 px-1 border-0"
-                    onClick={handleResetFilters}
-                    title="Reset Semua Filter"
-                  >
-                    <X size={14} weight="bold" aria-hidden="true" />
-                  </Button>
-                )}
-              </div>
-            </th>
-            <th className="py-2 px-2">
-              <Form.Control aria-label="Filter Cari deskripsi"
-                size="sm"
-                type="text"
-                placeholder="Cari deskripsi..."
-                value={colFilters.deskripsi}
-                onChange={(e) =>
-                  handleFilterChange("deskripsi", e.target.value)
-                }
-                className="rounded-2 shadow-none border-secondary border-opacity-25"
-                style={{ fontSize: "11px" }}
-              />
-            </th>
-            <th className="py-2 px-2">
-              <Form.Control aria-label="Filter Cari debet"
-                size="sm"
-                type="text"
-                placeholder="Cari debet..."
-                value={colFilters.debet}
-                onChange={(e) => handleFilterChange("debet", e.target.value)}
-                className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
-                style={{ fontSize: "11px" }}
-              />
-            </th>
-            <th className="py-2 px-2">
-              <Form.Control aria-label="Filter Cari kredit"
-                size="sm"
-                type="text"
-                placeholder="Cari kredit..."
-                value={colFilters.kredit}
-                onChange={(e) => handleFilterChange("kredit", e.target.value)}
-                className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
-                style={{ fontSize: "11px" }}
-              />
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {loading ? (
-            <tr>
-              <td colSpan="4" className="text-center py-4">
-                <Spinner animation="border" size="sm" variant="primary" />{" "}
-                <span className="text-muted ms-2">Memuat data jurnal...</span>
-              </td>
+              </th>
+              <th className="py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Filter Cari debet"
+                  placeholder="Cari debet..."
+                  value={colFilters.debet}
+                  onChange={(e) => handleFilterChange("debet", e.target.value)}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-3 py-1 text-xs text-right focus:border-navy-600 focus:ring-1 focus:ring-navy-600"
+                />
+              </th>
+              <th className="py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Filter Cari kredit"
+                  placeholder="Cari kredit..."
+                  value={colFilters.kredit}
+                  onChange={(e) => handleFilterChange("kredit", e.target.value)}
+                  className="block w-full rounded-md border border-neutral-300 bg-white px-3 py-1 text-xs text-right focus:border-navy-600 focus:ring-1 focus:ring-navy-600"
+                />
+              </th>
             </tr>
-          ) : !hasData ? (
-            <tr>
-              <td colSpan="4" className="text-center text-muted py-4">
-                Belum ada data laporan
-              </td>
-            </tr>
-          ) : sortedRows.length === 0 ? (
-            <tr>
-              <td colSpan="4" className="text-center text-muted py-4">
-                Tidak ada baris jurnal yang sesuai dengan pencarian
-              </td>
-            </tr>
-          ) : (
-            sortedRows.map((row) => (
-              <tr key={row.id}>
-                <td className="fw-medium">{row.akun}</td>
-                <td className={row.isIndent ? "ps-4" : ""}>{row.deskripsi}</td>
-                <td className="text-end">
-                  {row.debet > 0 ? formatRupiah(row.debet) : "-"}
-                </td>
-                <td className="text-end">
-                  {row.kredit > 0 ? formatRupiah(row.kredit) : "-"}
+          </thead>
+          <tbody className="bg-white dark:bg-neutral-800 divide-y divide-neutral-200 dark:divide-neutral-700">
+            {loading ? (
+              <tr>
+                <td colSpan="4" className="text-center py-10">
+                  <div className="relative h-6 w-6 mx-auto mb-2">
+                    <div className="animate-spin absolute h-6 w-6 rounded-full border-b-2 border-navy-600"></div>
+                  </div>
+                  <span className="text-neutral-500">Memuat data jurnal...</span>
                 </td>
               </tr>
-            ))
+            ) : !hasData ? (
+              <tr>
+                <td colSpan="4" className="text-center text-neutral-500 py-10">
+                  Belum ada data laporan
+                </td>
+              </tr>
+            ) : sortedRows.length === 0 ? (
+              <tr>
+                <td colSpan="4" className="text-center text-neutral-500 py-10">
+                  Tidak ada baris jurnal yang sesuai dengan pencarian
+                </td>
+              </tr>
+            ) : (
+              sortedRows.map((row) => (
+                <tr
+                  key={row.id}
+                  className="hover:bg-neutral-50 dark:hover:bg-neutral-700"
+                >
+                  <td className="px-4 py-2 font-medium">{row.akun}</td>
+                  <td className={`px-4 py-2 ${row.isIndent ? "ps-6" : ""}`}>
+                    {row.deskripsi}
+                  </td>
+                  <td className="px-4 py-2 text-right">
+                    {row.debet > 0 ? formatRupiah(row.debet) : "-"}
+                  </td>
+                  <td className="px-4 py-2 text-right">
+                    {row.kredit > 0 ? formatRupiah(row.kredit) : "-"}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+          {hasData && (
+            <tfoot className="font-bold bg-neutral-100 dark:bg-neutral-700 sticky bottom-0 z-10">
+              <tr>
+                <td colSpan="2" className="text-center">
+                  Total
+                </td>
+                <td className="px-4 py-2 text-right text-navy-600">
+                  {formatRupiah(jurnal.totalDebit)}
+                </td>
+                <td className="px-4 py-2 text-right text-navy-600">
+                  {formatRupiah(jurnal.totalKredit)}
+                </td>
+              </tr>
+            </tfoot>
           )}
-        </tbody>
-        {hasData && (
-          <tfoot className="fw-bold table-light position-sticky bottom-0">
-            <tr>
-              <td colSpan="2" className="text-center">
-                Total
-              </td>
-              <td className="text-end text-primary">
-                {formatRupiah(jurnal.totalDebit)}
-              </td>
-              <td className="text-end text-primary">
-                {formatRupiah(jurnal.totalKredit)}
-              </td>
-            </tr>
-          </tfoot>
-        )}
-      </Table>
+        </table>
+      </div>
     </div>
   );
 };

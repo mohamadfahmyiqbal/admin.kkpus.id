@@ -1,8 +1,8 @@
 // PATH: src/components/modals/jualbeli/JualBeliDPProofCard.jsx
 import { useState } from "react";
-import { Card, Badge, Modal, Row, Col } from "react-bootstrap";
 import { ShieldCheck, WarningCircle, Eye } from "phosphor-react";
 import { ProtectedImage } from "../../ui/ProtectedImage";
+import TailwindModal from "../../ui/TailwindModal";
 
 const JualBeliDPProofCard = ({
   downPayment,
@@ -20,45 +20,45 @@ const JualBeliDPProofCard = ({
 
   return (
     <div className="mb-4">
-      <h6 className="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
-        <ShieldCheck size={18} className="text-primary" weight="fill" aria-hidden="true" />
+      <h6 className="font-bold text-neutral-900 mb-3 flex items-center gap-2">
+        <ShieldCheck size={18} className="text-blue-600" weight="fill" aria-hidden="true" />
         Uang Tanda Keseriusan (DP)
       </h6>
 
-      <Card className="border-0 shadow-sm rounded-4 p-3 bg-white" style={{ border: "1px solid #f1f5f9" }}>
-        <div className="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom border-light">
-          <span className="text-muted small fw-medium">Nominal Tanda Keseriusan</span>
-          <span className="fw-bold text-primary fs-6">{formatCurrency(downPayment)}</span>
+      <div className="border-none shadow-sm rounded-2xl p-3 bg-white" style={{ border: "1px solid #f1f5f9" }}>
+        <div className="flex justify-between items-center mb-2 pb-2 border-b border-neutral-200">
+          <span className="text-neutral-500 text-xs font-medium">Nominal Tanda Keseriusan</span>
+          <span className="font-bold text-blue-600 text-sm">{formatCurrency(downPayment)}</span>
         </div>
 
         {hasUploadedDP && proofPath ? (
           <div>
-            <div className="d-flex justify-content-between align-items-center mb-2">
-              <span className="text-muted small">Status Bukti Transfer:</span>
-              <Badge bg="success" className="px-3 py-1 rounded-pill fw-semibold bg-opacity-10 text-success border border-success border-opacity-25">
+            <div className="flex justify-between items-center mb-2">
+              <span className="text-neutral-500 text-xs">Status Bukti Transfer:</span>
+              <span className="px-3 py-1 rounded-full font-semibold bg-green-100 text-green-600 border border-green-200 border-opacity-25">
                 Bukti Transfer Terlampir
-              </Badge>
+              </span>
             </div>
 
             {dpPayment && (
-              <Row className="small text-muted mb-2 g-1 bg-light p-2 rounded-3">
+              <div className="text-xs text-neutral-500 mb-2 gap-1 bg-neutral-100 p-2 rounded-xl flex flex-wrap">
                 {dpPayment.sender_bank && (
-                  <Col xs={6}>
-                    <span className="d-block text-secondary" style={{ fontSize: "11px" }}>Bank Pengirim:</span>
-                    <span className="fw-semibold text-dark">{dpPayment.sender_bank}</span>
-                  </Col>
+                  <div className="w-full">
+                    <span className="block text-neutral-600 text-[11px]">Bank Pengirim:</span>
+                    <span className="font-semibold text-neutral-900">{dpPayment.sender_bank}</span>
+                  </div>
                 )}
                 {dpPayment.sender_name && (
-                  <Col xs={6}>
-                    <span className="d-block text-secondary" style={{ fontSize: "11px" }}>Atas Nama:</span>
-                    <span className="fw-semibold text-dark">{dpPayment.sender_name}</span>
-                  </Col>
+                  <div className="w-full">
+                    <span className="block text-neutral-600 text-[11px]">Atas Nama:</span>
+                    <span className="font-semibold text-neutral-900">{dpPayment.sender_name}</span>
+                  </div>
                 )}
-              </Row>
+              </div>
             )}
 
             <div
-              className="position-relative border rounded-3 overflow-hidden d-flex justify-content-center align-items-center bg-light mt-2"
+              className="relative border rounded-xl overflow-hidden flex justify-center items-center bg-neutral-100 mt-2"
               style={{ maxHeight: "160px", cursor: "pointer" }}
               onClick={() => setShowImageModal(true)}
               title="Klik untuk memperbesar gambar"
@@ -66,12 +66,12 @@ const JualBeliDPProofCard = ({
               <ProtectedImage
                 path={proofPath}
                 alt="Bukti Transfer DP"
-                className="img-fluid"
+                className="block max-h-full"
                 style={{ maxHeight: "160px", objectFit: "contain" }}
                 fallback="https://placehold.co/400x250?text=Bukti+Transfer"
               />
               <div
-                className="position-absolute bottom-0 start-0 end-0 text-center py-1 text-white bg-dark bg-opacity-50 small d-flex align-items-center justify-content-center gap-1"
+                className="absolute bottom-0 left-0 right-0 text-center py-1 text-white bg-black/50 text-xs flex items-center justify-center gap-1"
                 style={{ fontSize: "12px" }}
               >
                 <Eye size={14} aria-hidden="true" /> Klik untuk perbesar
@@ -79,35 +79,43 @@ const JualBeliDPProofCard = ({
             </div>
           </div>
         ) : (
-          <div className="alert alert-warning py-2 px-3 small mb-0 rounded-3 text-center d-flex align-items-center gap-2">
-            <WarningCircle size={20} className="text-warning flex-shrink-0" weight="fill" aria-hidden="true" />
+          <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-3 py-2 text-xs rounded-lg mb-0 flex items-center gap-2 text-center">
+            <WarningCircle size={20} className="text-yellow-600 shrink-0" weight="fill" aria-hidden="true" />
             <div className="text-start">
               <strong>Belum Ada Bukti Pembayaran:</strong> Anggota belum mengunggah bukti transfer Uang Tanda Keseriusan.
               {isBendaharaStep && (
-                <div className="extra-small text-muted mt-1">
+                <div className="text-xs text-neutral-500 mt-1">
                   Tombol persetujuan Bendahara akan aktif setelah bukti transfer diunggah oleh anggota.
                 </div>
               )}
             </div>
           </div>
         )}
-      </Card>
+      </div>
 
       {/* Modal Preview Full Image */}
       {proofPath && (
-        <Modal show={showImageModal} onHide={() => setShowImageModal(false)} centered size="lg">
-          <Modal.Header closeButton className="border-0">
-            <Modal.Title className="fs-6 fw-bold">Bukti Transfer Uang Tanda Keseriusan</Modal.Title>
-          </Modal.Header>
-          <Modal.Body className="p-2 text-center bg-dark">
+        <TailwindModal show={showImageModal} onHide={() => setShowImageModal(false)} size="lg" className="bg-black">
+          <div className="flex items-center justify-between border-b border-neutral-700 pb-2 mb-3 px-4 bg-black">
+            <h2 className="font-bold text-white text-sm">Bukti Transfer Uang Tanda Keseriusan</h2>
+            <button
+              type="button"
+              onClick={() => setShowImageModal(false)}
+              className="text-neutral-400 hover:text-white transition-colors"
+              aria-label="Tutup"
+            >
+              &times;
+            </button>
+          </div>
+          <div className="flex-1 overflow-y-auto p-2 text-center bg-black">
             <ProtectedImage
               path={proofPath}
               alt="Bukti Transfer Penuh"
-              className="img-fluid rounded"
+              className="block rounded-lg mx-auto"
               style={{ maxHeight: "80vh" }}
             />
-          </Modal.Body>
-        </Modal>
+          </div>
+        </TailwindModal>
       )}
     </div>
   );

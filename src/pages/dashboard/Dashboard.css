@@ -82,6 +82,17 @@
 }
 
 /* Focus visible global */
+.dashboard-error-banner {
+  background: #fdecea; /* light red background */
+  border-left: 4px solid #d32f2f; /* dark red accent */
+  color: #b71c1c; /* dark red text */
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+}
+
+/* Focus visible global */
 .dashboard-page a:focus-visible,
 .dashboard-page button:focus-visible {
   outline: 2px solid #d4af37;

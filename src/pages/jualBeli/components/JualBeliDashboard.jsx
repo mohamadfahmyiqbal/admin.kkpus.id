@@ -1,8 +1,25 @@
 import { useState, useEffect } from "react";
-import { Card, Spinner, Button, Tab, Nav } from "react-bootstrap";
 import { Plus, FileXls } from "phosphor-react";
 import Swal from "sweetalert2";
 import UJualBeli from "../../../utils/api/UJualBeli";
+
+const tabBtn = (active) =>
+  `rounded-full px-3 px-md-4 py-2 font-medium text-nowrap transition-colors ${
+    active
+      ? "bg-white border border-navy-600 text-navy-600 shadow-sm"
+      : "border border-transparent text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700"
+  }`;
+
+const actionBtn = (variant = "outline-success") => {
+  const base =
+    "inline-flex items-center justify-center gap-1 gap-sm-2 text-nowrap rounded-xl shadow-sm font-medium text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
+  const variants = {
+    "outline-success": `${base} border border-emerald-500 text-emerald-500 bg-white hover:bg-emerald-50 focus:ring-emerald-500`,
+    success: `${base} bg-emerald-500 text-white hover:bg-emerald-600 focus:ring-emerald-600`,
+    "outline-primary": `${base} border border-navy-600 text-navy-600 bg-white hover:bg-navy-50 focus:ring-navy-600`,
+  };
+  return variants[variant];
+};
 
 const JualBeliDashboard = () => {
   const [activeTab, setActiveTab] = useState("overview");
@@ -32,163 +49,141 @@ const JualBeliDashboard = () => {
   if (loading) {
     return (
       <div
-        className="d-flex justify-content-center align-items-center"
+        className="flex items-center justify-center"
         style={{ minHeight: "40vh" }}
       >
-        <Spinner animation="border" variant="primary" />
+        <div className="relative h-8 w-8">
+          <div className="animate-spin absolute h-8 w-8 rounded-full border-b-2 border-navy-600"></div>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="py-4 px-3 px-md-4">
-      <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-3">
+      <div className="flex flex-col sm:flex-row justify-between items-center sm:items-center mb-3 gap-3">
         <div>
-          <p className="text-muted small mb-0">
+          <p className="text-neutral-500 text-xs mb-0">
             Kelola transaksi jual beli dan approval.
           </p>
         </div>
-        <div className="d-flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {activeTab === "overview" && (
             <>
-              <Button
-                variant="outline-success"
+              <button
                 onClick={() => setActiveTab("transactions")}
-                className="fw-medium d-inline-flex align-items-center gap-1 gap-sm-2 px-3 py-2 shadow-sm rounded-3 text-nowrap flex-grow-1 flex-sm-grow-0 justify-content-center bg-white"
-                size="sm"
+                className={actionBtn("outline-success")}
                 disabled={loading || !loading}
                 title="Lihat Transaksi"
               >
-                <FileXls
-                  size={18}
-                  weight="bold"
-                  className="text-success"
-                  aria-hidden="true"
-                />
+                <FileXls size={18} weight="bold" className="text-emerald-600" aria-hidden="true" />
                 <span>Lihat Transaksi</span>
-              </Button>
-              <Button
-                variant="success"
+              </button>
+              <button
                 onClick={() => setShowModal(true)}
-                className="fw-medium d-inline-flex align-items-center gap-1 gap-sm-2 px-3 py-2 shadow-sm rounded-3 text-nowrap flex-grow-1 flex-sm-grow-0 justify-content-center"
-                size="sm"
+                className={actionBtn("success")}
               >
                 <Plus size={18} weight="bold" aria-hidden="true" />
                 <span>Tambah Transaksi</span>
-              </Button>
+              </button>
             </>
           )}
           {activeTab === "transactions" && (
             <>
-              <Button
-                variant="outline-success"
+              <button
                 onClick={() => setActiveTab("overview")}
-                className="fw-medium d-inline-flex align-items-center gap-1 gap-sm-2 px-3 py-2 shadow-sm rounded-3 text-nowrap flex-grow-1 flex-sm-grow-0 justify-content-center bg-white"
-                size="sm"
+                className={actionBtn("outline-success")}
                 disabled={loading || !loading}
                 title="Kembali ke Ringkasan"
               >
-                <FileXls
-                  size={18}
-                  weight="bold"
-                  className="text-success"
-                  aria-hidden="true"
-                />
+                <FileXls size={18} weight="bold" className="text-emerald-600" aria-hidden="true" />
                 <span>Kembali ke Ringkasan</span>
-              </Button>
+              </button>
             </>
           )}
         </div>
       </div>
 
-      <Tab.Container activeKey={activeTab} onSelect={(k) => setActiveTab(k)}>
-        <Nav
-          variant="pills"
-          className="global-tabs tabs-md flex-nowrap mb-4 bg-white p-1 rounded-4 shadow-sm"
-          style={{ width: "fit-content" }}
+      <div
+        role="tablist"
+        aria-label="Kategori Transaksi Jual Beli"
+        className="inline-flex min-w-[max-content] p-1 rounded-2xl bg-white border border-neutral-200 shadow-sm mb-4"
+        style={{ width: "fit-content" }}
+      >
+        <button
+          onClick={() => setActiveTab("overview")}
+          role="tab"
+          aria-selected={activeTab === "overview"}
+          aria-controls="pane-overview"
+          className={tabBtn(activeTab === "overview")}
         >
-          <Nav.Item>
-            <Nav.Link
-              eventKey="overview"
-              className="px-3 px-md-4 py-2 rounded-pill fw-medium transition-all text-nowrap"
-            >
-              Ringkasan
-            </Nav.Link>
-          </Nav.Item>
-          <Nav.Item>
-            <Nav.Link
-              eventKey="transactions"
-              className="px-3 px-md-4 py-2 rounded-pill fw-medium transition-all text-nowrap"
-            >
-              Transaksi & Persetujuan
-            </Nav.Link>
-          </Nav.Item>
-        </Nav>
-      </Tab.Container>
+          Ringkasan
+        </button>
+        <button
+          onClick={() => setActiveTab("transactions")}
+          role="tab"
+          aria-selected={activeTab === "transactions"}
+          aria-controls="pane-transactions"
+          className={tabBtn(activeTab === "transactions")}
+        >
+          Transaksi & Persetujuan
+        </button>
+      </div>
 
-      <Tab.Content>
-        <Tab.Pane eventKey="overview">
-          <div className="row">
-            <div className="col-md-6">
-              <Card className="shadow-sm">
-                <Card.Body>
-                  <Card.Title className="fw-bold">
-                    Ringkasan Jual Beli
-                  </Card.Title>
-                  <Card.Text className="text-muted">
-                    Total transaksi: {masterData?.totalTransactions || 0} |
-                    Total omzet: Rp {masterData?.totalRevenue || 0}
-                  </Card.Text>
-                </Card.Body>
-              </Card>
+      <div className="tab-content">
+        {activeTab === "overview" && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm">
+              <div className="p-4">
+                <h3 className="font-bold text-neutral-900">
+                  Ringkasan Jual Beli
+                </h3>
+                <p className="text-neutral-500 text-sm">
+                  Total transaksi: {masterData?.totalTransactions || 0} |
+                  Total omzet: Rp {masterData?.totalRevenue || 0}
+                </p>
+              </div>
             </div>
 
-            <div className="col-md-6">
-              <Card className="shadow-sm">
-                <Card.Body>
-                  <Card.Title className="fw-bold">Filter & Actions</Card.Title>
-                  <div className="d-flex gap-2">
-                    <Button
-                      variant="outline-primary"
-                      onClick={() => setActiveTab("overview")}
-                      className="btn-sm d-flex align-items-center gap-1"
-                    >
-                      <FileXls
-                        size={18}
-                        weight="bold"
-                        className="text-primary"
-                        aria-hidden="true"
-                      />
-                      <span>Export</span>
-                    </Button>
-                    <Button
-                      variant="success"
-                      onClick={() => setShowModal(true)}
-                      className="btn-sm d-flex align-items-center gap-1"
-                    >
-                      <Plus size={18} weight="bold" aria-hidden="true" />
-                      <span>Tambah Transaksi</span>
-                    </Button>
-                  </div>
-                </Card.Body>
-              </Card>
+            <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm">
+              <div className="p-4">
+                <h3 className="font-bold text-neutral-900">Filter & Actions</h3>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setActiveTab("overview")}
+                    className={actionBtn("outline-primary")}
+                    size="sm"
+                  >
+                    <FileXls size={18} weight="bold" className="text-navy-600" aria-hidden="true" />
+                    <span>Export</span>
+                  </button>
+                  <button
+                    onClick={() => setShowModal(true)}
+                    className={actionBtn("success")}
+                    size="sm"
+                  >
+                    <Plus size={18} weight="bold" aria-hidden="true" />
+                    <span>Tambah Transaksi</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-        </Tab.Pane>
+        )}
 
-        <Tab.Pane eventKey="transactions">
+        {activeTab === "transactions" && (
           <div className="p-4">
-            <Card className="shadow-sm">
-              <Card.Body>
-                <Card.Title className="fw-bold">Transaksi Jual Beli</Card.Title>
-                <Card.Text className="text-muted">
+            <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-sm">
+              <div className="p-4">
+                <h3 className="font-bold text-neutral-900">Transaksi Jual Beli</h3>
+                <p className="text-neutral-500 text-sm">
                   Data transaksi jual beli belum diimplementasikan.
-                </Card.Text>
-              </Card.Body>
-            </Card>
+                </p>
+              </div>
+            </div>
           </div>
-        </Tab.Pane>
-      </Tab.Content>
+        )}
+      </div>
     </div>
   );
 };

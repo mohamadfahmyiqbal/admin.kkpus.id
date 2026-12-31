@@ -1,19 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
-import {
-  Button,
-  Alert,
-  Card,
-  Spinner,
-  Form,
-  Row,
-  Table,
-  Badge,
-  Modal,
-  Col,
-} from "react-bootstrap";
 import { FaPlus, FaSave, FaEdit, FaTrash, FaCheckCircle, FaExclamationCircle } from "react-icons/fa";
 import Swal from "sweetalert2";
 import billingService from "../../utils/api/UBilling";
+import TailwindModal from "../../components/ui/TailwindModal";
 
 const CooperativeBankConfigPage = () => {
   const [accounts, setAccounts] = useState([]);
@@ -166,239 +155,274 @@ const CooperativeBankConfigPage = () => {
 
   if (loading) {
     return (
-      <div className="text-center py-5">
-        <Spinner animation="border" variant="primary" />
-        <p className="mt-3 text-muted fw-semibold">Memuat data rekening koperasi...</p>
+      <div className="text-center py-10">
+        <svg
+          className="animate-spin h-8 w-8 text-primary mb-3"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            className="opacity-25"
+            cx="12"
+            cy="12"
+            r="10"
+            stroke="currentColor"
+            strokeWidth="4"
+          />
+          <path
+            className="opacity-75"
+            fill="currentColor"
+            d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+          />
+        </svg>
+        <p className="mt-3 text-gray-400 font-semibold">Memuat data rekening koperasi...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <Alert variant="danger" className="rounded-4 p-4 shadow-sm border-0 bg-danger bg-opacity-10 text-danger-emphasis">
-        <div className="d-flex align-items-center gap-3">
-          <FaExclamationCircle size={30} />
-          <div>
-            <h5 className="fw-bold mb-1">Gagal Memuat Data</h5>
-            <p className="mb-0">{error}</p>
-          </div>
+      <div className="rounded-xl p-4 shadow-sm border border-red-200 bg-red-50 text-red-800 flex items-start gap-3">
+        <svg className="flex-shrink-0 w-6 h-6 text-red-700" fill="currentColor" viewBox="0 0 20 20"><path d="M2.93 6l1.07-1.07a1.998 1.998 0 012.83 0L8.9 4.1a1.998 1.998 0 012.83 0l1.07 1.07L10 8.4l-2.83 2.83a1.998 1.998 0 010 2.83l-1.07.93a1.998 1.998 0 01-2.83 0l-1.07-1.07a1.998 1.998 0 010-2.83l2.16-2.16L2.93 6zM8 10a2 2 0 11-4 0 2 2 0 014 0zm7.06-4.94a1.996 1.996 0 012.83 0l1.07 1.07a2 2 0 11-2.83 2.83l-1.07-1.07a1.996 1.996 0 010-2.83l1.07-1.07zM2 4.99a2 2 0 012.02 0L10 15.01l6.98-7.02a2 2 0 010 2.83L14.02 22 2 4.99z"/></svg>
+        <div>
+          <h5 className="font-bold mb-1">Gagal Memuat Data</h5>
+          <p className="mb-0">{error}</p>
         </div>
-      </Alert>
+      </div>
     );
   }
 
   return (
-    <div className="container-fluid py-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
+    <div className="container max-w-full py-8">
+      <div className="flex justify-between items-center mb-6">
         <div>
-          <h4 className="fw-bold mb-0 text-primary">
-            <FaCheckCircle className="me-2 text-success" /> Kelola Rekening Koperasi
+          <h4 className="font-bold mb-0 text-primary flex items-center gap-2">
+            <svg className="h-4 w-4 text-emerald-600" fill="currentColor" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            Kelola Rekening Koperasi
           </h4>
-          <p className="text-muted mb-0 small">
+          <p className="text-gray-500 mb-0 text-sm">
             Daftar rekening bank resmi koperasi yang ditampilkan kepada anggota saat pembayaran tagihan.
           </p>
         </div>
-        <Button
-          variant="primary"
+        <button
+          type="button"
+          className="px-4 py-2 bg-primary text-white rounded-full shadow-sm hover:bg-primary/90 transition-colors flex items-center gap-2"
           onClick={() => { resetForm(); setShowModal(true); }}
-          className="px-4 rounded-pill d-flex align-items-center gap-2 shadow-sm"
         >
-          <FaPlus /> Tambah Rekening
-        </Button>
+          <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Tambah Rekening
+        </button>
       </div>
 
       {accounts.length === 0 && (
-        <div className="text-center p-5">
-          <p className="text-muted mb-0">Belum ada rekening bank koperasi terdaftar.</p>
-          <Button variant="outline-primary" onClick={() => { resetForm(); setShowModal(true); }}>
-            <FaPlus /> Tambah Rekening Pertama
-          </Button>
+        <div className="text-center p-8">
+          <p className="text-gray-500 mb-0">Belum ada rekening bank koperasi terdaftar.</p>
+          <button
+            type="button"
+            className="mt-4 px-4 py-2 border border-primary rounded-full shadow-sm text-primary hover:bg-primary/10 transition-colors flex items-center gap-2 mx-auto"
+            onClick={() => { resetForm(); setShowModal(true); }}
+          >
+            <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Tambah Rekening Pertama
+          </button>
         </div>
       )}
 
       {accounts.length > 0 && (
-        <Card className="border-0 shadow-sm rounded-4">
-          <Card.Body className="p-0">
-            <Table hover responsive className="align-middle mb-0">
-              <thead className="bg-light text-muted">
+        <div className="rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm caption-bottom">
+              <caption className="sr-only text-sm text-gray-500 mb-4">Daftar rekening bank koperasi — kode bank, nama, nomor rekening, pemilik, cabang, status, dan aksi</caption>
+              <thead className="bg-gray-100 uppercase border-b border-gray-200">
                 <tr>
-                  <th className="py-3 px-4 fw-semibold border-bottom-0">Kode Bank</th>
-                  <th className="py-3 fw-semibold border-bottom-0">Nama Bank</th>
-                  <th className="py-3 fw-semibold border-bottom-0 text-center">Nomor Rekening</th>
-                  <th className="py-3 fw-semibold border-bottom-0">Pemilik Rekening</th>
-                  <th className="py-3 fw-semibold border-bottom-0 text-center">Cabang</th>
-                  <th className="py-3 fw-semibold border-bottom-0 text-center">Status</th>
-                  <th className="py-3 fw-semibold border-bottom-0 text-end">Aksi</th>
+                  <th className="px-4 py-3 font-medium text-gray-500">Kode Bank</th>
+                  <th className="px-4 py-3 font-medium text-gray-500">Nama Bank</th>
+                  <th className="px-4 py-3 font-medium text-gray-500 text-center">Nomor Rekening</th>
+                  <th className="px-4 py-3 font-medium text-gray-500">Pemilik Rekening</th>
+                  <th className="px-4 py-3 font-medium text-gray-500 text-center">Cabang</th>
+                  <th className="px-4 py-3 font-medium text-gray-500 text-center">Status</th>
+                  <th className="px-4 py-3 font-medium text-gray-500 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-gray-100 text-gray-700">
                 {accounts.map((acc) => (
-                  <tr key={acc.id}>
-                    <td className="px-4">
-                      <span className="badge bg-primary text-uppercase px-2 py-1">
+                  <tr key={acc.id} className="hover:bg-gray-50 transition-colors">
+                    <td className="px-4 py-3">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-primary text-white uppercase tracking-tighter">
                         {acc.bank_code || "-"}
                       </span>
                     </td>
-                    <td className="px-4 fw-semibold text-dark">{acc.bank_name || "-"}</td>
-                    <td className="px-4 text-center fw-bold text-primary font-monospace">
+                    <td className="px-4 py-3 font-medium">{acc.bank_name || "-"}</td>
+                    <td className="px-4 py-3 text-center font-bold text-primary font-mono">
                       {acc.account_number || "-"}
                     </td>
-                    <td className="px-4">{acc.account_holder || "-"}</td>
-                    <td className="px-4 text-center">
-                      <span className="text-muted small">{acc.branch || "-"}</span>
+                    <td className="px-4 py-3">{acc.account_holder || "-"}</td>
+                    <td className="px-4 py-3 text-center">
+                      <span className="text-xs text-gray-400">{acc.branch || "-"}</span>
                     </td>
-                    <td className="px-4 text-center">
-                      <Badge
-                        bg={acc.is_active ? "success" : "secondary"}
-                        className="px-3 py-2 rounded-pill fs-6"
-                      >
+                    <td className="px-4 py-3 text-center">
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${acc.is_active ? "bg-emerald-100 text-emerald-700" : "bg-gray-100 text-gray-600"}`}>
                         {acc.is_active ? "Aktif" : "Tidak Aktif"}
-                      </Badge>
+                      </span>
                     </td>
-                    <td className="px-4 text-end">
-                      <Button
-                        variant="outline-primary"
-                        size="sm"
-                        onClick={() => handleEdit(acc)}
-                        className="rounded-circle p-2"
-                      >
-                        <FaEdit size={14} />
-                      </Button>
-                      <Button
-                        variant="outline-danger"
-                        size="sm"
-                        onClick={() => handleDelete(acc.id)}
-                        className="rounded-circle p-2 ms-1"
-                      >
-                        <FaTrash size={14} />
-                      </Button>
+                    <td className="px-4 py-3 text-right">
+                      <div className="flex justify-end gap-1">
+                        <button
+                          className="w-7 h-7 rounded-full border border-primary text-primary flex items-center justify-center hover:bg-primary/10 transition-colors"
+                          onClick={() => handleEdit(acc)}
+                        >
+                          <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 24 24"><path d="M19 14c0 1-1 2-2 2H7l-5 5V7a2 2 0 012-2h4c1 0 2 1 2 2z"/></svg>
+                        </button>
+                        <button
+                          className="w-7 h-7 rounded-full border border-red-500 text-red-500 flex items-center justify-center hover:bg-red-50 transition-colors ml-1"
+                          onClick={() => handleDelete(acc.id)}
+                        >
+                          <svg className="h-3 w-3 fill-current text-red-500" viewBox="0 0 20 20"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
               </tbody>
-            </Table>
-          </Card.Body>
-        </Card>
+            </table>
+          </div>
+        </div>
       )}
 
       {/* Modal Tambah / Edit Rekening */}
-      <Modal show={showModal} onHide={() => { setShowModal(false); resetForm(); }} centered>
-        <Modal.Header closeButton>
-          <Modal.Title className="fw-bold text-primary">
-            {editingId ? "Edit Rekening Bank" : "Tambah Rekening Bank"}
-          </Modal.Title>
-        </Modal.Header>
-        <Modal.Body>
-          <Form onSubmit={handleSave}>
-            <Row>
-              <Form.Group as={Col} md={6} controlId="bank_code">
-                <Form.Label>Kode Bank</Form.Label>
-                <Form.Control
+      <TailwindModal show={showModal} onHide={() => { setShowModal(false); resetForm(); }} centered className="shadow-2xl border-none">
+        <div className="bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-2xl flex flex-col pointer-events-auto w-full max-w-lg">
+          <div className="px-6 py-4 border-b border-neutral-200 dark:border-neutral-700">
+            <h3 className="text-lg font-bold text-primary">{editingId ? "Edit Rekening Bank" : "Tambah Rekening Bank"}</h3>
+          </div>
+          <div className="px-6 py-4 flex-1 overflow-y-auto">
+            <form onSubmit={handleSave}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Kode Bank
+                  </label>
+                  <input
+                    type="text"
+                    name="bank_code"
+                    value={form.bank_code}
+                    onChange={handleChange}
+                    placeholder="Contoh: BCA"
+                    required
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Nama Bank
+                  </label>
+                  <input
+                    type="text"
+                    name="bank_name"
+                    value={form.bank_name}
+                    onChange={handleChange}
+                    placeholder="Contoh: Bank Central Asia (BCA)"
+                    required
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                  />
+                </div>
+              </div>
+              <div className="mt-4">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Nomor Rekening
+                </label>
+                <input
                   type="text"
-                  name="bank_code"
-                  value={form.bank_code}
+                  name="account_number"
+                  value={form.account_number}
                   onChange={handleChange}
-                  placeholder="Contoh: BCA"
+                  placeholder="Contoh: 8830192831"
                   required
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
                 />
-              </Form.Group>
-              <Form.Group as={Col} md={6} controlId="bank_name">
-                <Form.Label>Nama Bank</Form.Label>
-                <Form.Control
+              </div>
+              <div className="mt-4">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Nama Pemilik Rekening
+                </label>
+                <input
                   type="text"
-                  name="bank_name"
-                  value={form.bank_name}
+                  name="account_holder"
+                  value={form.account_holder}
                   onChange={handleChange}
-                  placeholder="Contoh: Bank Central Asia (BCA)"
+                  placeholder="Contoh: KOPERASI KKPUS MANDIRI"
                   required
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
                 />
-              </Form.Group>
-            </Row>
-
-            <Form.Group className="mt-3" controlId="account_number">
-              <Form.Label>Nomor Rekening</Form.Label>
-              <Form.Control
-                type="text"
-                name="account_number"
-                value={form.account_number}
-                onChange={handleChange}
-                placeholder="Contoh: 8830192831"
-                required
-              />
-            </Form.Group>
-
-            <Form.Group className="mt-3" controlId="account_holder">
-              <Form.Label>Nama Pemilik Rekening</Form.Label>
-              <Form.Control
-                type="text"
-                name="account_holder"
-                value={form.account_holder}
-                onChange={handleChange}
-                placeholder="Contoh: KOPERASI KKPUS MANDIRI"
-                required
-              />
-            </Form.Group>
-
-            <Form.Group className="mt-3" controlId="branch">
-              <Form.Label>Cabang (Opsional)</Form.Label>
-              <Form.Control
-                type="text"
-                name="branch"
-                value={form.branch}
-                onChange={handleChange}
-                placeholder="Contoh: Cabang Utama Jakarta"
-              />
-            </Form.Group>
-
-            <Form.Group className="mt-3" controlId="instructions">
-              <Form.Label>Instruksi Transfer (Opsional)</Form.Label>
-              <Form.Control
-                as="textarea"
-                rows={3}
-                name="instructions"
-                value={form.instructions}
-                onChange={handleChange}
-                placeholder="Contoh: Transfer ke rekening ini dengan keterangan Nama Lengkap"
-              />
-            </Form.Group>
-
-            <Form.Group className="mt-3" controlId="is_active">
-              <Form.Check
-                type="checkbox"
-                name="is_active"
-                checked={form.is_active}
-                onChange={handleChange}
-                label="Aktifkan rekening ini untuk pembayaran anggota"
-                isDisabled={accounts.length === 1 && accounts[0].id === editingId && form.is_active === false}
-              />
-              {accounts.length === 1 && editingId && (
-                <Form.Text className="text-muted small">
-                  Minimal satu rekening harus tetap aktif.
-                </Form.Text>
+              </div>
+              <div className="mt-4">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Cabang (Opsional)
+                </label>
+                <input
+                  type="text"
+                  name="branch"
+                  value={form.branch}
+                  onChange={handleChange}
+                  placeholder="Contoh: Cabang Utama Jakarta"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                />
+              </div>
+              <div className="mt-4">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Instruksi Transfer (Opsional)
+                </label>
+                <textarea
+                  rows={3}
+                  name="instructions"
+                  value={form.instructions}
+                  onChange={handleChange}
+                  placeholder="Contoh: Transfer ke rekening ini dengan keterangan Nama Lengkap"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                />
+              </div>
+              <div className="mt-4">
+                <label className="flex items-center gap-2 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    name="is_active"
+                    checked={form.is_active}
+                    onChange={handleChange}
+                    className="w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary"
+                    disabled={accounts.length === 1 && accounts[0].id === editingId && form.is_active === false}
+                  />
+                  <span className="text-sm text-gray-700">Aktifkan rekening ini untuk pembayaran anggota</span>
+                </label>
+                {accounts.length === 1 && editingId && (
+                  <p className="mt-1 text-xs text-gray-500">Minimal satu rekening harus tetap aktif.</p>
+                )}
+              </div>
+            </form>
+          </div>
+          <div className="px-6 py-3 border-t border-neutral-200 dark:border-neutral-700 flex justify-end gap-2">
+            <button
+              type="button"
+              className="px-3 py-1 border border-gray-300 rounded-md shadow-sm text-gray-700 hover:bg-gray-100 transition-colors"
+              onClick={() => { setShowModal(false); resetForm(); }}
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              className="px-4 py-1 bg-primary text-white rounded-full shadow-sm hover:bg-primary/90 transition-colors flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              onClick={handleSave} disabled={saving}
+            >
+              {saving ? (
+                <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg>
+              ) : (
+                <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
               )}
-            </Form.Group>
-          </Form>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" type="button" onClick={() => { setShowModal(false); resetForm(); }}>
-            Batal
-          </Button>
-          <Button
-            type="button"
-            variant="primary"
-            onClick={handleSave}
-            disabled={saving}
-            className="px-4 rounded-pill d-flex align-items-center gap-2 shadow-sm"
-          >
-            {saving ? (
-              <Spinner animation="border" size="sm" />
-            ) : (
-              <FaSave />
-            )}
-            <span>{editingId ? "Simpan Perubahan" : "Simpan Rekening"}</span>
-          </Button>
-        </Modal.Footer>
-      </Modal>
+              <span>{editingId ? "Simpan Perubahan" : "Simpan Rekening"}</span>
+            </button>
+          </div>
+        </div>
+      </TailwindModal>
     </div>
   );
 };

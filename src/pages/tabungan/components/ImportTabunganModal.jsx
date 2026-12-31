@@ -1,7 +1,20 @@
 import { useState } from "react";
-import { Modal, Button, Form, Alert, Spinner, Nav, Tab } from "react-bootstrap";
+import TailwindModal from "../../../components/ui/TailwindModal";
 import { UploadSimple, DownloadSimple, Coins, Receipt } from "phosphor-react";
 import Swal from "sweetalert2";
+
+const SpinnerIcon = ({ size = "w-5 h-5", className = "" }) => (
+  <svg
+    className={`${size} text-current animate-spin ${className}`}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+  </svg>
+);
 import tabunganService from "../../../utils/api/UTabungan";
 import { showImportFailureSwal } from "../../../utils/helpers/importSwal";
 
@@ -62,7 +75,10 @@ const ImportTabunganModal = ({ show, onHide, onSuccess }) => {
 
         Swal.fire({
           icon: totalImported > 0 ? "success" : "warning",
-          title: activeTab === "transaksi" ? "Import Transaksi Selesai" : "Import Tabungan Selesai",
+          title:
+            activeTab === "transaksi"
+              ? "Import Transaksi Selesai"
+              : "Import Tabungan Selesai",
           html: `
             <div>
               <p class="mb-1">Berhasil diimport: <b class="text-success">${totalImported}</b> data</p>
@@ -118,58 +134,65 @@ const ImportTabunganModal = ({ show, onHide, onSuccess }) => {
   };
 
   return (
-    <Modal show={show} onHide={onHide} centered size="lg">
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fs-5 fw-bold text-dark">
-          <div className="d-flex align-items-center gap-2">
-            <div className="bg-primary bg-opacity-10 p-2 rounded">
-              <UploadSimple size={20} weight="bold" className="text-primary" aria-hidden="true" />
-            </div>
-            Import Data Tabungan
+    <TailwindModal show={show} onHide={onHide} size="lg" className="border-none shadow-lg">
+      <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-3 px-4">
+        <h3 className="font-bold text-neutral-900 text-sm flex items-center gap-2">
+          <div className="bg-info/10 p-2 rounded-lg flex items-center justify-center">
+            <UploadSimple size={20} weight="bold" className="text-info" aria-hidden="true" />
           </div>
-        </Modal.Title>
-      </Modal.Header>
+          Import Data Tabungan
+        </h3>
+        <button
+          type="button"
+          onClick={onHide}
+          className="text-neutral-400 hover:text-neutral-600 transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
 
-      <Modal.Body className="pt-3 pb-4 px-3 px-md-4">
-        <Tab.Container activeKey={activeTab} onSelect={handleTabChange}>
+      <div className="p-4 px-4 pb-4">
+        <div className="grid gap-3">
           {/* Scrollable Tabs Wrapper for Mobile */}
           <div className="global-tabs-wrapper mb-3" style={{ overflowX: "auto" }}>
-            <Nav
-              variant="pills"
-              className="global-tabs tabs-sm flex-nowrap bg-light p-1 rounded-3"
-              style={{ width: "fit-content" }}
-            >
-              <Nav.Item>
-                <Nav.Link
-                  eventKey="master"
-                  className="px-3 py-2 rounded-2 fw-medium d-flex align-items-center gap-2"
-                >
-                  <Coins size={16} weight="bold" aria-hidden="true" />
-                  <span>Master Akun & Saldo Awal</span>
-                </Nav.Link>
-              </Nav.Item>
-              <Nav.Item>
-                <Nav.Link
-                  eventKey="transaksi"
-                  className="px-3 py-2 rounded-2 fw-medium d-flex align-items-center gap-2"
-                >
-                  <Receipt size={16} weight="bold" aria-hidden="true" />
-                  <span>Transaksi Setoran Tabungan</span>
-                </Nav.Link>
-              </Nav.Item>
-            </Nav>
+            <div className="global-tabs tabs-sm flex-nowrap bg-surface-50 p-1 rounded-xl shadow-sm" style={{ width: "fit-content" }}>
+              <button
+                type="button"
+                onClick={() => handleTabChange("master")}
+                aria-current={activeTab === "master" ? "page" : undefined}
+                className={`px-3 py-2 rounded-lg font-medium text-sm transition-colors ${
+                  activeTab === "master"
+                    ? "bg-white text-neutral-900 shadow-sm"
+                    : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100"
+                }`}
+              >
+                <Coins size={16} weight="bold" aria-hidden="true" />
+                <span>Master Akun & Saldo Awal</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleTabChange("transaksi")}
+                aria-current={activeTab === "transaksi" ? "page" : undefined}
+                className={`px-3 py-2 rounded-lg font-medium text-sm transition-colors ${
+                  activeTab === "transaksi"
+                    ? "bg-white text-neutral-900 shadow-sm"
+                    : "text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100"
+                }`}
+              >
+                <Receipt size={16} weight="bold" aria-hidden="true" />
+                <span>Transaksi Setoran Tabungan</span>
+              </button>
+            </div>
           </div>
 
-          <Tab.Content>
-            {/* Tab Master */}
-            <Tab.Pane eventKey="master">
-              <Alert
-                variant="info"
-                className="d-flex gap-3 align-items-start border-0 bg-primary bg-opacity-10 text-primary mb-3"
-              >
-                <div className="w-100">
-                  <strong className="d-block mb-1">Panduan Import Master Tabungan:</strong>
-                  <ol className="mb-0 ps-3 small">
+          {/* Tab Master */}
+          {activeTab === "master" && (
+            <div className="grid gap-3">
+              <div className="flex gap-3 items-start border-none bg-emerald-50/10 p-3 mb-3 rounded-xl">
+                <div>
+                  <p className="font-bold text-neutral-900 mb-1">Panduan Import Master Tabungan:</p>
+                  <ol className="mb-0 pl-3 text-sm text-neutral-500">
                     <li>Unduh template Excel Master Tabungan di bawah.</li>
                     <li>
                       Isi data akun tabungan anggota (Tabungan Pendidikan, Qurban, Idul Fitri, dll) beserta target dan saldo saat ini.
@@ -177,106 +200,102 @@ const ImportTabunganModal = ({ show, onHide, onSuccess }) => {
                     <li>Jika program tabungan belum ada, sistem akan otomatis mendaftarkannya.</li>
                     <li>Unggah file Excel yang sudah diisi ke form berikut.</li>
                   </ol>
-                  <Button
-                    variant="outline-primary"
+                  <button
+                    type="button"
                     size="sm"
-                    className="mt-3 d-inline-flex align-items-center gap-2 fw-semibold"
+                    className="mt-3 inline-flex items-center gap-2 font-semibold text-emerald-600"
                     onClick={handleDownloadTemplate}
                   >
                     <DownloadSimple size={16} weight="bold" aria-hidden="true" />
                     Unduh Template Master
-                  </Button>
+                  </button>
                 </div>
-              </Alert>
-            </Tab.Pane>
+              </div>
+            </div>
+          )}
 
-            {/* Tab Transaksi */}
-            <Tab.Pane eventKey="transaksi">
-              <Alert
-                variant="info"
-                className="d-flex gap-3 align-items-start border-0 bg-success bg-opacity-10 text-success mb-3"
-              >
-                <div className="w-100">
-                  <strong className="d-block mb-1">Panduan Import Transaksi Tabungan:</strong>
-                  <ol className="mb-0 ps-3 small text-dark">
+          {/* Tab Transaksi */}
+          {activeTab === "transaksi" && (
+            <div className="grid gap-3">
+              <div className="flex gap-3 items-start border-none bg-emerald-50/10 p-3 mb-3 rounded-xl">
+                <div>
+                  <p className="font-bold text-neutral-900 mb-1">Panduan Import Transaksi Tabungan:</p>
+                  <ol className="mb-0 pl-3 text-sm text-neutral-500">
                     <li>Unduh template Excel Transaksi Tabungan di bawah (sudah berisi referensi akun tabungan anggota terdaftar).</li>
                     <li>
-                      Isi rincian <b>Nominal</b>, <b>Tanggal Transaksi</b>, <b>Keterangan</b>, dan <b>Status</b> (PAID / UNPAID).
+                      Isi rincian <strong className="text-neutral-900">Nominal</strong>, <strong className="text-neutral-900">Tanggal Transaksi</strong>, <strong className="text-neutral-900">Keterangan</strong>, dan <strong className="text-neutral-900">Status</strong> (PAID / UNPAID).
                     </li>
                     <li>
-                      Setoran berstatus <b>PAID</b> akan otomatis menambah saldo tabungan anggota yang bersangkutan.
+                      Setoran berstatus <strong className="text-neutral-900">PAID</strong> akan otomatis menambah saldo tabungan anggota yang bersangkutan.
                     </li>
                     <li>Unggah file Excel yang sudah diisi ke form berikut.</li>
                   </ol>
-                  <Button
-                    variant="outline-success"
+                  <button
+                    type="button"
                     size="sm"
-                    className="mt-3 d-inline-flex align-items-center gap-2 fw-semibold"
+                    className="mt-3 inline-flex items-center gap-2 font-semibold text-emerald-600"
                     onClick={handleDownloadTemplate}
                   >
                     <DownloadSimple size={16} weight="bold" aria-hidden="true" />
                     Unduh Template Transaksi
-                  </Button>
+                  </button>
                 </div>
-              </Alert>
-            </Tab.Pane>
-          </Tab.Content>
-        </Tab.Container>
+              </div>
+            </div>
+          )}
+        </div>
 
-        <Form onSubmit={handleSubmit} className="mt-2">
-          <Form.Group>
-            <Form.Label className="fw-semibold small mb-2 text-dark">
+        <form onSubmit={handleSubmit} className="mt-2">
+          <div>
+            <label className="block text-xs font-bold text-neutral-500 mb-2">
               Unggah File Excel ({activeTab === "transaksi" ? "Transaksi" : "Master"})
-            </Form.Label>
-            <div className="position-relative">
-              <Form.Control
+            </label>
+            <div className="relative">
+              <input
                 type="file"
                 accept=".xlsx, .xls"
                 onChange={handleFileChange}
                 disabled={loading}
-                className="py-2 form-control-file"
+                className="py-2 block w-full text-sm text-neutral-500 file:mr-2 file:py-1 file:px-3 file:rounded-xl file:border-none file:text-sm file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100"
               />
             </div>
-            {errorMsg && <div className="text-danger small mt-2">{errorMsg}</div>}
-            <Form.Text className="text-muted small">
+            {errorMsg && <div className="text-neutral-600 text-sm mt-2">{errorMsg}</div>}
+            <p className="text-neutral-500 text-xs mt-2">
               Format yang didukung: .xlsx, .xls
-            </Form.Text>
-          </Form.Group>
+            </p>
+          </div>
 
-          <div className="d-flex flex-wrap gap-2 mt-4 pt-2 justify-content-end">
-            <Button
-              variant="light"
+          <div className="flex flex-wrap gap-2 mt-4 pt-2 justify-end">
+            <button
+              type="button"
               onClick={onHide}
               disabled={loading}
-              className="px-3 px-sm-4 fw-semibold border"
+              className="px-3 px-sm-4 font-medium border border-neutral-200 text-neutral-700 transition-colors disabled:opacity-50"
             >
               Batal
-            </Button>
-            <Button
-              variant={activeTab === "transaksi" ? "success" : "primary"}
+            </button>
+            <button
               type="submit"
               disabled={!file || loading}
-              className="px-3 px-sm-4 fw-semibold d-inline-flex align-items-center gap-2"
+              className={`px-3 sm:px-4 font-medium inline-flex items-center gap-2 ${
+                activeTab === "transaksi"
+                  ? "bg-emerald-500 text-white hover:bg-emerald-600 transition-colors"
+                  : "bg-info/10 text-info hover:bg-info/20 transition-colors"
+              } disabled:opacity-50 disabled:cursor-not-allowed`}
             >
               {loading ? (
                 <>
-                  <Spinner
-                    as="span"
-                    animation="border"
-                    size="sm"
-                    role="status"
-                    aria-hidden="true"
-                  />
+                  <SpinnerIcon className="text-white" size="w-4 h-4" />
                   Memproses...
                 </>
               ) : (
                 `Import ${activeTab === "transaksi" ? "Transaksi" : "Master"}`
               )}
-            </Button>
+            </button>
           </div>
-        </Form>
-      </Modal.Body>
-    </Modal>
+        </form>
+      </div>
+    </TailwindModal>
   );
 };
 

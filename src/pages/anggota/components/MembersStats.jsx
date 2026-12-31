@@ -1,34 +1,11 @@
 import React from "react";
-
-import { Row, Col, Card } from "react-bootstrap";
 import { Users, ShieldCheck, User, Buildings } from "phosphor-react";
 
-/* Glass-card styling for stat cards. Respins both the project's
-   `data-theme="dark"` mechanism and the `.dark` class on <html>. */
-const cardStyle = (
-  <style>{`
-    .stats-card {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 8px 24px rgba(0, 31, 63, 0.06);
-      border-radius: 1rem;
-    }
-    .dark .stats-card,
-    [data-theme="dark"] .stats-card {
-      background: rgba(15, 23, 42, 0.92);
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.40);
-    }
-  `}</style>
-);
-
 const TONE_CLASSES = {
-  primary: "bg-primary bg-opacity-20 text-primary",
-  success: "bg-success bg-opacity-20 text-success",
-  info: "bg-info bg-opacity-20 text-info",
-  warning: "bg-warning bg-opacity-20 text-warning",
+  primary: "bg-navy-500/20 text-navy-500",
+  success: "bg-emerald-500/20 text-emerald-500",
+  info: "bg-sky-500/20 text-sky-500",
+  warning: "bg-amber-500/20 text-amber-500",
 };
 
 const STATS = [
@@ -62,6 +39,9 @@ const STATS = [
   },
 ];
 
+const CARD_BASE =
+  "h-100 border rounded-xl shadow-sm p-3 flex items-center gap-3 bg-white/88 backdrop-blur-lg border-white/45 [box-shadow:0_8px_24px_rgba(0,31,63,0.06)] dark:bg-neutral-900/92 dark:border-white/14 dark:[box-shadow:0_8px_24px_rgba(0,0,0,0.40)]";
+
 const MembersStats = ({ members = [], loading = false }) => {
   const total = members.length;
   const regulerCount = members.filter((m) =>
@@ -83,63 +63,59 @@ const MembersStats = ({ members = [], loading = false }) => {
 
   return (
     <>
-      {cardStyle}
-      <Row className="g-3 mb-4" aria-label="Statistik anggota koperasi">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4" aria-label="Statistik anggota koperasi">
         {STATS.map((stat) => {
           const value = loading ? "..." : values[stat.key].toLocaleString("id-ID");
           const isPositiveTrend = String(stat.caption).startsWith("+");
           return (
-            <Col key={stat.key} xs={12} sm={6} lg={3}>
-              <Card
-                className="stats-card h-100 border-0"
-                aria-label={`${stat.title}: ${value}`}
+            <div
+              key={stat.key}
+              className={CARD_BASE}
+              aria-label={`${stat.title}: ${value}`}
+            >
+              <div
+                className={`flex items-center justify-center rounded flex-shrink-0 ${TONE_CLASSES[stat.tone]}`}
+                style={{ width: 44, height: 44, flexShrink: 0 }}
+                aria-hidden="true"
               >
-                <Card.Body className="p-3 d-flex align-items-center gap-3">
-                  <div
-                    className={`d-flex align-items-center justify-content-center rounded flex-shrink-0 ${TONE_CLASSES[stat.tone]}`}
-                    style={{ width: 44, height: 44, flexShrink: 0 }}
-                    aria-hidden="true"
-                  >
-                    {stat.icon}
-                  </div>
-                  <div className="stat-content overflow-hidden d-flex flex-column">
-                    {loading ? (
-                      <>
-                        <div className="stat-skeleton-line w-50" />
-                        <span className="stat-skeleton-value skeleton skeleton-pill">
-                          {value}
-                        </span>
-                        <div className="stat-skeleton-line w-100 mt-2" />
-                      </>
-                    ) : (
-                      <>
-                        <p
-                          className="stat-title small text-body-secondary text-truncate mb-1"
-                        >
-                          {stat.title}
-                        </p>
-                        <h4
-                          className="stat-value fw-bold mb-1"
-                          style={{ fontVariantNumeric: "tabular-nums" }}
-                        >
-                          {value}
-                        </h4>
-                        <p
-                          className={`stat-caption small text-truncate mb-0 ${
-                            isPositiveTrend ? "text-success" : "text-body-secondary"
-                          }`}
-                        >
-                          {stat.caption}
-                        </p>
-                      </>
-                    )}
-                  </div>
-                </Card.Body>
-              </Card>
-            </Col>
+                {stat.icon}
+              </div>
+              <div className="stat-content overflow-hidden flex flex-col">
+                {loading ? (
+                  <>
+                    <div className="stat-skeleton-line w-1/2" />
+                    <span className="stat-skeleton-value skeleton skeleton-pill">
+                      {value}
+                    </span>
+                    <div className="stat-skeleton-line w-full mt-2" />
+                  </>
+                ) : (
+                  <>
+                    <p
+                      className="stat-title text-xs text-neutral-500 truncate mb-1 font-medium"
+                    >
+                      {stat.title}
+                    </p>
+                    <h4
+                      className="stat-value font-bold mb-1"
+                      style={{ fontVariantNumeric: "tabular-nums" }}
+                    >
+                      {value}
+                    </h4>
+                    <p
+                      className={`stat-caption text-xs truncate mb-0 ${
+                        isPositiveTrend ? "text-emerald-500" : "text-neutral-500"
+                      }`}
+                    >
+                      {stat.caption}
+                    </p>
+                  </>
+                )}
+              </div>
+            </div>
           );
         })}
-      </Row>
+      </div>
     </>
   );
 };

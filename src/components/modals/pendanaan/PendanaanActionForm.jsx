@@ -1,6 +1,4 @@
 
-import { Form } from "react-bootstrap";
-
 const PendanaanActionForm = ({
   currentRole,
   transaction,
@@ -12,35 +10,35 @@ const PendanaanActionForm = ({
     <div className="animate-fade-in border-top pt-4 mt-2">
       {currentRole?.toLowerCase() === "bendahara" &&
         transaction?.metode_pencairan !== "Tunai" && (
-          <Form.Group className="mb-3">
-            <Form.Label htmlFor="pendanaan-transfer-proof" className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
-              Bukti Transfer <span className="text-danger">*</span>
-            </Form.Label>
-            <Form.Control
+          <div className="mb-3">
+            <label htmlFor="pendanaan-transfer-proof" className="text-xs font-bold text-neutral-500 mb-2 block flex items-center gap-1">
+              Bukti Transfer <span className="text-red-600">*</span>
+            </label>
+            <input
               type="file"
+              id="pendanaan-transfer-proof"
               accept="image/jpeg,image/png,application/pdf"
               onChange={(e) => setTransferProof(e.target.files[0])}
-              className="rounded-3 border-light shadow-none bg-light focus-bg-white transition-all text-sm"
+              className="rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 transition-all text-sm block w-full p-2"
             />
-            <Form.Text className="text-muted">
-              Format: JPG, PNG, PDF (Maks 5MB)
-            </Form.Text>
-          </Form.Group>
+            <p className="text-neutral-500 text-xs mt-1">Format: JPG, PNG, PDF (Maks 5MB)</p>
+          </div>
         )}
-      <Form.Group>
-        <Form.Label htmlFor="pendanaan-note" className="small fw-bold text-muted mb-2 d-flex align-items-center gap-1">
+      <div>
+        <label htmlFor="pendanaan-note" className="text-xs font-bold text-neutral-500 mb-2 block flex items-center gap-1">
           Catatan (Opsional)
-        </Form.Label>
-        <Form.Control aria-label="Filter Tambahkan catatan persetujuan di sini"
-          as="textarea"
+        </label>
+        <textarea
+          id="pendanaan-note"
+          aria-label="Tambahkan catatan persetujuan di sini"
           rows={3}
           placeholder="Tambahkan catatan persetujuan di sini..."
-          className="rounded-3 border-light shadow-none bg-light focus-bg-white transition-all p-3 text-sm"
+          className="rounded-xl border-neutral-200 shadow-none bg-neutral-50 focus:ring-2 focus:ring-blue-500 transition-all p-3 text-sm block w-full"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           style={{ resize: "none" }}
         />
-      </Form.Group>
+      </div>
     </div>
   );
 };

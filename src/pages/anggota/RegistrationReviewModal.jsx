@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Modal } from "react-bootstrap";
+import TailwindModal from "../../components/ui/TailwindModal";
 import { User } from "phosphor-react";
 import MemberIdentitySection from "./components/MemberIdentitySection";
 import MemberPaymentProofSection from "./components/MemberPaymentProofSection";
@@ -106,28 +106,28 @@ function RegistrationReviewModal({
   const wrappedOnReject = onReject ? ((id, stepId, notes) => onReject(registrationId, stepId, notes)) : undefined;
 
   return (
-    <Modal show={show} onHide={onHide} size="lg" centered scrollable>
-      <Modal.Header closeButton className="border-0 bg-light pb-0 pt-4 px-4">
-        <Modal.Title className="fw-bold fs-5 d-flex align-items-center text-dark">
-          <div
-            className="icon-box bg-soft-primary text-primary me-3 d-flex align-items-center justify-content-center"
-            style={{
-              width: "42px",
-              height: "42px",
-              borderRadius: "10px",
-              backgroundColor: "#e0e7ff",
-            }}
-          >
+    <TailwindModal show={show} onHide={onHide} size="lg">
+      <div className="flex items-center justify-between p-4 border-b border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800 rounded-t-xl">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-navy-100 text-navy-500">
             <User size={18} aria-hidden="true" />
           </div>
           <div>
-            <div>Review Pendaftaran Anggota</div>
-            <div className="text-muted fw-normal">Registration ID: {registrationId}</div>
+            <h2 className="font-bold text-neutral-900 text-sm leading-tight">Review Pendaftaran Anggota</h2>
+            <div className="text-neutral-500 font-normal text-xs">Registration ID: {registrationId}</div>
           </div>
-        </Modal.Title>
-      </Modal.Header>
+        </div>
+        <button
+          type="button"
+          onClick={onHide}
+          className="text-neutral-400 hover:text-neutral-600 transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
 
-      <Modal.Body className="bg-light p-4">
+      <div className="pt-4 px-4 pb-4 flex-1 overflow-y-auto">
         {/* 1. Identitas & Berkas KTP/Swafoto */}
         <MemberIdentitySection data={data} />
 
@@ -156,8 +156,8 @@ function RegistrationReviewModal({
           onHide={onHide}
           processing={processing}
         />
-      </Modal.Body>
-    </Modal>
+      </div>
+    </TailwindModal>
   );
 }
 

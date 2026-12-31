@@ -1,6 +1,3 @@
-import {
-  Container,
-} from "react-bootstrap";
 import { Link } from "react-router-dom";
 import LoginHeader from "./components/LoginHeader";
 import LoginForm from "./components/LoginForm";
@@ -32,7 +29,7 @@ const LoginScreen = () => {
       if (prevTheme !== null) root.setAttribute("data-theme", prevTheme);
       else root.removeAttribute("data-theme");
       if (prevBsTheme !== null) root.setAttribute("data-bs-theme", prevBsTheme);
-      else root.removeAttribute("data-bs-theme");
+      else root.removeAttribute("data-bs-theme", prevBsTheme);
     };
   }, []);
   return (
@@ -82,14 +79,14 @@ const LoginScreen = () => {
       {/* Main content */}
       <main
         id="login-form"
-        className="pbs-login-main flex-fill d-flex align-items-center justify-content-center"
+        className="pbs-login-main flex items-center justify-center"
         role="main"
       >
-        <Container fluid="lg">
-          <div className="row g-5 align-items-center justify-content-center">
+        <div className="max-w-7xl mx-auto w-full px-4">
+          <div className="flex flex-col md:flex-row gap-5 items-center justify-center">
             {/* Left column: info/benefits */}
             <section
-              className="col-12 col-md-7 col-lg-7 pbs-login-left d-flex flex-column order-2 order-md-1"
+              className="w-full md:w-7/12 pbs-login-left flex flex-col order-2 md:order-1"
               aria-label="Informasi Panel Backoffice"
             >
               <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
@@ -98,34 +95,33 @@ const LoginScreen = () => {
             </section>
 
             {/* Right column: login form */}
-            <div className="col-12 col-md-5 col-lg-5 d-flex justify-content-center order-1 order-md-2">
+            <div className="w-full md:w-5/12 flex justify-center order-1 md:order-2">
               <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
                 <LoginForm />
               </Suspense>
             </div>
           </div>
-        </Container>
+        </div>
       </main>
 
       {/* Footer */}
       <footer
-        className="pbs-login-footer mt-auto py-4"
+        className="pbs-login-footer mt-auto py-4 flex flex-col sm:flex-row justify-between items-center gap-3"
         role="contentinfo"
         data-testid="login-footer"
       >
-        <div className="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
-          <p className="pbs-footer-text">
-            © {new Date().getFullYear()} Paguyuban Usaha Sukses (kkpus.id). Koperasi &amp; Layanan Pembiayaan Usaha Syariah.
-          </p>
-          <nav aria-label="Tautan Footer" className="d-flex align-items-center gap-3">
-            <Link to="/kebijakan-privasi" className="pbs-footer-link">
-              Kebijakan Privasi
-            </Link>
-            <Link to="/syarat-ketentuan" className="pbs-footer-link">
-              Syarat &amp; Ketentuan
-            </Link>
-          </nav>
+        <div className="pbs-footer-text">
+          © {new Date().getFullYear()} Paguyuban Usaha Sukses (kkpus.id). Koperasi &amp; Layanan Pembiayaan Usaha Syariah.
         </div>
+        <nav aria-label="Tautan Footer" className="flex items-center gap-3">
+          <Link to="/kebijakan-privasi" className="pbs-footer-link">
+            Kebijakan Privasi
+          </Link>
+
+          <Link to="/syarat-ketentuan" className="pbs-footer-link">
+            Syarat &amp; Ketentuan
+          </Link>
+        </nav>
       </footer>
     </div>
   );

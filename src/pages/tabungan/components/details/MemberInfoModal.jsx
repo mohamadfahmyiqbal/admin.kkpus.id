@@ -1,74 +1,72 @@
-
-import { Modal, Button } from "react-bootstrap";
+import TailwindModal from "../../../../components/ui/TailwindModal";
 import { Info } from "phosphor-react";
 
 export const MemberInfoModal = ({ show, onHide, member, formatRupiah }) => (
-  <Modal show={show} onHide={onHide} size="md" centered>
-    <Modal.Header closeButton className="border-0 pb-0">
-      <Modal.Title className="fw-bold d-flex align-items-center gap-2">
-        <Info size={24} className="text-info" weight="fill" aria-hidden="true" />
+  <TailwindModal show={show} onHide={onHide} size="md" className="border-none shadow-lg">
+    <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-3 px-4">
+      <h3 className="font-bold text-neutral-900 text-sm flex items-center gap-2">
+        <div className="bg-info/10 p-2 rounded-lg flex items-center justify-center">
+          <Info size={22} className="text-info" weight="fill" aria-hidden="true" />
+        </div>
         Informasi Pendaftaran Anggota
-      </Modal.Title>
-    </Modal.Header>
-    <Modal.Body className="pt-3">
+      </h3>
+      <button
+        type="button"
+        onClick={onHide}
+        className="text-neutral-400 hover:text-neutral-600 transition-colors"
+        aria-label="Tutup"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div className="p-4 px-4 pb-4">
       {member && (
-        <div className="d-flex flex-column gap-3">
-          <div className="p-3 bg-light rounded-3">
-            <div className="text-muted small mb-1">Nama Anggota</div>
-            <div className="fw-bold fs-5 text-dark">{member.nama}</div>
+        <div className="grid gap-4">
+          <div className="p-3 bg-surface-50 rounded-xl">
+            <p className="text-neutral-500 text-xs mb-1">Nama Anggota</p>
+            <p className="font-bold text-lg text-neutral-900">{member.nama}</p>
           </div>
-          <div className="row g-3">
-            <div className="col-6">
-              <div className="p-3 border rounded-3 d-flex flex-column h-100">
-                <span className="text-muted small d-flex align-items-center gap-1 mb-1">
-                  Kategori
-                </span>
-                <span className="fw-semibold text-dark">{member.kategori}</span>
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-3 border border-neutral-200 rounded-xl flex flex-col h-full">
+              <p className="text-neutral-500 text-xs mb-1">Kategori</p>
+              <p className="font-medium text-neutral-900">{member.kategori}</p>
             </div>
-            <div className="col-6">
-              <div className="p-3 border rounded-3 d-flex flex-column h-100">
-                <span className="text-muted small d-flex align-items-center gap-1 mb-1">
-                  Durasi
-                </span>
-                <span className="fw-semibold text-dark">{member.term}</span>
-              </div>
+            <div className="p-3 border border-neutral-200 rounded-xl flex flex-col h-full">
+              <p className="text-neutral-500 text-xs mb-1">Durasi</p>
+              <p className="font-medium text-neutral-900">{member.term}</p>
             </div>
-            <div className="col-6">
-              <div className="p-3 border rounded-3 d-flex flex-column h-100">
-                <span className="text-muted small d-flex align-items-center gap-1 mb-1">
-                  Target Nominal
-                </span>
-                <span className="fw-semibold text-primary">
-                  {formatRupiah(member.target)}
-                </span>
-              </div>
+            <div className="p-3 border border-neutral-200 rounded-xl flex flex-col h-full">
+              <p className="text-neutral-500 text-xs mb-1">Target Nominal</p>
+              <p className="font-medium text-emerald-600">{formatRupiah(member.target)}</p>
             </div>
-            <div className="col-12">
-              <div className="p-3 bg-success bg-opacity-10 rounded-3 d-flex justify-content-between align-items-center">
-                <div>
-                  <span className="text-success small d-flex align-items-center gap-1 mb-1 fw-bold">
-                    Saldo Saat Ini
-                  </span>
-                  <span className="text-muted">
-                    Kekurangan: {formatRupiah(member.kekurangan)}
-                  </span>
-                </div>
-                <span className="fw-bold text-success fs-5">
-                  {formatRupiah(member.saldo)}
-                </span>
+            <div className="p-3 bg-emerald-50 rounded-xl flex justify-between items-center">
+              <div>
+                <p className="text-emerald-600 text-xs flex items-center gap-1 mb-1 font-bold">
+                  Saldo Saat Ini
+                </p>
+                <p className="text-neutral-500 text-xs">
+                  Kekurangan: {formatRupiah(member.kekurangan)}
+                </p>
               </div>
+              <p className="font-bold text-emerald-600 text-xl">{formatRupiah(member.saldo)}</p>
             </div>
           </div>
         </div>
       )}
-    </Modal.Body>
-    <Modal.Footer className="border-0 pt-0 mt-3">
-      <Button variant="light" className="w-100" onClick={onHide}>
+    </div>
+
+    <div className="border-t border-neutral-200 pt-3 px-4 pb-4">
+      <button
+        type="button"
+        onClick={onHide}
+        className="w-full py-2 rounded-xl font-bold bg-neutral-100 text-neutral-700 transition-colors hover:bg-neutral-200"
+      >
         Tutup
-      </Button>
-    </Modal.Footer>
-  </Modal>
+      </button>
+    </div>
+  </TailwindModal>
 );
 
+export { MemberTransactionsModal } from "../TabunganDetailModals";
 export default MemberInfoModal;

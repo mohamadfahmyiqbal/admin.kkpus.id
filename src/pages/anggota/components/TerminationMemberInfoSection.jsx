@@ -1,5 +1,3 @@
-
-import { Row, Col, Card } from "react-bootstrap";
 import { User } from "phosphor-react";
 
 const TerminationMemberInfoSection = ({ data }) => {
@@ -13,88 +11,58 @@ const TerminationMemberInfoSection = ({ data }) => {
   const employment = member?.employments?.[0];
   const bankAccount = member?.bankAccounts?.[0];
 
+  const row = (label, value) => (
+    <div className="mb-2 flex justify-between">
+      <span className="text-neutral-500 font-medium text-sm">{label}</span>
+      <span className="font-bold text-neutral-900">{value || "-"}</span>
+    </div>
+  );
+
   return (
     <>
-      <h6 className="fw-bold mb-3 text-dark">1. Informasi Anggota Lengkap</h6>
-      <Card className="border-0 shadow-sm rounded-4 p-4 mb-4" style={{ borderColor: "#f1f5f9" }}>
-        <div className="d-flex align-items-center mb-4">
+      <h6 className="font-bold mb-3 mt-4 text-neutral-900">
+        1. Informasi Anggota Lengkap
+      </h6>
+      <div className="border rounded-xl shadow-sm p-4 mb-4 bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700">
+        <div className="flex items-center mb-4">
           <div
-            className="rounded-circle text-danger d-flex align-items-center justify-content-center me-3"
-            style={{ width: "60px", height: "60px", backgroundColor: "#fee2e2" }}
+            className="rounded-full text-red-500 flex items-center justify-center mr-3 bg-red-100 w-[60px] h-[60px] flex-shrink-0"
           >
             <User size={28} aria-hidden="true" />
           </div>
           <div>
-            <h5 className="fw-bold mb-1">{memberName}</h5>
-            <span className="badge bg-secondary bg-opacity-10 text-secondary px-3 py-1 rounded-pill fw-bold">
+            <h5 className="font-bold mb-1 text-neutral-900">{memberName}</h5>
+            <span className="bg-neutral-200/10 text-neutral-600 px-3 py-1 rounded-full font-bold">
               {memberType}
             </span>
           </div>
         </div>
 
-        <Row className="mb-2">
-          <Col xs={4} className="text-muted small">Waktu Pengajuan</Col>
-          <Col xs={8} className="fw-bold">
-            {submittedAt ? new Date(submittedAt).toLocaleString("id-ID") : "-"}
-          </Col>
-        </Row>
-        <Row className="mb-2">
-          <Col xs={4} className="text-muted small">NIK / Identitas</Col>
-          <Col xs={8} className="fw-bold">{member?.nik_ktp || "-"}</Col>
-        </Row>
-        <Row className="mb-2">
-          <Col xs={4} className="text-muted small">Email</Col>
-          <Col xs={8} className="fw-bold">{email}</Col>
-        </Row>
-        <Row className="mb-2">
-          <Col xs={4} className="text-muted small">No HP</Col>
-          <Col xs={8} className="fw-bold">{phone}</Col>
-        </Row>
+        {row("Waktu Pengajuan", submittedAt ? new Date(submittedAt).toLocaleString("id-ID") : "-")}
+        {row("NIK / Identitas", member?.nik_ktp || "-")}
+        {row("Email", email)}
+        {row("No HP", phone)}
 
-        <div className="mt-4 border-top pt-3">
-          <h6 className="fw-bold text-dark small mb-3 text-uppercase">Kontak Darurat</h6>
-          <Row className="mb-2">
-            <Col xs={4} className="text-muted small">Nama</Col>
-            <Col xs={8} className="fw-bold">{emergencyContact?.contact_name || "-"}</Col>
-          </Row>
-          <Row className="mb-2">
-            <Col xs={4} className="text-muted small">Hubungan</Col>
-            <Col xs={8} className="fw-bold">{emergencyContact?.relation || "-"}</Col>
-          </Row>
-          <Row className="mb-2">
-            <Col xs={4} className="text-muted small">Telepon</Col>
-            <Col xs={8} className="fw-bold">{emergencyContact?.phone_number || "-"}</Col>
-          </Row>
+        <div className="mt-4 border-t pt-3 border-neutral-200 dark:border-neutral-700">
+          <h6 className="font-bold text-neutral-900 text-xs mb-3 uppercase">Kontak Darurat</h6>
+          {row("Nama", emergencyContact?.contact_name || "-")}
+          {row("Hubungan", emergencyContact?.relation || "-")}
+          {row("Telepon", emergencyContact?.phone_number || "-")}
         </div>
 
-        <div className="mt-4 border-top pt-3">
-          <h6 className="fw-bold text-dark small mb-3 text-uppercase">Informasi Pekerjaan</h6>
-          <Row className="mb-2">
-            <Col xs={4} className="text-muted small">Instansi</Col>
-            <Col xs={8} className="fw-bold">{employment?.employer_name || "-"}</Col>
-          </Row>
-          <Row className="mb-2">
-            <Col xs={4} className="text-muted small">Jabatan</Col>
-            <Col xs={8} className="fw-bold">{employment?.occupation || "-"}</Col>
-          </Row>
+        <div className="mt-4 border-t pt-3 border-neutral-200 dark:border-neutral-700">
+          <h6 className="font-bold text-neutral-900 text-xs mb-3 uppercase">Informasi Pekerjaan</h6>
+          {row("Instansi", employment?.employer_name || "-")}
+          {row("Jabatan", employment?.occupation || "-")}
         </div>
 
-        <div className="mt-4 border-top pt-3">
-          <h6 className="fw-bold text-dark small mb-3 text-uppercase">Informasi Bank</h6>
-          <Row className="mb-2">
-            <Col xs={4} className="text-muted small">Bank</Col>
-            <Col xs={8} className="fw-bold">{bankAccount?.bank_name || "-"}</Col>
-          </Row>
-          <Row className="mb-2">
-            <Col xs={4} className="text-muted small">No Rekening</Col>
-            <Col xs={8} className="fw-bold">{bankAccount?.bank_account_no || "-"}</Col>
-          </Row>
-          <Row className="mb-2">
-            <Col xs={4} className="text-muted small">Atas Nama</Col>
-            <Col xs={8} className="fw-bold">{bankAccount?.account_holder || "-"}</Col>
-          </Row>
+        <div className="mt-4 border-t pt-3 border-neutral-200 dark:border-neutral-700">
+          <h6 className="font-bold text-neutral-900 text-xs mb-3 uppercase">Informasi Bank</h6>
+          {row("Bank", bankAccount?.bank_name || "-")}
+          {row("No Rekening", bankAccount?.bank_account_no || "-")}
+          {row("Atas Nama", bankAccount?.account_holder || "-")}
         </div>
-      </Card>
+      </div>
     </>
   );
 };

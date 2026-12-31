@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useState, useEffect, useMemo } from "react";
-import { Modal, Button, Spinner } from "react-bootstrap";
+import React, { useState, useEffect, useMemo } from "react";
+import TailwindModal from "../../../components/ui/TailwindModal";
 import { Receipt } from "phosphor-react";
 import tabunganService from "../../../utils/api/UTabungan";
 import ManualPaymentApprovalModal from "../../../components/modals/ManualPaymentApprovalModal";
@@ -8,6 +8,19 @@ import { MemberBillsTable, MemberBillsPagination } from "./details/MemberBillsTa
 import MemberInvoiceModal from "./details/MemberInvoiceModal";
 
 export { default as MemberInfoModal } from "./details/MemberInfoModal";
+
+const SpinnerIcon = ({ size = "w-5 h-5", className = "" }) => (
+  <svg
+    className={`${size} text-current animate-spin ${className}`}
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+  >
+    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+  </svg>
+);
 
 const initialSearchState = {
   periode: "",
@@ -98,17 +111,28 @@ export const MemberTransactionsModal = ({
 
   return (
     <>
-      <Modal show={show} onHide={onHide} size="xl" centered>
-        <Modal.Header closeButton className="border-0 pb-0">
-          <Modal.Title className="fw-bold d-flex align-items-center gap-2">
-            <Receipt size={24} className="text-primary" weight="fill" aria-hidden="true" />
+      <TailwindModal show={show} onHide={onHide} size="xl" className="border-none shadow-lg">
+        <div className="flex items-center justify-between border-b border-neutral-200 pb-3 mb-3 px-4">
+          <h3 className="font-bold text-neutral-900 text-sm flex items-center gap-2">
+            <div className="bg-info/10 p-2 rounded-lg flex items-center justify-center">
+              <Receipt size={24} className="text-info" weight="fill" aria-hidden="true" />
+            </div>
             Riwayat Transaksi - {member?.nama}
-          </Modal.Title>
-        </Modal.Header>
-        <Modal.Body className="pt-3">
+          </h3>
+          <button
+            type="button"
+            onClick={onHide}
+            className="text-neutral-400 hover:text-neutral-600 transition-colors"
+            aria-label="Tutup"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div className="p-4 px-4 pb-4">
           {loading ? (
-            <div className="d-flex justify-content-center py-5">
-              <Spinner animation="border" variant="primary" />
+            <div className="flex justify-center py-10">
+              <SpinnerIcon className="text-primary" />
             </div>
           ) : (
             <>
@@ -133,13 +157,18 @@ export const MemberTransactionsModal = ({
               />
             </>
           )}
-        </Modal.Body>
-        <Modal.Footer className="border-0 pt-0">
-          <Button variant="light" onClick={onHide}>
+        </div>
+
+        <div className="border-t border-neutral-200 pt-3 px-4 pb-4">
+          <button
+            type="button"
+            onClick={onHide}
+            className="w-full py-2 rounded-xl font-bold bg-neutral-100 text-neutral-700 transition-colors hover:bg-neutral-200"
+          >
             Tutup
-          </Button>
-        </Modal.Footer>
-      </Modal>
+          </button>
+        </div>
+      </TailwindModal>
 
       <MemberInvoiceModal
         show={showInvoice}

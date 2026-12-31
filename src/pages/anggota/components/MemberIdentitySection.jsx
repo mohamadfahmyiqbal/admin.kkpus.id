@@ -1,5 +1,3 @@
-
-import { Row, Col, Card } from "react-bootstrap";
 import { User } from "phosphor-react";
 import { ProtectedImage } from "../../../components/ui/ProtectedImage";
 
@@ -36,144 +34,149 @@ const MemberIdentitySection = ({ data }) => {
     null;
   return (
     <>
-      <h6 className="fw-bold mb-3 text-dark">1. Informasi Registrasi & Identitas</h6>
-      <Card className="border-0 shadow-sm rounded-4 p-4 mb-4" style={{ borderColor: "#f1f5f9" }}>
-        <Row className="align-items-center">
-          <Col md={2} className="text-center text-md-start mb-3 mb-md-0">
-            <div
-              className="mx-auto mx-md-0 rounded-circle text-primary d-flex align-items-center justify-content-center"
-              style={{ width: "80px", height: "80px", backgroundColor: "#e0e7ff" }}
-            >
+      <h6 className="font-bold mb-3 mt-4 text-neutral-900">
+        1. Informasi Registrasi & Identitas
+      </h6>
+      <div className="border rounded-xl shadow-sm p-4 mb-4 bg-white dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700">
+        <div className="flex items-center gap-4 md:flex-row flex-col">
+          <div className="text-center flex-shrink-0 mb-3 md:mb-0 md:text-start">
+            <div className="mx-auto mx-md-0 rounded-full text-navy-500 flex items-center justify-center bg-navy-100 w-20 h-20">
               <User size={36} aria-hidden="true" />
             </div>
-          </Col>
-          <Col md={10}>
-            <div className="d-flex flex-column gap-3">
-              <Row className="border-bottom border-light pb-2">
-                <Col xs={4} md={4} className="text-muted fw-medium small">
-                  Nama Lengkap
-                </Col>
-                <Col xs={8} md={8} className="fw-bold text-dark text-start">
-                  {full_name || "-"}
-                </Col>
-              </Row>
-              <Row className="border-bottom border-light pb-2">
-                <Col xs={4} md={4} className="text-muted fw-medium small">
+          </div>
+          <div className="flex flex-col gap-3">
+            <div className="border-b border-neutral-200 pb-2">
+              <div className="flex justify-between">
+                <span className="text-neutral-500 font-medium text-sm">Nama Lengkap</span>
+                <span className="font-bold text-neutral-900 text-start">{full_name || "-"}</span>
+              </div>
+            </div>
+            <div className="border-b border-neutral-200 pb-2">
+              <div className="flex justify-between">
+                <span className="text-neutral-500 font-medium text-sm">
                   Nomor Identitas (NIK)
-                </Col>
-                <Col xs={8} md={8} className="fw-bold text-dark text-start">
+                </span>
+                <span className="font-bold text-neutral-900 text-start">
                   {nik_ktp || "-"}
-                </Col>
-              </Row>
-              <Row className="pb-1">
-                <Col xs={4} md={4} className="text-muted fw-medium small">
+                </span>
+              </div>
+            </div>
+            <div className="pb-1">
+              <div className="flex justify-between">
+                <span className="text-neutral-500 font-medium text-sm">
                   Tipe Anggota
-                </Col>
-                <Col xs={8} md={8} className="text-start">
-                  <span className="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill fw-bold">
+                </span>
+                <span className="text-start">
+                  <span className="bg-emerald-500/10 text-emerald-500 px-3 py-2 rounded-full font-bold">
                     {data.memberTypeDetail?.status_name ||
                       data.member?.status?.status_name ||
                       member_type ||
                       "Calon Anggota"}
                   </span>
-                </Col>
-              </Row>
+                </span>
+              </div>
             </div>
-          </Col>
-        </Row>
-
-        <div className="mt-4 border-top pt-3">
-          <h6 className="fw-bold mb-3 text-dark">Verifikasi Dokumen</h6>
-          <Row className="g-3">
-            <Col md={6}>
-              <div className="text-center p-3 border rounded-3 bg-light shadow-sm">
-                <p className="small fw-bold text-muted mb-2">Foto KTP</p>
-                <ProtectedImage
-path={resolvedKtp || '/default-ktp.svg'}
-                  className="img-fluid rounded border shadow-sm"
-                  alt="KTP"
-                  style={{
-                    maxHeight: "200px",
-                    objectFit: "contain",
-                    width: "100%",
-                    backgroundColor: "#fff",
-                  }}
-                />
-              </div>
-            </Col>
-            <Col md={6}>
-              <div className="text-center p-3 border rounded-3 bg-light shadow-sm">
-                <p className="small fw-bold text-muted mb-2">Swafoto</p>
-                <ProtectedImage
-path={resolvedSelfie || '/default-selfie.svg'}
-                  className="img-fluid rounded border shadow-sm"
-                  alt="Selfie"
-                  style={{
-                    maxHeight: "200px",
-                    objectFit: "contain",
-                    width: "100%",
-                    backgroundColor: "#fff",
-                  }}
-                />
-              </div>
-            </Col>
-          </Row>
-        </div>
-
-        <div className="mt-4 border-top pt-3">
-          <h6 className="fw-bold mb-3 text-dark">Detail Domisili (Sesuai KTP)</h6>
-          <div className="d-flex flex-column gap-3">
-            <Row className="border-bottom border-light pb-2">
-              <Col xs={4} md={4} className="text-muted fw-medium small">
-                Provinsi
-              </Col>
-              <Col xs={8} md={8} className="fw-semibold text-dark text-start">
-                {province_name || "-"}
-              </Col>
-            </Row>
-            <Row className="border-bottom border-light pb-2">
-              <Col xs={4} md={4} className="text-muted fw-medium small">
-                Kota / Kabupaten
-              </Col>
-              <Col xs={8} md={8} className="fw-semibold text-dark text-start">
-                {city_name || "-"}
-              </Col>
-            </Row>
-            <Row className="border-bottom border-light pb-2">
-              <Col xs={4} md={4} className="text-muted fw-medium small">
-                Kecamatan
-              </Col>
-              <Col xs={8} md={8} className="fw-semibold text-dark text-start">
-                {district_name || "-"}
-              </Col>
-            </Row>
-            <Row className="border-bottom border-light pb-2">
-              <Col xs={4} md={4} className="text-muted fw-medium small">
-                Kelurahan
-              </Col>
-              <Col xs={8} md={8} className="fw-semibold text-dark text-start">
-                {subdistrict_name || "-"}
-              </Col>
-            </Row>
-            <Row className="border-bottom border-light pb-2">
-              <Col xs={4} md={4} className="text-muted fw-medium small">
-                RT / RW
-              </Col>
-              <Col xs={8} md={8} className="fw-semibold text-dark text-start">
-                RT.{rt || "00"} / RW.{rw || "00"}
-              </Col>
-            </Row>
-            <Row className="pb-1">
-              <Col xs={4} md={4} className="text-muted fw-medium small">
-                Alamat Lengkap
-              </Col>
-              <Col xs={8} md={8} className="fw-semibold text-dark text-start">
-                {address_ktp || "-"}
-              </Col>
-            </Row>
           </div>
         </div>
-      </Card>
+
+        <div className="mt-4 border-t pt-3 border-neutral-200 dark:border-neutral-700">
+          <h6 className="font-bold mb-3 mt-4 text-neutral-900">
+            Verifikasi Dokumen
+          </h6>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="text-center p-3 rounded-3 bg-neutral-100 dark:bg-neutral-900 shadow-sm border border-neutral-200 dark:border-neutral-700">
+              <p className="small font-bold text-neutral-500 mb-2">Foto KTP</p>
+              <ProtectedImage
+                path={resolvedKtp || "/default-ktp.svg"}
+                className="w-full h-auto rounded border shadow-sm"
+                alt="KTP"
+                style={{
+                  maxHeight: "200px",
+                  objectFit: "contain",
+                  width: "100%",
+                  backgroundColor: "#fff",
+                }}
+              />
+            </div>
+            <div className="text-center p-3 rounded-3 bg-neutral-100 dark:bg-neutral-900 shadow-sm border border-neutral-200 dark:border-neutral-700">
+              <p className="small font-bold text-neutral-500 mb-2">Swafoto</p>
+              <ProtectedImage
+                path={resolvedSelfie || "/default-selfie.svg"}
+                className="w-full h-auto rounded border shadow-sm"
+                alt="Selfie"
+                style={{
+                  maxHeight: "200px",
+                  objectFit: "contain",
+                  width: "100%",
+                  backgroundColor: "#fff",
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-4 border-t pt-3 border-neutral-200 dark:border-neutral-700">
+          <h6 className="font-bold mb-3 mt-4 text-neutral-900">
+            Detail Domisili (Sesuai KTP)
+          </h6>
+          <div className="flex flex-col gap-3">
+            <div className="border-b border-neutral-200 pb-2">
+              <div className="flex justify-between">
+                <span className="text-neutral-500 font-medium text-sm">Provinsi</span>
+                <span className="font-semibold text-neutral-900 text-start">
+                  {province_name || "-"}
+                </span>
+              </div>
+            </div>
+            <div className="border-b border-neutral-200 pb-2">
+              <div className="flex justify-between">
+                <span className="text-neutral-500 font-medium text-sm">
+                  Kota / Kabupaten
+                </span>
+                <span className="font-semibold text-neutral-900 text-start">
+                  {city_name || "-"}
+                </span>
+              </div>
+            </div>
+            <div className="border-b border-neutral-200 pb-2">
+              <div className="flex justify-between">
+                <span className="text-neutral-500 font-medium text-sm">Kecamatan</span>
+                <span className="font-semibold text-neutral-900 text-start">
+                  {district_name || "-"}
+                </span>
+              </div>
+            </div>
+            <div className="border-b border-neutral-200 pb-2">
+              <div className="flex justify-between">
+                <span className="text-neutral-500 font-medium text-sm">
+                  Kelurahan
+                </span>
+                <span className="font-semibold text-neutral-900 text-start">
+                  {subdistrict_name || "-"}
+                </span>
+              </div>
+            </div>
+            <div className="border-b border-neutral-200 pb-2">
+              <div className="flex justify-between">
+                <span className="text-neutral-500 font-medium text-sm">RT / RW</span>
+                <span className="font-semibold text-neutral-900 text-start">
+                  RT.{rt || "00"} / RW.{rw || "00"}
+                </span>
+              </div>
+            </div>
+            <div className="pb-1">
+              <div className="flex justify-between">
+                <span className="text-neutral-500 font-medium text-sm">
+                  Alamat Lengkap
+                </span>
+                <span className="font-semibold text-neutral-900 text-start">
+                  {address_ktp || "-"}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </>
   );
 };

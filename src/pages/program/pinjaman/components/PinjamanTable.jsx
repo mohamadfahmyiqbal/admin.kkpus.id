@@ -1,23 +1,6 @@
 import { useState, useMemo } from "react";
+import { ArrowsDownUp, CaretUp, CaretDown, X, Receipt, Coins, User } from "phosphor-react";
 import TablePagination from "../../../../components/ui/TablePagination";
-import {
-  Table,
-  Button,
-  Form,
-  Badge,
-  Spinner,
-  OverlayTrigger,
-  Tooltip,
-} from "react-bootstrap";
-import {
-  Receipt,
-  Coins,
-  User,
-  X,
-  ArrowsDownUp,
-  CaretUp,
-  CaretDown,
-} from "phosphor-react";
 import { renderApprovalBadge } from "./PinjamanApprovalBadge";
 import { maxZero, subtractAmounts, toDecimal, toNumber } from "../../../../utils/money";
 
@@ -68,12 +51,12 @@ const PinjamanTable = ({
 
   const renderSortIcon = (key) => {
     if (sortConfig.key !== key) {
-      return <ArrowsDownUp size={12} className="text-muted ms-1 opacity-50" aria-hidden="true" />;
+      return <ArrowsDownUp size={12} className="text-neutral-500 ms-1 opacity-50" aria-hidden="true" />;
     }
     return sortConfig.direction === "asc" ? (
-      <CaretUp size={12} className="text-primary ms-1" weight="bold" aria-hidden="true" />
+      <CaretUp size={12} className="text-navy-600 ms-1" weight="bold" aria-hidden="true" />
     ) : (
-      <CaretDown size={12} className="text-primary ms-1" weight="bold" aria-hidden="true" />
+      <CaretDown size={12} className="text-navy-600 ms-1" weight="bold" aria-hidden="true" />
     );
   };
 
@@ -129,9 +112,7 @@ const PinjamanTable = ({
         );
       };
 
-      if (
-        !checkNumeric(filters.jumlah_pinjaman, item.amount_requested)
-      ) {
+      if (!checkNumeric(filters.jumlah_pinjaman, item.amount_requested)) {
         return false;
       }
 
@@ -256,23 +237,23 @@ const PinjamanTable = ({
 
   return (
     <div>
-      <div className="table-responsive border rounded-3">
-        <Table
-          hover
-          className="table compact-table table-striped table-bordered align-middle mb-0 text-nowrap custom-table-admin"
-        >
-          <caption className="visually-hidden">Daftar data pinjaman meliputi anggota, jenis pinjaman, jumlah pinjaman, tenor, cicilan, piutang, status cicilan, dan status approval</caption>
-          <thead className="table-light sticky-top" style={{ zIndex: 2 }}>
+      <div className="overflow-x-auto border border-neutral-200 rounded-lg shadow-sm">
+        <table className="w-full border-collapse text-nowrap compact-table custom-table-admin">
+          <caption className="visually-hidden">
+            Daftar data pinjaman meliputi anggota, jenis pinjaman, jumlah pinjaman,
+            tenor, cicilan, piutang, status cicilan, dan status approval
+          </caption>
+          <thead className="bg-neutral-100 sticky z-20 top-0" style={{ zIndex: 2 }}>
             <tr>
               <th
-                className="px-3 py-3 font-medium text-center"
+                className="border border-neutral-200 px-3 py-3 font-medium text-center"
                 style={{ width: "95px", minWidth: "95px" }}
               >
                 Aksi
               </th>
               <th
                 role="button"
-                className="px-3 py-3 font-medium user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium user-select-none"
                 onClick={() => handleSort("anggota")}
                 style={{ cursor: "pointer" }}
               >
@@ -280,7 +261,7 @@ const PinjamanTable = ({
               </th>
               <th
                 role="button"
-                className="px-3 py-3 font-medium user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium user-select-none"
                 onClick={() => handleSort("jenis_pinjaman")}
                 style={{ cursor: "pointer" }}
               >
@@ -288,7 +269,7 @@ const PinjamanTable = ({
               </th>
               <th
                 role="button"
-                className="px-3 py-3 font-medium text-end user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium text-end"
                 onClick={() => handleSort("jumlah_pinjaman")}
                 style={{ cursor: "pointer" }}
               >
@@ -296,7 +277,7 @@ const PinjamanTable = ({
               </th>
               <th
                 role="button"
-                className="px-3 py-3 font-medium text-center user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium text-center"
                 onClick={() => handleSort("tenor")}
                 style={{ cursor: "pointer" }}
               >
@@ -304,7 +285,7 @@ const PinjamanTable = ({
               </th>
               <th
                 role="button"
-                className="px-3 py-3 font-medium text-end user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium text-end"
                 onClick={() => handleSort("cicilan")}
                 style={{ cursor: "pointer" }}
               >
@@ -312,7 +293,7 @@ const PinjamanTable = ({
               </th>
               <th
                 role="button"
-                className="px-3 py-3 font-medium text-end user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium text-end"
                 onClick={() => handleSort("piutang")}
                 style={{ cursor: "pointer" }}
               >
@@ -320,7 +301,7 @@ const PinjamanTable = ({
               </th>
               <th
                 role="button"
-                className="px-3 py-3 font-medium text-center user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium text-center"
                 onClick={() => handleSort("status_cicilan")}
                 style={{ cursor: "pointer" }}
               >
@@ -328,7 +309,7 @@ const PinjamanTable = ({
               </th>
               <th
                 role="button"
-                className="px-3 py-3 font-medium text-center user-select-none"
+                className="border border-neutral-200 px-3 py-3 font-medium text-center"
                 onClick={() => handleSort("status_approval")}
                 style={{ cursor: "pointer" }}
               >
@@ -337,128 +318,104 @@ const PinjamanTable = ({
             </tr>
 
             {/* Filter thead row */}
-            <tr className="bg-light bg-opacity-75">
-              <th className="py-2 px-1 text-center align-middle">
+            <tr className="bg-neutral-100/75">
+              <th className="border border-neutral-200 py-2 px-1 text-center align-middle">
                 {hasAnyFilter && (
-                  <OverlayTrigger
-                    placement="top"
-                    overlay={
-                      <Tooltip id="tt-reset-filter-pinjaman">
-                        Reset Semua Filter
-                      </Tooltip>
-                    }
+                  <button
+                    type="button"
+                    className="btn-action-table text-danger bg-danger-500/10 hover:bg-danger-500/20 border-0 rounded-md mx-auto"
+                    onClick={handleResetFilters}
+                    aria-label="Reset Semua Filter"
                   >
-                    <Button
-                      variant="light"
-                      size="sm"
-                      className="btn-action-table text-danger bg-danger bg-opacity-10 hover-bg-danger border-0 mx-auto"
-                      style={{
-                        width: "26px",
-                        height: "26px",
-                        minWidth: "26px",
-                        minHeight: "26px",
-                      }}
-                      onClick={handleResetFilters}
-                      aria-label="Reset Semua Filter"
-                    >
-                      <X size={14} weight="bold" aria-hidden="true" />
-                    </Button>
-                  </OverlayTrigger>
+                    <X size={14} weight="bold" aria-hidden="true" />
+                  </button>
                 )}
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cari anggota / ID"
-                  size="sm"
+              <th className="border border-neutral-200 py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Filter Cari anggota / ID"
                   placeholder="Cari anggota / ID..."
                   value={filters.anggota}
-                  onChange={(e) =>
-                    handleFilterChange("anggota", e.target.value)
-                  }
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
+                  onChange={(e) => handleFilterChange("anggota", e.target.value)}
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto text-[11px] focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none w-full"
                   style={{ fontSize: "11px", minWidth: "140px" }}
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cari jenis"
-                  size="sm"
+              <th className="border border-neutral-200 py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Filter Cari jenis"
                   placeholder="Cari jenis..."
                   value={filters.jenis_pinjaman}
-                  onChange={(e) =>
-                    handleFilterChange("jenis_pinjaman", e.target.value)
-                  }
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
+                  onChange={(e) => handleFilterChange("jenis_pinjaman", e.target.value)}
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto text-[11px] focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none w-full"
                   style={{ fontSize: "11px", minWidth: "120px" }}
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cari jumlah"
-                  size="sm"
+              <th className="border border-neutral-200 py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Filter Cari jumlah"
                   placeholder="Cari jumlah..."
                   value={filters.jumlah_pinjaman}
-                  onChange={(e) =>
-                    handleFilterChange("jumlah_pinjaman", e.target.value)
-                  }
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
+                  onChange={(e) => handleFilterChange("jumlah_pinjaman", e.target.value)}
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto text-[11px] text-end focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none w-full"
                   style={{ fontSize: "11px", minWidth: "110px" }}
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Tenor"
-                  size="sm"
+              <th className="border border-neutral-200 py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Tenor"
                   placeholder="Tenor..."
                   value={filters.tenor}
                   onChange={(e) => handleFilterChange("tenor", e.target.value)}
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-center"
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto text-center text-[11px] focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none w-full"
                   style={{ fontSize: "11px", minWidth: "70px" }}
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Cicilan"
-                  size="sm"
+              <th className="border border-neutral-200 py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Filter Cicilan"
                   placeholder="Cicilan..."
                   value={filters.cicilan}
-                  onChange={(e) =>
-                    handleFilterChange("cicilan", e.target.value)
-                  }
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
+                  onChange={(e) => handleFilterChange("cicilan", e.target.value)}
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto text-end text-[11px] focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none w-full"
                   style={{ fontSize: "11px", minWidth: "100px" }}
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Control aria-label="Filter Piutang"
-                  size="sm"
+              <th className="border border-neutral-200 py-2 px-2">
+                <input
+                  type="text"
+                  aria-label="Filter Piutang"
                   placeholder="Piutang..."
                   value={filters.piutang}
-                  onChange={(e) =>
-                    handleFilterChange("piutang", e.target.value)
-                  }
-                  className="rounded-2 shadow-none border-secondary border-opacity-25 text-end"
+                  onChange={(e) => handleFilterChange("piutang", e.target.value)}
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto text-end text-[11px] focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none w-full"
                   style={{ fontSize: "11px", minWidth: "100px" }}
                 />
               </th>
-              <th className="py-2 px-2">
-                <Form.Select aria-label="Filter status cicilan"
-                  size="sm"
+              <th className="border border-neutral-200 py-2 px-2">
+                <select
+                  aria-label="Filter status cicilan"
                   value={filters.status_cicilan}
-                  onChange={(e) =>
-                    handleFilterChange("status_cicilan", e.target.value)
-                  }
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
+                  onChange={(e) => handleFilterChange("status_cicilan", e.target.value)}
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-[11px]"
                   style={{ fontSize: "11px", minWidth: "110px" }}
                 >
                   <option value="">Semua</option>
                   <option value="Lunas">Lunas</option>
                   <option value="Belum Lunas">Belum Lunas</option>
-                </Form.Select>
+                </select>
               </th>
-              <th className="py-2 px-2">
-                <Form.Select aria-label="Filter status approval"
-                  size="sm"
+              <th className="border border-neutral-200 py-2 px-2">
+                <select
+                  aria-label="Filter status approval"
                   value={filters.status_approval}
-                  onChange={(e) =>
-                    handleFilterChange("status_approval", e.target.value)
-                  }
-                  className="rounded-2 shadow-none border-secondary border-opacity-25"
+                  onChange={(e) => handleFilterChange("status_approval", e.target.value)}
+                  className="border border-neutral-300 rounded-md shadow-sm h-auto w-full focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none text-[11px]"
                   style={{ fontSize: "11px", minWidth: "130px" }}
                 >
                   <option value="">Semua</option>
@@ -467,23 +424,21 @@ const PinjamanTable = ({
                   <option value="ACTIVE">Berjalan</option>
                   <option value="COMPLETED">Selesai</option>
                   <option value="REJECTED">Ditolak</option>
-                </Form.Select>
+                </select>
               </th>
             </tr>
           </thead>
+
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan="9" className="text-center py-5">
-                  <Spinner animation="border" variant="primary" size="sm" />
-                  <div className="mt-2 text-muted small">
-                    Memuat data pinjaman...
-                  </div>
+                <td colSpan="9" className="border text-center py-5 text-muted small">
+                  Memuat data pinjaman...
                 </td>
               </tr>
             ) : paginatedList.length === 0 ? (
               <tr>
-                <td colSpan="9" className="text-center py-5 text-muted">
+                <td colSpan="9" className="border text-center py-5 text-muted">
                   {hasAnyFilter
                     ? "Tidak ada data pinjaman yang cocok dengan filter pencarian"
                     : "Data pinjaman belum tersedia"}
@@ -502,63 +457,43 @@ const PinjamanTable = ({
 
                 return (
                   <tr key={tx.id || tx.financing_id}>
-                    <td className="px-3 py-2 text-center">
-                      <div className="d-flex justify-content-center align-items-center gap-2">
-                        <OverlayTrigger
-                          placement="top"
-                          overlay={
-                            <Tooltip id={`tt-inv-${tx.id || tx.financing_id}`}>
-                              Lihat Invoice / Detail Transaksi
-                            </Tooltip>
-                          }
-                        >
-                          <Button
-                            variant="light"
-                            size="sm"
-                            className="btn-action-table text-primary bg-primary bg-opacity-10 hover-bg-primary border-0"
+                    <td className="border px-3 py-2 text-center">
+                      <div className="flex justify-center items-center gap-2">
+                          <button
+                            type="button"
+                            className="btn-action-table text-navy-600 bg-navy-600/10 hover:bg-navy-600/20 border-0 rounded-md px-2.5 py-1.5 text-xs"
+                            title="Lihat Invoice / Detail Transaksi"
                             onClick={() => onViewInvoice(tx)}
                             aria-label="Lihat Detail Invoice"
                           >
                             <Receipt size={16} weight="bold" aria-hidden="true" />
-                          </Button>
-                        </OverlayTrigger>
+                          </button>
 
-                        <OverlayTrigger
-                          placement="top"
-                          overlay={
-                            <Tooltip
-                              id={`tt-setoran-${tx.id || tx.financing_id}`}
-                            >
-                              Kartu Setoran & Cicilan
-                            </Tooltip>
-                          }
-                        >
-                          <Button
-                            variant="light"
-                            size="sm"
-                            className="btn-action-table text-success bg-success bg-opacity-10 hover-bg-success border-0"
+                          <button
+                            type="button"
+                            className="btn-action-table text-emerald-600 bg-emerald-600/10 hover:bg-emerald-600/20 border-0 rounded-md px-2.5 py-1.5 text-xs"
+                            title="Kartu Setoran & Cicilan"
                             onClick={() => onViewTransaksi(tx)}
                             aria-label="Kartu Setoran & Cicilan"
                           >
                             <Coins size={16} weight="bold" aria-hidden="true" />
-                          </Button>
-                        </OverlayTrigger>
+                          </button>
                       </div>
                     </td>
-                    <td className="px-3 py-2">
-                      <div className="d-flex align-items-center gap-2">
+                    <td className="border px-3 py-2">
+                      <div className="flex items-center gap-2">
                         <div
-                          className="bg-light rounded-circle p-2 text-secondary d-flex align-items-center justify-content-center"
+                          className="bg-neutral-100 rounded-full p-2 text-neutral-500 flex items-center justify-center"
                           style={{ width: "34px", height: "34px" }}
                         >
                           <User size={18} aria-hidden="true" />
                         </div>
                         <div>
-                          <div className="fw-medium text-dark">
+                          <div className="font-medium text-neutral-900">
                             {tx.member_name || "Anggota"}
                           </div>
                           <small
-                            className="text-muted d-block"
+                            className="text-neutral-500 block"
                             style={{ fontSize: "11px" }}
                           >
                             {tx.financing_id}
@@ -566,43 +501,39 @@ const PinjamanTable = ({
                         </div>
                       </div>
                     </td>
-                    <td className="px-3 py-2">
+                    <td className="border px-3 py-2">
                       {tx.category || tx.purpose || "Pinjaman Lunak"}
                     </td>
-                    <td className="px-3 py-2 text-end fw-medium text-primary">
+                    <td className="border px-3 py-2 text-end fw-medium text-primary">
                       {formatCurrency(tx.amount_requested)}
                     </td>
-                    <td className="px-3 py-2 text-center">
+                    <td className="border px-3 py-2 text-center">
                       {tx.cooperation_months ||
                         tx.tenure ||
                         tx.tenor_months ||
                         "-"}{" "}
                       Bln
                     </td>
-                    <td className="px-3 py-2 text-end">
+                    <td className="border px-3 py-2 text-end">
                       {formatCurrency(
                         tx.monthly_installment || tx.installment_amount
                       )}
                     </td>
-                    <td className="px-3 py-2 text-end text-danger fw-medium">
+                    <td className="border px-3 py-2 text-end text-danger fw-medium">
                       {formatCurrency(remainingDebt)}
                     </td>
-                    <td className="px-3 py-2 text-center">
+                    <td className="border px-3 py-2 text-center">
                       {isPaid ? (
-                        <Badge bg="success" className="px-2 py-1">
+                        <span className="badge px-2.5 py-1 inline-flex items-center gap-1 text-[11px] font-semibold bg-success text-black rounded">
                           Lunas
-                        </Badge>
+                        </span>
                       ) : (
-                        <Badge
-                          bg="warning"
-                          text="dark"
-                          className="px-2 py-1"
-                        >
+                        <span className="badge px-2.5 py-1 inline-flex items-center gap-1 text-[11px] font-semibold bg-warning text-black rounded">
                           Belum Lunas
-                        </Badge>
+                        </span>
                       )}
                     </td>
-                    <td className="px-3 py-2 text-center">
+                    <td className="border px-3 py-2 text-center">
                       {renderApprovalBadge(tx.status)}
                     </td>
                   </tr>
@@ -610,25 +541,25 @@ const PinjamanTable = ({
               })
             )}
           </tbody>
-        </Table>
-      </div>
 
-      {/* Pagination Footer */}
-      {totalItems > 0 && (
-        <TablePagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          totalItems={totalItems}
-          pageSize={pageSize}
-          onPageChange={setCurrentPage}
-          onPageSizeChange={(size) => {
-            setPageSize(size);
-            setCurrentPage(1);
-          }}
-          entityLabel="data pinjaman"
-          ariaLabel="Pagination pinjaman"
-        />
-      )}
+          {/* Pagination Footer */}
+          {totalItems > 0 && (
+            <TablePagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              totalItems={totalItems}
+              pageSize={pageSize}
+              onPageChange={setCurrentPage}
+              onPageSizeChange={(size) => {
+                setPageSize(size);
+                setCurrentPage(1);
+              }}
+              entityLabel="data pinjaman"
+              ariaLabel="Pagination pinjaman"
+            />
+          )}
+        </table>
+      </div>
     </div>
   );
 };

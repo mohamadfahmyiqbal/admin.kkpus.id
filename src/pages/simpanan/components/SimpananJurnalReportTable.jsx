@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-import { Table, Spinner } from "react-bootstrap";
 import { formatRupiah } from "./reportConstants";
 
 const SimpananJurnalReportTable = ({ loading, summary }) => {
@@ -31,51 +30,51 @@ const SimpananJurnalReportTable = ({ loading, summary }) => {
   const totalKredit = filteredRows.reduce((sum, r) => sum + (Number(r.kredit) || 0), 0);
 
   return (
-    <div className="table-responsive border rounded-3">
-      <Table className="table table-striped table-hover table-bordered align-middle mb-0 text-nowrap compact-table">
-        <caption className="visually-hidden">Laporan jurnal akuntansi simpanan (Debet/Kredit)</caption>
-        <thead>
-          <tr>
-            <th className="text-start" style={{ width: "120px" }}>Akun</th>
-            <th className="text-start">Deskripsi</th>
-            <th className="num-cell" style={{ width: "200px" }}>Debet</th>
-            <th className="num-cell" style={{ width: "200px" }}>Kredit</th>
+    <div className="overflow-x-auto border border-gray-300 rounded-lg">
+      <table className="min-w-full divide-y divide-gray-300 bg-white">
+        <caption className="sr-only">Laporan jurnal akuntansi simpanan (Debet/Kredit)</caption>
+        <thead className="bg-gray-50 sticky top-0 z-10">
+          <tr className="text-xs uppercase text-gray-600">
+            <th className="px-4 py-3 text-left w-[120px] font-normal">Akun</th>
+            <th className="px-4 py-3 text-left font-normal">Deskripsi</th>
+            <th className="px-4 py-3 text-right w-[200px] font-normal">Debet</th>
+            <th className="px-4 py-3 text-right w-[200px] font-normal">Kredit</th>
           </tr>
-          <tr>
-            <th className="p-1" style={{ fontWeight: "normal" }}>
+          <tr className="text-xs uppercase text-gray-600">
+            <th className="p-1 text-left font-normal">
               <input
                 type="text"
-                className="compact-search-input"
+                className="w-full px-2 py-1 text-xs border border-gray-300 rounded focus:ring-2 focus:ring-navy focus:border-navy outline-none bg-transparent"
                 placeholder="Cari Akun"
                 value={searchAkun}
                 aria-label="Filter by account name"
                 onChange={(e) => setSearchAkun(e.target.value)}
               />
             </th>
-            <th className="p-1" style={{ fontWeight: "normal" }}>
+            <th className="p-1 text-left font-normal">
               <input
                 type="text"
-                className="compact-search-input"
+                className="w-full px-2 py-1 text-xs border border-gray-300 rounded focus:ring-2 focus:ring-navy focus:border-navy outline-none bg-transparent"
                 placeholder="Cari Deskripsi"
                 value={searchDeskripsi}
                 aria-label="Filter by description"
                 onChange={(e) => setSearchDeskripsi(e.target.value)}
               />
             </th>
-            <th className="p-1" style={{ fontWeight: "normal" }}>
+            <th className="p-1 text-right font-normal">
               <input
                 type="text"
-                className="compact-search-input"
+                className="w-full px-2 py-1 text-xs border border-gray-300 rounded focus:ring-2 focus:ring-navy focus:border-navy outline-none bg-transparent text-right"
                 placeholder="Cari Debet"
                 value={searchDebet}
                 aria-label="Filter by debit amount"
                 onChange={(e) => setSearchDebet(e.target.value)}
               />
             </th>
-            <th className="p-1" style={{ fontWeight: "normal" }}>
+            <th className="p-1 text-right font-normal">
               <input
                 type="text"
-                className="compact-search-input"
+                className="w-full px-2 py-1 text-xs border border-gray-300 rounded focus:ring-2 focus:ring-navy focus:border-navy outline-none bg-transparent text-right"
                 placeholder="Cari Kredit"
                 value={searchKredit}
                 aria-label="Filter by credit amount"
@@ -84,17 +83,20 @@ const SimpananJurnalReportTable = ({ loading, summary }) => {
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="divide-y divide-gray-300">
           {loading ? (
             <tr>
-              <td colSpan="4" className="text-center py-4">
-                <Spinner animation="border" size="sm" />{" "}
-                <span className="text-muted ms-2">Memuat data...</span>
+              <td colSpan="4" className="px-4 py-4 text-center">
+                <svg className="animate-spin h-4 w-4 text-navy inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>{" "}
+                <span className="text-gray-500 ml-2">Memuat data...</span>
               </td>
             </tr>
           ) : filteredRows.length === 0 ? (
             <tr>
-              <td colSpan="4" className="text-center text-muted py-4">
+              <td colSpan="4" className="px-4 py-4 text-center text-gray-500">
                 Tidak ada data jurnal yang sesuai dengan pencarian
               </td>
             </tr>
@@ -102,23 +104,23 @@ const SimpananJurnalReportTable = ({ loading, summary }) => {
             <>
               {filteredRows.map((row) => (
                 <tr key={row.akun}>
-                  <td>{row.akun}</td>
-                  <td className={row.isSub ? "ps-4" : ""}>{row.deskripsi}</td>
-                  <td className="num-cell">{row.debet != null ? formatRupiah(row.debet) : "-"}</td>
-                  <td className="num-cell">{row.kredit != null ? formatRupiah(row.kredit) : "-"}</td>
+                  <td className="px-4 py-3 text-sm text-gray-900">{row.akun}</td>
+                  <td className={`px-4 py-3 text-sm ${row.isSub ? "pl-4" : ""}`}>{row.deskripsi}</td>
+                  <td className="px-4 py-3 text-sm text-right font-mono text-gray-900">{row.debet != null ? formatRupiah(row.debet) : "-"}</td>
+                  <td className="px-4 py-3 text-sm text-right font-mono text-gray-900">{row.kredit != null ? formatRupiah(row.kredit) : "-"}</td>
                 </tr>
               ))}
-              <tr className="fw-bold thead-sticky">
-                <td colSpan="2" className="text-center">
+              <tr className="font-bold sticky top-[2rem] z-10 bg-white">
+                <td colSpan="2" className="px-4 py-3 text-center font-normal">
                   Total
                 </td>
-                <td className="num-cell">{formatRupiah(totalDebet)}</td>
-                <td className="num-cell">{formatRupiah(totalKredit)}</td>
+                <td className="px-4 py-3 text-sm text-right font-mono text-gray-900">{formatRupiah(totalDebet)}</td>
+                <td className="px-4 py-3 text-sm text-right font-mono text-gray-900">{formatRupiah(totalKredit)}</td>
               </tr>
             </>
           )}
         </tbody>
-      </Table>
+      </table>
     </div>
   );
 };

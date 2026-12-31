@@ -1,9 +1,16 @@
 import { useState } from "react";
-import { Modal, Button, Form, Alert, Spinner, Nav } from "react-bootstrap";
-import { UploadSimple, DownloadSimple, Receipt, ShoppingCart } from "phosphor-react";
+import { DownloadSimple, UploadSimple, Receipt, ShoppingCart } from "phosphor-react";
 import Swal from "sweetalert2";
 import jualBeliService from "../../../utils/api/UJualBeli";
 import { showImportFailureSwal } from "../../../utils/helpers/importSwal";
+import TailwindModal from "../../../components/ui/TailwindModal";
+
+const tabStyles = (active, tab) =>
+  `inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-semibold text-nowrap transition-colors ${
+    active
+      ? "bg-white border border-navy-600 text-navy-600 shadow-sm"
+      : "border border-transparent text-neutral-500 hover:bg-neutral-50 hover:text-neutral-700"
+  }`;
 
 const ImportExcelModal = ({ show, onHide, onSuccess }) => {
   const [activeTab, setActiveTab] = useState("kontrak"); // "kontrak" atau "cicilan"
@@ -114,141 +121,144 @@ const ImportExcelModal = ({ show, onHide, onSuccess }) => {
   };
 
   return (
-    <Modal show={show} onHide={onHide} centered size="lg">
-      <Modal.Header closeButton className="border-0 pb-0">
-        <Modal.Title className="fs-5 fw-bold text-dark">
-          <div className="d-flex align-items-center gap-2">
-            <div className="bg-primary bg-opacity-10 p-2 rounded">
-              <UploadSimple size={20} weight="bold" className="text-primary" aria-hidden="true" />
-            </div>
-            Import Data Jual Beli
+    <TailwindModal show={show} onHide={onHide} size="lg" centered>
+      <div className="border-0 pb-0">
+        <h3 className="text-lg font-bold text-neutral-900 mb-0 flex items-center gap-2">
+          <div className="bg-navy-600/10 p-2 rounded-md">
+            <UploadSimple size={20} weight="bold" className="text-navy-600" aria-hidden="true" />
           </div>
-        </Modal.Title>
-      </Modal.Header>
-      <Modal.Body className="pt-3 pb-4 px-4">
+          Import Data Jual Beli
+        </h3>
+      </div>
+      <div className="pt-3 pb-4 px-4">
         {/* Nav Tabs Pemilihan Tipe Import dengan horizontal scroll jika sempit */}
-        <div className="global-tabs-wrapper mb-3" style={{ overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
-          <Nav
-            variant="pills"
-            activeKey={activeTab}
-            onSelect={handleTabChange}
-            className="bg-light p-1 rounded-pill flex-nowrap"
-            style={{ minWidth: "max-content", width: "100%" }}
-          >
-            <Nav.Item className="flex-fill text-center">
-              <Nav.Link
-                eventKey="kontrak"
-                className="rounded-pill py-2 fw-semibold d-flex align-items-center justify-content-center gap-2 text-nowrap"
-              >
-                <ShoppingCart size={18} aria-hidden="true" />
-                1. Import Kontrak Jual Beli
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item className="flex-fill text-center">
-              <Nav.Link
-                eventKey="cicilan"
-                className="rounded-pill py-2 fw-semibold d-flex align-items-center justify-content-center gap-2 text-nowrap"
-              >
-                <Receipt size={18} aria-hidden="true" />
-                2. Import Riwayat Cicilan / Setoran
-              </Nav.Link>
-            </Nav.Item>
-          </Nav>
+        <div className="overflow-x-auto mb-3" style={{ WebkitOverflowScrolling: "touch" }}>
+          <div className="inline-flex min-w-[max-content] p-1 rounded-full bg-neutral-100">
+            <button
+              onClick={() => handleTabChange("kontrak")}
+              className={tabStyles(activeTab === "kontrak", "kontrak")}
+            >
+              <ShoppingCart size={18} aria-hidden="true" />
+              1. Import Kontrak Jual Beli
+            </button>
+            <button
+              onClick={() => handleTabChange("cicilan")}
+              className={tabStyles(activeTab === "cicilan", "cicilan")}
+            >
+              <Receipt size={18} aria-hidden="true" />
+              2. Import Riwayat Cicilan / Setoran
+            </button>
+          </div>
         </div>
 
-        <Alert
-          variant="info"
-          className="d-flex gap-3 align-items-start border-0 bg-primary bg-opacity-10 text-primary"
+        <div
+          className="flex gap-3 items-start rounded-lg p-4 border border-navy-600/20 bg-navy-600/5 text-navy-600"
         >
           <div>
-            <strong>Langkah-langkah {activeTab === "kontrak" ? "Import Kontrak" : "Import Cicilan"}:</strong>
-            <ol className="mb-0 mt-2 ps-3 small">
+            <strong className="font-semibold">
+              Langkah-langkah {activeTab === "kontrak" ? "Import Kontrak" : "Import Cicilan"}:
+            </strong>
+            <ol className="mb-0 mt-2 pl-4 small list-decimal">
               <li>Unduh template Excel yang telah disediakan di bawah.</li>
               {activeTab === "kontrak" ? (
                 <>
                   <li>Isi data transaksi jual beli sesuai dengan format kolom yang ada.</li>
                   <li>
-                    Gunakan kolom <strong>Status</strong>: <code>APPROVED</code> (transaksi aktif) atau <code>PENDING</code>.
+                    Gunakan kolom <strong>Status</strong>:{" "}
+                    <code className="text-xs bg-neutral-100 px-1 py-0.5 rounded">APPROVED</code>{" "}
+                    (transaksi aktif) atau{" "}
+                    <code className="text-xs bg-neutral-100 px-1 py-0.5 rounded">PENDING</code>.
                   </li>
                 </>
               ) : (
                 <>
-                  <li>Isi nomor anggota, nama transaksi jual beli, nomor cicilan ke-berapa, nominal, dan tanggal pembayarannya.</li>
-                  <li>Pilih status cicilan: <code>PAID</code> (sudah lunas) atau <code>UNPAID</code>.</li>
+                  <li>
+                    Isi nomor anggota, nama transaksi jual beli, nomor cicilan
+                    ke-berapa, nominal, dan tanggal pembayarannya.
+                  </li>
+                  <li>
+                    Pilih status cicilan:{" "}
+                    <code className="text-xs bg-neutral-100 px-1 py-0.5 rounded">PAID</code>{" "}
+                    (sudah lunas) atau{" "}
+                    <code className="text-xs bg-neutral-100 px-1 py-0.5 rounded">UNPAID</code>.
+                  </li>
                 </>
               )}
               <li>Unggah file Excel yang sudah diisi ke form di bawah.</li>
             </ol>
-            <Button
-              variant="outline-primary"
-              size="sm"
-              className="mt-3 d-flex align-items-center gap-2 fw-semibold"
+            <button
               onClick={() => {
                 window.location.href = getTemplateDownloadUrl();
               }}
+              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold border border-navy-600 text-navy-600 rounded-md hover:bg-navy-50 px-3 py-1.5 transition-colors focus:outline-none focus:ring-2 focus:ring-navy-600"
             >
               <DownloadSimple size={16} weight="bold" aria-hidden="true" />
-              Unduh Template {activeTab === "kontrak" ? "Kontrak Jual Beli" : "Riwayat Cicilan"}
-            </Button>
+              Unduh Template{" "}
+              {activeTab === "kontrak" ? "Kontrak Jual Beli" : "Riwayat Cicilan"}
+            </button>
           </div>
-        </Alert>
+        </div>
 
-        <Form onSubmit={handleSubmit} className="mt-4">
-          <Form.Group>
-            <Form.Label htmlFor="import-excel-file" className="fw-semibold small mb-2 text-dark">
-              Unggah File Excel ({activeTab === "kontrak" ? "Kontrak Jual Beli" : "Riwayat Cicilan"})
-            </Form.Label>
-            <div className="position-relative">
-              <Form.Control type="file"
+        <form onSubmit={handleSubmit} className="mt-4">
+          <div>
+            <label
+              htmlFor="import-excel-file"
+              className="block text-sm font-semibold text-neutral-900 mb-2"
+            >
+              Unggah File Excel (
+              {activeTab === "kontrak" ? "Kontrak Jual Beli" : "Riwayat Cicilan"})
+            </label>
+            <div className="relative">
+              <input
+                type="file"
                 id="import-excel-file"
                 accept=".xlsx, .xls"
                 onChange={handleFileChange}
                 disabled={uploading}
-                className="py-2 form-control-file"
+                className="block w-full text-sm text-neutral-900 file:mr-4 file:py-1.5 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-navy-600 file:text-white hover:file:bg-navy-700"
               />
             </div>
             {errorMsg && (
-              <div className="text-danger small mt-2">{errorMsg}</div>
+              <div className="text-[#ef4444] text-sm mt-2">{errorMsg}</div>
             )}
-            <Form.Text className="text-muted small">
+            <p className="text-neutral-500 text-xs mt-1">
               Format yang didukung: .xlsx, .xls
-            </Form.Text>
-          </Form.Group>
+            </p>
+          </div>
 
-          <div className="d-flex gap-2 mt-4 pt-2 justify-content-end">
-            <Button
-              variant="light"
+          <div className="flex gap-2 mt-4 pt-2 justify-end">
+            <button
+              type="button"
               onClick={onHide}
               disabled={uploading}
-              className="px-4 fw-semibold border"
+              className="px-4 py-2 font-semibold border border-neutral-300 bg-white text-neutral-700 rounded-md hover:bg-neutral-50 transition-colors focus:outline-none focus:ring-2 focus:ring-neutral-300 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none"
             >
               Batal
-            </Button>
-            <Button
-              variant="primary"
+            </button>
+            <button
               type="submit"
               disabled={!file || uploading}
-              className="px-4 fw-semibold d-flex align-items-center gap-2"
+              className="px-4 py-2 font-semibold bg-navy-600 text-white rounded-md hover:bg-navy-700 transition-colors focus:outline-none focus:ring-2 focus:ring-navy-600 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none inline-flex items-center gap-2"
             >
               {uploading ? (
                 <>
-                  <Spinner
-                    as="span"
-                    animation="border"
-                    size="sm"
+                  <div
+                    className="relative h-4 w-4"
                     role="status"
                     aria-hidden="true"
-                  />
+                  >
+                    <div className="animate-spin absolute h-4 w-4 rounded-full border-b-2 border-navy-600"></div>
+                  </div>
                   Memproses...
                 </>
               ) : (
                 `Import ${activeTab === "kontrak" ? "Kontrak" : "Cicilan"}`
               )}
-            </Button>
+            </button>
           </div>
-        </Form>
-      </Modal.Body>
-    </Modal>
+        </form>
+      </div>
+    </TailwindModal>
   );
 };
 

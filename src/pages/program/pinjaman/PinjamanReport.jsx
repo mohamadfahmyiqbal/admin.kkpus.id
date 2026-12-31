@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Card, Tab, Nav, Button } from "react-bootstrap";
+import { FileXls } from "phosphor-react";
 import jualBeliService from "../../../utils/api/UJualBeli";
 import exportToExcel from "../../../utils/helpers/exportToExcel";
 import Swal from "sweetalert2";
@@ -115,132 +115,110 @@ const PinjamanReport = () => {
     );
   };
 
+  const tabLabel = (key) => {
+    switch (key) {
+      case "modal": return "Modal";
+      case "hutang": return "Hutang Kas";
+      case "aktiva": return "Aktiva Tetap";
+      case "list": return "List Report";
+      case "jurnal": return "Jurnal";
+      case "neraca": return "Neraca";
+      default: return key;
+    }
+  };
+
+  const isTabAvailable = (key) => {
+    switch (key) {
+      case "modal": return hasModalData;
+      case "hutang": return hasHutangData;
+      case "aktiva": return hasAktivaData;
+      case "list": return hasListData;
+      case "jurnal": return hasJurnalData;
+      case "neraca": return hasNeracaData;
+      default: return false;
+    }
+  };
+
   return (
-    <div className="simpanan-dashboard py-4 px-3 px-md-4">
-      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 animate-fade-in">
+    <div className="simpanan-dashboard py-4 px-3 md:px-4">
+      <div className="flex flex-col md:flex-row justify-between md:items-center mb-4 gap-3 animate-fade-in">
         <div>
-          <p className="text-muted small mb-0">
+          <p className="text-neutral-500 text-xs mb-0">
             Laporan neraca dan jurnal transaksi pinjaman lunak anggota.
           </p>
         </div>
         <div>
-          <Button
-            variant="success"
-            className="d-flex align-items-center"
+          <button
+            type="button"
+            className="bg-emerald-600 text-white hover:bg-emerald-700 inline-flex items-center gap-1 px-3 py-2 rounded-md font-medium text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-600/50 disabled:opacity-50 disabled:pointer-events-none"
             onClick={handleExportExcel}
             disabled={loading || listData.length === 0}
             aria-label="Export laporan pinjaman ke Excel"
           >
-            <i className="bi bi-file-earmark-excel me-2" /> Export Excel
-          </Button>
+            <FileXls size={15} weight="bold" aria-hidden="true" />
+            <span className="hidden sm:inline">Export Excel</span>
+          </button>
         </div>
       </div>
 
       <div className="animate-fade-in">
-        <Card className="border-0 shadow-sm rounded-4 overflow-hidden">
-          <Card.Body className="p-0">
-            <Tab.Container
-              activeKey={effectiveActiveTab}
-              onSelect={(k) => setActiveTab(k)}
-            >
-              <div className="global-tabs-wrapper mb-3 px-4 pt-3">
-                <Nav
-                  variant="pills"
-                  className="global-tabs border-0 flex-nowrap"
-                  role="tablist"
-                  aria-label="Kategori laporan pinjaman"
-                >
-                  {hasModalData && (
-                    <Nav.Item role="presentation">
-                      <Nav.Link eventKey="modal" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "modal"}>
-                        Modal
-                      </Nav.Link>
-                    </Nav.Item>
-                  )}
-                  {hasHutangData && (
-                    <Nav.Item role="presentation">
-                      <Nav.Link eventKey="hutang" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "hutang"}>
-                        Hutang Kas
-                      </Nav.Link>
-                    </Nav.Item>
-                  )}
-                  {hasAktivaData && (
-                    <Nav.Item role="presentation">
-                      <Nav.Link eventKey="aktiva" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "aktiva"}>
-                        Aktiva Tetap
-                      </Nav.Link>
-                    </Nav.Item>
-                  )}
-                  {hasListData && (
-                    <Nav.Item role="presentation">
-                      <Nav.Link eventKey="list" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "list"}>
-                        List Report
-                      </Nav.Link>
-                    </Nav.Item>
-                  )}
-                  <Nav.Item role="presentation">
-                    <Nav.Link eventKey="jurnal" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "jurnal"}>
-                      Jurnal
-                    </Nav.Link>
-                  </Nav.Item>
-                  <Nav.Item role="presentation">
-                    <Nav.Link eventKey="neraca" role="tab" className="fw-medium" aria-selected={effectiveActiveTab === "neraca"}>
-                      Neraca
-                    </Nav.Link>
-                  </Nav.Item>
-                </Nav>
-              </div>
+        <div className="border shadow-sm rounded-xl overflow-hidden">
+          <div className="p-0">
+            <div role="tablist" aria-label="Kategori laporan pinjaman" className="global-tabs border-0 flex-nowrap overflow-x-auto mb-3 px-4 pt-3">
+              {["modal", "hutang", "aktiva", "list", "jurnal", "neraca"].map(
+                (key) => {
+                  if (!isTabAvailable(key)) return null;
+                  return (
+                    <button
+                      key={key}
+                      role="tab"
+                      aria-selected={effectiveActiveTab === key}
+                      onClick={() => setActiveTab(key)}
+                      className={`font-medium inline-flex items-center px-3 py-2 rounded-lg transition-colors ${effectiveActiveTab === key ? "bg-navy-600 text-white shadow-sm" : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"}`}
+                    >
+                      {tabLabel(key)}
+                    </button>
+                  );
+                }
+              )}
+            </div>
 
-              <Tab.Content>
-                {hasModalData && (
-                  <Tab.Pane eventKey="modal">
-                    <ModalTab
-                      loading={loading}
-                      modalData={modalData}
-                      formatRupiah={formatCurrency}
-                    />
-                  </Tab.Pane>
-                )}
-                {hasHutangData && (
-                  <Tab.Pane eventKey="hutang">
-                    <HutangKasTab
-                      loading={loading}
-                      hutangData={hutangData}
-                      formatRupiah={formatCurrency}
-                      refreshData={fetchData}
-                    />
-                  </Tab.Pane>
-                )}
-                {hasAktivaData && (
-                  <Tab.Pane eventKey="aktiva">
-                    <AktivaTetapTab
-                      loading={loading}
-                      aktivaTetapData={aktivaTetapData}
-                      formatRupiah={formatCurrency}
-                      refreshData={fetchData}
-                    />
-                  </Tab.Pane>
-                )}
-                {hasListData && (
-                  <Tab.Pane eventKey="list">
-                    <ListReportTab
-                      loading={loading}
-                      listData={listData}
-                      listTotals={listTotals}
-                      formatRupiah={formatCurrency}
-                    />
-                  </Tab.Pane>
-                )}
-                <Tab.Pane eventKey="jurnal">
-                  <JurnalTab jurnal={jurnal} formatRupiah={formatCurrency} />
-                </Tab.Pane>
-                <Tab.Pane eventKey="neraca">
-                  <NeracaTab jurnal={jurnal} formatRupiah={formatCurrency} />
-                </Tab.Pane>
-              </Tab.Content>
-            </Tab.Container>
-          </Card.Body>
-        </Card>
+            {/* Tab panels */}
+            {effectiveActiveTab === "modal" && (
+              <ModalTab loading={loading} modalData={modalData} formatRupiah={formatCurrency} />
+            )}
+            {effectiveActiveTab === "hutang" && (
+              <HutangKasTab
+                loading={loading}
+                hutangData={hutangData}
+                formatRupiah={formatCurrency}
+                refreshData={fetchData}
+              />
+            )}
+            {effectiveActiveTab === "aktiva" && (
+              <AktivaTetapTab
+                loading={loading}
+                aktivaTetapData={aktivaTetapData}
+                formatRupiah={formatCurrency}
+                refreshData={fetchData}
+              />
+            )}
+            {effectiveActiveTab === "list" && (
+              <ListReportTab
+                loading={loading}
+                listData={listData}
+                listTotals={listTotals}
+                formatRupiah={formatCurrency}
+              />
+            )}
+            {effectiveActiveTab === "jurnal" && (
+              <JurnalTab jurnal={jurnal} formatRupiah={formatCurrency} />
+            )}
+            {effectiveActiveTab === "neraca" && (
+              <NeracaTab jurnal={jurnal} formatRupiah={formatCurrency} />
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
