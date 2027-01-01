@@ -9,8 +9,8 @@ import "./LoginScreen.css";
  * LoginScreen — Login page matching admin.kkpus.id reference design
  * - Navy gradient backdrop with stars overlay + floating orbs
  * - Sticky top header (backdrop-blur, border-bottom)
- * - Split desktop layout (info left, form card right)
- * - Single column on mobile, two-column on tablet/desktop
+ * - Split desktop layout (info left, white form card right)
+ * - Mobile: stacked columns (form first, then info)
  * - Form card: bg-white, rounded-lg, shadow-2xl, icons inside inputs
  * - Submit button: emerald #059669
  * - WCAG 2.2 AA accessibility, 44px touch targets
@@ -70,14 +70,14 @@ const LoginScreen = () => {
       {/* Main content */}
       <main
         id="login-form"
-        className="pbs-login-main flex flex-col items-center justify-center px-4 py-8 relative z-10 w-full max-w-md mx-auto"
+        className="pbs-login-main flex items-center justify-center"
         role="main"
       >
-        <div className="w-full md:w-7xl mx-auto px-4">
-          <div className="flex flex-col items-center justify-center gap-6">
-            {/* Left column: info/benefits - shows on md+ */}
+        <div className="max-w-7xl mx-auto w-full px-4">
+          <div className="flex flex-col md:flex-row gap-5 items-center justify-center">
+            {/* Left column: info/benefits (desktop order-1, mobile order-2) */}
             <section
-              className="w-full md:w-7/12 pbs-login-left flex flex-col order-2 md:order-1 text-center md:text-left"
+              className="w-full md:w-7/12 pbs-login-left flex flex-col order-2 md:order-1"
               aria-label="Informasi Panel Backoffice"
             >
               <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
@@ -85,8 +85,8 @@ const LoginScreen = () => {
               </Suspense>
             </section>
 
-            {/* Right column: login form - shows on md+ */}
-            <div className="w-full md:w-5/12 flex order-1 md:order-2 justify-center">
+            {/* Right column: login form (mobile order-1, desktop order-2) */}
+            <div className="w-full md:w-5/12 flex justify-center order-1 md:order-2">
               <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
                 <LoginForm />
               </Suspense>
@@ -97,12 +97,12 @@ const LoginScreen = () => {
 
       {/* Footer */}
       <footer
-        className="pbs-login-footer mt-auto py-4 w-full flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-center sm:text-left"
+        className="pbs-login-footer mt-auto py-4 flex flex-col sm:flex-row justify-between items-center gap-3"
         role="contentinfo"
         data-testid="login-footer"
       >
         <div className="pbs-footer-text">
-          © {new Date().getFullYear()} Paguyuban Usaha Sukses (kkpus.id). Koperasi & Layanan Pembiayaan Usaha Syariah.
+          © {new Date().getFullYear()} Paguyuban Usaha Sukses (kkpus.id). Koperasi &amp; Layanan Pembiayaan Usaha Syariah.
         </div>
         <nav aria-label="Tautan Footer" className="flex items-center gap-3">
           <Link to="/kebijakan-privasi" className="pbs-footer-link">
@@ -110,7 +110,7 @@ const LoginScreen = () => {
           </Link>
 
           <Link to="/syarat-ketentuan" className="pbs-footer-link">
-            Syarat & Ketentuan
+            Syarat &amp; Ketentuan
           </Link>
         </nav>
       </footer>
