@@ -1,15 +1,16 @@
 import { Link } from "react-router-dom";
 import LoginHeader from "./components/LoginHeader";
 import LoginForm from "./components/LoginForm";
-import React, { Suspense, useEffect, useLayoutEffect } from "react";
+import React, { Suspense } from "react";
 const BenefitsList = React.lazy(() => import("./components/BenefitsList"));
 import "./LoginScreen.css";
 
 /**
- * LoginScreen — Login page matching Stitch reference design (admin.kkpus.id)
+ * LoginScreen — Login page matching admin.kkpus.id reference design
  * - Navy gradient backdrop with stars overlay + floating orbs
  * - Sticky top header (backdrop-blur, border-bottom)
- * - Split desktop layout (info left, white form card right)
+ * - Split desktop layout (info left, form card right)
+ * - Single column on mobile, two-column on tablet/desktop
  * - Form card: bg-white, rounded-lg, shadow-2xl, icons inside inputs
  * - Submit button: emerald #059669
  * - WCAG 2.2 AA accessibility, 44px touch targets
@@ -17,27 +18,7 @@ import "./LoginScreen.css";
  * - Component structure: LoginHeader | BenefitsList | LoginForm
  */
 
-// Force light theme synchronously to prevent FOUC (flash of unstyled content)
-// Runs before browser paint via useLayoutEffect
-if (typeof window !== "undefined") {
-  const root = document.documentElement;
-  root.setAttribute("data-theme", "light");
-  root.setAttribute("data-bs-theme", "light");
-}
-
 const LoginScreen = () => {
-  // Restore previous theme on unmount so the choice never leaks to other pages
-  useLayoutEffect(() => {
-    const root = document.documentElement;
-    const prevTheme = root.getAttribute("data-theme");
-    const prevBsTheme = root.getAttribute("data-bs-theme");
-    return () => {
-      if (prevTheme !== null) root.setAttribute("data-theme", prevTheme);
-      else root.removeAttribute("data-theme");
-      if (prevBsTheme !== null) root.setAttribute("data-bs-theme", prevBsTheme);
-      else root.removeAttribute("data-bs-theme");
-    };
-  }, []);
   return (
   <div className="pbs-login-screen" data-testid="login-screen">
       {/* Skip link for keyboard users (WCAG 2.4.1) */}
@@ -89,14 +70,14 @@ const LoginScreen = () => {
       {/* Main content */}
       <main
         id="login-form"
-        className="pbs-login-main flex items-center justify-center"
+        className="pbs-login-main flex flex-col items-center justify-center px-4 py-8 relative z-10 w-full max-w-md mx-auto"
         role="main"
       >
-        <div className="max-w-7xl mx-auto w-full px-4">
-          <div className="flex flex-col md:flex-row gap-5 items-center justify-center">
-            {/* Left column: info/benefits */}
+        <div className="w-full md:w-7xl mx-auto px-4">
+          <div className="flex flex-col items-center justify-center gap-6">
+            {/* Left column: info/benefits - shows on md+ */}
             <section
-              className="w-full md:w-7/12 pbs-login-left flex flex-col order-2 md:order-1"
+              className="w-full md:w-7/12 pbs-login-left flex flex-col order-2 md:order-1 text-center md:text-left"
               aria-label="Informasi Panel Backoffice"
             >
               <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
@@ -104,9 +85,9 @@ const LoginScreen = () => {
               </Suspense>
             </section>
 
-            {/* Right column: login form */}
-            <div className="w-full md:w-5/12 flex justify-center order-1 md:order-2">
-              <Suspense fallback={<FormSkeleton />}>
+            {/* Right column: login form - shows on md+ */}
+            <div className="w-full md:w-5/12 flex order-1 md:order-2 justify-center">
+              <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
                 <LoginForm />
               </Suspense>
             </div>
@@ -116,12 +97,12 @@ const LoginScreen = () => {
 
       {/* Footer */}
       <footer
-        className="pbs-login-footer mt-auto py-4 flex flex-col sm:flex-row justify-between items-center gap-3"
+        className="pbs-login-footer mt-auto py-4 w-full flex flex-col sm:flex-row justify-between items-center gap-3 text-sm text-center sm:text-left"
         role="contentinfo"
         data-testid="login-footer"
       >
         <div className="pbs-footer-text">
-          © {new Date().getFullYear()} Paguyuban Usaha Sukses (kkpus.id). Koperasi &amp; Layanan Pembiayaan Usaha Syariah.
+          © {new Date().getFullYear()} Paguyuban Usaha Sukses (kkpus.id). Koperasi & Layanan Pembiayaan Usaha Syariah.
         </div>
         <nav aria-label="Tautan Footer" className="flex items-center gap-3">
           <Link to="/kebijakan-privasi" className="pbs-footer-link">
@@ -129,32 +110,12 @@ const LoginScreen = () => {
           </Link>
 
           <Link to="/syarat-ketentuan" className="pbs-footer-link">
-            Syarat &amp; Ketentuan
+            Syarat & Ketentuan
           </Link>
         </nav>
       </footer>
     </div>
   );
 };
-
-// Skeleton loader for the login form
-const FormSkeleton = () => (
-  <div className="pbs-login-form" aria-busy="true" aria-label="Memuat form login">
-    <div className="pbs-login-card-anim">
-      <div className="pbs-login-card-wrapper">
-        <div className="pbs-login-card">
-          <div className="pbs-login-card-body">
-            <div className="pbs-skeleton pbs-skeleton-icon" aria-hidden="true" />
-            <div className="pbs-skeleton pbs-skeleton-title" aria-hidden="true" />
-            <div className="pbs-skeleton pbs-skeleton-subtitle" aria-hidden="true" />
-            <div className="pbs-skeleton pbs-skeleton-input" aria-hidden="true" />
-            <div className="pbs-skeleton pbs-skeleton-input" aria-hidden="true" />
-            <div className="pbs-skeleton pbs-skeleton-btn" aria-hidden="true" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-);
 
 export default LoginScreen;
