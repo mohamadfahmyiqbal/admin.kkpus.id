@@ -1050,3 +1050,40 @@
     margin-bottom: 0;
   }
 }
+
+/* ---- Login Form Card (white surface) ---- */
+.pbs-login-form {
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  max-width: 440px;
+  padding: 2rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+.pbs-login-form .pbs-form-label {
+  color: #1e293b;
+}
+
+.pbs-login-form .pbs-input-icon {
+  color: #64748b;
+}
+
+.pbs-login-form .pbs-remember-label {
+  color: #1e293b;
+}
+
+.pbs-login-form .pbs-form-text {
+  color: #64748b;
+}
+
+.pbs-login-form .pbs-form-header h2 {
+  color: #1e293b;
+}
+
+.pbs-login-form .pbs-form-header p {
+  color: #64748b;
+}

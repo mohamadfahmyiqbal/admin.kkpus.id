@@ -97,24 +97,21 @@ jobs:
       - name: Add remote host to known_hosts
         run: |
           mkdir -p ~/.ssh
-          ssh-keyscan -p 2222 ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
+          ssh-keyscan -p 2222 -o BatchMode=yes ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
 
       - name: Deploy dist to VPS
         run: |
           BRANCH="${GITHUB_REF##*/}"
           echo "Deploying branch: $BRANCH"
-          rsync -avz --delete -e "ssh -p 2222" dist/ ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/admin.kkpus.id/
+          rsync -avz --delete \
+              -e "ssh -p 2222 -o BatchMode=yes -o ConnectionAttempts=3 -o StrictHostKeyChecking=no" \
+              dist/ ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/admin.kkpus.id/
 
           # Post-deploy verification
           echo "Running post-deploy verification..."
           sleep 3
-          ssh -p 2222 -o StrictHostKeyChecking=no ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} << 'EOF'
-            # Verify the deployment directory exists and has content
-            if [ -d "/var/www/admin.kkpus.id" ] && [ "$(ls -A /var/www/admin.kkpus.id)" ]; then
-              echo "✅ Deployment directory verified"
-            else
-              echo "❌ Deployment directory empty or missing"
-              exit 1
-            fi
-          EOF
+          ssh -p 2222 -o StrictHostKeyChecking=no \
+              -o BatchMode=yes -o ConnectionAttempts=3 \
+              ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} \
+              "test -s /var/www/admin.kkpus.id/index.html && echo '✅ Deploy OK' || (echo '❌ Missing/empty' && exit 1)"
 

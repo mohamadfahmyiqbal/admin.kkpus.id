@@ -74,7 +74,7 @@ const LoginScreen = () => {
         role="main"
       >
         <div className="max-w-7xl mx-auto w-full px-4">
-          <div className="flex flex-col md:flex-row gap-5 items-center justify-center">
+          <div className="flex flex-col md:flex-row gap-6 items-center justify-center">
             {/* Left column: info/benefits (desktop order-1, mobile order-2) */}
             <section
               className="w-full md:w-7/12 pbs-login-left flex flex-col order-2 md:order-1"
