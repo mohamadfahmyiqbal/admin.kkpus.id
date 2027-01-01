@@ -21,100 +21,66 @@ import "./LoginScreen.css";
 const LoginScreen = () => {
   return (
   <div className="pbs-login-screen" data-testid="login-screen">
-      {/* Skip link for keyboard users (WCAG 2.4.1) */}
-      <a
-        href="#login-form"
-        className="pbs-skip-link"
-        data-testid="skip-link"
-      >
-        Lewati ke form login
-      </a>
+    {/* Skip link for keyboard users (WCAG 2.4.1) */}
+    <a
+      href="#login-form"
+      className="pbs-skip-link"
+      data-testid="skip-link"
+    >
+      Lewati ke form login
+    </a>
 
-      {/* Islamic geometric watermark (decorative) */}
-      <div className="pbs-login-watermark" aria-hidden="true">
-        <svg
-          className="pbs-login-watermark-svg"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <pattern
-              id="rub-el-hizb-login"
-              width="120"
-              height="120"
-              patternUnits="userSpaceOnUse"
-            >
-              <g fill="none" stroke="#ffffff" strokeWidth="0.75">
-                <rect x="30" y="30" width="60" height="60" />
-                <rect
-                  x="30"
-                  y="30"
-                  width="60"
-                  height="60"
-                  transform="rotate(45 60 60)"
-                />
-                <circle cx="60" cy="60" r="14" />
-              </g>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#rub-el-hizb-login)" />
-        </svg>
-      </div>
+    {/* Sticky header */}
+    <LoginHeader />
 
-      {/* Floating decorative orbs */}
-      <div className="pbs-login-orb pbs-login-orb-left" aria-hidden="true" />
-      <div className="pbs-login-orb pbs-login-orb-right" aria-hidden="true" />
+    {/* Main content */}
+    <main
+      id="login-form"
+      className="pbs-login-main flex items-center justify-center"
+      role="main"
+    >
+      <div className="max-w-7xl mx-auto w-full px-4">
+        <div className="flex flex-col md:flex-row gap-6 items-center justify-center">
+          {/* Left column: info/benefits (desktop order-1, mobile order-2) */}
+          <section
+            className="w-full md:w-7/12 pbs-login-left flex flex-col order-2 md:order-1"
+            aria-label="Informasi Panel Backoffice"
+          >
+            <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
+              <BenefitsList />
+            </Suspense>
+          </section>
 
-      {/* Sticky header */}
-      <LoginHeader />
-
-      {/* Main content */}
-      <main
-        id="login-form"
-        className="pbs-login-main flex items-center justify-center"
-        role="main"
-      >
-        <div className="max-w-7xl mx-auto w-full px-4">
-          <div className="flex flex-col md:flex-row gap-6 items-center justify-center">
-            {/* Left column: info/benefits (desktop order-1, mobile order-2) */}
-            <section
-              className="w-full md:w-7/12 pbs-login-left flex flex-col order-2 md:order-1"
-              aria-label="Informasi Panel Backoffice"
-            >
-              <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
-                <BenefitsList />
-              </Suspense>
-            </section>
-
-            {/* Right column: login form (mobile order-1, desktop order-2) */}
-            <div className="w-full md:w-5/12 flex justify-center order-1 md:order-2">
-              <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
-                <LoginForm />
-              </Suspense>
-            </div>
+          {/* Right column: login form (mobile order-1, desktop order-2) */}
+          <div className="w-full md:w-5/12 flex justify-center order-1 md:order-2">
+            <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
+              <LoginForm />
+            </Suspense>
           </div>
         </div>
-      </main>
+      </div>
+    </main>
 
-      {/* Footer */}
-      <footer
-        className="pbs-login-footer mt-auto py-4 flex flex-col sm:flex-row justify-between items-center gap-3"
-        role="contentinfo"
-        data-testid="login-footer"
-      >
-        <div className="pbs-footer-text">
-          © {new Date().getFullYear()} Paguyuban Usaha Sukses (kkpus.id). Koperasi &amp; Layanan Pembiayaan Usaha Syariah.
-        </div>
-        <nav aria-label="Tautan Footer" className="flex items-center gap-3">
-          <Link to="/kebijakan-privasi" className="pbs-footer-link">
-            Kebijakan Privasi
-          </Link>
+    {/* Footer */}
+    <footer
+      className="pbs-login-footer mt-auto py-4 flex flex-col sm:flex-row justify-between items-center gap-3"
+      role="contentinfo"
+      data-testid="login-footer"
+    >
+      <div className="pbs-footer-text">
+        © {new Date().getFullYear()} Paguyuban Usaha Sukses (kkpus.id). Koperasi &amp; Layanan Pembiayaan Usaha Syariah.
+      </div>
+      <nav aria-label="Tautan Footer" className="flex items-center gap-3">
+        <Link to="/kebijakan-privasi" className="pbs-footer-link">
+          Kebijakan Privasi
+        </Link>
 
-          <Link to="/syarat-ketentuan" className="pbs-footer-link">
-            Syarat &amp; Ketentuan
-          </Link>
-        </nav>
-      </footer>
-    </div>
+        <Link to="/syarat-ketentuan" className="pbs-footer-link">
+          Syarat &amp; Ketentuan
+        </Link>
+      </nav>
+    </footer>
+  </div>
   );
 };
 

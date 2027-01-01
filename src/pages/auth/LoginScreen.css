@@ -1079,6 +1079,7 @@
 
 .pbs-login-form .pbs-remember-label {
   color: #1e293b;
+  font-weight: 600; /* make bold */
 }
 
 .pbs-login-form .pbs-form-text {
