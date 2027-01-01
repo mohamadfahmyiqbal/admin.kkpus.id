@@ -11,7 +11,6 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import UAnggota from "../../../utils/api/UAnggota";
 import { markLoginTime } from "../../../utils/api/common";
-import Swal from "sweetalert2";
 import "../LoginScreen.css";
 
 /**
@@ -86,24 +85,12 @@ const LoginForm = () => {
         );
         if (response.success) {
           markLoginTime();
-          const { id, full_name, email } = response.user;
+          setServerError(null);
+          const { id, full_name, email } = response.data.user;
           const userData = { id, full_name, email };
           localStorage.setItem("userData", JSON.stringify(userData));
           window.dispatchEvent(new Event("storage_sync"));
-          Swal.fire({
-            title: "Berhasil!",
-            text: "Login berhasil",
-            icon: "success",
-            confirmButtonText: "OK",
-            timer: 1200,
-            timerProgressBar: true,
-            willOpen: () => {
-              const swalContainer = document.querySelector(".swal2-container");
-              if (swalContainer) {
-                swalContainer.setAttribute("role", "alert");
-              }
-            },
-          });
+
         } else {
           setServerError(response.error || "Login gagal");
         }
@@ -147,6 +134,7 @@ const LoginForm = () => {
             aria-label="Alamat email atau nomor HP"
             placeholder="Alamat email atau nomor HP"
             aria-describedby="email-helptext"
+            autoComplete="email"
             {...register("email")}
             required
           />
@@ -170,6 +158,7 @@ const LoginForm = () => {
             id="login-password"
             aria-label="Kata sandi"
             placeholder="Kata sandi"
+            autoComplete="current-password"
             aria-describedby="password-helptext"
             {...register("password")}
             required
