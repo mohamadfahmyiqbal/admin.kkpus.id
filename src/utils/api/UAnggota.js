@@ -1,9 +1,12 @@
 import api from "./common";
 
 class UAnggota {
-  login(data) {
+  login(data, password, remember, config) {
     // Endpoint login admin portal
-    return api.post("/auth/login", data);
+    const payload = { ...data };
+    if (password) payload.password = password;
+    if (remember !== undefined) payload.remember = remember;
+    return api.post("/auth/login", payload, config);
   }
 
   getProfile() {
