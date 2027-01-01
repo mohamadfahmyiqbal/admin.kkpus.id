@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [
-      react({ jsxRuntime: 'classic' }),
+      react({ jsxRuntime: 'automatic' }),
       VitePWA({
         registerType: 'prompt',
         injectRegister: 'auto',
