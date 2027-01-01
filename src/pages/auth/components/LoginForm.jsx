@@ -4,15 +4,11 @@ import {
   FaEye,
   FaEyeSlash,
   FaExclamationCircle,
-  FaSignInAlt,
-  FaArrowRight,
 } from "react-icons/fa";
 import { Envelope, Lock } from "phosphor-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate, Link } from "react-router-dom";
-import { encodePageToken } from "../../../utils/helpers";
 import UAnggota from "../../../utils/api/UAnggota";
 import { markLoginTime } from "../../../utils/api/common";
 import Swal from "sweetalert2";
@@ -42,9 +38,6 @@ const LoginForm = () => {
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(loginSchema), mode: "onBlur" });
 
-  const navigate = useNavigate();
-  const alertRef = useRef(null);
-
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState(null);
 
@@ -54,14 +47,14 @@ const LoginForm = () => {
   // Focus email on mount
   useEffect(() => {
     setFocus("email");
-  }, []);
+  }, [setFocus]);
 
   // Fokus auto ke field error pertama saat validasi gagal
   useEffect(() => {
     if (errors.email || errors.password) {
       setFocus(Object.keys(errors)[0]);
     }
-  }, [errors]);
+  }, [errors, setFocus]);
 
   // Cancel in-flight API request on unmount
   useEffect(() => {
@@ -72,7 +65,7 @@ const LoginForm = () => {
 
   const togglePassword = useCallback(() => {
     setShowPassword((s) => !s);
-  }, []);
+  }, [setShowPassword]);
 
   // Toggle password visibility with accessible label
   const togglePasswordAriaLabel = showPassword
@@ -86,7 +79,7 @@ const LoginForm = () => {
 
       try {
         const response = await UAnggota.login(
-          data.emailHp,
+          data.email,
           data.password,
           data.remember,
           { signal: currentAbort.signal }
@@ -120,7 +113,7 @@ const LoginForm = () => {
         }
       }
     },
-    [navigate]
+    [setServerError]
   );
 
   return (
