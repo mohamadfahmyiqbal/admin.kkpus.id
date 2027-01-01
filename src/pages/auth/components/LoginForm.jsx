@@ -24,8 +24,11 @@ const loginSchema = z.object({
     .string()
     .trim()
     .min(1, "Email atau Nomor HP wajib diisi")
-    .email("Format email tidak valid"),
-  password: z.string().min(8, "Password minimal 8 karakter"),
+    .refine(
+      (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || /^\+?[0-9]{8,15}$/.test(val),
+      "Format email atau nomor HP tidak valid"
+    ),
+  password: z.string().min(6, "Password minimal 6 karakter"),
   remember: z.boolean().optional().default(false),
 });
 
@@ -35,7 +38,7 @@ const LoginForm = () => {
     handleSubmit,
     setFocus,
     formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(loginSchema), mode: "onBlur" });
+  } = useForm({ resolver: zodResolver(loginSchema), mode: "onBlur", defaultValues: { email: "pengawas@kkpus.id", password: "", remember: false } });
 
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState(null);
@@ -129,7 +132,7 @@ const LoginForm = () => {
             Alamat Email atau Nomor HP
           </label>
           <input
-            type="email"
+            type="text"
             id="login-email"
             aria-label="Alamat email atau nomor HP"
             placeholder="Alamat email atau nomor HP"
@@ -137,6 +140,9 @@ const LoginForm = () => {
             autoComplete="email"
             {...register("email")}
             required
+            className={`pbs-email-control ${errors.email ? "is-invalid" : ""}`}
+            data-testid="email-input"
+            aria-invalid={!!errors.email}
           />
           <p id="email-helptext" className="pbs-form-text">
             Masukkan alamat email atau nomor HP Anda
@@ -162,13 +168,17 @@ const LoginForm = () => {
             aria-describedby="password-helptext"
             {...register("password")}
             required
+            className={`pbs-password-control ${errors.password ? "is-invalid" : ""}`}
+            data-testid="password-input"
+            aria-invalid={!!errors.password}
           />
           <button
             type="button"
             className="pbs-password-eye-btn"
             onClick={togglePassword}
             aria-label={togglePasswordAriaLabel}
-            aria-pressed={!showPassword}
+            aria-pressed={showPassword}
+            data-testid="password-toggle"
           >
             {showPassword ? <FaEyeSlash size={16} /> : <FaEye size={16} />}
           </button>
@@ -200,6 +210,7 @@ const LoginForm = () => {
         <button
           type="submit"
           className="pbs-login-submit-btn"
+          data-testid="submit-btn"
           disabled={isSubmitting}
           aria-busy={isSubmitting}
           aria-label={isSubmitting ? "Sedang memproses login" : "Masuk"}

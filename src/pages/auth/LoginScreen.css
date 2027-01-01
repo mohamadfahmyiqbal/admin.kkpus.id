@@ -478,6 +478,11 @@
   border-color: var(--color-emerald-600);
   box-shadow: 0 0 0 2px rgb(5 150 105 / 30%);
 }
+.pbs-email-control:focus-visible,
+.pbs-password-control:focus-visible {
+  outline: 2px solid var(--color-emerald-600);
+  outline-offset: 2px;
+}
 
 .pbs-email-control.is-invalid,
 .pbs-password-control.is-invalid {

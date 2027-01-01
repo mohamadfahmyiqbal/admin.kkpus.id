@@ -48,6 +48,9 @@ describe("LoginScreen", () => {
       </MemoryRouter>
     );
 
+    const emailInput = await screen.findByTestId("email-input");
+    fireEvent.change(emailInput, { target: { value: "" } });
+
     const submitBtn = await screen.findByTestId("submit-btn");
     fireEvent.click(submitBtn);
 
