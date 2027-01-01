@@ -53,7 +53,10 @@ const Dashboard = () => {
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
+      <a
+        href="#main-content"
+        className="skip-link focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-primary focus:text-primary-foreground focus rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
+      >
         Lewati ke konten utama
       </a>
       <main className="pb-5" id="main-content" role="main">

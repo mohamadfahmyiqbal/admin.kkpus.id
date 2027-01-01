@@ -123,7 +123,7 @@ const MembersTable = ({
     />
   );
 
-  const filterSelect = (id, name, options, value, onChange) => (
+  const filterSelect = (id, name, options, value, onChange, ariaLabel) => (
     <select
       id={id}
       name={name}
@@ -131,7 +131,7 @@ const MembersTable = ({
       data-lpignore="true"
       data-1p-ignore="true"
       value={value || ""}
-      aria-label={id}
+      aria-label={ariaLabel || id}
       onChange={onChange}
       className="w-full px-2 py-1.5 text-xs border border-neutral-300 dark:border-neutral-600 rounded-lg bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 focus:ring-2 focus:ring-navy-500 outline-none transition-colors"
     >
@@ -334,7 +334,8 @@ const MembersTable = ({
                         "anggota-search",
                         filterProps.options,
                         filters[filterProps.key] || "",
-                        (e) => onFilterChange?.(filterProps.key, e.target.value)
+                        (e) => onFilterChange?.(filterProps.key, e.target.value),
+                        filterProps.aria
                       )
                     ) : (
                       filterInput(

@@ -16,12 +16,10 @@ export const EmptyState = ({
   >
     <div
       className="mb-3 d-flex align-items-center justify-content-center rounded-circle bg-subtle text-muted-foreground"
-      style={{
-        width: "80px",
-        height: "80px",
-      }}
+      role="img"
+      aria-label="Ikon state data kosong"
     >
-      <Icon size={40} weight="light" />
+      <Icon size={40} weight="light" aria-hidden="true" />
     </div>
     <h6 className="fw-bold text-dark mb-1">{title}</h6>
     <p className="text-muted small mb-4" style={{ maxWidth: "300px" }}>

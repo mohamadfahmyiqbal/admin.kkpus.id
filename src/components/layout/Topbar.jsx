@@ -74,52 +74,85 @@ export const Topbar = memo(function Topbar({ user, logout, handleToggleSidebar, 
               <div className="w-full max-w-7xl mx-auto px-margin-desktop py-space-sm">
                 <ul className="flex items-center gap-space-xs overflow-x-auto">
                   <li>
-                    <a aria-current="page" className="nav-active-gradient text-on-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                    <button
+                      type="button"
+                      className="nav-active-gradient text-on-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all"
+                      onClick={() => handleNav("dashboard")}
+                      aria-current="page"
+                    >
                       <span aria-hidden="true" className="material-symbols-outlined text-[18px]">dashboard</span>
                       Dashboard
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                    <button
+                      type="button"
+                      className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all"
+                      onClick={() => handleNav("membersPage")}
+                    >
                       <span aria-hidden="true" className="material-symbols-outlined text-[18px]">groups</span>
                       Anggota
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                    <button
+                      type="button"
+                      className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all"
+                      onClick={() => handleNav("simpananDashboard")}
+                    >
                       <span aria-hidden="true" className="material-symbols-outlined text-[18px]">savings</span>
                       Simpanan
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                    <button
+                      type="button"
+                      className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all"
+                      onClick={() => handleNav("jualBeliDashboard")}
+                    >
                       <span aria-hidden="true" className="material-symbols-outlined text-[18px]">storefront</span>
                       Jual Beli
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                    <button
+                      type="button"
+                      className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all"
+                      onClick={() => handleNav("pinjamanList")}
+                    >
                       <span aria-hidden="true" className="material-symbols-outlined text-[18px]">handshake</span>
                       Pinjaman Lunak
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                    <button
+                      type="button"
+                      className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all"
+                      onClick={() => handleNav("tabunganList")}
+                    >
                       <span aria-hidden="true" className="material-symbols-outlined text-[18px]">account_balance_wallet</span>
                       Tabungan
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                    <button
+                      type="button"
+                      className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all"
+                      onClick={() => handleNav("investasiHalalList")}
+                    >
                       <span aria-hidden="true" className="material-symbols-outlined text-[18px]">trending_up</span>
                       Investasi Halal
-                    </a>
+                    </button>
                   </li>
                   <li>
-                    <a className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all" href="#">
+                    <button
+                      type="button"
+                      className="nav-item-hover text-on-surface-variant hover:text-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg flex items-center gap-space-xs transition-all"
+                      onClick={() => handleNav("settingsPage")}
+                    >
                       <span aria-hidden="true" className="material-symbols-outlined text-[18px]">settings</span>
                       Konfigurasi
-                    </a>
+                    </button>
                   </li>
                 </ul>
               </div>

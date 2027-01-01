@@ -224,7 +224,7 @@ const LayoutGlobal = ({ children, pageName }) => {
       {/* Skip link SR-only sebelum main wrapper */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-space-sm focus:left-space-sm focus:z-50 focus:px-space-md focus:py-space-sm focus:bg-primary focus:text-on-primary focus:rounded-lg font-label-lg text-label-lg focus:outline-none focus:ring-2 focus:ring-primary-fixed"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-primary focus:text-primary-foreground focus rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
         data-testid="skip-link"
       >
         Skip to main content
@@ -236,13 +236,13 @@ const LayoutGlobal = ({ children, pageName }) => {
       >
         {/* Islamic geometric watermark (decorative, opacity 0.04) */}
         <svg
-          className="absolute top-0 left-0 w-[820px] h-[820px] opacity-[0.04]"
+          className="absolute top-0 left-0 w-[640px] h-[640px] opacity-[0.03] pointer-events-none"
           viewBox="0 0 200 200"
           aria-hidden="true"
         >
           <defs>
-            <pattern id="rub-el-hizb-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
-              <path d="M10 10 L10 0 L0 0 L0 10 Z M10 20 L0 10 L10 0 Z" fill="currentColor" />
+            <pattern id="rub-el-hizb-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M20 20 L20 0 L0 0 L0 20 Z M20 40 L0 20 L20 0 Z" fill="currentColor" />
             </pattern>
             <rect width="200" height="200" fill="url(#rub-el-hizb-pattern)" />
           </defs>
@@ -267,14 +267,13 @@ const LayoutGlobal = ({ children, pageName }) => {
           currentPage={pageName}
           onClose={handleCloseSidebar}
           isDesktop={isDesktop}
-          isTablet={isTablet}
           isMobile={isMobile}
           isSidebarOpen={isSidebarOpen}
         />
 
         {showBackdrop && (
           <div
-            className="fixed inset-0 bg-black/30 backdrop-blur-sm opacity-0 hover:opacity-75 md:opacity-100 transition-opacity pointer-events-auto"
+            className="fixed inset-0 bg-black/30 backdrop-blur-sm opacity-0 hover:opacity-75 md:opacity-100 transition-opacity pointer-events-auto z-40"
             data-testid="sidebar-backdrop"
             role="button"
             tabIndex={0}
@@ -289,42 +288,40 @@ const LayoutGlobal = ({ children, pageName }) => {
           />
         )}
 
-          <div
-            className="page-wrapper dashboard-page-wrapper d-flex flex-column"
-            data-testid="page-wrapper"
-            data-inert={!isDesktop && isSidebarOpen}>
+        <div
+          className="page-wrapper dashboard-page-wrapper d-flex flex-column"
+          data-testid="page-wrapper"
+          data-inert={!isDesktop && isSidebarOpen}>
           <div className="max-w-full w-full px-3 md:px-4 pt-3">
-            <ol
-              className="mb-0 flex flex-wrap items-center gap-x-1.5 gap-y-1"
-              aria-label="Breadcrumb halaman"
-              data-testid="breadcrumb"
-            >
-              {breadcrumbItems.map((item, idx) => (
-                <li key={`${item.label}-${idx}`} className="flex items-center">
-                  {item.active ? (
-                    <span aria-current="page" className="text-neutral-600 font-medium">
-                      {item.label}
-                    </span>
-                  ) : item.page ? (
-                    <a
-                      href={`/${encodePageToken({ page: item.page })}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        navigate(`/${encodePageToken({ page: item.page })}`);
-                      }}
-                      className="text-navy-600 hover:text-navy-700 underline-offset-4 hover:underline transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <span className="text-neutral-500">{item.label}</span>
-                  )}
-                  {idx < breadcrumbItems.length - 1 && (
-                    <span className="mx-1 text-neutral-400">›</span>
-                  )}
-                </li>
-              ))}
-            </ol>
+            <nav aria-label="Breadcrumb" className="mb-0" data-testid="breadcrumb">
+              <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1" role="list">
+                {breadcrumbItems.map((item, idx) => (
+                  <li key={`${item.label}-${idx}`} className="flex items-center">
+                    {item.active ? (
+                      <span aria-current="page" className="text-neutral-600 font-medium">
+                        {item.label}
+                      </span>
+                    ) : item.page ? (
+                      <a
+                        href={`/${encodePageToken({ page: item.page })}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate(`/${encodePageToken({ page: item.page })}`);
+                        }}
+                        className="text-navy-600 hover:text-navy-700 underline-offset-4 hover:underline transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <span className="text-neutral-500">{item.label}</span>
+                    )}
+                    {idx < breadcrumbItems.length - 1 && (
+                      <span className="mx-1 text-neutral-400" aria-hidden="true">›</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
           </div>
 
             <main

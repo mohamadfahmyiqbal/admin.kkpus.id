@@ -49,13 +49,14 @@ const DashboardApprovalModals = ({ modalState, fetchData }) => {
   } = modalState;
 
   return (
-    <Suspense
-      fallback={
-        <div className="text-center p-3">
-          <span className="inline-block h-6 w-6 border-b-2 border-emerald-600 rounded-full animate-spin" aria-hidden="true" />
-        </div>
-      }
-    >
+      <Suspense
+        fallback={
+          <div className="text-center p-3" role="status" aria-live="polite">
+            <span className="inline-block h-6 w-6 border-b-2 border-emerald-600 rounded-full animate-spin" aria-hidden="true" />
+            <span className="sr-only">Memuat data...</span>
+          </div>
+        }
+      >
       {/* 1. Modal Review Pendaftaran Anggota */}
       <RegistrationReviewModal
         show={showRegModal}

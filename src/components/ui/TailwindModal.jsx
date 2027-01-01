@@ -49,12 +49,11 @@ export default function TailwindModal({ show, onHide, className, size = "md", ce
         className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
         role="dialog"
         aria-modal="true"
+        aria-labelledby="tailwind-modal-title"
         aria-hidden="false"
         onClick={handleBackdropClick}
       />
-      <div
-        className={`fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none ${centered ? "min-h-screen" : ""}`}
-      >
+      <div className="flex items-center justify-center p-4 pointer-events-none">
         <div
           className={`pointer-events-auto w-full ${sizeMap[size] || sizeMap.md} ${className || ""} bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-2xl flex flex-col`}
           role="document"

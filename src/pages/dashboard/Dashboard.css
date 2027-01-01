@@ -33,13 +33,13 @@
 }
 
 .dashboard-header-wrap {
-  background: linear-gradient(135deg, #020c27 0%, #0f172a 50%, #1e293b 100%);
+  background: linear-gradient(135deg, var(--dashboard-navy-deep) 0%, var(--dashboard-navy) 50%, var(--dashboard-text-primary) 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   padding: 1rem 0;
   position: sticky;
   top: 0;
   z-index: 1020;
-  box-shadow: 0 4px 20px -2px rgba(2, 12, 39, 0.15);
+  box-shadow: var(--dashboard-shadow);
 }
 
 .dashboard-page-title {

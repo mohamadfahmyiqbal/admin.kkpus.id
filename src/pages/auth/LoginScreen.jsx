@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import LoginHeader from "./components/LoginHeader";
 import LoginForm from "./components/LoginForm";
-import React, { Suspense, useEffect } from "react";
+import React, { Suspense, useEffect, useLayoutEffect } from "react";
 const BenefitsList = React.lazy(() => import("./components/BenefitsList"));
 import "./LoginScreen.css";
 
@@ -16,26 +16,36 @@ import "./LoginScreen.css";
  * - Uses react-hook-form + zod for type-safe validation
  * - Component structure: LoginHeader | BenefitsList | LoginForm
  */
+
+// Force light theme synchronously to prevent FOUC (flash of unstyled content)
+// Runs before browser paint via useLayoutEffect
+if (typeof window !== "undefined") {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", "light");
+  root.setAttribute("data-bs-theme", "light");
+}
+
 const LoginScreen = () => {
-  // Apply light theme for the Stitch login design on mount, then restore
-  // the previous theme on unmount so the choice never leaks to other pages.
-  useEffect(() => {
+  // Restore previous theme on unmount so the choice never leaks to other pages
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const prevTheme = root.getAttribute("data-theme");
     const prevBsTheme = root.getAttribute("data-bs-theme");
-    root.setAttribute("data-theme", "light");
-    root.setAttribute("data-bs-theme", "light");
     return () => {
       if (prevTheme !== null) root.setAttribute("data-theme", prevTheme);
       else root.removeAttribute("data-theme");
       if (prevBsTheme !== null) root.setAttribute("data-bs-theme", prevBsTheme);
-      else root.removeAttribute("data-bs-theme", prevBsTheme);
+      else root.removeAttribute("data-bs-theme");
     };
   }, []);
   return (
   <div className="pbs-login-screen" data-testid="login-screen">
       {/* Skip link for keyboard users (WCAG 2.4.1) */}
-      <a href="#login-form" className="pbs-skip-link">
+      <a
+        href="#login-form"
+        className="pbs-skip-link"
+        data-testid="skip-link"
+      >
         Lewati ke form login
       </a>
 
@@ -96,7 +106,7 @@ const LoginScreen = () => {
 
             {/* Right column: login form */}
             <div className="w-full md:w-5/12 flex justify-center order-1 md:order-2">
-              <Suspense fallback={<div className="text-center py-4">Memuat...</div>}>
+              <Suspense fallback={<FormSkeleton />}>
                 <LoginForm />
               </Suspense>
             </div>
@@ -126,5 +136,25 @@ const LoginScreen = () => {
     </div>
   );
 };
+
+// Skeleton loader for the login form
+const FormSkeleton = () => (
+  <div className="pbs-login-form" aria-busy="true" aria-label="Memuat form login">
+    <div className="pbs-login-card-anim">
+      <div className="pbs-login-card-wrapper">
+        <div className="pbs-login-card">
+          <div className="pbs-login-card-body">
+            <div className="pbs-skeleton pbs-skeleton-icon" aria-hidden="true" />
+            <div className="pbs-skeleton pbs-skeleton-title" aria-hidden="true" />
+            <div className="pbs-skeleton pbs-skeleton-subtitle" aria-hidden="true" />
+            <div className="pbs-skeleton pbs-skeleton-input" aria-hidden="true" />
+            <div className="pbs-skeleton pbs-skeleton-input" aria-hidden="true" />
+            <div className="pbs-skeleton pbs-skeleton-btn" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
 
 export default LoginScreen;
