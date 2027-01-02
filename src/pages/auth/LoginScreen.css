@@ -206,6 +206,17 @@
   gap: 0.75rem;
   margin-bottom: 1.25rem;
   color: var(--color-text-primary);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* The icon is a flex child, so its box needs pinning independently of the
+   wrapper's align-items; without this it only inherits the glyph size. */
+.pbs-login-error-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: #dc2626;
 }
 
 /* ---- Form Elements ---- */
@@ -566,8 +577,8 @@
   background-color: transparent;
   backdrop-filter: none;
   border-radius: 0.5rem;
-  border: 1px solid rgb(255 255 255 / 25%);
-  border-left: 4px solid var(--color-navy-600);
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-left: 4px solid #60a5fa;
   padding: 1.5rem;
   box-shadow: none;
   transition: transform 0.2s ease;

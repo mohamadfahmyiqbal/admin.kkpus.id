@@ -41,3 +41,28 @@ test("login card renders as the white surface with icons inside the fields", asy
   expect(submitBox!.height).toBeGreaterThanOrEqual(44);
   expect(submitBox!.width).toBeGreaterThan(cardBox!.width - 80);
 });
+
+test("server error alert is a sized, legible surface", async ({ page }) => {
+  await gotoLogin(page);
+
+  await page.locator('[data-testid="password-input"]').fill("salahsekalipanjang");
+  await page.locator('[data-testid="submit-btn"]').click();
+
+  const alert = page.locator('[data-testid="server-error"]');
+  await expect(alert).toBeVisible({ timeout: 30000 });
+
+  const icon = alert.locator("svg");
+  await expect(icon).toBeVisible();
+  const iconBox = await icon.boundingBox();
+  expect(iconBox!.width).toBeGreaterThanOrEqual(16);
+  expect(iconBox!.height).toBeGreaterThanOrEqual(16);
+
+  // Icon must not be squeezed by the flex row it sits in.
+  const alertBox = await alert.boundingBox();
+  expect(iconBox!.height).toBeLessThan(alertBox!.height);
+
+  const benefit = page.locator(".pbs-benefit-card").first();
+  await expect(benefit).toHaveCSS("border-left-color", "rgb(96, 165, 250)");
+
+  await page.locator('[data-testid="login-card"]').screenshot({ path: "e2e/auth/result/login-card-error-state.png" });
+});
