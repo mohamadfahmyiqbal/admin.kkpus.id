@@ -9,8 +9,8 @@
     {
       "label": "LoginScreen - Light Mode - Desktop",
       "url": "http://localhost:3001/authLogin",
-      "readyEvent": "load",
-      "delay": 10000,
+      "readySelector": "[data-testid='login-card']",
+      "delay": 2000,
       "hideSelectors": [".swal2-container", ".pbs-skip-link"],
       "removeSelectors": [],
       "selectors": ["document"],
@@ -20,20 +20,20 @@
     {
       "label": "LoginScreen - Dark Mode - Desktop",
       "url": "http://localhost:3001/authLogin",
-      "readyEvent": "load",
-      "delay": 10000,
+      "readySelector": "[data-testid='login-card']",
+      "delay": 2000,
       "hideSelectors": [".swal2-container", ".pbs-skip-link"],
       "removeSelectors": [],
       "selectors": ["document"],
       "misMatchThreshold": 0.1,
       "requireSameDimensions": true,
-      "onBeforeScript": "dark-mode.js"
+      "onBeforeScript": "dark-mode.cjs"
     },
     {
       "label": "LoginScreen - Submit Button Hover",
       "url": "http://localhost:3001/authLogin",
-      "readyEvent": "load",
-      "delay": 10000,
+      "readySelector": "[data-testid='login-card']",
+      "delay": 2000,
       "hideSelectors": [".swal2-container", ".pbs-skip-link"],
       "removeSelectors": [],
       "hoverSelector": "[data-testid=submit-btn]",
@@ -44,8 +44,8 @@
     {
       "label": "LoginScreen - Form Card Focus",
       "url": "http://localhost:3001/authLogin",
-      "readyEvent": "load",
-      "delay": 10000,
+      "readySelector": "[data-testid='login-card']",
+      "delay": 2000,
       "hideSelectors": [".swal2-container", ".pbs-skip-link"],
       "removeSelectors": [],
       "clickSelector": "[data-testid=email-input]",
