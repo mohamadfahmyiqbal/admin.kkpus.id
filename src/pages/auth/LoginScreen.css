@@ -1,5 +1,13 @@
-/* ---- Design Tokens (sinkron THEME_STITCH_GUIDE.md) ---- */
-:root {
+/* ================================================================
+   LoginScreen — Stitch Reference Design (admin.kkpus.id)
+   Navy gradient backdrop, sticky header, split layout, white form card
+   WCAG 2.2 AA compliant, ISO/IEC 27001:2022 aligned
+   ================================================================ */
+
+/* ---- Page-local design tokens (sinkron THEME_STITCH_GUIDE.md) ----
+   Scoped to .pbs-login-screen so the auth chunk never redefines the
+   global :root tokens from styles/design-tokens.css. */
+.pbs-login-screen {
   --color-navy-950: #020617;
   --color-navy-900: #001f3f;
   --color-navy-800: #0f2340;
@@ -13,25 +21,7 @@
   --color-emerald-400: #34d399;
   --color-emerald-100: #d1fae5;
   --color-emerald-50: #ecfdf5;
-  --color-success: #10b981;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
-  --color-info: #0ea5e9;
-  --color-bg-body: #f8fafc;
-  --color-surface: #fff;
-  --color-text-primary: #1e293b;
-  --color-text-secondary: #64748b;
-  --color-border: #e2e8f0;
-}
 
-/* ================================================================
-   LoginScreen — Stitch Reference Design (admin.kkpus.id)
-   Navy gradient backdrop, sticky header, split layout, white form card
-   WCAG 2.2 AA compliant, ISO/IEC 27001:2022 aligned
-   ================================================================ */
-
-/* ---- Root Layout ---- */
-.pbs-login-screen {
   min-height: 100vh;
   overflow-x: hidden;
   display: flex;
