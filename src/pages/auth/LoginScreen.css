@@ -685,16 +685,30 @@
 
 /* ---- Login Form Card (white surface) ---- */
 .pbs-login-form {
-  background: #fff;
-  border-radius: 0.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-  box-shadow: 0 4px 20px rgb(0 0 0 / 30%);
   width: 100%;
   max-width: 440px;
-  padding: 2rem;
   margin: 0 auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 30%);
   position: relative;
   z-index: 10;
+}
+
+.pbs-form-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #1e293b;
+  margin: 0;
+}
+
+.pbs-form-subtext {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin: 0.25rem 0 1.5rem;
 }
 
 .pbs-login-form .pbs-form-label {

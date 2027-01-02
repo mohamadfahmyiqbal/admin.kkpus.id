@@ -107,7 +107,7 @@ const LoginForm = () => {
   );
 
   return (
-    <div className="pbs-login-form">
+    <div className="pbs-login-form" data-testid="login-card">
       <form role="form" onSubmit={handleSubmit((data) => onLogin(data))}>
         <div className="pbs-form-header">
           <h2 className="pbs-form-title">Login Masuk</h2>

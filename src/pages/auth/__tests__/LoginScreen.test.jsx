@@ -41,6 +41,16 @@ describe("LoginScreen", () => {
     expect(await screen.findByTestId("submit-btn")).toBeInTheDocument();
   });
 
+  it("exposes the login card as a testable surface", async () => {
+    render(
+      <MemoryRouter>
+        <LoginScreen />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByTestId("login-card")).toBeInTheDocument();
+  });
+
   it("shows validation error when email is empty", async () => {
     render(
       <MemoryRouter>
