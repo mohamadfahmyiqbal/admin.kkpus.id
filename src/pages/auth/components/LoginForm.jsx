@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 import {
   FaEye,
@@ -11,6 +12,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import UAnggota from "../../../utils/api/UAnggota";
 import { markLoginTime } from "../../../utils/api/common";
+import { encodePageToken } from "../../../utils/helpers";
 import "../LoginScreen.css";
 
 /**
@@ -200,12 +202,20 @@ const LoginForm = () => {
           <input
             type="checkbox"
             id="remember"
+            className="pbs-remember-checkbox"
             {...register("remember")}
             aria-describedby="remember-helptext"
           />
           <label className="pbs-remember-label" htmlFor="remember">
             Ingat saya
           </label>
+          <Link
+            to={`/${encodePageToken({ page: "forgot" })}`}
+            className="pbs-forgot-link"
+            data-testid="forgot-link"
+          >
+            Lupa Sandi?
+          </Link>
           <p id="remember-helptext" className="pbs-form-text">
             Simpan status login di browser ini
           </p>
@@ -217,16 +227,11 @@ const LoginForm = () => {
           data-testid="submit-btn"
           disabled={isSubmitting}
           aria-busy={isSubmitting}
-          aria-label={isSubmitting ? "Sedang memproses login" : "Masuk"}
         >
-          {isSubmitting ? (
-            <>
-              <span className="pbs-spinner-small" aria-hidden="true" />
-              <span>Masuk</span>
-            </>
-          ) : (
-            <span>Masuk</span>
+          {isSubmitting && (
+            <span className="pbs-spinner-small" aria-hidden="true" />
           )}
+          <span>{isSubmitting ? "Memproses…" : "Masuk"}</span>
         </button>
       </form>
     </div>

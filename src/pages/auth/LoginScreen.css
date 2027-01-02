@@ -344,22 +344,38 @@
   font-size: 0.875rem;
   color: rgb(255 255 255 / 85%);
   user-select: none;
+  cursor: pointer;
 }
 
-/* Remember row: 44px touch target + forgot link on the same line */
+/* Remember row: 44px touch target, label, then forgot link pushed right */
 .pbs-remember-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   min-height: 44px;
+}
+
+.pbs-remember-checkbox {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--color-emerald-600);
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pbs-remember-row .pbs-form-text {
+  flex-basis: 100%;
+  margin-top: 0;
 }
 
 /* Links */
 .pbs-forgot-link {
+  margin-left: auto;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--color-emerald-600);
+  color: #047857;
   text-decoration: none;
   transition: color 0.2s ease;
   padding: 0.25rem;
@@ -374,9 +390,10 @@
 }
 
 /* Submit Button */
-.pbs-submit-btn {
+.pbs-login-submit-btn {
   width: 100%;
   height: 3rem;
+  margin-top: 1.25rem;
   background: var(--color-navy-900);
   color: #fff;
   font-weight: 600;
@@ -392,21 +409,21 @@
   cursor: pointer;
 }
 
-.pbs-submit-btn:disabled {
+.pbs-login-submit-btn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
 }
 
-.pbs-submit-btn:hover:not(:disabled) {
+.pbs-login-submit-btn:hover:not(:disabled) {
   background: var(--color-navy-800);
 }
 
-.pbs-submit-btn:focus:not(:disabled) {
+.pbs-login-submit-btn:focus:not(:disabled) {
   outline: none;
   box-shadow: 0 0 0 2px var(--color-emerald-600), 0 0 0 4px rgb(5 150 105 / 30%);
 }
 
-.pbs-spinner {
+.pbs-spinner-small {
   width: 1rem;
   height: 1rem;
   border: 2px solid rgb(255 255 255 / 30%);
@@ -494,7 +511,7 @@
     background: var(--color-navy-900);
   }
 
-  .pbs-submit-btn {
+  .pbs-login-submit-btn {
     border: 2px solid #fff;
   }
 }
