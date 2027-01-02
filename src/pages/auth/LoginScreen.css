@@ -242,23 +242,23 @@
 .pbs-email-control,
 .pbs-password-control {
   width: 100%;
-  min-height: 44px;
+  height: 44px;
   padding: 0.625rem 1rem 0.625rem 2.75rem;
   font-size: 0.875rem;
   color: #1e293b;
   background: #fff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #8b95a5;
   border-radius: 0.5rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.pbs-password-control {
+.pbs-login-form .pbs-password-control {
   padding-right: 2.75rem;
 }
 
 .pbs-email-control::placeholder,
 .pbs-password-control::placeholder {
-  color: rgb(255 255 255 / 50%);
+  color: #64748b;
 }
 
 .pbs-email-control:focus,
@@ -280,9 +280,17 @@
   box-shadow: 0 0 0 2px rgb(220 38 38 / 20%);
 }
 
-.pbs-email-control.is-invalid ~ .pbs-input-icon,
-.pbs-password-control.is-invalid ~ .pbs-input-icon {
+.pbs-login-form .pbs-input-icon {
+  color: #64748b;
+}
+
+.pbs-input-field:has(.is-invalid) .pbs-input-icon {
   color: var(--color-danger);
+}
+
+.pbs-input-field:has(.pbs-email-control:focus) .pbs-input-icon,
+.pbs-input-field:has(.pbs-password-control:focus) .pbs-input-icon {
+  color: var(--color-emerald-600);
 }
 
 .pbs-form-feedback {
@@ -713,20 +721,6 @@
 
 .pbs-login-form .pbs-form-label {
   color: #1e293b;
-}
-
-.pbs-login-form .pbs-input-icon {
-  color: #64748b;
-}
-
-.pbs-login-form .pbs-email-control:focus ~ .pbs-input-icon,
-.pbs-login-form .pbs-password-control:focus ~ .pbs-input-icon {
-  color: var(--color-emerald-600);
-}
-
-.pbs-login-form .pbs-email-control.is-invalid ~ .pbs-input-icon,
-.pbs-login-form .pbs-password-control.is-invalid ~ .pbs-input-icon {
-  color: var(--color-danger);
 }
 
 .pbs-login-form .pbs-remember-label {

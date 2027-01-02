@@ -127,66 +127,70 @@ const LoginForm = () => {
         )}
 
         <div className="pbs-input-group">
-          <Envelope className="pbs-input-icon" aria-hidden="true" />
           <label className="pbs-form-label" htmlFor="login-email">
             Alamat Email atau Nomor HP
           </label>
-          <input
-            type="text"
-            id="login-email"
-            aria-label="Alamat email atau nomor HP"
-            placeholder="Alamat email atau nomor HP"
-            aria-describedby="email-helptext"
-            autoComplete="email"
-            {...register("email")}
-            required
-            className={`pbs-email-control ${errors.email ? "is-invalid" : ""}`}
-            data-testid="email-input"
-            aria-invalid={!!errors.email}
-          />
+          <div className="pbs-input-field">
+            <Envelope className="pbs-input-icon" aria-hidden="true" />
+            <input
+              type="text"
+              id="login-email"
+              aria-label="Alamat email atau nomor HP"
+              placeholder="pengawas@kkpus.id atau 08123456789"
+              aria-describedby="email-helptext"
+              autoComplete="email"
+              {...register("email")}
+              required
+              className={`pbs-email-control ${errors.email ? "is-invalid" : ""}`}
+              data-testid="email-input"
+              aria-invalid={!!errors.email}
+            />
+          </div>
           <p id="email-helptext" className="pbs-form-text">
             Masukkan alamat email atau nomor HP Anda
           </p>
           {errors.email && (
-            <p className="pbs-form-feedback" role="alert" aria-live="polite">
+            <p className="pbs-form-feedback" role="alert">
               {errors.email.message}
             </p>
           )}
         </div>
 
         <div className="pbs-input-group">
-          <Lock className="pbs-input-icon" aria-hidden="true" />
           <label className="pbs-form-label" htmlFor="login-password">
             Kata Sandi
           </label>
-          <input
-            type={showPassword ? "text" : "password"}
-            id="login-password"
-            aria-label="Kata sandi"
-            placeholder="Kata sandi"
-            autoComplete="current-password"
-            aria-describedby="password-helptext"
-            {...register("password")}
-            required
-            className={`pbs-password-control ${errors.password ? "is-invalid" : ""}`}
-            data-testid="password-input"
-            aria-invalid={!!errors.password}
-          />
-          <button
-            type="button"
-            className="pbs-password-eye-btn"
-            onClick={togglePassword}
-            aria-label={togglePasswordAriaLabel}
-            aria-pressed={showPassword}
-            data-testid="password-toggle"
-          >
-            {showPassword ? <FaEyeSlash size={16} /> : <FaEye size={16} />}
-          </button>
+          <div className="pbs-input-field">
+            <Lock className="pbs-input-icon" aria-hidden="true" />
+            <input
+              type={showPassword ? "text" : "password"}
+              id="login-password"
+              aria-label="Kata sandi"
+              placeholder="Minimal 6 karakter"
+              autoComplete="current-password"
+              aria-describedby="password-helptext"
+              {...register("password")}
+              required
+              className={`pbs-password-control ${errors.password ? "is-invalid" : ""}`}
+              data-testid="password-input"
+              aria-invalid={!!errors.password}
+            />
+            <button
+              type="button"
+              className="pbs-password-eye-btn"
+              onClick={togglePassword}
+              aria-label={togglePasswordAriaLabel}
+              aria-pressed={showPassword}
+              data-testid="password-toggle"
+            >
+              {showPassword ? <FaEyeSlash size={16} /> : <FaEye size={16} />}
+            </button>
+          </div>
           <p id="password-helptext" className="pbs-form-text">
             minimal 6 karakter
           </p>
           {errors.password && (
-            <p className="pbs-form-feedback" role="alert" aria-live="polite">
+            <p className="pbs-form-feedback" role="alert">
               {errors.password.message}
             </p>
           )}
