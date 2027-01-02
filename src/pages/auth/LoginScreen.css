@@ -42,28 +42,8 @@
   position: relative;
 }
 
-/* ---- Islamic geometric watermark (opacity per breakpoint) ---- */
-.pbs-login-watermark {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.10;
-}
-
-/* Tablet: watermark lebih halus (Stitch tablet opacity 0.04) */
-@media (width >= 768px) and (width <= 1023px) {
-  .pbs-login-watermark {
-    opacity: 0.04;
-  }
-}
-
 /* Mobile: ambient radial gradient (Stitch mobile) */
 @media (width <= 767px) {
-  .pbs-login-watermark {
-    opacity: 0.04;
-  }
-
   .pbs-login-screen {
     background-image: radial-gradient(circle at 80% 15%, rgb(255 255 255 / 6%) 0%, transparent 45%),
                      radial-gradient(circle at 15% 85%, rgb(5 150 105 / 8%) 0%, transparent 40%),
@@ -71,61 +51,11 @@
   }
 }
 
-/* ---- Glass Card (form card) ---- */
-.pbs-glass-card {
-  background-color: transparent;
-  backdrop-filter: none;
-  box-shadow: none;
-  border: 1px solid rgb(255 255 255 / 25%);
-}
-
 /* ---- Glass Header ---- */
 .pbs-glass-header {
   background-color: rgb(0 31 63 / 85%);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgb(255 255 255 / 20%);
-}
-
-.pbs-login-watermark-svg {
-  width: 100%;
-  height: 100%;
-}
-
-/* ---- Floating Orbs (navy gradient backdrop) ---- */
-.pbs-login-orb {
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(48px);
-}
-
-.pbs-login-orb-left {
-  top: -6rem;
-  left: -6rem;
-  width: 24rem;
-  height: 24rem;
-  background: radial-gradient(circle, rgb(5 150 105 / 15%) 0%, transparent 70%);
-  animation: pbs-orb-float 14s ease-in-out infinite;
-}
-
-.pbs-login-orb-right {
-  bottom: 0;
-  right: -6rem;
-  width: 28rem;
-  height: 28rem;
-  background: radial-gradient(circle, rgb(0 83 220 / 10%) 0%, transparent 70%);
-  animation: pbs-orb-float 18s ease-in-out infinite reverse;
-}
-
-@keyframes pbs-orb-float {
-  0%, 100% {
-    transform: translateY(0) translateX(0);
-  }
-
-  50% {
-    transform: translateY(-14px) translateX(8px);
-  }
 }
 
 /* ---- Skip Link (a11y) ---- */
@@ -184,46 +114,11 @@
   text-decoration: none;
 }
 
-.pbs-login-brand-logo {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.5rem;
-  object-fit: cover;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
-}
-
 .pbs-login-brand-title {
   font-family: Inter, system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.125rem;
   letter-spacing: -0.025em;
-}
-
-.pbs-login-nav {
-  display: flex;
-  align-items: center;
-}
-
-.pbs-login-register-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #fff;
-  border: 1px solid rgb(203 213 225 / 40%);
-  border-radius: 0.5rem;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.pbs-login-register-link:hover,
-.pbs-login-register-link:focus {
-  background-color: rgb(255 255 255 / 10%);
-  color: #fff;
-  text-decoration: none;
 }
 
 /* ---- Main Content ---- */
@@ -311,98 +206,6 @@
   line-height: 1.5;
 }
 
-.pbs-support-card {
-  padding: 1rem;
-  border-radius: 0.5rem;
-  background: rgb(255 255 255 / 5%);
-  backdrop-filter: blur(4px);
-  border: 1px solid rgb(255 255 255 / 25%);
-  box-shadow: none;
-  display: flex;
-  align-items: center;
-  gap: 0.875rem;
-}
-
-.pbs-support-icon-container {
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 15%);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.pbs-support-icon {
-  font-size: 1.25rem;
-  color: #4edea3;
-}
-
-/* ---- Login Card (white surface) ---- */
-.pbs-login-card-anim {
-  animation: pbs-card-fade-up 0.5s ease-out forwards;
-  opacity: 0;
-}
-
-.pbs-login-card-wrapper {
-  width: 100%;
-  max-width: 440px;
-  margin: 0 auto;
-}
-
-@keyframes pbs-card-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.pbs-login-card {
-  background: transparent;
-  border: 1px solid rgb(255 255 255 / 25%);
-  border-radius: 0.5rem;
-  box-shadow: none;
-}
-
-.pbs-login-card-body {
-  padding: 2rem;
-}
-
-.pbs-card-icon-container {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 9999px;
-  background: rgb(0 137 109 / 20%);
-  color: #059669;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1rem;
-}
-
-.pbs-card-title {
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: -0.025em;
-  margin: 0;
-}
-
-.pbs-card-subtitle {
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 0.875rem;
-  color: rgb(255 255 255 / 85%);
-  margin: 0.25rem 0 0;
-}
-
 /* ---- Error Alert ---- */
 .pbs-login-error-alert {
   background: rgb(254 226 226 / 90%);
@@ -415,16 +218,6 @@
   color: var(--color-text-primary);
 }
 
-.pbs-login-error-icon-wrap {
-  background: rgb(254 226 226 / 90%);
-  padding: 0.5rem;
-  border-radius: 9999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
 /* ---- Form Elements ---- */
 .pbs-form-label {
   display: block;
@@ -433,10 +226,6 @@
   font-weight: 500;
   color: rgb(255 255 255 / 95%);
   margin-bottom: 0.375rem;
-}
-
-.pbs-input-wrapper {
-  position: relative;
 }
 
 .pbs-input-icon {
@@ -478,6 +267,7 @@
   border-color: var(--color-emerald-600);
   box-shadow: 0 0 0 2px rgb(5 150 105 / 30%);
 }
+
 .pbs-email-control:focus-visible,
 .pbs-password-control:focus-visible {
   outline: 2px solid var(--color-emerald-600);
@@ -490,15 +280,8 @@
   box-shadow: 0 0 0 2px rgb(220 38 38 / 20%);
 }
 
-.pbs-input-icon {
-  color: rgb(255 255 255 / 90%);
-  transition: color 0.2s ease;
-}
-
 .pbs-email-control.is-invalid ~ .pbs-input-icon,
-.pbs-password-control.is-invalid ~ .pbs-input-icon,
-.pbs-input-wrapper:has(.pbs-email-control.is-invalid) .pbs-input-icon,
-.pbs-input-wrapper:has(.pbs-password-control.is-invalid) .pbs-input-icon {
+.pbs-password-control.is-invalid ~ .pbs-input-icon {
   color: var(--color-danger);
 }
 
@@ -510,12 +293,6 @@
   font-size: 0.75rem;
   color: #991b1b;
   font-weight: 500;
-}
-
-.pbs-email-control.is-invalid,
-.pbs-password-control.is-invalid {
-  border-color: var(--color-danger);
-  box-shadow: 0 0 0 2px rgb(220 38 38 / 20%);
 }
 
 .pbs-form-text {
@@ -555,20 +332,6 @@
   color: var(--color-text-primary);
 }
 
-/* Remember Checkbox */
-.pbs-remember-checkbox {
-  width: 1rem;
-  height: 1rem;
-  border-radius: 0.25rem;
-  border: 1px solid var(--color-text-secondary);
-  color: var(--color-emerald-600);
-  cursor: pointer;
-}
-
-.pbs-remember-checkbox:focus {
-  box-shadow: 0 0 0 2px rgb(5 150 105 / 30%);
-}
-
 .pbs-remember-label {
   font-size: 0.875rem;
   color: rgb(255 255 255 / 85%);
@@ -598,29 +361,6 @@
 .pbs-forgot-link:hover,
 .pbs-forgot-link:focus {
   color: var(--color-navy-600);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.pbs-register-prompt {
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--color-text-secondary);
-  padding: 0.75rem 0;
-}
-
-.pbs-register-link {
-  font-weight: 600;
-  color: var(--color-emerald-600);
-  text-decoration: none;
-  transition: color 0.2s ease;
-  padding: 0.25rem;
-  border-radius: 0.25rem;
-}
-
-.pbs-register-link:hover,
-.pbs-register-link:focus {
-  color: var(--color-emerald-500);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -656,12 +396,6 @@
 .pbs-submit-btn:focus:not(:disabled) {
   outline: none;
   box-shadow: 0 0 0 2px var(--color-emerald-600), 0 0 0 4px rgb(5 150 105 / 30%);
-}
-
-.pbs-submit-btn .spinner-border {
-  width: 1rem;
-  height: 1rem;
-  border-width: 2px;
 }
 
 .pbs-spinner {
@@ -710,67 +444,10 @@
   }
 }
 
-/* ---- Skeleton Loader ---- */
-.pbs-skeleton {
-  background: rgb(255 255 255 / 8%);
-  animation: pbs-skeleton 1.4s ease-in-out infinite;
-}
-
-@keyframes pbs-skeleton {
-  0% {
-    background-color: rgb(255 255 255 / 8%);
-  }
-
-  50% {
-    background-color: rgb(255 255 255 / 14%);
-  }
-
-  100% {
-    background-color: rgb(255 255 255 / 8%);
-  }
-}
-
-/* ---- Skeleton sizing classes ---- */
-.pbs-skeleton-icon {
-  width: 1.25rem;
-  height: 1.25rem;
-  border-radius: 0.25rem;
-}
-
-.pbs-skeleton-title {
-  height: 1.25rem;
-  border-radius: 0.25rem;
-  margin: 0.5rem 0;
-}
-
-.pbs-skeleton-subtitle {
-  height: 1rem;
-  border-radius: 0.25rem;
-  margin: 0.25rem 0;
-}
-
-.pbs-skeleton-input {
-  height: 2rem;
-  border-radius: 0.375rem;
-  margin: 0.25rem 0;
-}
-
-.pbs-skeleton-btn {
-  height: 2rem;
-  border-radius: 0.375rem;
-  margin: 0.5rem 0;
-}
-
 /* ---- Focus Visible (WCAG 2.4.7) ---- */
 .pbs-login-screen a:focus-visible,
 .pbs-login-screen button:focus-visible,
 .pbs-login-screen input:focus-visible {
-  outline: 2px solid var(--color-emerald-600);
-  outline-offset: 2px;
-}
-
-/* ---- Skeleton visible focus ---- */
-.pbs-skeleton:focus-visible {
   outline: 2px solid var(--color-emerald-600);
   outline-offset: 2px;
 }
@@ -790,10 +467,6 @@
   .pbs-login-main {
     padding: 2rem 1.5rem 3rem;
   }
-
-  .pbs-login-card-body {
-    padding: 1.75rem;
-  }
 }
 
 /* ---- Responsive: Mobile (< 768px) ---- */
@@ -805,24 +478,12 @@
   .pbs-login-title {
     font-size: 1.5rem;
   }
-
-  .pbs-login-card {
-    border-radius: 0.5rem;
-  }
-
-  .pbs-login-card-body {
-    padding: 1.5rem;
-  }
 }
 
 /* ---- High Contrast Mode Support ---- */
 @media (prefers-contrast: more) {
   .pbs-login-screen {
     background: var(--color-navy-900);
-  }
-
-  .pbs-login-card {
-    border: 2px solid #fff;
   }
 
   .pbs-submit-btn {
@@ -927,7 +588,6 @@
   color: #fff;
 }
 
-
 /* ---- Header responsive (mobile) ---- */
 @media (width <= 576px) {
   .pbs-login-header-inner {
@@ -960,47 +620,14 @@
   }
 }
 
-/* ---- Watermark, orbs & main content responsive (mobile) ---- */
+/* ---- Main content & footer responsive (mobile) ---- */
 @media (width <= 576px) {
-  .pbs-login-orb-left,
-  .pbs-login-orb-right {
-    width: 12rem;
-    height: 12rem;
-    filter: blur(32px);
-  }
-
-  .pbs-login-orb-left {
-    top: -3rem;
-    left: -3rem;
-  }
-
-  .pbs-login-orb-right {
-    bottom: -3rem;
-    right: -3rem;
-  }
-
   .pbs-login-main {
     padding: 1rem 0.75rem 2rem;
   }
 
   .pbs-login-left {
     gap: 1.25rem;
-  }
-}
-
-/* ---- Form card & footer responsive (mobile) ---- */
-
-@media (width <= 576px) {
-  .pbs-login-card-body {
-    padding: 1.25rem;
-  }
-
-  .pbs-card-title {
-    font-size: 1.25rem;
-  }
-
-  .pbs-login-card-wrapper {
-    max-width: 100%;
   }
 
   .pbs-login-footer {
@@ -1061,6 +688,7 @@
   background: #fff;
   border-radius: 0.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 30%);
   width: 100%;
   max-width: 440px;
   padding: 2rem;
@@ -1077,9 +705,20 @@
   color: #64748b;
 }
 
+.pbs-login-form .pbs-email-control:focus ~ .pbs-input-icon,
+.pbs-login-form .pbs-password-control:focus ~ .pbs-input-icon {
+  color: var(--color-emerald-600);
+}
+
+.pbs-login-form .pbs-email-control.is-invalid ~ .pbs-input-icon,
+.pbs-login-form .pbs-password-control.is-invalid ~ .pbs-input-icon {
+  color: var(--color-danger);
+}
+
 .pbs-login-form .pbs-remember-label {
   color: #1e293b;
   font-weight: 600; /* make bold */
+  font-weight: 600;
 }
 
 .pbs-login-form .pbs-form-text {

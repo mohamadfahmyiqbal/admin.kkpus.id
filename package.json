@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint . --ext js,jsx --report-unused-disable-directives",
     "lint:fix": "eslint . --ext js,jsx --fix",
-    "lint:css": "stylelint \"src/pages/auth/SplashPage.css\"",
+    "lint:css": "stylelint \"src/pages/auth/**/*.css\"",
     "test:ci": "npm run lint && npm run build && (npm audit --audit-level=high || true)",
     "test": "playwright test",
     "test:update-snapshots": "playwright test --update-snapshots",
