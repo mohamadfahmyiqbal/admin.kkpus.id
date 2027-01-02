@@ -229,6 +229,14 @@
   line-height: 1;
 }
 
+.pbs-input-group {
+  margin-bottom: 1rem;
+}
+
+.pbs-input-field {
+  position: relative;
+}
+
 .pbs-email-control,
 .pbs-password-control {
   width: 100%;
