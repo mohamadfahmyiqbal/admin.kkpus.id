@@ -23,7 +23,7 @@
   --color-emerald-50: #ecfdf5;
 
   min-height: 100vh;
-  overflow-x: hidden;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-800) 50%, var(--color-navy-600) 100%);
@@ -443,15 +443,15 @@
 .pbs-footer-text {
   font-family: Inter, system-ui, sans-serif;
   font-size: 0.75rem;
-  color: #94a3b8;
+  color: #cbd5e1;
   margin: 0;
 }
 
 /* ---- Reduced Motion ---- */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  .pbs-login-screen *,
+  .pbs-login-screen *::before,
+  .pbs-login-screen *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -593,7 +593,7 @@
   font-size: 12px;
   font-weight: 400;
   line-height: 16px;
-  color: rgb(255 255 255 / 70%);
+  color: #cbd5e1;
   text-decoration: none;
   transition: color 0.2s ease;
 }

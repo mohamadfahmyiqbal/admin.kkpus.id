@@ -96,7 +96,7 @@ describe("LoginScreen", () => {
     );
 
     const skipLink = screen.getByText("Lewati ke form login");
-    expect(skipLink).toHaveAttribute("href", "#login-form");
+    expect(skipLink).toHaveAttribute("href", "#login-card");
   });
 
   it("has proper ARIA labels on form fields", async () => {
@@ -151,7 +151,7 @@ describe("LoginScreen", () => {
     );
 
     const skipLink = screen.getByText("Lewati ke form login");
-    expect(skipLink).toHaveAttribute("href", "#login-form");
+    expect(skipLink).toHaveAttribute("href", "#login-card");
     expect(skipLink).toHaveTextContent("Lewati ke form login");
   });
 });

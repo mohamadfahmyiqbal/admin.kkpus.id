@@ -45,11 +45,7 @@ const BenefitsList = () => {
       </div>
       <div className="pbs-benefits-grid">
         {BENEFITS.map((item) => (
-          <div
-            key={item.title}
-            className="pbs-benefit-card"
-            aria-label={`Kelebihan: ${item.title}`}
-          >
+          <div key={item.title} className="pbs-benefit-card">
             <div className="pbs-benefit-icon-container">
               {item.icon}
             </div>

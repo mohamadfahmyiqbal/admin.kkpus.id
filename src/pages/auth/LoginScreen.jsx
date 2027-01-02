@@ -23,7 +23,7 @@ const LoginScreen = () => {
   <div className="pbs-login-screen" data-testid="login-screen">
     {/* Skip link for keyboard users (WCAG 2.4.1) */}
     <a
-      href="#login-form"
+      href="#login-card"
       className="pbs-skip-link"
       data-testid="skip-link"
     >
@@ -37,7 +37,6 @@ const LoginScreen = () => {
     <main
       id="login-form"
       className="pbs-login-main flex items-center justify-center"
-      role="main"
     >
       <div className="max-w-7xl mx-auto w-full px-4">
         <div className="flex flex-col md:flex-row gap-6 items-center justify-center">
