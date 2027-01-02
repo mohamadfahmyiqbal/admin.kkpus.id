@@ -12,11 +12,13 @@ vi.mock("../../../utils/api/UAnggota", () => ({
   },
 }));
 
+const navigateSpy = vi.fn();
+
 vi.mock("react-router-dom", async () => {
   const actual = await vi.importActual("react-router-dom");
   return {
     ...actual,
-    useNavigate: () => vi.fn(),
+    useNavigate: () => navigateSpy,
   };
 });
 
@@ -153,5 +155,35 @@ describe("LoginScreen", () => {
     const skipLink = screen.getByText("Lewati ke form login");
     expect(skipLink).toHaveAttribute("href", "#login-card");
     expect(skipLink).toHaveTextContent("Lewati ke form login");
+  });
+
+  it("navigates to the dashboard after a successful login", async () => {
+    const { default: UAnggota } = await import("../../../utils/api/UAnggota");
+    UAnggota.login.mockResolvedValue({
+      success: true,
+      data: { user: { id: 1, full_name: "Pengawas", email: "pengawas@kkpus.id" } },
+    });
+
+    render(
+      <MemoryRouter>
+        <LoginScreen />
+      </MemoryRouter>
+    );
+
+    fireEvent.change(await screen.findByTestId("email-input"), {
+      target: { value: "pengawas@kkpus.id" },
+    });
+    fireEvent.change(screen.getByTestId("password-input"), {
+      target: { value: "rahasia123" },
+    });
+    fireEvent.click(screen.getByTestId("submit-btn"));
+
+    await waitFor(() =>
+      expect(localStorage.getItem("userData")).toContain("pengawas@kkpus.id")
+    );
+    expect(navigateSpy).toHaveBeenCalledWith(
+      expect.stringMatching(/^\/.+/),
+      { replace: true }
+    );
   });
 });

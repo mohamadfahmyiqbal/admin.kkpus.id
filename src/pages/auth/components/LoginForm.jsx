@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   FaEye,
@@ -42,6 +42,7 @@ const LoginForm = () => {
     formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(loginSchema), mode: "onBlur", defaultValues: { email: "pengawas@kkpus.id", password: "", remember: false } });
 
+  const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState(null);
 
@@ -95,7 +96,7 @@ const LoginForm = () => {
           const userData = { id, full_name, email };
           localStorage.setItem("userData", JSON.stringify(userData));
           window.dispatchEvent(new Event("storage_sync"));
-
+          navigate(`/${encodePageToken({ page: "dashboard" })}`, { replace: true });
         } else {
           setServerError(response.error || "Login gagal");
         }
@@ -105,7 +106,7 @@ const LoginForm = () => {
         }
       }
     },
-    [setServerError]
+    [navigate, setServerError]
   );
 
   return (
