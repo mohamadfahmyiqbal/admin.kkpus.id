@@ -111,7 +111,6 @@ const LoginForm = () => {
 
   return (
     <div className="pbs-login-form" id="login-card" tabIndex={-1} data-testid="login-card">
-      <form role="form" onSubmit={handleSubmit((data) => onLogin(data))}>
       <form noValidate onSubmit={handleSubmit((data) => onLogin(data))}>
         <div className="pbs-form-header">
           <h2 className="pbs-form-title">Login Masuk</h2>
