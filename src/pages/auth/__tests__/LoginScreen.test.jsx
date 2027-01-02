@@ -53,6 +53,17 @@ describe("LoginScreen", () => {
     expect(await screen.findByTestId("login-card")).toBeInTheDocument();
   });
 
+  it("does not expose an unnamed form landmark", async () => {
+    render(
+      <MemoryRouter>
+        <LoginScreen />
+      </MemoryRouter>
+    );
+
+    await screen.findByTestId("email-input");
+    expect(screen.queryByRole("form")).not.toBeInTheDocument();
+  });
+
   it("shows validation error when email is empty", async () => {
     render(
       <MemoryRouter>
